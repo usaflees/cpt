@@ -13,7 +13,7 @@ const changed = execSync(`git diff --name-only ${fork}`, { cwd: ROOT, encoding: 
 const untracked = execSync("git ls-files --others --exclude-standard", { cwd: ROOT, encoding: "utf8" }).trim().split("\n").filter(Boolean);
 const reasons = [];
 
-const DATA_FILES = [/^assets\/coins\.js$/, /^content\/coin-stats\.json$/, /^coin\/[a-z0-9]+\/index\.html$/, /^sector\/[a-z0-9-]+\/index\.html$/, /^convert\/index\.html$/, /^heatmap\/index\.html$/, /^sitemap(-coins|-sectors|-pages)?\.xml$/, /^index\.html$/];
+const DATA_FILES = [/^assets\/coins\.js$/, /^content\/coin-stats\.json$/, /^content\/onchain\.json$/, /^coin\/[a-z0-9]+\/index\.html$/, /^sector\/[a-z0-9-]+\/index\.html$/, /^compare\/([a-z0-9-]+\/)?index\.html$/, /^convert\/index\.html$/, /^heatmap\/index\.html$/, /^market\/(index\.html|feed\.xml)$/, /^content\/market-reports\.json$/, /^sitemap(-coins|-sectors|-pages)?\.xml$/, /^index\.html$/];
 // A refresh changes assets/coins.js, and build-coin-pages.mjs then re-stamps its content hash
 // (/assets/coins.js?v=…) in every page and in sw.js. A file whose only difference is those hashes
 // is part of the data refresh, not a code change.
@@ -62,9 +62,10 @@ if (changed.includes("assets/coins.js") && numbersOut(execSync(`git show ${fork}
   if (shape(sandbox.CPT_COINS) !== shape(loadRegistry().coins)) reasons.push("coin list, names, sectors, feeds or tickers changed in assets/coins.js");
 }
 
-// index.html: only the generated coin-index block may differ.
+// index.html: only the generated coin-index block, the home table snapshot rows and their dated caption may differ.
 if (changed.includes("index.html")) {
-  const strip = s => s.replace(/<!-- coin-index:start[\s\S]*?<!-- coin-index:end -->/, "");
+  const strip = s => s.replace(/<!-- coin-index:start[\s\S]*?<!-- coin-index:end -->/, "")
+    .replace(/<tbody id="tableBody">[\s\S]*?<\/tbody>/, "").replace(/ Prices shown before live data loads are from [^.<]*\./, "");
   const before = execSync(`git show ${fork}:index.html`, { cwd: ROOT, encoding: "utf8" });
   const after = execSync("cat index.html", { cwd: ROOT, encoding: "utf8" });
   if (unhash(strip(before)) !== unhash(strip(after))) reasons.push("index.html changed outside the generated coin list");

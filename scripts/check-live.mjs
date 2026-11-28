@@ -70,6 +70,25 @@ for (const path of ["/scripts/build-coin-pages.mjs", "/docs/STRATEGY.md", "/cont
   await check(path, { status: 404 });
 }
 await check("/llms.txt");
+// Public MCP server (functions/mcp.js): GET is refused, a JSON-RPC tool call answers from the site's own stats.
+await check("/mcp", { status: 405 });
+try {
+  const r = await fetch(BASE + "/mcp", { method: "POST", headers: { "content-type": "application/json", "user-agent": "cryptopriceticker-check/1.0" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_coin_stats", arguments: { symbol: "BTC" } } }) });
+  const j = await r.json();
+  if (r.status !== 200 || !(j.result?.structuredContent?.close_usd > 0)) problems.push(`/mcp tools/call get_coin_stats: HTTP ${r.status}, ${JSON.stringify(j).slice(0, 120)}`);
+  else ok.push("/mcp tools/call");
+} catch (e) { problems.push(`/mcp tools/call: request failed (${e.message})`); }
+// Bell Brief edition from the Cloudflare cron Worker (functions/bell.js reads KV): 204 until the Worker and the
+// BELL binding exist; once they do, JSON whose html is the home page section for the newest edition.
+try {
+  const r = await fetch(BASE + "/bell", { headers: { "user-agent": "cryptopriceticker-check/1.0" } });
+  if (r.status === 204) ok.push("/bell (no Worker edition yet)");
+  else {
+    const j = r.status === 200 ? await r.json() : null, ed = j?.editions?.[0];
+    if (!ed?.cutoff || !String(j.html).includes(`data-cutoff="${ed.cutoff}"`)) problems.push(`/bell: HTTP ${r.status}, not an edition with its html`);
+    else ok.push(`/bell (${ed.id})`);
+  }
+} catch (e) { problems.push(`/bell: request failed (${e.message})`); }
 await check("/.well-known/security.txt");
 // The pages.dev copy of production must stay out of search results (rule in _headers).
 if (IS_PROD) {

@@ -20,9 +20,9 @@ or an owner decision; **watch** is not a fit yet.
    Function can answer each request on its own. The spec is frozen until the next release, targeted for
    2027-03-30 under the new six-month cycle ([MCP blog, Nov 11](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/)).
    Agents could query prices, supply and stats from the build snapshot. One endpoint (for example `/mcp`), served
-   `noindex`, is not a new page family. **Already in progress:** draft PR #23 adds a hand-written stateless MCP
-   endpoint at `/mcp` (no SDK, so the site keeps no build step) plus WebMCP tools; build on that PR rather than
-   starting again. The SDK stays the reference for the spec.
+   `noindex`, is not a new page family. **Already built:** PR #23 (merged) added a hand-written stateless MCP
+   endpoint at `/mcp` (`functions/mcp.js`, no SDK, so the site keeps no build step) plus WebMCP tools; extend it
+   rather than starting again. The SDK stays the reference for the spec.
 2. **Workers and Pages keep versions for 30 days (use now).** Since Nov 19, Pages deployments older than 30 days
    are deleted, except the 100 most recent and production, and their preview URLs stop working
    ([changelog](https://developers.cloudflare.com/changelog/post/2026-11-19-workers-pages-version-retention/)).
@@ -67,8 +67,8 @@ so they could draft supply or unlock data for `content/*.json`; every value woul
 
 Downloaded in-browser models (Transformers.js, WebLLM) still cost megabytes against seo-lint's size budgets.
 Models built into the browser are different: Chrome's Prompt API and Edge's Prompt API trial need no download, and
-draft PR #23 uses them for "Ask" and "Translate" on coin pages (its facts `chrome-prompt-api-web` and
-`edge-prompt-api-trial` land with that PR). Otherwise, server-side models on Workers AI fit better.
+PR #23 (merged) uses them for "Ask" and "Translate" on coin pages (facts `chrome-prompt-api-web` and
+`edge-prompt-api-trial`). Otherwise, server-side models on Workers AI fit better.
 
 | Date | Release | For this site |
 | --- | --- | --- |
