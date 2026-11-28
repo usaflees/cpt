@@ -40,7 +40,7 @@ for (const p of pages) {
   else if (title.length > 60) warn(`${p}: title is ${title.length} chars (may be truncated): ${title}`);
   if (/\$\s?\d/.test(title)) err(`${p}: title contains a price — prices go stale in search results`);
   if (!desc) err(`${p}: no meta description`);
-  else if (desc.length > 170 || desc.length < 70) err(`${p}: description is ${desc.length} chars (want 70–170)`);
+  else if (desc.length > 160 || desc.length < 70) err(`${p}: description is ${desc.length} chars (want 70–160, DECISIONS 2026-10-30)`);
   for (const [k, v] of [["title", title], ["description", desc]]) {
     if (seen[k].has(v)) err(`${p}: duplicate ${k} (also on ${seen[k].get(v)})`); else seen[k].set(v, p);
   }
@@ -100,7 +100,7 @@ for (const line of read("robots.txt").split("\n")) {
   const inRoutes = new Set(routes);
   for (const c of code) if (!inRoutes.has(c)) err(`_routes.json: missing ${c}, which functions/_middleware.js blocks`);
   // Routes served by a Function of their own (not blocked): each needs its file in functions/.
-  const SERVED = { "/mcp": "functions/mcp.js" };
+  const SERVED = { "/mcp": "functions/mcp.js", "/bell": "functions/bell.js" };
   for (const r of inRoutes) if (!code.has(r) && !(SERVED[r] && existsSync(join(ROOT, SERVED[r])))) err(`functions/_middleware.js: does not block ${r}, which _routes.json routes to it`);
   for (const must of ["/scripts", "/docs", "/content", "/tests", "/.claude", "/claude.md"]) if (!code.has(must)) err(`functions/_middleware.js: ${must} must stay blocked`);
 }
@@ -195,7 +195,15 @@ for (const c of coins) {
 // ---------- 5b. Performance budgets (keep today's Lighthouse scores from eroding one PR at a time) ----------
 // Raw bytes (Brotli shrinks them ~4-5x). Raising a budget is fine when the feature is worth it:
 // change the number here in the same PR and say why.
-const BUDGET = { "assets/app.js": 115_000, "assets/app.css": 80_000, "assets/coins.js": 25_000, "assets/consent.js": 6_000, "assets/flash.js": 20_000, "assets/bell.js": 6_000, "assets/bell.css": 6_000, "assets/race.js": 10_000, "assets/race.css": 5_000, "assets/agent.js": 14_000, "assets/ondevice.js": 14_000, "assets/chart.js": 8_000 };
+// app.js 115 → 126 KB, app.css 80 → 86 KB (Nov 24, after merging the backup feed and agent hooks): fiat currencies,
+// holdings profit, column choice, watchlist order,
+// 7-day movers, exchange gaps and Market TV (their logic is in home-plus.js; app.* holds table code and styles).
+// app.css 86 → 87 KB (Nov 24, design review PR 34): coin chart price scale, time labels and readout styles.
+// app.css 87 → 88 KB (Nov 24, compare table preview): grouped rows and the shaded leading side.
+// app.css 88 → 90 KB (Nov 27): the plain-words filter line above the home table and the big-order cost box (logic in screener.js, which
+// loads only when the search box first gets focus, so it is not part of the home page's first load).
+// app.css 90 → 91 KB, flow.js 11 → 12.5 KB (Nov 27, review of buyers/sellers, alert landing): reserved heights at phone width, run checks.
+const BUDGET = { "assets/app.js": 126_000, "assets/app.css": 91_000, "assets/coins.js": 25_000, "assets/consent.js": 6_000, "assets/flash.js": 20_000, "assets/bell.js": 6_000, "assets/bell.css": 6_000, "assets/race.js": 10_000, "assets/race.css": 5_000, "assets/agent.js": 14_000, "assets/ondevice.js": 14_000, "assets/chart.js": 8_000, "assets/home-plus.js": 9_000, "assets/timemachine.js": 7_000, "assets/screener.js": 22_000, "assets/depth.js": 7_000, "assets/flow.js": 12_500, "assets/moves.js": 7_000, "assets/walls.js": 12_500 };
 for (const [f, max] of Object.entries(BUDGET)) {
   const size = statSync(join(ROOT, f)).size;
   if (size > max) err(`budget: ${f} is ${size} bytes (budget ${max})`);
@@ -204,7 +212,9 @@ for (const [f, max] of Object.entries(BUDGET)) {
 for (const p of pages) {
   if (!existsSync(join(ROOT, p))) continue;
   const size = statSync(join(ROOT, p)).size;
-  if (size > 60_000) err(`budget: ${p} is ${size} bytes of HTML (budget 60000)`);
+  // The home page carries the top-25 table snapshot (~21 KB raw, ~3 KB Brotli) for crawlers.
+  const max = p === "index.html" ? 75_000 : 60_000;
+  if (size > max) err(`budget: ${p} is ${size} bytes of HTML (budget ${max})`);
 }
 // Every /assets/ link carries a real content hash; "?v=undefined" means the file is missing from the build's ASSETS list.
 for (const p of pages) {

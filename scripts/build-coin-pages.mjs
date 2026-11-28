@@ -20,6 +20,8 @@ import { ROOT, loadRegistry } from "./lib/registry.mjs";
 import { loadComparePairs, comparePages, compareLinksHtml } from "./lib/compare-pages.mjs";
 import { buildMarketReport } from "./lib/market-report.mjs";
 import { buildSprite } from "./lib/sprite.mjs";
+import { esc, usd, pctText, pctClass } from "./lib/format.mjs";
+import { bellSection } from "./lib/bell-html.mjs";
 if (process.argv.length > 2) { console.error("Unknown argument(s): " + process.argv.slice(2).join(" ") + "\nUsage: node scripts/build-coin-pages.mjs   (no options; regenerates pages, sitemap, _redirects, hashes)"); process.exit(1); }
 
 const SITE = "https://cryptopriceticker.com";
@@ -42,10 +44,14 @@ const SPRITE = buildSprite(ROOT, coins);
 }
 const about = JSON.parse(readFileSync(ROOT + "content/coin-about.json", "utf8"));
 // Verified entity links (Wikidata + English Wikipedia) for the JSON-LD "about" of coin pages; see the file's _note.
+// "XRP (XRP)" reads as a typo: when a coin is named exactly like its ticker, show the name once.
+const nameSym = (name, sym) => name === sym ? name : `${name} (${sym})`;
 const entities = JSON.parse(readFileSync(ROOT + "content/coin-entities.json", "utf8")).coins;
 // Per-coin performance figures from scripts/fetch-coin-stats.mjs (optional).
 const statsFile = existsSync(ROOT + "content/coin-stats.json") ? JSON.parse(readFileSync(ROOT + "content/coin-stats.json", "utf8")) : { coins: {} };
 const stats = statsFile.coins;
+// On-chain activity per coin from scripts/fetch-onchain.mjs (DefiLlama; optional, numbers and dates only).
+const onchainFile = existsSync(ROOT + "content/onchain.json") ? JSON.parse(readFileSync(ROOT + "content/onchain.json", "utf8")) : { coins: {} };
 const updated = [registryUpdated, statsFile.updated].filter(Boolean).sort().pop();
 // Bell Brief editions (scripts/build-bell.mjs), rendered on the home page.
 const bellPath = ROOT + "content/bell.json";
@@ -56,22 +62,11 @@ const byCap = [...coins].sort((a, b) => b.supply * b.price - a.supply * a.price)
 const rankOf = new Map(byCap.map((c, i) => [c.sym, i + 1]));
 const comparePairs = loadComparePairs(coins); // content/compare-pairs.json
 
-const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const slug = sym => sym.toLowerCase();
 const url = sym => `${SITE}/coin/${slug(sym)}/`;
 const longDate = iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 const list = items => (items.length > 1 ? items.slice(0, -1).join(", ") + " and " + items[items.length - 1] : items[0] || "");
 
-// Same rules as fmtPrice/fmtCompact in assets/app.js (USD only).
-function usd(v) {
-  if (v >= 1000) return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  if (v >= 1) return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-  if (v >= 0.01) return "$" + v.toFixed(4);
-  if (v >= 0.0001) return "$" + v.toFixed(6);
-  // Tiny prices keep three significant digits (MOG at 8.1e-8 read "$0.00000008").
-  if (!(v > 0) || !Number.isFinite(v)) return v === 0 ? "$0.00" : "—";
-  return "$" + v.toFixed(Math.min(20, Math.max(8, 2 - Math.floor(Math.log10(v)))));
-}
 function compact(v, prefix = "$") {
   if (v >= 1e12) return prefix + (v / 1e12).toFixed(2) + "T";
   if (v >= 1e9) return prefix + (v / 1e9).toFixed(2) + "B";
@@ -145,6 +140,7 @@ const THEMES = [["neon", "Neon (brand)"], ["kali", "Kali (dark blue)"], ["green"
 const themeButtons = THEMES.map(([t, label]) => `<button type="button" class="theme-btn" data-action="theme" data-theme-val="${t}" title="${label}" aria-label="Theme: ${label}"><span class="swatch sw-${t}"></span></button>`).join("");
 const currencyButtons = [["USD", "$"], ["BTC", "₿"], ["ETH", "Ξ"], ["SOL", "◎"]]
   .map(([c, s]) => `<button type="button" class="btn-toggle" data-action="curr" data-curr="${c}" aria-label="Prices in ${c}">${s}</button>`).join("");
+const fiatSelect = `<select class="fiat-select" aria-label="Prices in another currency"><option value="">Fiat</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option></select>`;
 
 // Sector hubs (content/sectors.json) — a coin's breadcrumb points to the hub of its first sector.
 const sectors = JSON.parse(readFileSync(ROOT + "content/sectors.json", "utf8"));
@@ -173,7 +169,8 @@ function topbar(withFeeds, withCurrency = withFeeds) {
         </div>
       </details>
 ` : ""}${withCurrency ? `
-      <div class="btn-group" role="group" aria-label="Price currency">${currencyButtons}</div>` : ""}
+      <div class="btn-group" role="group" aria-label="Price currency">${currencyButtons}</div>
+      ${fiatSelect}` : ""}
       <details class="pop menu-pop">
         <summary aria-label="Menu">☰</summary>
         <div class="pop-panel menu-list">
@@ -195,8 +192,6 @@ function topbar(withFeeds, withCurrency = withFeeds) {
 
 const shortName = c => c.name.replace(/\s*\(formerly [^)]+\)/, "");
 const firstFit = (options, max) => options.find(o => o.length <= max) || options[options.length - 1];
-const pctText = v => (v === null || v === undefined ? "—" : `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`);
-const pctClass = v => (v === null || v === undefined ? "" : v >= 0 ? "chg-up" : "chg-down");
 const monthName = ym => new Date(ym + "-01T00:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
 // Plain, data-derived sentences (no generated prose): what the numbers say, with dates.
@@ -288,7 +283,76 @@ function statsSection(c, st) {
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from ${st.source}, as of ${longDate(st.asOf)}. Updated weekly.</p>
+      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from ${st.source}, as of ${longDate(st.asOf)}. Updated weekly.${c.sectors.includes("Stable") ? ` Every stablecoin's 52-week range is compared in the <a href="/market/#stablecoin-pegs">stablecoin peg check</a>.` : st.historyDays >= 365 ? ` See how ${s} ranks against every other coin in the <a href="/market/#year">year rankings</a>.` : ""}</p>
+      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <input type="text" class="sync-input" style="flex:1;min-width:12em;margin:0" id="citeText" readonly aria-label="Citation for these figures" value="${esc(`CryptoPriceTicker.com, "${nameSym(shortName(c), c.sym)} price statistics", daily closes to ${longDate(st.asOf)}, ${SITE}/coin/${slug(c.sym)}/`)}" /><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="📋 Citation copied.">📋 Copy citation</button></p>
+    </section>`;
+}
+
+// Where a coin's network goes by another name than the coin.
+const NETWORK_LABEL = { BNB: "BNB Chain", OKB: "X Layer", WLD: "World Chain", OP: "OP Mainnet" };
+// $48.7 billion, $100.8 million, $512,000: the size of the number, not its last dollar.
+function bigUsd(v) {
+  if (v >= 1e9) return `$${(v / 1e9).toFixed(v >= 1e11 ? 0 : 1)} billion`;
+  if (v >= 1e6) return `$${(v / 1e6).toFixed(v >= 1e8 ? 0 : 1)} million`;
+  return "$" + Math.round(v).toLocaleString("en-US");
+}
+const updown = (v, span) => `${v >= 0 ? "up" : "down"} ${Math.abs(v).toFixed(1)}% ${span}`;
+const isNum = v => typeof v === "number" && Number.isFinite(v);
+const isDay = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+
+// "On-chain activity": figures DefiLlama measures for the coin's network or app. Nothing renders without fresh
+// data (no fake data), and every value is checked to be a number or ISO date here before it reaches the page.
+function onchainSection(c, oc) {
+  if (!oc || !isNum(oc.tvl) || !isDay(oc.asOf) || Date.parse(updated) - Date.parse(oc.asOf) > 35 * 86400e3) return "";
+  const s = esc(c.sym), n = esc(shortName(c)), when = `<time datetime="${oc.asOf}">${longDate(oc.asOf)}</time>`;
+  const box = (label, val, sub = "") => `<div class="metric-box"><div class="metric-label">${label}</div><div class="metric-val">${val}</div>${sub ? `<div class="metric-label">${sub}</div>` : ""}</div>`;
+  const pill = v => `<span class="chg-pill ${pctClass(v)}">${pctText(v)}</span>`;
+  const cells = [box("Value locked (TVL)", bigUsd(oc.tvl))];
+  const said = [];
+  let note;
+  if (oc.kind === "network") {
+    const net = esc(NETWORK_LABEL[c.sym] || shortName(c));
+    const moves = [isNum(oc.tvlChange30d) && updown(oc.tvlChange30d, "over 30 days"), isNum(oc.tvlChange1y) && updown(oc.tvlChange1y, "over a year")].filter(Boolean);
+    said.push(`As of ${when}, apps on the ${net} network held ${bigUsd(oc.tvl)} of users' deposits (total value locked, or TVL)${moves.length ? `, ${moves.join(" and ")}` : ""}.`);
+    if (isNum(oc.tvlChange30d)) cells.push(box("TVL, 30 days", pill(oc.tvlChange30d)));
+    if (isNum(oc.tvlChange1y)) cells.push(box("TVL, 1 year", pill(oc.tvlChange1y)));
+    if (isNum(oc.tvlAth) && isDay(oc.tvlAthDate)) {
+      const below = ((oc.tvlAth - oc.tvl) / oc.tvlAth) * 100;
+      said.push(below < 0.5 ? "That is the highest DefiLlama has recorded for the network." : `The highest DefiLlama has recorded was ${bigUsd(oc.tvlAth)} on ${longDate(oc.tvlAthDate)}; TVL is ${below.toFixed(0)}% below that now.`);
+      cells.push(box("Record TVL", bigUsd(oc.tvlAth), longDate(oc.tvlAthDate)));
+    }
+    if (isNum(oc.stablecoins)) {
+      said.push(`${bigUsd(oc.stablecoins)} of dollar stablecoins are held on ${net}.`);
+      cells.push(box("Stablecoins on the network", bigUsd(oc.stablecoins)));
+    }
+    if (isNum(oc.dex30d)) {
+      said.push(`Its decentralized exchanges handled ${bigUsd(oc.dex30d)} of trades in the last 30 days${isNum(oc.dexChange30d) ? `, ${updown(oc.dexChange30d, "on the 30 days before")}` : ""}.`);
+      cells.push(box("DEX volume, 30 days", bigUsd(oc.dex30d), isNum(oc.dexChange30d) ? `${pctText(oc.dexChange30d)} on the previous 30` : ""));
+    }
+    note = `TVL counts tokens that users have deposited in apps on ${net}; it is not ${s}'s market cap.`;
+  } else if (oc.kind === "protocol") {
+    said.push(`As of ${when}, ${n}'s contracts held ${bigUsd(oc.tvl)} of users' deposits (total value locked, or TVL).`);
+    if (isNum(oc.fees30d)) {
+      const kept = !isNum(oc.revenue30d) ? "" : oc.revenue30d >= oc.fees30d ? ", all of which DefiLlama counts as protocol revenue"
+        : `, of which ${bigUsd(oc.revenue30d)} (${((oc.revenue30d / oc.fees30d) * 100).toFixed(0)}%) was kept by the protocol as revenue`;
+      said.push(`Over the last 30 days its users paid ${bigUsd(oc.fees30d)} in fees${kept}.`);
+      cells.push(box("Fees, 30 days", bigUsd(oc.fees30d)));
+      if (isNum(oc.revenue30d)) cells.push(box("Revenue, 30 days", bigUsd(oc.revenue30d)));
+    }
+    if (isNum(oc.fees1y)) {
+      said.push(`Fees over the past year came to ${bigUsd(oc.fees1y)}.`);
+      cells.push(box("Fees, 1 year", bigUsd(oc.fees1y)));
+    }
+    note = `TVL counts users' deposits in ${n}'s contracts; it is not ${s}'s market cap. Revenue is the part of fees the protocol keeps, as DefiLlama measures it.`;
+  } else return "";
+  return `
+    <section class="page-section" aria-labelledby="chain-h">
+      <h2 id="chain-h">${s} on-chain activity</h2>
+      <p class="prose">${said.join(" ")}</p>
+      <div class="stat-grid">
+        ${cells.join("\n        ")}
+      </div>
+      <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of ${longDate(oc.asOf)}. Updated weekly. ${note}</p>
     </section>`;
 }
 
@@ -314,16 +378,16 @@ function coinPage(c) {
   const n = shortName(c);
   // Titles skip the brand suffix: Google shows the site name separately, and ≤60 chars avoids truncation.
   const title = o.title || firstFit([
-    `${n} (${c.sym}) Price: Live Chart & Market Cap`,
-    `${n} (${c.sym}) Price & Live Chart`,
-    `${n} (${c.sym}) Live Price`
+    `${nameSym(n, c.sym)} Price: Live Chart & Market Cap`,
+    `${nameSym(n, c.sym)} Price & Live Chart`,
+    `${nameSym(n, c.sym)} Live Price`
   ], 60);
   const description = o.description || firstFit([
-    `${n} (${c.sym}) price today in USD, live from ${list(exNames)}. 24h change, chart, market cap, 1-year performance and 52-week range.`,
-    `${n} (${c.sym}) price today in USD, live from ${list(exNames)}. Chart, market cap and 1-year performance.`,
-    `Live ${n} (${c.sym}) price in USD with chart, market cap and 1-year performance.`
+    `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}. 24h change, chart, market cap, 1-year performance and 52-week range.`,
+    `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}. Chart, market cap and 1-year performance.`,
+    `Live ${nameSym(n, c.sym)} price in USD with chart, market cap and 1-year performance.`
   ], 160);
-  const h1 = o.h1 || `${c.name} (${c.sym}) price`;
+  const h1 = o.h1 || `${nameSym(c.name, c.sym)} price`;
   const supplyText = c.supply >= 1000 ? compact(c.supply * 1e6, "") : (c.supply * 1e6).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const relatedLinks = arr => arr.map(o => `<a href="/coin/${slug(o.sym)}/">${esc(o.sym)} <span>${esc(o.name)}</span></a>`).join("\n          ");
   const jsonLd = {
@@ -344,7 +408,7 @@ function coinPage(c) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Live crypto prices", item: `${SITE}/` },
           ...(hub ? [{ "@type": "ListItem", position: 2, name: hub.name, item: sectorUrl(hub) }] : []),
-          { "@type": "ListItem", position: hub ? 3 : 2, name: `${c.name} (${c.sym})`, item: url(c.sym) }
+          { "@type": "ListItem", position: hub ? 3 : 2, name: nameSym(c.name, c.sym), item: url(c.sym) }
         ]
       }
     ]
@@ -376,7 +440,7 @@ function coinPage(c) {
   <link rel="dns-prefetch" href="https://ws.kraken.com" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CryptoPriceTicker.com" />
-  <meta property="og:title" content="${esc(`${c.name} (${c.sym}) live price`)}" />
+  <meta property="og:title" content="${esc(`${nameSym(c.name, c.sym)} live price`)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url(c.sym)}" />
   <meta property="og:image" content="${SITE}${existsSync(`${ROOT}og/${slug(c.sym)}.jpg`) ? `/og/${slug(c.sym)}.jpg` : "/og-image.jpg"}" />
@@ -390,6 +454,11 @@ function coinPage(c) {
   <script src="/assets/app.js" defer></script>
   <script src="/assets/chart.js" defer></script>
   <script src="/assets/flash.js" defer></script>
+  <script src="/assets/timemachine.js" defer></script>
+  <script src="/assets/depth.js" defer></script>
+  <script src="/assets/walls.js" defer></script>
+  <script src="/assets/flow.js" defer></script>
+  <script src="/assets/moves.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body data-page="coin" data-sym="${s}">
@@ -400,7 +469,7 @@ function coinPage(c) {
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › ${hub ? `<a href="/sector/${hub.slug}/">${esc(hub.name)}</a> › ` : ""}<span aria-current="page">${name}</span></nav>
 
     <section class="coin-hero" aria-labelledby="coin-h">
-      <div>
+      <div class="hero-head">
         <div class="coin-title">${avatarHtml(c, true)}<h1 id="coin-h">${esc(h1)}</h1></div>
         <p class="hero-price is-stale" id="cpPrice">${usd(c.price)}</p>
         <div class="hero-meta">
@@ -409,15 +478,8 @@ function coinPage(c) {
           ${c.sectors.map(x => `<span class="tag-badge">${esc(x)}</span>`).join(" ")}
           <span id="cpSource">Snapshot from ${longDate(updated)} — connecting to live feeds…</span>
         </div>
-        ${keyFacts(c, st, rankOf.get(c.sym), coins.length)}
-        <div class="hero-actions">
-          <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="${s}" aria-pressed="false">♡ Add to watchlist</button>
-          <button type="button" class="action-btn btn-accent" data-action="open-widget" data-sym="${s}">🧩 Embed ${s} widget</button>
-          <button type="button" class="action-btn" data-action="pip" data-sym="${s}">⧉ Pop out</button>
-          <a class="action-btn" href="/">All prices →</a>
-        </div>
       </div>
-      <div>
+      <div class="hero-chart">
         <div class="seg chart-ranges" role="group" aria-label="Chart range">
           <button type="button" class="seg-btn" data-range="1d" aria-pressed="true">24h</button>
           <button type="button" class="seg-btn" data-range="7d" aria-pressed="false">7d</button>
@@ -426,6 +488,13 @@ function coinPage(c) {
         </div>
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">${s}/USD</span></div>
+      </div>
+      ${keyFacts(c, st, rankOf.get(c.sym), coins.length)}
+      <div class="hero-actions">
+        <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="${s}" aria-pressed="false">♡ Add to watchlist</button>
+        <button type="button" class="action-btn" data-action="open-widget" data-sym="${s}">🧩 Embed ${s} widget</button>
+        <button type="button" class="action-btn" data-action="pip" data-sym="${s}">⧉ Pop out</button>
+        <a class="action-btn" href="/">All prices →</a>
       </div>
     </section>
 
@@ -447,11 +516,46 @@ function coinPage(c) {
       <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
     </section>
 
-    ${statsSection(c, st)}
+    ${statsSection(c, st)}${onchainSection(c, onchainFile.coins[c.sym])}
 
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">${s} price on each exchange</h2>
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+
+    <section class="page-section tm" aria-labelledby="flow-h">
+      <h2 id="flow-h">Who's buying ${s} right now, and who's selling?</h2>
+      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live ${s} trades load here.</p></div>
+    </section>
+
+    <section class="page-section tm" aria-labelledby="depth-h">
+      <h2 id="depth-h">What would a big ${s} order cost?</h2>
+      <form class="tm-form" id="depthForm">
+        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
+        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+        <button type="submit" class="action-btn btn-accent">Check order books</button>
+      </form>
+      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} order books. Exchange fees are not included.</p></div>
+    </section>
+
+    <section class="page-section tm" aria-labelledby="walls-h">
+      <h2 id="walls-h">Where are the big ${s} orders waiting?</h2>
+      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live ${s} order books load here.</p></div>
+    </section>
+
+    <section class="page-section tm" aria-labelledby="moves-h">
+      <h2 id="moves-h">When does ${s} usually move?</h2>
+      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">${s}'s hourly moves load here.</p></div>
+    </section>
+
+    <section class="page-section tm" aria-labelledby="tm-h">
+      <h2 id="tm-h">What would ${s} be worth now?</h2>
+      <form class="tm-form" id="tmForm">
+        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
+        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
+        <button type="submit" class="action-btn btn-accent">Calculate</button>
+      </form>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date. The box fetches ${s}'s daily closes and shows what it would be worth at today's live price, and its low and high points along the way.</p></div>
     </section>
 
     <section class="page-section prose" aria-labelledby="about-h">
@@ -511,7 +615,7 @@ function weeklyMovesHtml(headingId) {
     .sort((a, b) => stats[b.sym].change7d - stats[a.sym].change7d);
   if (moved.length < 10) return "";
   const asOf = moved.map(c => stats[c.sym].asOf).sort().pop();
-  const row = c => `<tr><td class="col-left"><a href="/coin/${slug(c.sym)}/">${esc(c.name)} (${esc(c.sym)})</a></td><td><span class="chg-pill ${pctClass(stats[c.sym].change7d)}">${pctText(stats[c.sym].change7d)}</span></td><td class="hide-mobile">${usd(stats[c.sym].close)}</td></tr>`;
+  const row = c => `<tr><td class="col-left"><a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a></td><td><span class="chg-pill ${pctClass(stats[c.sym].change7d)}">${pctText(stats[c.sym].change7d)}</span></td><td class="hide-mobile">${usd(stats[c.sym].close)}</td></tr>`;
   const table = (cap, list) => `<table class="history-table conv-table sector-table"><caption>${cap}</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">7 days</th><th scope="col" class="hide-mobile">Close</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table>`;
   const up = moved.filter(c => stats[c.sym].change7d > 0).length;
   return `<section class="page-section" aria-labelledby="${headingId}">
@@ -536,7 +640,13 @@ function sectorPage(x) {
   const totalCap = members.reduce((t, c) => t + c.price * c.supply * 1e6, 0);
   const asOf = withStats.map(c => stats[c.sym].asOf).sort().pop();
   const title = x.title;
-  const description = `Live prices for ${members.length} ${x.noun} from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance and market caps.`;
+  // Naming the largest members makes each sector's snippet its own (they were one template apart from the noun).
+  const top = k => list(members.slice(0, k).map(shortName));
+  const description = firstFit([
+    `Live prices for ${members.length} ${x.noun}, including ${top(3)}, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.`,
+    `Live prices for ${members.length} ${x.noun}, including ${top(2)}, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.`,
+    `Live prices for ${members.length} ${x.noun} from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance and market caps.`
+  ], 160);
   const summary = [
     `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
     m30 !== null ? `Over the last 30 days the median coin here ${m30 >= 0 ? "gained" : "lost"} ${Math.abs(m30).toFixed(1)}%${m1y !== null ? `, and over one year ${m1y >= 0 ? "gained" : "lost"} ${Math.abs(m1y).toFixed(1)}%` : ""}.` : "",
@@ -562,7 +672,7 @@ function sectorPage(x) {
     const st = stats[c.sym], n = esc(shortName(c));
     const r = by1y.indexOf(c) + 1;
     const rankHere = r && by1y.length >= 3 ? ` That ranks it ${ordinal(r)} of the ${by1y.length} ${esc(x.noun)} here with a full year of data.` : "";
-    const link = `<a href="/coin/${slug(c.sym)}/">${esc(c.name)} (${esc(c.sym)})</a>`;
+    const link = `<a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a>`;
     const span = st.historyDays >= 365 ? "the past year" : `${st.historyDays} days`;
     if (c.sectors.includes("Stable")) return `<li>${link} closed at ${usd(st.close)} and stayed between ${usd(st.low52w)} and ${usd(st.high52w)} over ${span}.</li>`;
     // Coins listed in several sectors get the full sentence only on their main sector's hub; elsewhere a short,
@@ -895,7 +1005,8 @@ writeFileSync(ROOT + "heatmap/index.html", heatmapPage());
 // Hand-written pages don't change with the weekly data, so their sitemap date must not either
 // (inflated freshness is a spam signal). content/page-dates.json stores a hash of each page's
 // content; the date moves to today only when that hash changes. Asset hashes and the inlined
-// theme script are ignored, so a CSS or JS release doesn't count as a content change.
+// theme script are ignored, so a CSS or JS release doesn't count as a content change; so is the site footer
+// (shared navigation, not page content).
 // /race/ is hand-written; its weekly-moves block is generated between markers (before the page hashes below,
 // so its sitemap date changes only when the numbers do).
 {
@@ -910,7 +1021,7 @@ const pageDates = existsSync(pageDatesPath) ? JSON.parse(readFileSync(pageDatesP
 const today = new Date().toISOString().slice(0, 10);
 for (const [path, file] of Object.entries(STATIC_PAGES)) {
   if (!existsSync(ROOT + file)) continue;
-  const norm = readFileSync(ROOT + file, "utf8").replace(/\?v=[0-9a-f]+/g, "").replace(/<script>\/\*theme\*\/[\s\S]*?<\/script>|<script src="\/assets\/theme-init\.js"><\/script>/g, "");
+  const norm = readFileSync(ROOT + file, "utf8").replace(/\?v=[0-9a-f]+/g, "").replace(/<script>\/\*theme\*\/[\s\S]*?<\/script>|<script src="\/assets\/theme-init\.js"><\/script>|<footer[\s\S]*?<\/footer>/g, "");
   const hash = createHash("sha256").update(norm).digest("hex").slice(0, 16);
   if (!pageDates[path] || pageDates[path].hash !== hash) pageDates[path] = { hash, date: today };
 }
@@ -956,6 +1067,16 @@ for (const c of coins) {
   if (ns && !taken.has(ns)) { taken.add(ns); redirects.push(`/coin/${ns} ${to} 301`, `/coin/${ns}/ ${to} 301`); }
   if (c.sym !== slug(c.sym)) redirects.push(`/coin/${c.sym} ${to} 301`, `/coin/${c.sym}/ ${to} 301`);
 }
+// The domain's previous site (2020-2022) had coin pages at /en/currencies/<coin-name>, and Googlebot and old links
+// still ask for them: send each one we cover to our page for the same coin (the rest stay 404). Its language home
+// pages go home, and /rss (asked for daily by feed readers) goes to the site's feed.
+const legacy = new Set();
+for (const c of coins) for (const s of [nameSlug(c), slug(c.sym)]) {
+  if (!s || legacy.has(s)) continue;
+  legacy.add(s);
+  redirects.push(`/en/currencies/${s} /coin/${slug(c.sym)}/ 301`, `/en/currencies/${s}/ /coin/${slug(c.sym)}/ 301`);
+}
+redirects.push("/en / 301", "/en/ / 301", "/ru / 301", "/ru/ / 301", "/rss /market/feed.xml 301", "/rss/ /market/feed.xml 301");
 redirects.push(...compare.redirects());
 writeFileSync(ROOT + "_redirects", `# Generated by scripts/build-coin-pages.mjs — renamed tickers keep their old links working.
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
@@ -964,40 +1085,9 @@ writeFileSync(ROOT + "_redirects", `# Generated by scripts/build-coin-pages.mjs 
 ${redirects.join("\n")}
 `);
 
-// 3b. Bell Brief on the home page (content/bell.json, written by scripts/build-bell.mjs twice per trading day)
-const etTime = iso => new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).replace(" AM", " am").replace(" PM", " pm") + " ET";
-const etDay = iso => new Date(iso).toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" });
-const bellName = (e, early) => (e === "open" ? "Opening bell" : early ? "Early closing bell" : "Closing bell");
-function bellHtml() {
-  const ed = bell?.editions?.[0];
-  const next = (bell?.next || []).filter(n => !ed || n.at > ed.cutoff);
-  const nextText = next[0] ? `Next: ${bellName(next[0].edition, next[0].early).toLowerCase()}, ${etTime(next[0].at)}` : "";
-  const items = ed ? ed.items.map((it, i) => `
-          <li class="bell-item" style="--i:${i}">
-            <span class="bell-rank" aria-hidden="true">${i + 1}</span>
-            <span class="bell-body"><a class="bell-title" href="${esc(it.link)}" rel="noopener">${esc(it.title)}</a>
-              <span class="bell-meta">${esc(it.source)}${it.topic ? ` · ${esc(it.topic)}` : ""} · <time datetime="${it.published}">${etTime(it.published)}</time></span></span>
-            ${it.btcChange === null ? `<span class="bell-move muted">BTC —</span>` : `<span class="chg-pill ${pctClass(it.btcChange)} bell-move" title="Bitcoin's change on Coinbase (BTC-USD) from this release to the bell">BTC ${pctText(it.btcChange)}</span>`}
-          </li>`).join("") : "";
-  const words = ["no", "only one", "only two"];
-  const quiet = ed && ed.items.length < 3 ? `<li class="bell-quiet">A quiet session: ${words[ed.items.length]} federal release${ed.items.length === 1 ? "" : "s"} met the bar in the last four days.</li>` : "";
-  const first = !ed ? `<li class="bell-quiet">The first edition arrives with the next bell${next[0] ? `: ${etTime(next[0].at)}` : ""}.</li>` : "";
-  return `<link rel="stylesheet" href="/assets/bell.css" />
-      <section class="bell-box" id="bell-brief" aria-labelledby="bell-h"${ed ? ` data-cutoff="${ed.cutoff}" data-btc="${ed.btcAtCutoff ?? ""}"` : ""} data-next='${esc(JSON.stringify(next.map(({ edition, at, early }) => ({ edition, at, early }))))}'>
-        <div class="bell-head">
-          <h2 id="bell-h"><span class="bell-icon" aria-hidden="true">🔔</span>Bell Brief${ed ? ` <span class="muted bell-ed">${bellName(ed.edition, ed.earlyClose)}, ${etDay(ed.cutoff)}</span>` : ""}</h2>
-          <p class="bell-clock"><span id="bellNext">${esc(nextText)}</span><span class="bell-bar" aria-hidden="true"><span id="bellBar"></span></span></p>
-        </div>
-        <p class="bell-lede">Up to three official releases most likely to move crypto, published 5 minutes before the NYSE opening bell and 5 minutes after the close${ed ? ` (this edition: ${etTime(ed.cutoff)})` : ""}.</p>
-        <ol class="bell-list">${items}${quiet}${first}
-        </ol>
-        ${ed?.btcAtCutoff ? `<p class="bell-live"><span>BTC at this bell: ${usd(ed.btcAtCutoff)} (Coinbase)</span><span>Since then: <span id="bellSince">—</span></span></p>` : ""}
-        <details class="bell-how">
-          <summary>How the Bell Brief is chosen</summary>
-          <p>Sources are the public press and statistical releases of U.S. federal agencies: the Federal Reserve, the Bureau of Labor Statistics (CPI, jobs, producer prices), the Bureau of Economic Analysis, the SEC and the CFTC. A fixed rule ranks them: Federal Reserve monetary policy first, then the CPI and jobs reports, GDP and PCE, producer prices and crypto-related SEC actions, crypto, prediction-market and 24/7-trading CFTC actions, SEC news on exchange-traded funds, then Federal Reserve banking regulation and trade data, with a bonus for anything released since the last bell. Other releases (routine statistics, bank applications, and enforcement actions that don't involve crypto) never fill a slot. The BTC figure is Bitcoin's measured change on Coinbase from each release to the bell; it shows what the market did afterwards, not that the release caused it.${ed?.sourcesFailed?.length ? ` This edition could not reach: ${esc(ed.sourcesFailed.join(", "))}.` : ""} Titles link to the agency's own page. Not financial advice.</p>
-        </details>
-      </section>`;
-}
+// 3b. Bell Brief on the home page (content/bell.json, written by scripts/build-bell.mjs twice per trading day; the same
+// section comes from the Cloudflare Worker in scripts/bell-worker/ through the /bell endpoint)
+const bellHtml = () => `<link rel="stylesheet" href="/assets/bell.css" />\n      ${bellSection(bell)}`;
 {
   const path = ROOT + "index.html", h = readFileSync(path, "utf8");
   const a = h.indexOf("<!-- bell-brief:start"), b = h.indexOf("<!-- bell-brief:end -->");
@@ -1012,16 +1102,37 @@ const start = html.indexOf("<!-- coin-index:start");
 const end = html.indexOf("<!-- coin-index:end -->");
 if (start < 0 || end < 0) throw new Error("coin-index markers not found in index.html");
 const startLineEnd = html.indexOf("\n", start) + 1;
-const links = byCap.map(c => `          <a href="/coin/${slug(c.sym)}/">${esc(c.name)} (${esc(c.sym)})</a>`).join("\n");
+const links = byCap.map(c => `          <a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a>`).join("\n");
 writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice(end));
+
+// 5. Home table snapshot: the top 25 rows as the first HTML, so crawlers and AI answer engines that
+// don't run scripts see names, prices, market caps and links. The markup matches the first render of
+// rowHtml() in assets/app.js (registry seed price marked is-stale, "—" until live data arrives), so the
+// live render replaces it without a visible jump. No data-sym: app.js only wires its own rows.
+{
+  const h = readFileSync(indexPath, "utf8");
+  const top = byCap.slice(0, 25);
+  const dash = `<span class="muted">—</span>`;
+  const rows = top.map((c, i) => `<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">${i + 1}</td>` +
+    `<td class="col-left col-coin"><a class="coin-cell" href="/coin/${slug(c.sym)}/">${avatarHtml(c)}<span class="coin-main"><span class="coin-name">${esc(c.name)}</span><span class="coin-sym-row"><span class="coin-sym">${esc(c.sym)}</span><span class="ex-badge">…</span></span></span></a></td>` +
+    `<td class="col-price is-stale">${usd(c.price)}</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile">${dash}</td><td class="col-center hide-mobile col-spark"></td>` +
+    `<td class="hide-mobile">${compact(c.price * c.supply * 1e6)}</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>`).join("\n");
+  const asOf = longDate(String(registryUpdated || updated).slice(0, 10));
+  const next = h
+    .replace(/<tbody id="tableBody">[\s\S]*?<\/tbody>/, () => `<tbody id="tableBody">\n${rows}\n          </tbody>`)
+    .replace(/(<caption class="sr-only">Live cryptocurrency prices, ranked by market cap\.)[^<]*(<\/caption>)/,
+      (_, a, b) => `${a} Prices shown before live data loads are from ${asOf}. Select a column header to sort.${b}`);
+  if (!next.includes('class="snap-row"')) throw new Error("index.html: tableBody not found for the home table snapshot");
+  writeFileSync(indexPath, next);
+}
 
 // ---------- Cache busting: /assets/* URLs carry a content hash (?v=…) ----------
 // _headers caches /assets/* for a year as immutable, so every page (generated or hand-written) and
 // the service worker must point at the current hash. CI re-runs this script and fails on any diff,
 // so an edit to app.css/app.js/coins.js/theme-init.js can't ship without updated links.
-const ASSETS = ["app.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.css", "bell.js", "bell.css", "agent.js", "ondevice.js", "chart.js"];
+const ASSETS = ["app.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.css", "bell.js", "bell.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "screener.js", "depth.js", "flow.js", "moves.js", "walls.js"];
 const ver = Object.fromEntries(ASSETS.map(f => [f, createHash("sha256").update(readFileSync(ROOT + "assets/" + f)).digest("hex").slice(0, 10)]));
-const assetRe = /\/assets\/(app\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race\.css|bell\.js|bell\.css|agent\.js|ondevice\.js|chart\.js)(\?v=[0-9a-f]+)?/g;
+const assetRe = /\/assets\/(app\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race\.css|bell\.js|bell\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|screener\.js|depth\.js|flow\.js|moves\.js|walls\.js)(\?v=[0-9a-f]+)?/g;
 const htmlFiles = [];
 const walk = dir => readdirSync(ROOT + dir, { withFileTypes: true }).forEach(d => {
   if (d.name.startsWith(".") || d.name === "node_modules") return;

@@ -107,7 +107,7 @@
     const sorted = withChange.slice().sort((a, b) => b.change24h - a.change24h);
     const best = sorted[0], worst = sorted[sorted.length - 1];
     const btc = state.coins.get("BTC");
-    add("snapshot", null, `Over 24 hours, ${up} of ${withChange.length} coins are up. Biggest gain ${link(best)} ${pct(best.change24h)}, biggest fall ${link(worst)} ${pct(worst.change24h)}${btc && btc.live ? `; ${link(btc)} ${pct(btc.change24h)} at ${usd(btc.price)}` : ""}.`);
+    add("snapshot", null, `Over 24 hours, ${up} of ${withChange.length} coins with live data are up. Biggest gain ${link(best)} ${pct(best.change24h)}, biggest fall ${link(worst)} ${pct(worst.change24h)}${btc && btc.live ? `; ${link(btc)} ${pct(btc.change24h)} at ${usd(btc.price)}` : ""}.`);
   }
 
   function detect(coins, now) {
@@ -304,7 +304,7 @@
   }
 
   /* Backup and restore (home menu): one JSON file, nothing uploaded. Caches and the cookie choice stay put. */
-  const BACKUP_KEYS = ["cpt_watch", "cpt_bag", "cpt_alerts", "cpt_alert_repeat", "cpt_movealert", "cpt_bagalert",
+  const BACKUP_KEYS = ["cpt_watch", "cpt_bag", "cpt_cost", "cpt_cols", "cpt_order", "cpt_movers_tf", "cpt_alerts", "cpt_alert_repeat", "cpt_movealert", "cpt_bagalert",
     "cpt_alertlog", "cpt_theme", "cpt_curr", "cpt_compact", "cpt_pin"];
   const ls = (fn, ...a) => { try { return localStorage[fn](...a); } catch (_) { return null; } };
   function exportData() {
