@@ -144,7 +144,7 @@ ${body}
     const A = esc(a.sym), B = esc(b.sym);
     const title = firstFit([`${na} vs ${nb}: ${a.sym} vs ${b.sym} Price Comparison`, `${na} vs ${nb} (${a.sym} vs ${b.sym}) Compared`, `${a.sym} vs ${b.sym}: Price & Performance Compared`], 60);
     const description = firstFit([
-      `${na} (${a.sym}) vs ${nb} (${b.sym}) side by side: market cap, 1-year performance, volatility, 52-week range and monthly closes from daily exchange data.`,
+      `${na === a.sym ? na : `${na} (${a.sym})`} vs ${nb === b.sym ? nb : `${nb} (${b.sym})`} side by side: market cap, 1-year performance, volatility, 52-week range and monthly closes from daily exchange data.`,
       `${na} vs ${nb} side by side: market cap, 1-year performance, volatility, 52-week range and monthly closes.`,
       `${a.sym} vs ${b.sym} side by side: market cap, performance, volatility and monthly closes.`
     ], 160);
@@ -218,7 +218,7 @@ ${body}
       <div class="table-wrap">
         <table class="history-table compare-table">
           <caption class="sr-only">${esc(na)} and ${esc(nb)} compared: price, market cap, performance, range, volatility and correlation</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">${esc(na)} (${A})</th><th scope="col">${esc(nb)} (${B})</th></tr></thead>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">${na === A ? esc(na) : `${esc(na)} (${A})`}</th><th scope="col">${nb === B ? esc(nb) : `${esc(nb)} (${B})`}</th></tr></thead>
           <tbody>
             ${rows}
           </tbody>

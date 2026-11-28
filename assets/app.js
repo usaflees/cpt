@@ -1243,7 +1243,7 @@
     if (!c) return;
     ensureModals();
     state.activeModalSym = sym;
-    $("modalCoinTitle").textContent = `${c.name} (${c.sym})`;
+    $("modalCoinTitle").textContent = c.name === c.sym ? c.name : `${c.name} (${c.sym})`;
     $("modalCoinBody").innerHTML = `
       <div class="qv-head">
         <span class="qv-price" id="md-price">${fmtPrice(c.price)}</span>

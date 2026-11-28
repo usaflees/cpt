@@ -1804,3 +1804,10 @@ main :not(pre) > code { overflow-wrap: anywhere; }
   .hero-links::-webkit-scrollbar { display: none; }
   .hero-links > * { flex: none; }
 }
+
+/* ---------- Quality pass (Nov 28): stale prices readable, coin hero steady on phones ---------- */
+/* A dimmed (opacity) snapshot price failed contrast on the Light theme whenever live feeds were slow or blocked. */
+.col-price.is-stale { opacity: 1; color: var(--text-muted); }
+/* "1fr" lets a grid column grow to its widest content: while the page was still parsing, the hero laid out wider
+   than the phone screen, then narrowed, so the heading re-wrapped and the chart jumped. minmax(0, 1fr) holds it. */
+@media (max-width: 860px) { .coin-hero { grid-template-columns: minmax(0, 1fr); } }

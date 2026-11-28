@@ -97,7 +97,7 @@ export function buildMarketReport(h) {
   const w = weeks[0];
   const bySym = new Map(coins.map(c => [c.sym, c]));
   const name = sym => (bySym.get(sym)?.name || sym).replace(/\s*\(formerly [^)]+\)/, "");
-  const coinLink = sym => `<a href="/coin/${slug(sym)}/">${esc(name(sym))} (${esc(sym)})</a>`;
+  const coinLink = sym => `<a href="/coin/${slug(sym)}/">${esc(name(sym) === sym ? sym : `${name(sym)} (${sym})`)}</a>`;
   const moved = v => `${v >= 0 ? "rose" : "fell"} ${Math.abs(v).toFixed(1)}%`;
   const pageUrl = `${SITE}/market/`, feedUrl = `${SITE}/market/feed.xml`;
 

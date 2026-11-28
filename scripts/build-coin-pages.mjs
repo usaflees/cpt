@@ -44,6 +44,8 @@ const SPRITE = buildSprite(ROOT, coins);
 }
 const about = JSON.parse(readFileSync(ROOT + "content/coin-about.json", "utf8"));
 // Verified entity links (Wikidata + English Wikipedia) for the JSON-LD "about" of coin pages; see the file's _note.
+// "XRP (XRP)" reads as a typo: when a coin is named exactly like its ticker, show the name once.
+const nameSym = (name, sym) => name === sym ? name : `${name} (${sym})`;
 const entities = JSON.parse(readFileSync(ROOT + "content/coin-entities.json", "utf8")).coins;
 // Per-coin performance figures from scripts/fetch-coin-stats.mjs (optional).
 const statsFile = existsSync(ROOT + "content/coin-stats.json") ? JSON.parse(readFileSync(ROOT + "content/coin-stats.json", "utf8")) : { coins: {} };
@@ -282,7 +284,7 @@ function statsSection(c, st) {
         </table>
       </div>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from ${st.source}, as of ${longDate(st.asOf)}. Updated weekly.${c.sectors.includes("Stable") ? ` Every stablecoin's 52-week range is compared in the <a href="/market/#stablecoin-pegs">stablecoin peg check</a>.` : st.historyDays >= 365 ? ` See how ${s} ranks against every other coin in the <a href="/market/#year">year rankings</a>.` : ""}</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">${esc(`CryptoPriceTicker.com, "${shortName(c)} (${c.sym}) price statistics", daily closes to ${longDate(st.asOf)}, ${SITE}/coin/${slug(c.sym)}/`)}</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="📋 Citation copied.">📋 Copy citation</button></p>
+      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">${esc(`CryptoPriceTicker.com, "${nameSym(shortName(c), c.sym)} price statistics", daily closes to ${longDate(st.asOf)}, ${SITE}/coin/${slug(c.sym)}/`)}</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="📋 Citation copied.">📋 Copy citation</button></p>
     </section>`;
 }
 
@@ -376,16 +378,16 @@ function coinPage(c) {
   const n = shortName(c);
   // Titles skip the brand suffix: Google shows the site name separately, and ≤60 chars avoids truncation.
   const title = o.title || firstFit([
-    `${n} (${c.sym}) Price: Live Chart & Market Cap`,
-    `${n} (${c.sym}) Price & Live Chart`,
-    `${n} (${c.sym}) Live Price`
+    `${nameSym(n, c.sym)} Price: Live Chart & Market Cap`,
+    `${nameSym(n, c.sym)} Price & Live Chart`,
+    `${nameSym(n, c.sym)} Live Price`
   ], 60);
   const description = o.description || firstFit([
-    `${n} (${c.sym}) price today in USD, live from ${list(exNames)}. 24h change, chart, market cap, 1-year performance and 52-week range.`,
-    `${n} (${c.sym}) price today in USD, live from ${list(exNames)}. Chart, market cap and 1-year performance.`,
-    `Live ${n} (${c.sym}) price in USD with chart, market cap and 1-year performance.`
+    `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}. 24h change, chart, market cap, 1-year performance and 52-week range.`,
+    `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}. Chart, market cap and 1-year performance.`,
+    `Live ${nameSym(n, c.sym)} price in USD with chart, market cap and 1-year performance.`
   ], 160);
-  const h1 = o.h1 || `${c.name} (${c.sym}) price`;
+  const h1 = o.h1 || `${nameSym(c.name, c.sym)} price`;
   const supplyText = c.supply >= 1000 ? compact(c.supply * 1e6, "") : (c.supply * 1e6).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const relatedLinks = arr => arr.map(o => `<a href="/coin/${slug(o.sym)}/">${esc(o.sym)} <span>${esc(o.name)}</span></a>`).join("\n          ");
   const jsonLd = {
@@ -406,7 +408,7 @@ function coinPage(c) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Live crypto prices", item: `${SITE}/` },
           ...(hub ? [{ "@type": "ListItem", position: 2, name: hub.name, item: sectorUrl(hub) }] : []),
-          { "@type": "ListItem", position: hub ? 3 : 2, name: `${c.name} (${c.sym})`, item: url(c.sym) }
+          { "@type": "ListItem", position: hub ? 3 : 2, name: nameSym(c.name, c.sym), item: url(c.sym) }
         ]
       }
     ]
@@ -438,7 +440,7 @@ function coinPage(c) {
   <link rel="dns-prefetch" href="https://ws.kraken.com" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CryptoPriceTicker.com" />
-  <meta property="og:title" content="${esc(`${c.name} (${c.sym}) live price`)}" />
+  <meta property="og:title" content="${esc(`${nameSym(c.name, c.sym)} live price`)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url(c.sym)}" />
   <meta property="og:image" content="${SITE}${existsSync(`${ROOT}og/${slug(c.sym)}.jpg`) ? `/og/${slug(c.sym)}.jpg` : "/og-image.jpg"}" />
@@ -613,7 +615,7 @@ function weeklyMovesHtml(headingId) {
     .sort((a, b) => stats[b.sym].change7d - stats[a.sym].change7d);
   if (moved.length < 10) return "";
   const asOf = moved.map(c => stats[c.sym].asOf).sort().pop();
-  const row = c => `<tr><td class="col-left"><a href="/coin/${slug(c.sym)}/">${esc(c.name)} (${esc(c.sym)})</a></td><td><span class="chg-pill ${pctClass(stats[c.sym].change7d)}">${pctText(stats[c.sym].change7d)}</span></td><td class="hide-mobile">${usd(stats[c.sym].close)}</td></tr>`;
+  const row = c => `<tr><td class="col-left"><a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a></td><td><span class="chg-pill ${pctClass(stats[c.sym].change7d)}">${pctText(stats[c.sym].change7d)}</span></td><td class="hide-mobile">${usd(stats[c.sym].close)}</td></tr>`;
   const table = (cap, list) => `<table class="history-table conv-table sector-table"><caption>${cap}</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">7 days</th><th scope="col" class="hide-mobile">Close</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table>`;
   const up = moved.filter(c => stats[c.sym].change7d > 0).length;
   return `<section class="page-section" aria-labelledby="${headingId}">
@@ -638,7 +640,13 @@ function sectorPage(x) {
   const totalCap = members.reduce((t, c) => t + c.price * c.supply * 1e6, 0);
   const asOf = withStats.map(c => stats[c.sym].asOf).sort().pop();
   const title = x.title;
-  const description = `Live prices for ${members.length} ${x.noun} from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance and market caps.`;
+  // Naming the largest members makes each sector's snippet its own (they were one template apart from the noun).
+  const top = k => list(members.slice(0, k).map(shortName));
+  const description = firstFit([
+    `Live prices for ${members.length} ${x.noun}, including ${top(3)}, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.`,
+    `Live prices for ${members.length} ${x.noun}, including ${top(2)}, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.`,
+    `Live prices for ${members.length} ${x.noun} from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance and market caps.`
+  ], 160);
   const summary = [
     `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
     m30 !== null ? `Over the last 30 days the median coin here ${m30 >= 0 ? "gained" : "lost"} ${Math.abs(m30).toFixed(1)}%${m1y !== null ? `, and over one year ${m1y >= 0 ? "gained" : "lost"} ${Math.abs(m1y).toFixed(1)}%` : ""}.` : "",
@@ -664,7 +672,7 @@ function sectorPage(x) {
     const st = stats[c.sym], n = esc(shortName(c));
     const r = by1y.indexOf(c) + 1;
     const rankHere = r && by1y.length >= 3 ? ` That ranks it ${ordinal(r)} of the ${by1y.length} ${esc(x.noun)} here with a full year of data.` : "";
-    const link = `<a href="/coin/${slug(c.sym)}/">${esc(c.name)} (${esc(c.sym)})</a>`;
+    const link = `<a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a>`;
     const span = st.historyDays >= 365 ? "the past year" : `${st.historyDays} days`;
     if (c.sectors.includes("Stable")) return `<li>${link} closed at ${usd(st.close)} and stayed between ${usd(st.low52w)} and ${usd(st.high52w)} over ${span}.</li>`;
     // Coins listed in several sectors get the full sentence only on their main sector's hub; elsewhere a short,
@@ -1094,7 +1102,7 @@ const start = html.indexOf("<!-- coin-index:start");
 const end = html.indexOf("<!-- coin-index:end -->");
 if (start < 0 || end < 0) throw new Error("coin-index markers not found in index.html");
 const startLineEnd = html.indexOf("\n", start) + 1;
-const links = byCap.map(c => `          <a href="/coin/${slug(c.sym)}/">${esc(c.name)} (${esc(c.sym)})</a>`).join("\n");
+const links = byCap.map(c => `          <a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a>`).join("\n");
 writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice(end));
 
 // 5. Home table snapshot: the top 25 rows as the first HTML, so crawlers and AI answer engines that
