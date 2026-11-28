@@ -194,7 +194,8 @@ for (const c of coins) {
 // app.css 88 → 90 KB (Nov 27): the plain-words filter line above the home table and the big-order cost box (logic in screener.js, which
 // loads only when the search box first gets focus, so it is not part of the home page's first load).
 // app.css 90 → 91 KB, flow.js 11 → 12.5 KB (Nov 27, review of buyers/sellers, alert landing): reserved heights at phone width, run checks.
-const BUDGET = { "assets/app.js": 126_000, "assets/app.css": 91_000, "assets/coins.js": 25_000, "assets/consent.js": 6_000, "assets/flash.js": 20_000, "assets/bell.js": 6_000, "assets/bell.css": 6_000, "assets/race.js": 10_000, "assets/race.css": 5_000, "assets/agent.js": 14_000, "assets/ondevice.js": 14_000, "assets/chart.js": 8_000, "assets/home-plus.js": 9_000, "assets/timemachine.js": 7_000, "assets/screener.js": 22_000, "assets/depth.js": 7_000, "assets/flow.js": 12_500, "assets/moves.js": 7_000, "assets/walls.js": 12_500 };
+// liq.js 12.5 KB, liq.css 4.5 KB (Nov 28): live liquidations on the home page; liq.js loads deferred, opens its streams only in view.
+const BUDGET = { "assets/app.js": 126_000, "assets/app.css": 91_000, "assets/coins.js": 25_000, "assets/consent.js": 6_000, "assets/flash.js": 20_000, "assets/bell.js": 6_000, "assets/bell.css": 6_000, "assets/race.js": 10_000, "assets/race.css": 5_000, "assets/agent.js": 14_000, "assets/ondevice.js": 14_000, "assets/chart.js": 8_000, "assets/home-plus.js": 9_000, "assets/timemachine.js": 7_000, "assets/screener.js": 22_000, "assets/depth.js": 7_000, "assets/flow.js": 12_500, "assets/moves.js": 7_000, "assets/walls.js": 12_500, "assets/liq.js": 12_500, "assets/liq.css": 4_500 };
 for (const [f, max] of Object.entries(BUDGET)) {
   const size = statSync(join(ROOT, f)).size;
   if (size > max) err(`budget: ${f} is ${size} bytes (budget ${max})`);
@@ -216,6 +217,8 @@ for (const p of pages) {
 // Every third-party origin costs a connection, CSP surface and privacy; adding one is a deliberate choice.
 const ORIGINS = ["https://api.coinbase.com", "https://api.exchange.coinbase.com", "https://api.kraken.com", "https://cloudflareinsights.com", "https://data-api.binance.vision", "https://static.cloudflareinsights.com",
   "wss://data-stream.binance.vision", "wss://ws-feed.exchange.coinbase.com", "wss://ws.kraken.com",
+  // Public liquidation streams for the home page box (assets/liq.js), plus OKX contract sizes
+  "wss://futures.kraken.com", "wss://ws.okx.com:8443", "https://www.okx.com", "wss://stream.bybit.com", "wss://fstream.binance.com",
   // Google Tag Manager + GA4, loaded by assets/consent.js after consent defaults are set
   "https://www.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com"];
 for (const o of new Set(CSP.match(/(?:https|wss):\/\/[^ ;]+/g) || [])) {
