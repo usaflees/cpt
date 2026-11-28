@@ -52,7 +52,7 @@ async function rig(context) {
   });
   return { opened, subs, socks };
 }
-async function fill(p, r) {
+async function fill(p, r, extra = 0) {
   await p.waitForFunction(() => /Streaming from/.test(document.getElementById('liqFeeds').textContent), null, { timeout: 15000 })
     .catch(() => issues.push('no stream reported as live'));
   await p.waitForTimeout(500);
@@ -65,8 +65,10 @@ async function fill(p, r) {
   send('KF', { feed: 'trade', product_id: 'PF_XBTUSD', side: 'buy', type: 'fill', time: t - 900, qty: 20, price: 95000 }); // not a liquidation
   send('BN', { e: 'forceOrder', o: { s: 'DOGEUSDT', S: 'SELL', q: '1', z: '1', ap: '0.4', T: t - 800 } }); // under $1K: figures only
   send('BN', { e: 'forceOrder', o: { s: 'BTCUSDT', S: 'SELL', q: '9', z: '9', ap: '95000', T: t - 3 * 3600e3 } }); // before the box started
-  await p.waitForFunction(() => document.querySelectorAll('#liqTape .liq-row:not(.liq-wait)').length === 5, null, { timeout: 8000 })
-    .catch(() => issues.push('tape did not show the 5 forced closes of $1K or more'));
+  for (let i = 0; i < extra; i++) send('BN', { e: 'forceOrder', o: { s: 'ETHUSDT', S: 'BUY', q: '1', z: '1', ap: String(2000 + i), T: t - 700 + i } });
+  const want = Math.min(5 + extra, 6); // the tape shows the latest 6 closes of $1K or more
+  await p.waitForFunction(n => document.querySelectorAll('#liqTape .liq-row:not(.liq-wait)').length === n, want, { timeout: 8000 })
+    .catch(() => issues.push(`tape did not show ${want} forced closes of $1K or more`));
   await p.waitForTimeout(1200);
 }
 (async () => {
@@ -93,7 +95,7 @@ async function fill(p, r) {
   // Dollars: longs 47,550 + 200,000 + 0.40, shorts 30,000 + 5,000 + 1,900,000: $2.18M, all within the minute, so 6.3 on the scale.
   check(out.mag === '6.3' && /\$2\.18M in the last minute/.test(out.magUsd) && out.best === '6.3', `Rekt scale: ${out.mag} ${out.magUsd} best ${out.best}`);
   check(out.long === "$247.6K" && out.short === "$1.94M" && /^11% of the dollars closed were longs$/.test(out.split), `sides: ${out.long} ${out.short} ${out.split}`);
-  check(/^Streaming from Kraken, OKX, Bybit and Binance since /.test(out.feeds), `feeds line: ${out.feeds}`);
+  check(/^Streaming from Kraken, OKX, Bybit and Binance, counting since /.test(out.feeds), `feeds line: ${out.feeds}`);
   const [first, ...rest] = out.rows;
   check(first && /liq-s/.test(first[0]) && /liq-huge/.test(first[0]) && /^BTC Short closed on Kraken \$1\.90M/.test(first[1]) && first[2] === '/coin/btc/', `newest row: ${j(first)}`);
   check(out.rows.some(x => /liq-l/.test(x[0]) && /liq-big/.test(x[0]) && /^SOL Long closed on OKX \$200\.0K/.test(x[1])), 'OKX $200K long row');
@@ -109,21 +111,27 @@ async function fill(p, r) {
   await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange')); });
   await p.waitForTimeout(1500);
   check(r.opened.filter(x => x === 'KF').length === n0 + 1, `streams did not reopen once after the tab came back: ${r.opened.join(',')}`);
+  const back = await p.evaluate(() => ({ long: document.getElementById('liqLong').textContent, best: document.getElementById('liqBest').textContent, feeds: document.getElementById('liqFeeds').textContent }));
+  check(back.long === '$247.6K' && back.best === '6.3' && /paused while this tab was hidden/.test(back.feeds), `after the tab came back the totals should stay and the pause be named: ${JSON.stringify(back)}`);
 
-  // Phone width, light theme: no sideways scroll, same height before and after.
-  const mc = await br.newContext({ viewport: { width: 375, height: 812 }, colorScheme: 'light' });
-  const mr = await rig(mc); const m = await mc.newPage();
-  m.on('pageerror', e => issues.push(`375 pageerror: ${e.message}`));
-  await m.goto(B + '/'); await m.waitForTimeout(1500);
-  const m0 = await m.evaluate(() => document.getElementById('liqBox').offsetHeight);
-  await m.locator('#liqBox').scrollIntoViewIfNeeded();
-  await fill(m, mr);
-  const mm = await m.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, h: document.getElementById('liqBox').offsetHeight,
-    cut: [...document.querySelectorAll('#liqTape .liq-usd')].some(e => e.scrollWidth > e.clientWidth + 1) }));
-  check(mm.over <= 0, `sideways scroll at 375 px: ${mm.over} px`);
-  check(Math.abs(mm.h - m0) <= 1, `375 px box height changed when it filled: ${m0} → ${mm.h} px`);
-  check(!mm.cut, 'a dollar amount is cut off at 375 px');
-  seen.push(`375: ${m0}/${mm.h} px`);
+  // Tablet (768 px, dark) and phone (375 px, light): the tape full, no sideways scroll, same height before and after.
+  for (const [w, scheme] of [[768, 'dark'], [375, 'light']]) {
+    const mc = await br.newContext({ viewport: { width: w, height: 900 }, colorScheme: scheme });
+    const mr = await rig(mc); const m = await mc.newPage();
+    m.on('pageerror', e => issues.push(`${w} pageerror: ${e.message}`));
+    await m.goto(B + '/'); await m.waitForTimeout(1500);
+    const m0 = await m.evaluate(() => document.getElementById('liqBox').offsetHeight);
+    await m.locator('#liqBox').scrollIntoViewIfNeeded();
+    await fill(m, mr, 3);
+    const mm = await m.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, h: document.getElementById('liqBox').offsetHeight,
+      cut: [...document.querySelectorAll('#liqTape .liq-usd, #liqBestUsd, #liqMagUsd')].some(e => e.scrollWidth > e.clientWidth + 1),
+      pair: document.querySelector('.liq-pair').offsetHeight }));
+    check(mm.over <= 0, `sideways scroll at ${w} px: ${mm.over} px`);
+    check(Math.abs(mm.h - m0) <= 1, `${w} px box height changed when it filled: ${m0} → ${mm.h} px`);
+    check(!mm.cut, `an amount is cut off at ${w} px`);
+    check(mm.pair < 30, `longs and shorts wrapped onto two lines at ${w} px (${mm.pair} px)`);
+    seen.push(`${w}: ${m0}/${mm.h} px`);
+  }
 
   console.log('ISSUES (' + issues.length + ')', issues.join('\n'), seen.length ? '| ' + seen.join(' | ') : '');
   process.exitCode = issues.length ? 1 : 0; await br.close();

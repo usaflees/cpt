@@ -16,7 +16,7 @@
 (function () {
   "use strict";
   const NAME = { KF: "Kraken", OK: "OKX", BY: "Bybit", BN: "Binance" };
-  const WINDOW = 60e3, KEEP = 3600e3, CAP = 5000, TAPE = 10, MIN_TAPE = 1000;
+  const WINDOW = 60e3, KEEP = 3600e3, CAP = 5000, TAPE = 6, MIN_TAPE = 1000;
   // Contract symbol → coin: drop the quote and any 1000 multiplier (1000PEPEUSDT, SHIB1000USDT), XBT is Bitcoin.
   const base = s => { const b = String(s || "").toUpperCase().replace(/^PF_|^PI_/, "").split(/[-_]/)[0].replace(/(USDT|USDC|USD)$/, "").replace(/^1000+|1000+$/, ""); return b === "XBT" ? "BTC" : b; };
   const ev = (ex, sym, long, usd, t) => (usd > 0 && t > 0 && sym ? [{ ex, sym, long, usd, t }] : []);
@@ -58,17 +58,23 @@
   const BY_SYM = { PEPE: "1000PEPE", SHIB: "SHIB1000", BONK: "1000BONK", FLOKI: "1000FLOKI" };
   const usd = v => (v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `$${(v / 1e3).toFixed(1)}K` : `$${Math.round(v)}`);
   const clock = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+  const hm = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const fmtMag = v => (v === null ? "—" : v.toFixed(1));
 
-  let list, socks, status, timers, since, gen = 0, running = false, dirty = false, okCt = null;
+  // list, the running totals and the best minute survive a hidden tab; the streams don't, so a pause is named.
+  let list = [], socks, status, timers, since = 0, paused = false, gen = 0, running = false, dirty = false, okCt = null;
+  let longs = 0, shorts = 0, best = null;
 
+  // Windows run on arrival time (e.at), so a visitor's clock that is off doesn't drop or misplace events; the
+  // exchange's own time (e.t) is shown on the tape. Events more than 10 minutes older than their arrival are replays.
   function add(items) {
+    const now = Date.now();
     for (const e of items) {
       e.sym = ALIAS[e.sym] || e.sym;
-      if (e.t > Date.now() + 5e3 || e.t < since - 5e3) continue; // only what happened while we watched
-      let k = list.length;
-      while (k && list[k - 1].t > e.t) k--;
-      list.splice(k, 0, e);
+      if (e.t < now - 600e3) continue;
+      e.at = now;
+      list.push(e);
+      if (e.long) longs += e.usd; else shorts += e.usd;
       dirty = true;
     }
     if (list.length > CAP) list.splice(0, list.length - CAP);
@@ -99,7 +105,7 @@
       if (ex === "KF") top.forEach(c => { const s = exSym(c); ws.send(JSON.stringify({ event: "subscribe", feed: "trade", product_ids: [`PF_${s === "BTC" ? "XBT" : s}USD`] })); });
       if (ex === "OK") ws.send(JSON.stringify({ op: "subscribe", args: [{ channel: "liquidation-orders", instType: "SWAP" }] }));
       if (ex === "BY") top.forEach(c => { const s = exSym(c); ws.send(JSON.stringify({ op: "subscribe", args: [`allLiquidation.${BY_SYM[s] || s}USDT`] })); });
-      if (PING[ex]) timers.push(setInterval(() => { if (ws.readyState === 1) ws.send(PING[ex][1]); }, PING[ex][0]));
+      if (PING[ex]) timers.push(ws.ping = setInterval(() => { if (ws.readyState === 1) ws.send(PING[ex][1]); }, PING[ex][0]));
     };
     ws.onmessage = e => {
       if (g !== gen) return;
@@ -109,6 +115,7 @@
     ws.onclose = () => {
       if (g !== gen || socks[ex] !== ws) return;
       // A stream that was up reconnects; one that never opened gets two more tries, then counts as not reachable.
+      clearInterval(ws.ping);
       if (ok) { status[ex] = "retry"; dirty = true; timers.push(setTimeout(() => g === gen && open(ex, g, 0), 5000)); }
       else if (tries < 2) timers.push(setTimeout(() => g === gen && open(ex, g, tries + 1), 4000 * (tries + 1)));
       else { status[ex] = "off"; dirty = true; }
@@ -118,18 +125,21 @@
   // Every second: the figures (the last minute moves on even when nothing new arrives); the tape only on news.
   function render() {
     const now = Date.now();
-    while (list.length && list[0].t < now - KEEP) list.shift();
-    let minute = 0, longs = 0, shorts = 0;
-    for (const e of list) { if (e.t >= now - WINDOW) minute += e.usd; if (e.long) longs += e.usd; else shorts += e.usd; }
-    const best = burst(list), all = longs + shorts;
+    while (list.length && list[0].at < now - KEEP) list.shift();
+    let minute = 0;
+    for (const e of list) if (e.at >= now - WINDOW) minute += e.usd;
+    const b = burst(list.map(e => ({ t: e.at, usd: e.usd })));
+    if (b && (!best || b.usd > best.usd)) best = b;
+    const all = longs + shorts;
     $("liqMag").textContent = fmtMag(mag(minute));
     $("liqMagUsd").textContent = minute ? `${usd(minute)} in the last minute` : "Nothing in the last minute";
     $("liqBest").textContent = best ? fmtMag(mag(best.usd)) : "—";
-    $("liqBestUsd").textContent = best ? `${usd(best.usd)} in a minute, at ${clock(best.t)}` : "None yet";
+    $("liqBestUsd").textContent = best ? `${usd(best.usd)} at ${hm(best.t)}` : "None yet";
     $("liqLong").textContent = all ? usd(longs) : "—";
     $("liqShort").textContent = all ? usd(shorts) : "—";
     const bar = $("liqSplit");
     bar.style.setProperty("--long", all ? `${Math.round(longs / all * 100)}%` : "50%");
+    bar.classList.toggle("is-empty", !all);
     bar.setAttribute("aria-label", all ? `${Math.round(longs / all * 100)}% of the dollars closed were longs` : "No forced closes yet");
     tick();
     if (!dirty) return;
@@ -145,7 +155,7 @@
     const live = Object.keys(status).filter(ex => status[ex] === "live" || status[ex] === "retry").map(ex => NAME[ex]);
     const off = Object.keys(status).filter(ex => status[ex] === "off").map(ex => NAME[ex]);
     const join = a => (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0] || "");
-    $("liqFeeds").textContent = (live.length ? `Streaming from ${join(live)} since ${clock(since)}.` : "Connecting…") +
+    $("liqFeeds").textContent = (live.length ? `Streaming from ${join(live)}, counting since ${hm(since)}${paused ? " (paused while this tab was hidden)" : ""}.` : "Connecting…") +
       (off.length ? ` ${join(off)} didn't answer (some exchanges block some countries).` : "");
   }
 
@@ -153,7 +163,8 @@
     if (running) return;
     running = true;
     const g = ++gen;
-    list = []; socks = {}; status = { KF: "wait", OK: "wait", BY: "wait", BN: "wait" }; timers = []; since = Date.now(); dirty = true;
+    socks = {}; status = { KF: "wait", OK: "wait", BY: "wait", BN: "wait" }; timers = []; dirty = true;
+    if (since) paused = true; else since = Date.now();
     box.classList.add("is-live");
     ["KF", "BY", "BN"].forEach(ex => open(ex, g, 0));
     timers.push(setInterval(render, 1000));

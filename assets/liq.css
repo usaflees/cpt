@@ -1,6 +1,6 @@
 /* Liquidations, live (home): forced closes from four exchanges' public streams, filled in by assets/liq.js.
    Linked from inside the section, so only the home page loads it. Uses the theme tokens from app.css.
-   Every box has its final size before the stream starts (the tape reserves 10 rows), so nothing below moves.
+   Every box has its final size before the stream starts (the tape reserves 6 rows), so nothing below moves.
    No motion and no fades: closes of $100K and $1M or more get a tinted background (liq-big, liq-huge). */
 .liq { margin: 22px 0 6px; }
 .liq-note { font-size: 13.5px; color: var(--text-secondary); max-width: 80ch; margin: 4px 0 10px; }
@@ -15,8 +15,8 @@
 .liq-s-txt b { color: var(--up); }
 .liq-split { --long: 50%; display: block; height: 8px; margin-top: 8px; border-radius: 4px;
   background: linear-gradient(90deg, var(--down) 0 var(--long), var(--up) var(--long) 100%); }
-.liq:not(.is-live) .liq-split { background: var(--bg-tertiary); }
-.liq-tape { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; min-height: calc(10 * 36px + 9 * 4px); }
+.liq:not(.is-live) .liq-split, .liq-split.is-empty { background: var(--bg-tertiary); }
+.liq-tape { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; min-height: calc(6 * 36px + 5 * 4px); }
 .liq-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 76px 92px; gap: 10px; align-items: center; height: 36px; padding: 0 10px; border-radius: 8px;
   background: var(--bg-secondary); border: 1px solid var(--border); border-left: 3px solid var(--border); font-size: 13px; }
 .liq-l { border-left-color: var(--down); }
@@ -30,9 +30,12 @@ a.liq-sym:hover { text-decoration: underline; }
 .liq-usd { text-align: right; font: 700 13px var(--font-mono); color: var(--text-primary); }
 .liq-t { text-align: right; font: 12px var(--font-mono); color: var(--text-muted); }
 .liq-feeds { font-size: 12.5px; line-height: 1.45; margin: 8px 0 0; min-height: 2.9em; max-width: 80ch; }
-@media (max-width: 640px) {
+/* Three tiles need about 860 px before the longs/shorts pair can wrap; below that the pair gets the full row. */
+@media (max-width: 860px) {
   .liq-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .liq-sides { grid-column: 1 / -1; min-height: 76px; }
+}
+@media (max-width: 640px) {
   .liq-num { font-size: 24px; }
   .liq-row { grid-template-columns: 52px minmax(0, 1fr) 64px; }
   .liq-t { display: none; }
