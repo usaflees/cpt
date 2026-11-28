@@ -40,7 +40,7 @@ for (const p of pages) {
   else if (title.length > 60) warn(`${p}: title is ${title.length} chars (may be truncated): ${title}`);
   if (/\$\s?\d/.test(title)) err(`${p}: title contains a price — prices go stale in search results`);
   if (!desc) err(`${p}: no meta description`);
-  else if (desc.length > 170 || desc.length < 70) err(`${p}: description is ${desc.length} chars (want 70–170)`);
+  else if (desc.length > 160 || desc.length < 70) err(`${p}: description is ${desc.length} chars (want 70–160, DECISIONS 2026-10-30)`);
   for (const [k, v] of [["title", title], ["description", desc]]) {
     if (seen[k].has(v)) err(`${p}: duplicate ${k} (also on ${seen[k].get(v)})`); else seen[k].set(v, p);
   }
