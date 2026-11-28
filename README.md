@@ -16,7 +16,7 @@ whatever is in this repository is what gets deployed.
 | `404.html` | Real "not found" page. Without it, Pages answers every unknown URL with the home page and a 200 status |
 | `assets/coins.js` | **Coin list.** The single source of truth for the table, widgets and coin pages |
 | `assets/app.js` | All site logic: feeds, table, coin pages, widgets, alerts, portfolio |
-| `assets/app.css` | All styles: the 6 colour themes (Neon, the brand theme, is the default) and the brand layer |
+| `assets/app.css` | All styles: the 3 colour themes (Light, the brand theme, on light devices; Kali style on dark devices and in widgets; Parrot style) and the brand layer |
 | `assets/theme-init.js` | Tiny script that applies the saved theme before first paint. `build-coin-pages.mjs` inlines it into every page and puts its hash in the CSP in `_headers`, so edit it here and rebuild |
 | `assets/consent.js` | Google Tag Manager (`GTM-PD9TXJX`) and Google Analytics 4 (`G-DF18LSQFVW`, via gtag.js) with Consent Mode v2 and the cookie banner. Loads after page load; never in widgets; analytics cookies only after "Accept" |
 | `about/index.html` | About & data methodology page |

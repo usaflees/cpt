@@ -27,10 +27,14 @@ const B = process.argv[2] || 'http://localhost:8788';
   await p.goto(B + '/'); await p.waitForTimeout(1500); await p.fill('#searchInput', 'kaspa'); await Promise.all([p.waitForURL('**/coin/kas/', { timeout: 15000 }).catch(() => issues.push('home: Enter did not open /coin/kas/')), p.press('#searchInput', 'Enter')]); console.log('home Enter "kaspa" ->', new URL(p.url()).pathname);
   // theme: light system, fresh storage
   const lc = await b.newContext({ colorScheme: 'light' }); const lp = await lc.newPage(); await lp.goto(B + '/coin/btc/'); await lp.waitForTimeout(1000);
-  console.log('light OS first visit:', await lp.getAttribute('html', 'data-theme'), '| saved:', await lp.evaluate(() => localStorage.getItem('cpt_theme')));
-  await lp.goto(B + '/embed/?coins=BTC&layout=single'); await lp.waitForTimeout(500); console.log('embed on light OS:', await lp.getAttribute('html', 'data-theme'));
-  const dc = await b.newContext({ colorScheme: 'dark' }); const dp = await dc.newPage(); await dp.goto(B + '/'); await dp.waitForTimeout(800); console.log('dark OS first visit:', await dp.getAttribute('html', 'data-theme'));
-  await lp.goto(B + '/'); await lp.waitForTimeout(800); await lp.click('summary[aria-label=Menu]'); await lp.click('[data-theme-val=oled]'); await lp.reload(); await lp.waitForTimeout(500); console.log('explicit choice persists over OS:', await lp.getAttribute('html', 'data-theme'));
+  // Three themes since Nov 28: light (default on light devices), kali (dark devices, widgets), parrot. Old names map on load.
+  const theme = async (pg, label, want) => { const got = await pg.getAttribute('html', 'data-theme'); console.log(label + ':', got); if (got !== want) issues.push(`${label}: theme ${got}, expected ${want}`); };
+  await theme(lp, 'light OS first visit', 'light'); console.log('saved:', await lp.evaluate(() => localStorage.getItem('cpt_theme')));
+  await lp.goto(B + '/embed/?coins=BTC&layout=single'); await lp.waitForTimeout(500); await theme(lp, 'embed on light OS', 'kali');
+  await lp.goto(B + '/embed/?coins=BTC&layout=single&theme=green'); await lp.waitForTimeout(500); await theme(lp, 'old embed code theme=green', 'parrot');
+  const dc = await b.newContext({ colorScheme: 'dark' }); const dp = await dc.newPage(); await dp.goto(B + '/'); await dp.waitForTimeout(800); await theme(dp, 'dark OS first visit', 'kali');
+  await dp.evaluate(() => localStorage.setItem('cpt_theme', 'oled')); await dp.reload(); await dp.waitForTimeout(500); await theme(dp, 'saved old theme oled', 'kali');
+  await lp.goto(B + '/'); await lp.waitForTimeout(800); await lp.click('summary[aria-label=Menu]'); await lp.click('[data-theme-val=parrot]'); await lp.reload(); await lp.waitForTimeout(500); await theme(lp, 'explicit choice persists over OS', 'parrot');
   // notifications
   const nc = await b.newContext({ permissions: ['notifications'] }); const np = await nc.newPage();
   await np.addInitScript(() => { window.__notes = []; const N = window.Notification; window.Notification = function (t, o) { window.__notes.push(t + ' | ' + o.body); }; window.Notification.permission = 'granted'; window.Notification.requestPermission = N.requestPermission.bind(N); Object.defineProperty(navigator, 'serviceWorker', { value: undefined }); });
