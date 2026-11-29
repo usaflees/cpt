@@ -90,7 +90,8 @@ async function fill(p, r, extra = 0) {
     mag: document.getElementById('liqMag').textContent, magUsd: document.getElementById('liqMagUsd').textContent,
     best: document.getElementById('liqBest').textContent, long: document.getElementById('liqLong').textContent, short: document.getElementById('liqShort').textContent,
     split: document.getElementById('liqSplit').getAttribute('aria-label'), feeds: document.getElementById('liqFeeds').textContent,
-    rows: [...document.querySelectorAll('#liqTape .liq-row')].map(li => [li.className, li.textContent.replace(/\s+/g, ' ').trim(), li.querySelector('a')?.getAttribute('href') || '']),
+    // Cells are joined with a space: the row's own textContent runs them together ("BTCShort closed…").
+    rows: [...document.querySelectorAll('#liqTape .liq-row')].map(li => [li.className, [...li.children].map(c => c.textContent.trim()).join(' ').replace(/\s+/g, ' '), li.querySelector('a')?.getAttribute('href') || '']),
     h: document.getElementById('liqBox').offsetHeight, live: document.getElementById('liqBox').classList.contains('is-live') }));
   // Dollars: longs 47,550 + 200,000 + 0.40, shorts 30,000 + 5,000 + 1,900,000: $2.18M, all within the minute, so 6.3 on the scale.
   check(out.mag === '6.3' && /\$2\.18M in the last minute/.test(out.magUsd) && out.best === '6.3', `Rekt scale: ${out.mag} ${out.magUsd} best ${out.best}`);
