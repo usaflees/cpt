@@ -19,7 +19,7 @@
   --up-bg: rgba(5, 150, 105, 0.12);
   --down: #be123c;
   --down-bg: rgba(225, 29, 72, 0.12);
-  --warn: #b45309;
+  --warn: #9a4508;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
   --brand-line: linear-gradient(90deg, transparent, #ff3fd8 18%, #9b5cff 50%, #22b8e0 82%, transparent);
@@ -1347,10 +1347,11 @@ html { scrollbar-color: var(--border) var(--bg-primary); }
    coins.js) are flipped where they would vanish: black marks (Stellar, World, Aptos…) turn white on
    the dark themes, white marks (XRP, Algorand, Hedera…) turn dark on Light. The filters are theme
    tokens, so a widget preview in another theme than the page gets its own. */
+/* Light first: ":root" matches <html> in every theme, so the dark-theme rule has to come after it to win. */
+:root, [data-theme="light"] { --logo-halo: none; --mono-dark: none; --mono-light: brightness(0); }
 [data-theme="kali"], [data-theme="parrot"] {
   --logo-halo: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.55)); --mono-dark: brightness(0) invert(1); --mono-light: none;
 }
-:root, [data-theme="light"] { --logo-halo: none; --mono-dark: none; --mono-light: brightness(0); }
 .coin-avatar.has-logo { padding: 2px; overflow: hidden; }
 .coin-avatar.has-logo img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 50%; filter: var(--logo-halo); }
 img.mono-dark, .coin-avatar.has-logo img.mono-dark { filter: var(--mono-dark); }

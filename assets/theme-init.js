@@ -9,11 +9,12 @@
   // ?theme=auto (widgets): follow the visitor's light/dark setting.
   if (t === "auto") t = device();
   t = old[t] || t;
-  if (themes.indexOf(t) < 0) {
+  var embed = /^\/embed\//.test(location.pathname) || q.get("embed") === "1";
+  // A visitor's saved choice is for the site itself; widgets follow only their embed code.
+  if (themes.indexOf(t) < 0 && !embed) {
     try { t = localStorage.getItem("cpt_theme"); } catch (e) { t = null; }
     t = old[t] || t;
   }
-  var embed = /^\/embed\//.test(location.pathname) || q.get("embed") === "1";
   // Widgets stay dark unless their embed code asks otherwise; pages follow the device.
   if (themes.indexOf(t) < 0) t = embed ? "kali" : device();
   document.documentElement.setAttribute("data-theme", t);

@@ -35,6 +35,9 @@ const B = process.argv[2] || 'http://localhost:8788';
   const dc = await b.newContext({ colorScheme: 'dark' }); const dp = await dc.newPage(); await dp.goto(B + '/'); await dp.waitForTimeout(800); await theme(dp, 'dark OS first visit', 'kali');
   await dp.evaluate(() => localStorage.setItem('cpt_theme', 'oled')); await dp.reload(); await dp.waitForTimeout(500); await theme(dp, 'saved old theme oled', 'kali');
   await lp.goto(B + '/'); await lp.waitForTimeout(800); await lp.click('summary[aria-label=Menu]'); await lp.click('[data-theme-val=parrot]'); await lp.reload(); await lp.waitForTimeout(500); await theme(lp, 'explicit choice persists over OS', 'parrot');
+  await lp.goto(B + '/embed/?coins=BTC&layout=single'); await lp.waitForTimeout(500); await theme(lp, 'embed ignores the saved site theme', 'kali');
+  await lp.goto(B + '/embed/?coins=BTC&layout=single&theme=auto'); await lp.waitForTimeout(500); await theme(lp, 'embed theme=auto on light OS', 'light');
+  await dp.goto(B + '/embed/?coins=BTC&layout=single&theme=auto'); await dp.waitForTimeout(500); await theme(dp, 'embed theme=auto on dark OS', 'kali');
   // notifications
   const nc = await b.newContext({ permissions: ['notifications'] }); const np = await nc.newPage();
   await np.addInitScript(() => { window.__notes = []; const N = window.Notification; window.Notification = function (t, o) { window.__notes.push(t + ' | ' + o.body); }; window.Notification.permission = 'granted'; window.Notification.requestPermission = N.requestPermission.bind(N); Object.defineProperty(navigator, 'serviceWorker', { value: undefined }); });

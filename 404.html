@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preload" href="/assets/app.css?v=b0749b90b0" as="style" />
+  <link rel="preload" href="/assets/app.css?v=e18c827730" as="style" />
   <title>Page not found | CryptoPriceTicker.com</title>
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
@@ -17,17 +17,17 @@ var device = function () { return window.matchMedia && matchMedia("(prefers-colo
 var t = (q.get("theme") || "").toLowerCase();
 if (t === "auto") t = device();
 t = old[t] || t;
-if (themes.indexOf(t) < 0) {
+var embed = /^\/embed\//.test(location.pathname) || q.get("embed") === "1";
+if (themes.indexOf(t) < 0 && !embed) {
 try { t = localStorage.getItem("cpt_theme"); } catch (e) { t = null; }
 t = old[t] || t;
 }
-var embed = /^\/embed\//.test(location.pathname) || q.get("embed") === "1";
 if (themes.indexOf(t) < 0) t = embed ? "kali" : device();
 document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.css?v=b0749b90b0" />
+  <link rel="stylesheet" href="/assets/app.css?v=e18c827730" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
 </head>
 <body data-page="404">
