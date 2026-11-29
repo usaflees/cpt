@@ -6,6 +6,9 @@
 const NO_SPACE_AFTER = new Set(["{", "}", ";", ",", ">", "~", ":", "("]);
 const NO_SPACE_BEFORE = new Set(["{", "}", ";", ",", ">", "~", ")", "!"]);
 
+// CSS whitespace is only space, tab and line breaks; a no-break space is part of a name or value.
+const isWs = ch => ch === " " || ch === "\t" || ch === "\n" || ch === "\r" || ch === "\f";
+
 export function minifyCss(src) {
   let out = "";
   for (let i = 0; i < src.length; ) {
@@ -16,19 +19,26 @@ export function minifyCss(src) {
       out += src.slice(i, j + 1);
       i = j + 1;
     } else if (c === "/" && src[i + 1] === "*") {
+      // A comment between two tokens separates nothing (.a/**/.b is .a.b), so it is dropped outright.
       const end = src.indexOf("*/", i + 2);
       i = end < 0 ? src.length : end + 2;
-    } else if (/\s/.test(c)) {
+    } else if (isWs(c)) {
+      // Skip the whole run of whitespace and comments, then decide on the token that follows it.
       let j = i;
-      while (j < src.length && /\s/.test(src[j])) j++;
-      // A comment right after whitespace still separates tokens: look past it before deciding.
+      while (j < src.length) {
+        if (isWs(src[j])) j++;
+        else if (src[j] === "/" && src[j + 1] === "*") { const end = src.indexOf("*/", j + 2); j = end < 0 ? src.length : end + 2; }
+        else break;
+      }
       const prev = out[out.length - 1], next = src[j];
-      if (prev && next && !NO_SPACE_AFTER.has(prev) && !NO_SPACE_BEFORE.has(next) && !(next === "/" && src[j + 1] === "*")) out += " ";
+      if (prev && next && !NO_SPACE_AFTER.has(prev) && !NO_SPACE_BEFORE.has(next)) out += " ";
       i = j;
     } else {
+      // Drop the last semicolon of a block here, outside strings, rather than over the whole output.
+      if (c === "}" && out[out.length - 1] === ";") out = out.slice(0, -1);
       out += c;
       i++;
     }
   }
-  return out.replace(/;}/g, "}").trim() + "\n";
+  return out.trim() + "\n";
 }

@@ -225,7 +225,7 @@ for (const name of ["app", "bell", "race"]) {
   if (!existsSync(min) || readFileSync(min, "utf8") !== minifyCss(readFileSync(join(ROOT, `assets/${name}.css`), "utf8")))
     err(`cache: assets/${name}.min.css is missing or older than assets/${name}.css (run node scripts/build-coin-pages.mjs)`);
 }
-for (const p of pages) {
+for (const p of [...pages, "embed/index.html", "404.html", "sw.js"]) {
   if (!existsSync(join(ROOT, p))) continue;
   const raw = readFileSync(join(ROOT, p), "utf8").match(/\/assets\/(app|bell|race)\.css\b/);
   if (raw) err(`cache: ${p} links ${raw[0]} instead of the minified copy (run node scripts/build-coin-pages.mjs)`);
