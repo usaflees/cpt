@@ -187,7 +187,8 @@ ${body}
     ].join("\n            ");
     const months = commonMonths(sa, sb).slice().reverse();
     const better = m => (m.ca == null || m.cb == null ? "—" : m.ca > m.cb ? A : m.cb > m.ca ? B : "Tie");
-    const monthRows = months.map(m => `<tr><td class="col-left">${monthName(m.month)}</td><td>${usd(m.a)}</td><td>${usd(m.b)}</td><td>${ratio(a, m.a, b, m.b)}</td><td>${better(m)}</td></tr>`).join("\n          ");
+    // data-label: on phones each month becomes a small card (month and winner, the two closes, the rate) with these labels.
+    const monthRows = months.map(m => `<tr><td class="col-left">${monthName(m.month)}</td><td data-label="${A} close">${usd(m.a)}</td><td data-label="${B} close">${usd(m.b)}</td><td data-label="Rate">${ratio(a, m.a, b, m.b)}</td><td data-label="Better">${better(m)}</td></tr>`).join("\n          ");
     const others = pairs.filter(o => o !== p && (o.a === a || o.b === a || o.a === b || o.b === b));
     const jsonLd = {
       "@context": "https://schema.org",
@@ -231,7 +232,7 @@ ${months.length ? `
     <section class="page-section" aria-labelledby="mon-h">
       <h2 id="mon-h">${A} and ${B} monthly closing prices</h2>
       <div class="table-wrap">
-        <table class="history-table">
+        <table class="history-table month-table">
           <caption class="sr-only">Month-end closing prices of ${esc(na)} and ${esc(nb)} in USD, the exchange rate between them, and which did better that month</caption>
           <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">${A} close</th><th scope="col">${B} close</th><th scope="col">Rate</th><th scope="col">Better month</th></tr></thead>
           <tbody>

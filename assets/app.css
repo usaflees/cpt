@@ -1762,3 +1762,49 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 /* "1fr" lets a grid column grow to its widest content: while the page was still parsing, the hero laid out wider
    than the phone screen, then narrowed, so the heading re-wrapped and the chart jumped. minmax(0, 1fr) holds it. */
 @media (max-width: 860px) { .coin-hero { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Phone pass (Nov 28, three themes) ---------- */
+/* The more-button cell kept its 44px desktop width inside the 30-36px phone grid column, so it poked past the
+   home table and the table could be nudged sideways. */
+@media (max-width: 760px) { body:not(.is-embed) #cryptoTable td.col-more { width: auto; padding-left: 0; padding-right: 0; } }
+@media (max-width: 640px) {
+  /* Market report tables: peg dates and long names wrap instead of making the table scroll. */
+  body:not(.is-embed) .sector-table td, body:not(.is-embed) .sector-table th { white-space: normal; }
+  .sector-table .chg-pill { white-space: nowrap; }
+}
+/* Small phones (320-400px): tables keep their columns by trimming cell padding from 12px to 6px a side. */
+@media (max-width: 400px) {
+  body:not(.is-embed) .history-table td, body:not(.is-embed) .history-table th { padding-left: 6px; padding-right: 6px; }
+  body:not(.is-embed) .sector-table td, body:not(.is-embed) .sector-table th { padding-left: 4px; padding-right: 4px; }
+  body:not(.is-embed) .sector-table td.col-center:first-child, body:not(.is-embed) .sector-table th.col-center:first-child { width: 18px; padding-left: 2px; padding-right: 0; }
+}
+/* Compare pages, monthly closes: five columns were 563px wide on a 375px phone. Each month becomes a card:
+   the month and the winner, the two closes, then the rate. Labels come from data-label; the header stays for
+   screen readers. */
+@media (max-width: 560px) {
+  body:not(.is-embed) .month-table, body:not(.is-embed) .month-table tbody { display: block; }
+  .month-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .month-table tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .month-table td { display: block; border: 0; padding: 2px 8px; text-align: left; white-space: normal; }
+  .month-table td.col-left { font-weight: 600; color: var(--text-primary); }
+  .month-table td:nth-child(5) { grid-row: 1; grid-column: 2; text-align: right; }
+  .month-table td:nth-child(4) { grid-column: 1 / -1; }
+  .month-table td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); font-size: 12px; }
+  .month-table td:nth-child(2)::before, .month-table td:nth-child(3)::before { display: block; }
+}
+/* 320px phones: one 13-digit meme-coin price still pushed the top-movers table 2px wide. */
+@media (max-width: 340px) { body:not(.is-embed) .sector-table td { font-size: 12px; } }
+/* Newsflash heading: its "live, from exchange prices" aside was as large as the heading and wrapped into a
+   second heading-sized line on phones. */
+.flash-box h2 .muted { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+/* Report byline sat flush against the lede under it. */
+.hero .hero-title + .disclaimer { margin: 6px 0 14px; line-height: 1.5; }
+/* Long single words in coin names ("Superintelligence") break with a hyphen in narrow table cells. */
+@media (max-width: 640px) { .sector-table .coin-cell .coin-name { hyphens: auto; } }
+/* Row labels (coin names, months) read better in the text font; numbers stay monospaced so they line up. */
+.history-table td.col-left { font-family: var(--font-sans); }
+/* Coins without a logo show their ticker in the circle; four letters didn't fit the 26px phone avatar ("ASTE"). */
+@media (max-width: 640px) { .sector-table .coin-cell .coin-avatar:not(.has-logo) { font-size: 8px; letter-spacing: -.02em; } }
+/* Long paragraphs on wide screens ran past 100 characters a line. 68ch (ch is a digit's width, wider than most
+   letters) gives about 80 characters, easier to read. */
+.page-section > p, .page-section.prose p, .flash-box > p { max-width: 68ch; }

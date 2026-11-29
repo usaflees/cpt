@@ -8,7 +8,7 @@
   <meta name="description" content="Bitcoin (BTC) vs Ethereum (ETH) side by side: market cap, 1-year performance, volatility, 52-week range and monthly closes from daily exchange data." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/compare/btc-vs-eth/" />
-  <link rel="preload" href="/assets/app.css?v=c9ffe8716d" as="style" />
+  <link rel="preload" href="/assets/app.css?v=b0749b90b0" as="style" />
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -41,7 +41,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.css?v=c9ffe8716d" />
+  <link rel="stylesheet" href="/assets/app.css?v=b0749b90b0" />
   <script src="/assets/coins.js?v=2f6f199ef4" defer></script>
   <script src="/assets/app.js?v=3fd0c34e04" defer></script>
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
@@ -125,22 +125,22 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section" aria-labelledby="mon-h">
       <h2 id="mon-h">BTC and ETH monthly closing prices</h2>
       <div class="table-wrap">
-        <table class="history-table">
+        <table class="history-table month-table">
           <caption class="sr-only">Month-end closing prices of Bitcoin and Ethereum in USD, the exchange rate between them, and which did better that month</caption>
           <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">BTC close</th><th scope="col">ETH close</th><th scope="col">Rate</th><th scope="col">Better month</th></tr></thead>
           <tbody>
-          <tr><td class="col-left">Oct 2026</td><td>$77,582.02</td><td>$2,255.66</td><td>1 BTC = 34.39 ETH</td><td>BTC</td></tr>
-          <tr><td class="col-left">Sep 2026</td><td>$83,623.60</td><td>$2,686.01</td><td>1 BTC = 31.13 ETH</td><td>ETH</td></tr>
-          <tr><td class="col-left">Aug 2026</td><td>$78,581.29</td><td>$2,467.65</td><td>1 BTC = 31.84 ETH</td><td>ETH</td></tr>
-          <tr><td class="col-left">Jul 2026</td><td>$62,887.88</td><td>$1,862.60</td><td>1 BTC = 33.76 ETH</td><td>ETH</td></tr>
-          <tr><td class="col-left">Jun 2026</td><td>$58,624.71</td><td>$1,572.01</td><td>1 BTC = 37.29 ETH</td><td>BTC</td></tr>
-          <tr><td class="col-left">May 2026</td><td>$73,674.39</td><td>$2,007.01</td><td>1 BTC = 36.71 ETH</td><td>BTC</td></tr>
-          <tr><td class="col-left">Apr 2026</td><td>$76,346.57</td><td>$2,257.51</td><td>1 BTC = 33.82 ETH</td><td>BTC</td></tr>
-          <tr><td class="col-left">Mar 2026</td><td>$68,284.48</td><td>$2,105.43</td><td>1 BTC = 32.43 ETH</td><td>ETH</td></tr>
-          <tr><td class="col-left">Feb 2026</td><td>$66,973.26</td><td>$1,964.51</td><td>1 BTC = 34.09 ETH</td><td>BTC</td></tr>
-          <tr><td class="col-left">Jan 2026</td><td>$78,741.09</td><td>$2,451.95</td><td>1 BTC = 32.11 ETH</td><td>BTC</td></tr>
-          <tr><td class="col-left">Dec 2025</td><td>$87,648.22</td><td>$2,971.64</td><td>1 BTC = 29.49 ETH</td><td>ETH</td></tr>
-          <tr><td class="col-left">Nov 2025</td><td>$90,360.00</td><td>$2,991.26</td><td>1 BTC = 30.21 ETH</td><td>BTC</td></tr>
+          <tr><td class="col-left">Oct 2026</td><td data-label="BTC close">$77,582.02</td><td data-label="ETH close">$2,255.66</td><td data-label="Rate">1 BTC = 34.39 ETH</td><td data-label="Better">BTC</td></tr>
+          <tr><td class="col-left">Sep 2026</td><td data-label="BTC close">$83,623.60</td><td data-label="ETH close">$2,686.01</td><td data-label="Rate">1 BTC = 31.13 ETH</td><td data-label="Better">ETH</td></tr>
+          <tr><td class="col-left">Aug 2026</td><td data-label="BTC close">$78,581.29</td><td data-label="ETH close">$2,467.65</td><td data-label="Rate">1 BTC = 31.84 ETH</td><td data-label="Better">ETH</td></tr>
+          <tr><td class="col-left">Jul 2026</td><td data-label="BTC close">$62,887.88</td><td data-label="ETH close">$1,862.60</td><td data-label="Rate">1 BTC = 33.76 ETH</td><td data-label="Better">ETH</td></tr>
+          <tr><td class="col-left">Jun 2026</td><td data-label="BTC close">$58,624.71</td><td data-label="ETH close">$1,572.01</td><td data-label="Rate">1 BTC = 37.29 ETH</td><td data-label="Better">BTC</td></tr>
+          <tr><td class="col-left">May 2026</td><td data-label="BTC close">$73,674.39</td><td data-label="ETH close">$2,007.01</td><td data-label="Rate">1 BTC = 36.71 ETH</td><td data-label="Better">BTC</td></tr>
+          <tr><td class="col-left">Apr 2026</td><td data-label="BTC close">$76,346.57</td><td data-label="ETH close">$2,257.51</td><td data-label="Rate">1 BTC = 33.82 ETH</td><td data-label="Better">BTC</td></tr>
+          <tr><td class="col-left">Mar 2026</td><td data-label="BTC close">$68,284.48</td><td data-label="ETH close">$2,105.43</td><td data-label="Rate">1 BTC = 32.43 ETH</td><td data-label="Better">ETH</td></tr>
+          <tr><td class="col-left">Feb 2026</td><td data-label="BTC close">$66,973.26</td><td data-label="ETH close">$1,964.51</td><td data-label="Rate">1 BTC = 34.09 ETH</td><td data-label="Better">BTC</td></tr>
+          <tr><td class="col-left">Jan 2026</td><td data-label="BTC close">$78,741.09</td><td data-label="ETH close">$2,451.95</td><td data-label="Rate">1 BTC = 32.11 ETH</td><td data-label="Better">BTC</td></tr>
+          <tr><td class="col-left">Dec 2025</td><td data-label="BTC close">$87,648.22</td><td data-label="ETH close">$2,971.64</td><td data-label="Rate">1 BTC = 29.49 ETH</td><td data-label="Better">ETH</td></tr>
+          <tr><td class="col-left">Nov 2025</td><td data-label="BTC close">$90,360.00</td><td data-label="ETH close">$2,991.26</td><td data-label="Rate">1 BTC = 30.21 ETH</td><td data-label="Better">BTC</td></tr>
           </tbody>
         </table>
       </div>
