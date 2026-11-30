@@ -5,9 +5,17 @@
   <id>https://cryptopriceticker.com/market/feed.xml</id>
   <link rel="self" type="application/atom+xml" href="https://cryptopriceticker.com/market/feed.xml" />
   <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/market/" />
-  <updated>2026-11-22T23:59:59Z</updated>
+  <updated>2026-11-29T23:59:59Z</updated>
   <author><name>CryptoPriceTicker.com</name><uri>https://cryptopriceticker.com/</uri></author>
   <icon>https://cryptopriceticker.com/favicon.svg</icon>
+  <entry>
+    <title>Crypto market report: week to November 29, 2026</title>
+    <id>tag:cryptopriceticker.com,2026:market/2026-11-29</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/market/#week-2026-11-29" />
+    <published>2026-11-29T23:59:59Z</published>
+    <updated>2026-11-29T23:59:59Z</updated>
+    <summary type="text">In the seven days to November 29, 2026, Bitcoin fell 2.0% and Ethereum fell 4.0%. Of the 110 coins tracked here (stablecoins excluded), 42 rose and 68 fell; the median coin fell 1.1%. The best performer was Artificial Superintelligence Alliance, which rose 15.3%, and the worst was World Liberty Financial, which fell 64.8%. By sector median, Memecoins did best (+2.06%) and Privacy did worst (-3.68%). Among coins with a full year of data, none closed at a new 52-week high and 35 coins at a new 52-week low.</summary>
+  </entry>
   <entry>
     <title>Crypto market report: week to November 22, 2026</title>
     <id>tag:cryptopriceticker.com,2026:market/2026-11-22</id>
