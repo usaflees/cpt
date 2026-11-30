@@ -22,6 +22,9 @@ themselves stay out of this public repo; this file records what they mean and wh
   3. *URL Submission* → paste the day-1 and day-2 URLs from section B (Bing takes more than 10 a day).
 - **Old hosts:** add `app.` to step A6's DNS list with `mail.` and `secure.` (Proxied records plus a redirect rule
   to `https://cryptopriceticker.com/`), so crawlers get one 301 instead of DNS errors.
+- **Update 30 Nov (Ubersuggest):** 284 referring domains / 2,745 links are recorded for the domain name, but none was
+  earned by today's site (old links, directories, Nov 2026 spam). Old addresses that ground.news and others still link
+  to now redirect; reindex `/market/`. Analysis, disavow draft and rules: `docs/BACKLINKS.md`.
 - **Links:** the site has 0 referring domains. LiveCoinWatch has 500 in the same export, but 10 of them supply 74% of
   its 34,385 links: small exchanges and coin projects that link site-wide (footers, price widgets on every market
   page), plus Telegram, Bitcointalk and blogs. Our widget's credit link works the same way, so the cheapest first

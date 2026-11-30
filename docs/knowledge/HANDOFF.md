@@ -44,6 +44,8 @@ of where things stand and what the owner wants. Details are in the files it link
     (strict CSP).
 
 ## Latest work
+- **Nov 30:** backlink audit from the owner's Ubersuggest export: `docs/BACKLINKS.md` (groups A–D, disavow draft for
+  manual actions only); 301s for the old backlinked `/en/crypto-news/*`, `/market-movers` and `/icos`; summary in CLAUDE.md.
 - **Nov 30:** tools/connectors review and readiness for a site-wide upgrade: `research/2026-11-30-tools-and-readiness.md`
   (baseline QA PASSED on 42128eaf; 7 assets at budget; decisions to settle first).
 - **Live Nov 24 (`7704765f`):** eight queue features in one release (fiat currencies, holdings P&L, columns,
