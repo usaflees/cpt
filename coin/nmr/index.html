@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=b3903fe744" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=9d61bb14ea" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -49,10 +49,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=b3903fe744" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=9d61bb14ea" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
-  <script src="/assets/app.js?v=f0b7b15843" defer></script>
+  <script src="/assets/app.js?v=0230dc56bf" defer></script>
   <script src="/assets/chart.js?v=067b63f198" defer></script>
   <script src="/assets/flash.js?v=1fd3f5d99e" defer></script>
   <script src="/assets/timemachine.js?v=cf35c8bbcf" defer></script>
@@ -127,7 +127,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">NMR/USD</span></div>
       </div>
-      <p class="hero-facts">As of <time datetime="2026-11-29">November 29, 2026</time> (Binance daily close): Numeraire closed at $6.900, down 38.3% over one year, 57.1% below its 52-week high of $16.100, ranked #93 by market cap of the 114 coins tracked here.</p>
+      <p class="hero-facts">As of <time datetime="2026-11-29">November 29, 2026</time> (Binance daily close): Numeraire closed at $6.900, down 38.3% over one year, 57.1% below its 52-week high of $16.10, ranked #93 by market cap of the 114 coins tracked here.</p>
       <div class="hero-actions">
         <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="NMR" aria-pressed="false">♡ Add to watchlist</button>
         <button type="button" class="action-btn" data-action="open-widget" data-sym="NMR">🧩 Embed NMR widget</button>
@@ -157,13 +157,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     
     <section class="page-section" aria-labelledby="perf-h">
       <h2 id="perf-h">NMR price performance</h2>
-      <p class="prose">Over the past year, Numeraire has fallen 38.3%. Its daily closes ranged from $6.300 (March 29, 2026) to $16.100 (October 6, 2026) over the last 52 weeks. On November 29, 2026 it closed at $6.900, 57.1% below that high, with 30-day annualized volatility of 73%. Its best full month was Apr 2026 (+32.73%) and its worst was Feb 2026 (-17.97%). Over the last 90 days its daily moves had a correlation of 0.29 with Bitcoin's (largely independent; 1 would mean moving in lockstep). Its largest fall between daily closes within the year was 57.1%, from October 6, 2026 to November 29, 2026. Over one year it ranked 2nd of the 8 <a href="/sector/ai/">AI</a> coins tracked here with a full year of data.</p>
+      <p class="prose">Over the past year, Numeraire has fallen 38.3%. Its daily closes ranged from $6.300 (March 29, 2026) to $16.10 (October 6, 2026) over the last 52 weeks. On November 29, 2026 it closed at $6.900, 57.1% below that high, with 30-day annualized volatility of 73%. Over one year it ranked 2nd of the 8 <a href="/sector/ai/">AI</a> coins tracked here with a full year of data.</p>
+      <p class="prose">Numeraire's best full month was Apr 2026 (+32.73%) and its worst was Feb 2026 (-17.97%). Over the last 90 days its daily moves had a correlation of 0.29 with Bitcoin's (largely independent; 1 would mean moving in lockstep). Its largest fall between daily closes within the year was 57.1%, from October 6, 2026 to November 29, 2026.</p>
       <div class="stat-grid">
         <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-down">-8.24%</span></div></div>
         <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">-27.06%</span></div></div>
         <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">-23.59%</span></div></div>
         <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">-38.34%</span></div></div>
-        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$16.100</div><div class="metric-label">October 6, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$16.10</div><div class="metric-label">October 6, 2026</div></div>
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$6.300</div><div class="metric-label">March 29, 2026</div></div>
         <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.29</div><div class="metric-label">90 days, daily moves</div></div>
       </div>
@@ -173,8 +174,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <caption class="sr-only">Numeraire month-end closing price in USD and monthly change</caption>
           <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
           <tbody>
-          <tr><td class="col-left">Oct 2026</td><td>$10.090</td><td><span class="chg-pill chg-down">-10.63%</span></td></tr>
-          <tr><td class="col-left">Sep 2026</td><td>$11.290</td><td><span class="chg-pill chg-up">+25.03%</span></td></tr>
+          <tr><td class="col-left">Oct 2026</td><td>$10.09</td><td><span class="chg-pill chg-down">-10.63%</span></td></tr>
+          <tr><td class="col-left">Sep 2026</td><td>$11.29</td><td><span class="chg-pill chg-up">+25.03%</span></td></tr>
           <tr><td class="col-left">Aug 2026</td><td>$9.030</td><td><span class="chg-pill chg-up">+5.99%</span></td></tr>
           <tr><td class="col-left">Jul 2026</td><td>$8.520</td><td><span class="chg-pill chg-down">-4.05%</span></td></tr>
           <tr><td class="col-left">Jun 2026</td><td>$8.880</td><td><span class="chg-pill chg-up">+3.26%</span></td></tr>
@@ -184,7 +185,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <tr><td class="col-left">Feb 2026</td><td>$7.670</td><td><span class="chg-pill chg-down">-17.97%</span></td></tr>
           <tr><td class="col-left">Jan 2026</td><td>$9.350</td><td><span class="chg-pill chg-down">-2.50%</span></td></tr>
           <tr><td class="col-left">Dec 2025</td><td>$9.590</td><td><span class="chg-pill chg-down">-13.53%</span></td></tr>
-          <tr><td class="col-left">Nov 2025</td><td>$11.090</td><td><span class="chg-pill chg-down">-6.33%</span></td></tr>
+          <tr><td class="col-left">Nov 2025</td><td>$11.09</td><td><span class="chg-pill chg-down">-6.33%</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -263,8 +264,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <thead><tr><th scope="col" class="col-left">NMR</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
             <tr><td class="col-left">1 NMR</td><td data-cv-amt="1">$7.120</td></tr>
-            <tr><td class="col-left">5 NMR</td><td data-cv-amt="5">$35.600</td></tr>
-            <tr><td class="col-left">10 NMR</td><td data-cv-amt="10">$71.200</td></tr>
+            <tr><td class="col-left">5 NMR</td><td data-cv-amt="5">$35.60</td></tr>
+            <tr><td class="col-left">10 NMR</td><td data-cv-amt="10">$71.20</td></tr>
             <tr><td class="col-left">25 NMR</td><td data-cv-amt="25">$178.00</td></tr>
             <tr><td class="col-left">50 NMR</td><td data-cv-amt="50">$356.00</td></tr>
             <tr><td class="col-left">100 NMR</td><td data-cv-amt="100">$712.00</td></tr>
