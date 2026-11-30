@@ -1809,3 +1809,11 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 /* Long paragraphs on wide screens ran past 100 characters a line. 68ch (ch is a digit's width, wider than most
    letters) gives about 80 characters, easier to read. */
 .page-section > p, .page-section.prose p, .flash-box > p { max-width: 68ch; }
+
+/* ---------- Optimization pass (Nov 28) ---------- */
+/* The footer's "Cookie settings" button sat inside a sentence but, unlike the links around it, is a button, so it
+   needs a 24 px tap target (WCAG 2.5.8; Lighthouse target-size flagged it on every page). */
+.site-footer .link-btn { padding: 4px 0; margin: -4px 0; } /* taller tap area, same line height */
+/* Long addresses in running text (the stream-overlay link on /widgets/) ran past the card on phones and were cut
+   off, hiding the part that matters (&overlay=1). Let them break anywhere instead. */
+p code, li code { overflow-wrap: anywhere; }
