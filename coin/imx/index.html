@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.css?v=a1b7814d08" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=efea2727bf" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -46,9 +46,10 @@ if (themes.indexOf(t) >= 0) document.documentElement.setAttribute("data-theme", 
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.css?v=a1b7814d08" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=efea2727bf" />
+  <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=2f6f199ef4" defer></script>
-  <script src="/assets/app.js?v=92d9bdd2c5" defer></script>
+  <script src="/assets/app.js?v=4200932d3b" defer></script>
   <script src="/assets/chart.js?v=067b63f198" defer></script>
   <script src="/assets/flash.js?v=1fd3f5d99e" defer></script>
   <script src="/assets/timemachine.js?v=cf35c8bbcf" defer></script>
@@ -56,7 +57,6 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <script src="/assets/walls.js?v=bd763444ab" defer></script>
   <script src="/assets/flow.js?v=33a4fb47e6" defer></script>
   <script src="/assets/moves.js?v=0364ca409e" defer></script>
-  <script src="/assets/consent.js?v=ff680b0c20" defer></script>
 </head>
 <body data-page="coin" data-sym="IMX">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -263,8 +263,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
             <tr><td class="col-left">100 IMX</td><td data-cv-amt="100">$9.230</td></tr>
             <tr><td class="col-left">500 IMX</td><td data-cv-amt="500">$46.150</td></tr>
             <tr><td class="col-left">1,000 IMX</td><td data-cv-amt="1000">$92.300</td></tr>
-            <tr><td class="col-left">5,000 IMX</td><td data-cv-amt="5000">$461.500</td></tr>
-            <tr><td class="col-left">10,000 IMX</td><td data-cv-amt="10000">$923.000</td></tr>
+            <tr><td class="col-left">5,000 IMX</td><td data-cv-amt="5000">$461.50</td></tr>
+            <tr><td class="col-left">10,000 IMX</td><td data-cv-amt="10000">$923.00</td></tr>
             <tr><td class="col-left">50,000 IMX</td><td data-cv-amt="50000">$4,615.00</td></tr>
             <tr><td class="col-left">100,000 IMX</td><td data-cv-amt="100000">$9,230.00</td></tr>
           </tbody>

@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.css?v=a1b7814d08" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=efea2727bf" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -46,9 +46,10 @@ if (themes.indexOf(t) >= 0) document.documentElement.setAttribute("data-theme", 
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.css?v=a1b7814d08" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=efea2727bf" />
+  <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=2f6f199ef4" defer></script>
-  <script src="/assets/app.js?v=92d9bdd2c5" defer></script>
+  <script src="/assets/app.js?v=4200932d3b" defer></script>
   <script src="/assets/chart.js?v=067b63f198" defer></script>
   <script src="/assets/flash.js?v=1fd3f5d99e" defer></script>
   <script src="/assets/timemachine.js?v=cf35c8bbcf" defer></script>
@@ -56,7 +57,6 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <script src="/assets/walls.js?v=bd763444ab" defer></script>
   <script src="/assets/flow.js?v=33a4fb47e6" defer></script>
   <script src="/assets/moves.js?v=0364ca409e" defer></script>
-  <script src="/assets/consent.js?v=ff680b0c20" defer></script>
 </head>
 <body data-page="coin" data-sym="SOL">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">SOL/USD</span></div>
       </div>
-      <p class="hero-facts">As of <time datetime="2026-11-22">November 22, 2026</time> (Binance daily close): Solana closed at $70.730, down 44.6% over one year, 51.8% below its 52-week high of $146.690, ranked #7 by market cap of the 114 coins tracked here.</p>
+      <p class="hero-facts">As of <time datetime="2026-11-22">November 22, 2026</time> (Binance daily close): Solana closed at $70.730, down 44.6% over one year, 51.8% below its 52-week high of $146.69, ranked #7 by market cap of the 114 coins tracked here.</p>
       <div class="hero-actions">
         <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="SOL" aria-pressed="false">♡ Add to watchlist</button>
         <button type="button" class="action-btn" data-action="open-widget" data-sym="SOL">🧩 Embed SOL widget</button>
@@ -154,13 +154,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     
     <section class="page-section" aria-labelledby="perf-h">
       <h2 id="perf-h">SOL price performance</h2>
-      <p class="prose">Over the past year, Solana has fallen 44.6%. Its daily closes ranged from $62.200 (June 6, 2026) to $146.690 (January 14, 2026) over the last 52 weeks. On November 22, 2026 it closed at $70.730, 51.8% below that high, with 30-day annualized volatility of 63.5%. Its best full month was Aug 2026 (+41.43%) and its worst was Nov 2025 (-28.70%). Over the last 90 days its daily moves had a correlation of 0.85 with Bitcoin's (very closely tied; 1 would mean moving in lockstep). Its largest fall between daily closes within the year was 57.6%, from January 14, 2026 to June 6, 2026. Over one year it ranked 11th of the 29 <a href="/sector/layer-1/">Layer 1</a> coins tracked here with a full year of data.</p>
+      <p class="prose">Over the past year, Solana has fallen 44.6%. Its daily closes ranged from $62.200 (June 6, 2026) to $146.69 (January 14, 2026) over the last 52 weeks. On November 22, 2026 it closed at $70.730, 51.8% below that high, with 30-day annualized volatility of 63.5%. Its best full month was Aug 2026 (+41.43%) and its worst was Nov 2025 (-28.70%). Over the last 90 days its daily moves had a correlation of 0.85 with Bitcoin's (very closely tied; 1 would mean moving in lockstep). Its largest fall between daily closes within the year was 57.6%, from January 14, 2026 to June 6, 2026. Over one year it ranked 11th of the 29 <a href="/sector/layer-1/">Layer 1</a> coins tracked here with a full year of data.</p>
       <div class="stat-grid">
         <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-down">-2.80%</span></div></div>
         <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">-31.23%</span></div></div>
         <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">-28.53%</span></div></div>
         <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">-44.56%</span></div></div>
-        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$146.690</div><div class="metric-label">January 14, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$146.69</div><div class="metric-label">January 14, 2026</div></div>
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$62.200</div><div class="metric-label">June 6, 2026</div></div>
         <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.85</div><div class="metric-label">90 days, daily moves</div></div>
       </div>
@@ -171,17 +171,17 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
           <tbody>
           <tr><td class="col-left">Oct 2026</td><td>$95.540</td><td><span class="chg-pill chg-down">-19.12%</span></td></tr>
-          <tr><td class="col-left">Sep 2026</td><td>$118.120</td><td><span class="chg-pill chg-up">+14.61%</span></td></tr>
-          <tr><td class="col-left">Aug 2026</td><td>$103.060</td><td><span class="chg-pill chg-up">+41.43%</span></td></tr>
+          <tr><td class="col-left">Sep 2026</td><td>$118.12</td><td><span class="chg-pill chg-up">+14.61%</span></td></tr>
+          <tr><td class="col-left">Aug 2026</td><td>$103.06</td><td><span class="chg-pill chg-up">+41.43%</span></td></tr>
           <tr><td class="col-left">Jul 2026</td><td>$72.870</td><td><span class="chg-pill chg-down">-1.09%</span></td></tr>
           <tr><td class="col-left">Jun 2026</td><td>$73.670</td><td><span class="chg-pill chg-down">-10.64%</span></td></tr>
           <tr><td class="col-left">May 2026</td><td>$82.440</td><td><span class="chg-pill chg-down">-0.78%</span></td></tr>
           <tr><td class="col-left">Apr 2026</td><td>$83.090</td><td><span class="chg-pill chg-down">-0.13%</span></td></tr>
           <tr><td class="col-left">Mar 2026</td><td>$83.200</td><td><span class="chg-pill chg-down">-1.36%</span></td></tr>
           <tr><td class="col-left">Feb 2026</td><td>$84.350</td><td><span class="chg-pill chg-down">-20.11%</span></td></tr>
-          <tr><td class="col-left">Jan 2026</td><td>$105.580</td><td><span class="chg-pill chg-down">-15.30%</span></td></tr>
-          <tr><td class="col-left">Dec 2025</td><td>$124.650</td><td><span class="chg-pill chg-down">-6.62%</span></td></tr>
-          <tr><td class="col-left">Nov 2025</td><td>$133.480</td><td><span class="chg-pill chg-down">-28.70%</span></td></tr>
+          <tr><td class="col-left">Jan 2026</td><td>$105.58</td><td><span class="chg-pill chg-down">-15.30%</span></td></tr>
+          <tr><td class="col-left">Dec 2025</td><td>$124.65</td><td><span class="chg-pill chg-down">-6.62%</span></td></tr>
+          <tr><td class="col-left">Nov 2025</td><td>$133.48</td><td><span class="chg-pill chg-down">-28.70%</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -260,8 +260,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <thead><tr><th scope="col" class="col-left">SOL</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
             <tr><td class="col-left">1 SOL</td><td data-cv-amt="1">$75.730</td></tr>
-            <tr><td class="col-left">5 SOL</td><td data-cv-amt="5">$378.650</td></tr>
-            <tr><td class="col-left">10 SOL</td><td data-cv-amt="10">$757.300</td></tr>
+            <tr><td class="col-left">5 SOL</td><td data-cv-amt="5">$378.65</td></tr>
+            <tr><td class="col-left">10 SOL</td><td data-cv-amt="10">$757.30</td></tr>
             <tr><td class="col-left">25 SOL</td><td data-cv-amt="25">$1,893.25</td></tr>
             <tr><td class="col-left">50 SOL</td><td data-cv-amt="50">$3,786.50</td></tr>
             <tr><td class="col-left">100 SOL</td><td data-cv-amt="100">$7,573.00</td></tr>

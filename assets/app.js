@@ -225,7 +225,7 @@
     const val = usd / rate;
     const sym = currSymbol(curr);
     if (val === 0) return sym + "0.00";
-    if (val >= 1000) return sym + NF2.format(val);
+    if (val >= 100) return sym + NF2.format(val); // $568.48, not $568.480
     if (val >= 1) return sym + NF3.format(val);
     if (val >= 0.01) return sym + val.toFixed(4);
     if (val >= 0.0001) return sym + val.toFixed(6);
@@ -1964,7 +1964,7 @@
     const d = w.document;
     d.documentElement.setAttribute("data-theme", state.theme);
     d.title = "CryptoPriceTicker — live";
-    const css = document.querySelector('link[rel="stylesheet"][href*="/assets/app.css"]');
+    const css = document.querySelector('link[rel="stylesheet"][href*="/assets/app."]');
     if (css) { const l = d.createElement("link"); l.rel = "stylesheet"; l.href = css.href; d.head.appendChild(l); }
     d.body.className = "pip-body";
     d.body.innerHTML = `<ul class="pip-list">${syms.map(s => {

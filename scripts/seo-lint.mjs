@@ -11,6 +11,7 @@ import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { ROOT, loadRegistry, logoTone } from "./lib/registry.mjs";
+import { minifyCss } from "./lib/minify-css.mjs";
 
 const SITE = "https://cryptopriceticker.com";
 const COOLDOWN_DAYS = 28;
@@ -203,8 +204,10 @@ for (const c of coins) {
 // app.css 88 → 90 KB (Nov 27): the plain-words filter line above the home table and the big-order cost box (logic in screener.js, which
 // loads only when the search box first gets focus, so it is not part of the home page's first load).
 // app.css 90 → 91 KB, flow.js 11 → 12.5 KB (Nov 27, review of buyers/sellers, alert landing): reserved heights at phone width, run checks.
-// liq.js 12.5 KB, liq.css 4.5 KB (Nov 28): live liquidations on the home page; liq.js loads deferred, opens its streams only in view.
-const BUDGET = { "assets/app.js": 126_000, "assets/app.css": 91_000, "assets/coins.js": 25_000, "assets/consent.js": 6_000, "assets/flash.js": 20_000, "assets/bell.js": 6_000, "assets/bell.css": 6_000, "assets/race.js": 10_000, "assets/race.css": 5_000, "assets/agent.js": 14_000, "assets/ondevice.js": 14_000, "assets/chart.js": 8_000, "assets/home-plus.js": 9_000, "assets/timemachine.js": 7_000, "assets/screener.js": 22_000, "assets/depth.js": 7_000, "assets/flow.js": 12_500, "assets/moves.js": 7_000, "assets/walls.js": 12_500, "assets/liq.js": 12_500, "assets/liq.css": 4_500 };
+// liq.js 12.5 KB, liq.min.css 3.5 KB (Nov 28): live liquidations on the home page; liq.js loads deferred, opens its streams only in view.
+// Nov 28: stylesheets are served minified, so the budgets apply to the .min.css copies (app.css 91 KB raw = 70.3 KB minified);
+// comments in the source files cost visitors nothing.
+const BUDGET = { "assets/app.js": 126_000, "assets/app.min.css": 72_000, "assets/coins.js": 25_000, "assets/consent.js": 6_000, "assets/flash.js": 20_000, "assets/bell.js": 6_000, "assets/bell.min.css": 5_000, "assets/race.js": 10_000, "assets/race.min.css": 4_000, "assets/agent.js": 14_000, "assets/ondevice.js": 14_000, "assets/chart.js": 8_000, "assets/home-plus.js": 9_000, "assets/timemachine.js": 7_000, "assets/screener.js": 22_000, "assets/depth.js": 7_000, "assets/flow.js": 12_500, "assets/moves.js": 7_000, "assets/walls.js": 12_500, "assets/liq.js": 12_500, "assets/liq.min.css": 3_500 };
 for (const [f, max] of Object.entries(BUDGET)) {
   const size = statSync(join(ROOT, f)).size;
   if (size > max) err(`budget: ${f} is ${size} bytes (budget ${max})`);
@@ -216,6 +219,17 @@ for (const p of pages) {
   // The home page carries the top-25 table snapshot (~21 KB raw, ~3 KB Brotli) for crawlers.
   const max = p === "index.html" ? 75_000 : 60_000;
   if (size > max) err(`budget: ${p} is ${size} bytes of HTML (budget ${max})`);
+}
+// Pages link the minified stylesheets the build makes from the source files; a stale copy would ship old styles.
+for (const name of ["app", "bell", "race", "liq"]) {
+  const min = join(ROOT, `assets/${name}.min.css`);
+  if (!existsSync(min) || readFileSync(min, "utf8") !== minifyCss(readFileSync(join(ROOT, `assets/${name}.css`), "utf8")))
+    err(`cache: assets/${name}.min.css is missing or older than assets/${name}.css (run node scripts/build-coin-pages.mjs)`);
+}
+for (const p of [...pages, "embed/index.html", "404.html", "sw.js"]) {
+  if (!existsSync(join(ROOT, p))) continue;
+  const raw = readFileSync(join(ROOT, p), "utf8").match(/\/assets\/(app|bell|race|liq)\.css\b/);
+  if (raw) err(`cache: ${p} links ${raw[0]} instead of the minified copy (run node scripts/build-coin-pages.mjs)`);
 }
 // Every /assets/ link carries a real content hash; "?v=undefined" means the file is missing from the build's ASSETS list.
 for (const p of pages) {
