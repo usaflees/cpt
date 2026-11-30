@@ -44,6 +44,8 @@ of where things stand and what the owner wants. Details are in the files it link
     (strict CSP).
 
 ## Latest work
+- **Nov 30:** tools/connectors review and readiness for a site-wide upgrade: `research/2026-11-30-tools-and-readiness.md`
+  (baseline QA PASSED on 42128eaf; 7 assets at budget; decisions to settle first).
 - **Live Nov 24 (`7704765f`):** eight queue features in one release (fiat currencies, holdings P&L, columns,
   watchlist order, 7-day movers, exchange price gaps, Market TV, Time Machine, stream overlay). Local + preview QA
   PASSED, 43/43 live checks, Lighthouse home 93–95. Details: QUEUE "Done", DECISIONS 2026-11-24.
