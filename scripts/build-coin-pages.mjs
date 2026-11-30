@@ -210,7 +210,7 @@ function performanceSummary(c, st) {
     parts.push(`Over the past ${st.historyDays >= 365 ? "year" : st.historyDays + " days"}, ${esc(n)} closed between ${usd(st.low52w)} and ${usd(st.high52w)} per day, a range of ${(((st.high52w - st.low52w) / st.low52w) * 100).toFixed(2)}% around its US-dollar peg.`);
   } else {
     if (st.change1y !== null) parts.push(`Over the past year, ${esc(n)} has ${st.change1y >= 0 ? "risen" : "fallen"} ${Math.abs(st.change1y).toFixed(1)}%.`);
-    parts.push(`Its daily closes ranged from ${usd(st.low52w)} (${longDate(st.low52wDate)}) to ${usd(st.high52w)} (${longDate(st.high52wDate)})${st.historyDays < 365 ? ` over the ${st.historyDays} days of data available on ${st.source}` : " over the last 52 weeks"}.`);
+    parts.push(`${st.change1y !== null ? "Its" : `${esc(n)}'s`} daily closes ranged from ${usd(st.low52w)} (${longDate(st.low52wDate)}) to ${usd(st.high52w)} (${longDate(st.high52wDate)})${st.historyDays < 365 ? ` over the ${st.historyDays} days of data available on ${st.source}` : " over the last 52 weeks"}.`);
     const fromHigh = ((st.close - st.high52w) / st.high52w) * 100;
     parts.push(`On ${longDate(st.asOf)} it closed at ${usd(st.close)}, ${Math.abs(fromHigh) < 0.5 ? "at its 52-week high" : `${Math.abs(fromHigh).toFixed(1)}% below that high`}, with 30-day annualized volatility of ${st.volatility30d}%.`);
     const sr = sectorRank(c);
@@ -220,6 +220,8 @@ function performanceSummary(c, st) {
     if (ext) more.push(`Its best full month was ${monthName(ext.best.month)} (${pctText(ext.best.change)}) and its worst was ${monthName(ext.worst.month)} (${pctText(ext.worst.change)}).`);
     if (typeof st.corrBtc90d === "number") more.push(`Over the last 90 days its daily moves had a correlation of ${st.corrBtc90d.toFixed(2)} with Bitcoin's (${corrWord(st.corrBtc90d)}; 1 would mean moving in lockstep).`);
     if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) more.push(`Its largest fall between daily closes within the year was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from ${longDate(st.maxDrawdownFrom)} to ${longDate(st.maxDrawdownTo)}.`);
+    // A new paragraph can't open on a bare "its": name the coin in its first sentence.
+    if (more.length) more[0] = more[0].replace(/^Its /, `${esc(n)}'s `).replace(/^Over the last 90 days its /, `Over the last 90 days ${esc(n)}'s `);
   }
   return parts.join(" ") + (more.length ? `</p>\n      <p class="prose">${more.join(" ")}` : "");
 }

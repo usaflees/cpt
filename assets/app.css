@@ -1822,6 +1822,7 @@ p code, li code { overflow-wrap: anywhere; }
 .feed-badge { font-size: 11px; }
 @media (pointer: coarse) {
   /* inline padding grows the tap area without moving the text */
+  .breadcrumb { line-height: 24px; } /* wrapped lines keep their tap areas apart */
   .breadcrumb a { padding-block: 5px; }
   .site-footer a:not(.link-btn) { padding-block: 4.5px; }
 }
