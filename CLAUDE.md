@@ -15,7 +15,7 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
 
 ## Backlinks (Ubersuggest, 30 Nov 2026; full analysis and rules: `docs/BACKLINKS.md`)
 - 284 referring domains, 2,745 links, DA 12, but none was earned by today's site: they are old links from the
-  domain's 2018–2022 sites, auto-directories, and 250+ spam "SEO links for cryptopriceticker.com" pages (Nov 2026).
+  domain's 2018–2022 sites, auto-directories, and 250+ links from spam "SEO links for cryptopriceticker.com" pages (Oct–Nov 2026).
 - The only real ones: ground.news article pages linking to old `/en/crypto-news/<id>/<slug>` addresses. Those,
   `/market-movers` and `/icos` 301 to current pages (generator block "Old addresses that external sites still link to").
 - Never buy links, reply to the spam sites, or disavow by default: the disavow draft in `docs/BACKLINKS.md` is for

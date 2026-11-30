@@ -316,7 +316,7 @@ Confidence: **official** (the platform's own docs), **measured** (on this site),
 
 ## links (9)
 
-- 👀 **Ubersuggest (30 Nov) records 284 referring domains and 2,745 links (DA 12) for the domain, but none was earned by today's site: old 2018-2022 links, auto-directories, and 250+ spam pages first seen 14-28 Nov 2026 with anchors like 'premium authority seo links to improve cryptopriceticker.com'.**
+- 👀 **Ubersuggest (30 Nov) records 284 referring domains and 2,745 links (DA 12) for the domain, but none was earned by today's site: old 2018-2022 links, auto-directories, and 250+ links from spam pages first seen Oct-Nov 2026 (most 14-28 Nov) with anchors like 'premium authority seo links to improve cryptopriceticker.com'.**
   → Don't disavow by default or buy links; only a Search Console 'Unnatural links' manual action triggers the draft in docs/BACKLINKS.md. Earned links still come from widgets, badges and listings.
   _2026-11-30 · measured · re-check by 2026-12-30 · `backlinks-ubersuggest-nov30` · [BACKLINKS.md](docs/BACKLINKS.md)_
 - 👤 **ground.news article pages still link (dofollow, checked 30 Nov) to the old site's /en/crypto-news/<id>/<slug> addresses; those, /market-movers and /icos returned 404 until the 30 Nov redirects to /market/ and /.**

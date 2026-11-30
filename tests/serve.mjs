@@ -51,7 +51,8 @@ http.createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (FUNCTIONS[path]) return runFunction(FUNCTIONS[path], req, res).catch(e => { res.writeHead(500, { "Content-Type": "text/plain" }); res.end(String(e)); });
   if (privateRes.some(re => re.test(path))) { res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex", "Cache-Control": "no-store" }); return res.end(readFileSync(join(ROOT, "404.html"))); }
-  const r = redirects.find(([from]) => from === path);
+  // Exact rules first, then splats ("/en/crypto-news/* /market/ 301"), as Cloudflare Pages matches them.
+  const r = redirects.find(([from]) => from === path) || redirects.find(([from]) => from.endsWith("/*") && path.startsWith(from.slice(0, -1)));
   if (r) { res.writeHead(+r[2] || 302, { Location: r[1] }); return res.end(); }
   let file = join(ROOT, path);
   let status = 200;

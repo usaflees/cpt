@@ -13,7 +13,7 @@ Source: the owner's Ubersuggest backlink overview (free view, pasted 30 Nov 2026
 | Referring domains | 284 |
 | Backlinks | 2,745 (40 nofollow) |
 | Oldest link seen | Oct 2018 (the domain's earlier sites) |
-| Links that are spam bait (top-anchor totals below) | at least 250, all first seen 14–28 Nov 2026 |
+| Links that are spam bait (top-anchor totals below) | at least 250 links, first seen Oct–Nov 2026 (most 14–28 Nov) |
 
 Top anchors: "premium authority seo links to improve cryptopriceticker.com website rankings" 158; "professional seo
 authority backlinks for cryptopriceticker.com to improve citation flow…" 81; "professional seo authority backlinks

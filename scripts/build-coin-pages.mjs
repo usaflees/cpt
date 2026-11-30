@@ -1089,7 +1089,7 @@ for (const c of coins) for (const s of [nameSlug(c), slug(c.sym)]) {
 }
 redirects.push("/en / 301", "/en/ / 301", "/ru / 301", "/ru/ / 301", "/rss /market/feed.xml 301", "/rss/ /market/feed.xml 301");
 // Old addresses that external sites still link to (backlink audit, docs/BACKLINKS.md): the old news articles
-// (ground.news links to dozens of /en/crypto-news/<id>/<slug> pages) and the old movers page go to the weekly
+// (ground.news article pages link to /en/crypto-news/<id>/<slug>) and the old movers page go to the weekly
 // market report; the old ICO page goes home. Cloudflare folds the "//en/..." form those links use into "/en/...".
 redirects.push("/market-movers /market/ 301", "/market-movers/ /market/ 301",
   "/en/crypto-news /market/ 301", "/en/crypto-news/ /market/ 301", "/en/crypto-news/* /market/ 301",
