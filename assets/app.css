@@ -1817,3 +1817,11 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 /* Long addresses in running text (the stream-overlay link on /widgets/) ran past the card on phones and were cut
    off, hiding the part that matters (&overlay=1). Let them break anywhere instead. */
 p code, li code { overflow-wrap: anywhere; }
+
+/* ---------- Readability pass (Nov 30): feed badges readable, 24 px tap height on phones ---------- */
+.feed-badge { font-size: 11px; }
+@media (pointer: coarse) {
+  /* inline padding grows the tap area without moving the text */
+  .breadcrumb a { padding-block: 5px; }
+  .site-footer a:not(.link-btn) { padding-block: 4.5px; }
+}

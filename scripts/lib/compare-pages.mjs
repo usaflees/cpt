@@ -59,12 +59,14 @@ export function comparePages(pairs, h) {
       const gap = sa.change1y - sb.change1y;
       out.push(`Over the past year ${na} ${rose(sa.change1y)} ${pts(sa.change1y)}% and ${nb} ${rose(sb.change1y)} ${pts(sb.change1y)}%, a gap of ${pts(gap)} percentage points in ${gap >= 0 ? na : nb}'s favour.`);
     }
+    // Two short paragraphs: size and returns first, then risk (volatility, falls, distance from the high, correlation).
+    const risk = [];
     const [hi, lo] = sa.volatility30d >= sb.volatility30d ? [[na, sa], [nb, sb]] : [[nb, sb], [na, sa]];
-    out.push(`${hi[0]} was the more volatile of the two over the last 30 days (${hi[1].volatility30d}% annualized against ${lo[1].volatility30d}%).`);
+    risk.push(`${hi[0]} was the more volatile of the two over the last 30 days (${hi[1].volatility30d}% annualized against ${lo[1].volatility30d}%).`);
     if (typeof sa.maxDrawdown1y === "number" && typeof sb.maxDrawdown1y === "number")
-      out.push(`Within the year, ${na}'s largest fall between daily closes was ${pts(sa.maxDrawdown1y)}% and ${nb}'s was ${pts(sb.maxDrawdown1y)}%.`);
+      risk.push(`Within the year, ${na}'s largest fall between daily closes was ${pts(sa.maxDrawdown1y)}% and ${nb}'s was ${pts(sb.maxDrawdown1y)}%.`);
     const fromHigh = s => ((s.close - s.high52w) / s.high52w) * 100;
-    out.push(`On ${longDate(asOfOf(sa, sb))} ${na} was ${pts(fromHigh(sa))}% below its 52-week high and ${nb} ${pts(fromHigh(sb))}% below its own.`);
+    risk.push(`On ${longDate(asOfOf(sa, sb))} ${na} was ${pts(fromHigh(sa))}% below its 52-week high and ${nb} ${pts(fromHigh(sb))}% below its own.`);
     const months = commonMonths(sa, sb).filter(m => m.ca != null && m.cb != null && m.month < asOfOf(sa, sb).slice(0, 7));
     if (months.length >= 3) {
       const wins = months.filter(m => m.ca > m.cb).length;
@@ -74,12 +76,12 @@ export function comparePages(pairs, h) {
     if (a.sym === "BTC" || b.sym === "BTC") {
       const [o, so] = a.sym === "BTC" ? [b, sb] : [a, sa];
       const r = corr(o, so);
-      if (r !== null) out.push(`Over the last 90 days the daily moves of ${esc(shortName(o))} and Bitcoin had a correlation of ${r.toFixed(2)} (${corrWord(r)}; 1 would mean moving in lockstep).`);
+      if (r !== null) risk.push(`Over the last 90 days the daily moves of ${esc(shortName(o))} and Bitcoin had a correlation of ${r.toFixed(2)} (${corrWord(r)}; 1 would mean moving in lockstep).`);
     } else {
       const ra = corr(a, sa), rb = corr(b, sb);
-      if (ra !== null && rb !== null) out.push(`Measured against Bitcoin's daily moves over 90 days, ${na} had a correlation of ${ra.toFixed(2)} and ${nb} ${rb.toFixed(2)}.`);
+      if (ra !== null && rb !== null) risk.push(`Measured against Bitcoin's daily moves over 90 days, ${na} had a correlation of ${ra.toFixed(2)} and ${nb} ${rb.toFixed(2)}.`);
     }
-    return out.join(" ");
+    return out.join(" ") + (risk.length ? `</p>\n      <p class="prose">${risk.join(" ")}` : "");
   }
 
   function commonMonths(sa, sb) {
