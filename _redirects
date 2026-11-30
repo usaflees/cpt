@@ -822,6 +822,13 @@
 /ru/ / 301
 /rss /market/feed.xml 301
 /rss/ /market/feed.xml 301
+/market-movers /market/ 301
+/market-movers/ /market/ 301
+/en/crypto-news /market/ 301
+/en/crypto-news/ /market/ 301
+/en/crypto-news/* /market/ 301
+/icos / 301
+/icos/ / 301
 /compare/eth-vs-btc /compare/btc-vs-eth/ 301
 /compare/eth-vs-btc/ /compare/btc-vs-eth/ 301
 /compare/sol-vs-eth /compare/eth-vs-sol/ 301
