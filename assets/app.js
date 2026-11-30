@@ -224,7 +224,7 @@
     const val = usd / rate;
     const sym = currSymbol(curr);
     if (val === 0) return sym + "0.00";
-    if (val >= 100) return sym + NF2.format(val); // $568.48, not $568.480
+    if (val >= 10) return sym + NF2.format(val); // $70.73, not $70.730
     if (val >= 1) return sym + NF3.format(val);
     if (val >= 0.01) return sym + val.toFixed(4);
     if (val >= 0.0001) return sym + val.toFixed(6);

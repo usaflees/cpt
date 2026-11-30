@@ -655,7 +655,17 @@ function sectorPage(x) {
     `Live prices for ${members.length} ${x.noun}, including ${top(2)}, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.`,
     `Live prices for ${members.length} ${x.noun} from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance and market caps.`
   ], 160);
-  const summary = [
+  // A stablecoin hub is about how well each peg held, not what the coins "gained": widest daily close away from $1.00.
+  const allStable = withStats.length >= 2 && withStats.every(c => c.sectors.includes("Stable"));
+  const gap = c => { const st = stats[c.sym]; return Math.abs(st.low52w - 1) >= Math.abs(st.high52w - 1) ? { v: st.low52w, d: st.low52wDate } : { v: st.high52w, d: st.high52wDate }; };
+  const byGap = allStable ? withStats.filter(c => stats[c.sym].low52w && stats[c.sym].high52w).sort((a, b) => Math.abs(gap(b).v - 1) - Math.abs(gap(a).v - 1)) : [];
+  const pegSummary = byGap.length >= 2 ? [
+    `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
+    `Over the past year the widest daily close away from $1.00 was ${esc(shortName(byGap[0]))}'s ${usd(gap(byGap[0]).v)} on ${longDate(gap(byGap[0]).d)}, ${(Math.abs(gap(byGap[0]).v - 1) * 100).toFixed(2)}% off the peg.`,
+    `${esc(shortName(byGap[byGap.length - 1]))} held closest: its daily closes never strayed more than ${(Math.abs(gap(byGap[byGap.length - 1]).v - 1) * 100).toFixed(2)}% from $1.00.`,
+    `The <a href="/market/#stablecoin-pegs">stablecoin peg check</a> ranks them all.`
+  ].join(" ") : "";
+  const summary = pegSummary || [
     `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
     m30 !== null ? `Over the last 30 days the median coin here ${m30 >= 0 ? "gained" : "lost"} ${Math.abs(m30).toFixed(1)}%${m1y !== null ? `, and over one year ${m1y >= 0 ? "gained" : "lost"} ${Math.abs(m1y).toFixed(1)}%` : ""}.` : "",
     by30.length > 1 ? `The best 30-day performer was ${esc(shortName(by30[0]))} (${pctText(stats[by30[0].sym].change30d)}) and the weakest was ${esc(shortName(by30[by30.length - 1]))} (${pctText(stats[by30[by30.length - 1].sym].change30d)}).` : "",
@@ -752,7 +762,7 @@ function sectorPage(x) {
       <p class="prose">${summary}</p>
       <div class="table-wrap" style="margin-top:12px">
         <table class="history-table sector-table">
-          <caption class="sr-only">${esc(x.name)} coins by market cap with daily-close performance</caption>
+          <caption class="sr-only">${esc(x.noun[0].toUpperCase() + x.noun.slice(1))} by market cap with daily-close performance</caption>
           <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col">Price</th><th scope="col">7d</th><th scope="col" class="hide-mobile">30d</th><th scope="col" class="hide-mobile">1 year</th><th scope="col" class="hide-mobile">Market cap</th></tr></thead>
           <tbody>
           ${rows}
