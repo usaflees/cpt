@@ -1,26 +1,26 @@
 {
   "/about/": {
-    "hash": "cecddb8c9b330313",
+    "hash": "c015bc6cc1d2fe96",
     "date": "2026-11-28"
   },
   "/widgets/": {
-    "hash": "0294b249d66e5c81",
+    "hash": "660cd6c470fe24c7",
     "date": "2026-11-24"
   },
   "/brand/": {
-    "hash": "ead5773cb4324506",
+    "hash": "2f460f6228a71959",
     "date": "2026-11-25"
   },
   "/accessibility/": {
-    "hash": "29e1f0abd9e9e374",
+    "hash": "0a2a01f6f79b3b67",
     "date": "2026-11-28"
   },
   "/trust/": {
-    "hash": "5e59e39e0ece4c54",
+    "hash": "c2b69ca7df388dbd",
     "date": "2026-11-28"
   },
   "/race/": {
-    "hash": "c51adc3b94ba02b7",
+    "hash": "8047a64d779e78a6",
     "date": "2026-11-28"
   }
 }

@@ -1,116 +1,9 @@
-/* Neon is the brand theme and the default (palette and rationale: /brand/). Text colours all pass
-   WCAG AA on every background; gold is reserved for the primary call to action. */
-:root, [data-theme="neon"] {
-  --bg-primary: #0c0822;
-  --bg-secondary: #150e33;
-  --bg-tertiary: #1f1648;
-  --bg-hover: rgba(155, 92, 255, 0.10);
-  --border: #2d2260;
-  --border-accent: #9b5cff;
-  --text-primary: #f5f1ff;
-  --text-secondary: #bdb0e6;
-  --text-muted: #a194cf;
-  --accent: #2ee6ff;
-  --accent-glow: rgba(46, 230, 255, 0.16);
-  --up: #2ee8a5;
-  --up-bg: rgba(46, 232, 165, 0.14);
-  --down: #ff6b8b;
-  --down-bg: rgba(255, 107, 139, 0.15);
-  --warn: #ffc63a;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
-  /* Brand layer: other themes fall back to their own accent (see the bottom of this file). */
-  --brand-line: linear-gradient(90deg, transparent, #ff3fd8 18%, #9b5cff 50%, #22e8ff 82%, transparent);
-  --brand-ring: linear-gradient(45deg, #ff3fd8, #9b5cff 50%, #22e8ff);
-  --eyebrow: linear-gradient(90deg, #ffc63a, #ff3fd8 55%, #9b5cff);
-  --cta-bg: linear-gradient(135deg, #ff9a2a, #ffc63a 55%, #ffe38a);
-  --cta-border: #ffc63a;
-  --cta-text: #1a0f00;
-  --cta-glow: 0 6px 22px -8px rgba(255, 198, 58, 0.65);
-  --card-glow: 0 0 0 1px rgba(155, 92, 255, 0.35), 0 14px 34px -16px rgba(155, 92, 255, 0.55);
-  --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  --page-bg:
-    radial-gradient(900px 480px at 88% -160px, rgba(155, 92, 255, 0.30), transparent 70%),
-    radial-gradient(700px 420px at -4% -80px, rgba(255, 63, 216, 0.13), transparent 70%),
-    var(--bg-primary);
-}
-
-[data-theme="kali"] {
-  --bg-primary: #0a0e17;
-  --bg-secondary: #111827;
-  --bg-tertiary: #1a2333;
-  --bg-hover: rgba(56, 189, 248, 0.07);
-  --border: #1e293b;
-  --border-accent: #2563eb;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #7c8ba1;
-  --accent: #38bdf8;
-  --accent-glow: rgba(56, 189, 248, 0.18);
-  --up: #10b981;
-  --up-bg: rgba(16, 185, 129, 0.14);
-  --down: #fb6079;
-  --down-bg: rgba(244, 63, 94, 0.14);
-  --warn: #f59e0b;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
-}
-
-[data-theme="green"] {
-  --bg-primary: #040d08;
-  --bg-secondary: #091910;
-  --bg-tertiary: #0f291b;
-  --bg-hover: rgba(0, 255, 136, 0.06);
-  --border: #143623;
-  --border-accent: #00ff88;
-  --text-primary: #e2fcec;
-  --text-secondary: #74b892;
-  --text-muted: #5e9877;
-  --accent: #00ff88;
-  --accent-glow: rgba(0, 255, 136, 0.18);
-  --up: #00ff88;
-  --up-bg: rgba(0, 255, 136, 0.15);
-  --down: #ff6b85;
-  --down-bg: rgba(255, 77, 109, 0.15);
-}
-
-[data-theme="slate"] {
-  --bg-primary: #0f172a;
-  --bg-secondary: #1e293b;
-  --bg-tertiary: #2a3548;
-  --bg-hover: rgba(129, 140, 248, 0.08);
-  --border: #334155;
-  --border-accent: #a5b4fc;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #a8b6c9;
-  --accent: #a5b4fc;
-  --accent-glow: rgba(129, 140, 248, 0.2);
-  --up: #4ade80;
-  --up-bg: rgba(52, 211, 153, 0.15);
-  --down: #fda4af;
-  --down-bg: rgba(251, 113, 133, 0.15);
-}
-
-[data-theme="oled"] {
-  --bg-primary: #000000;
-  --bg-secondary: #080808;
-  --bg-tertiary: #121212;
-  --bg-hover: rgba(255, 255, 255, 0.05);
-  --border: #1f1f1f;
-  --border-accent: #00e5ff;
-  --text-primary: #ffffff;
-  --text-secondary: #a3a3a3;
-  --text-muted: #8a8a8a;
-  --accent: #00e5ff;
-  --accent-glow: rgba(0, 229, 255, 0.2);
-  --up: #00e676;
-  --up-bg: rgba(0, 230, 118, 0.16);
-  --down: #ff4d6d;
-  --down-bg: rgba(255, 23, 68, 0.16);
-}
-
-[data-theme="light"] {
+/* Three themes (Nov 28): Light carries the full CryptoPriceTicker branding and is the default; Kali and Parrot
+   are original dark styles inspired by those desktops (no logos or artwork). Every text colour passes WCAG AA
+   on every background of its theme (measured, see docs/knowledge/DECISIONS.md). Old theme names map on load:
+   neon, slate and oled to Kali, green to Parrot (assets/theme-init.js, app.js). */
+:root, [data-theme="light"] {
+  color-scheme: light;
   --bg-primary: #f7f5ff;
   --bg-secondary: #ffffff;
   --bg-tertiary: #f0ecfc;
@@ -126,6 +19,9 @@
   --up-bg: rgba(5, 150, 105, 0.12);
   --down: #be123c;
   --down-bg: rgba(225, 29, 72, 0.12);
+  --warn: #9a4508;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
   --brand-line: linear-gradient(90deg, transparent, #ff3fd8 18%, #9b5cff 50%, #22b8e0 82%, transparent);
   --brand-ring: linear-gradient(45deg, #ff3fd8, #9b5cff 50%, #22b8e0);
   --eyebrow: linear-gradient(90deg, #c2410c, #be1fa0 55%, #6d28d9);
@@ -135,9 +31,79 @@
   --cta-glow: 0 6px 18px -8px rgba(109, 40, 217, 0.55);
   --card-glow: 0 0 0 1px rgba(109, 40, 217, 0.25), 0 12px 28px -16px rgba(109, 40, 217, 0.35);
   --card-edge: none;
+  --selection: rgba(155, 92, 255, 0.28);
   --page-bg:
     radial-gradient(900px 420px at 88% -160px, rgba(155, 92, 255, 0.16), transparent 70%),
     radial-gradient(700px 380px at -4% -80px, rgba(255, 63, 216, 0.08), transparent 70%),
+    var(--bg-primary);
+}
+
+/* Kali style: blue-black desktop, one strong blue, crisp hairlines, no glow. */
+[data-theme="kali"] {
+  color-scheme: dark;
+  --bg-primary: #0b0e14;
+  --bg-secondary: #121722;
+  --bg-tertiary: #1a2130;
+  --bg-hover: rgba(54, 123, 240, 0.09);
+  --border: #253046;
+  --border-accent: #367bf0;
+  --text-primary: #eef2f8;
+  --text-secondary: #a9b6cc;
+  --text-muted: #8f9cb5;
+  --accent: #5b9bff;
+  --accent-glow: rgba(54, 123, 240, 0.18);
+  --up: #34d399;
+  --up-bg: rgba(52, 211, 153, 0.14);
+  --down: #ff6b81;
+  --down-bg: rgba(255, 107, 129, 0.15);
+  --warn: #f5b83d;
+  --brand-line: linear-gradient(90deg, transparent, #367bf0 25%, #5bc0ff 75%, transparent);
+  --brand-ring: linear-gradient(45deg, #367bf0, #5bc0ff);
+  --eyebrow: linear-gradient(90deg, #5b9bff, #7dd3fc);
+  --cta-bg: #2a62d6;
+  --cta-border: #367bf0;
+  --cta-text: #ffffff;
+  --cta-glow: 0 6px 20px -10px rgba(54, 123, 240, 0.7);
+  --card-glow: 0 0 0 1px rgba(91, 155, 255, 0.55);
+  --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --selection: rgba(54, 123, 240, 0.45);
+  --ring-conic: conic-gradient(#367bf0, #5bc0ff, #367bf0);
+  --page-bg: radial-gradient(1000px 420px at 85% -180px, rgba(54, 123, 240, 0.20), transparent 70%), var(--bg-primary);
+}
+
+/* Parrot style: deep teal-charcoal, teal accent, lime for the warm call to action. */
+[data-theme="parrot"] {
+  color-scheme: dark;
+  --bg-primary: #0b1214;
+  --bg-secondary: #111b1e;
+  --bg-tertiary: #172428;
+  --bg-hover: rgba(51, 214, 196, 0.08);
+  --border: #22363b;
+  --border-accent: #1fc8b4;
+  --text-primary: #e8f5f2;
+  --text-secondary: #a3c2bd;
+  --text-muted: #87a8a3;
+  --accent: #33d6c4;
+  --accent-glow: rgba(51, 214, 196, 0.16);
+  --up: #8ee05a;
+  --up-bg: rgba(142, 224, 90, 0.14);
+  --down: #ff7b7b;
+  --down-bg: rgba(255, 123, 123, 0.15);
+  --warn: #ffd166;
+  --brand-line: linear-gradient(90deg, transparent, #1fc8b4 25%, #9be15d 75%, transparent);
+  --brand-ring: linear-gradient(45deg, #1fc8b4, #9be15d);
+  --eyebrow: linear-gradient(90deg, #33d6c4, #a3e36a);
+  --cta-bg: linear-gradient(135deg, #1fc8b4, #9be15d);
+  --cta-border: #1fc8b4;
+  --cta-text: #062019;
+  --cta-glow: 0 6px 22px -10px rgba(31, 200, 180, 0.7);
+  --card-glow: 0 0 0 1px rgba(51, 214, 196, 0.5), 0 14px 30px -18px rgba(31, 200, 180, 0.5);
+  --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --selection: rgba(31, 200, 180, 0.40);
+  --ring-conic: conic-gradient(#1fc8b4, #9be15d, #1fc8b4);
+  --page-bg:
+    radial-gradient(900px 420px at 90% -170px, rgba(31, 200, 180, 0.18), transparent 70%),
+    radial-gradient(700px 380px at -4% -90px, rgba(155, 225, 93, 0.08), transparent 70%),
     var(--bg-primary);
 }
 
@@ -937,12 +903,9 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .menu-list .theme-switcher { gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .menu-list .theme-btn { padding: 4px; border-radius: 50%; }
 .swatch { display: block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.15); }
-.sw-neon { background: linear-gradient(135deg, #0c0822 50%, #ffc63a 50%); box-shadow: 0 0 0 2px #9b5cff; }
-.sw-kali { background: linear-gradient(135deg, #0a0e17 50%, #38bdf8 50%); }
-.sw-green { background: linear-gradient(135deg, #040d08 50%, #00ff88 50%); }
-.sw-slate { background: linear-gradient(135deg, #0f172a 50%, #a5b4fc 50%); }
-.sw-oled { background: linear-gradient(135deg, #000 50%, #00e5ff 50%); }
-.sw-light { background: linear-gradient(135deg, #f7f5ff 50%, #6d28d9 50%); }
+.sw-light { background: linear-gradient(135deg, #f7f5ff 50%, #6d28d9 50%); box-shadow: 0 0 0 2px #ff3fd8; }
+.sw-kali { background: linear-gradient(135deg, #0b0e14 50%, #367bf0 50%); }
+.sw-parrot { background: linear-gradient(135deg, #0b1214 50%, #1fc8b4 50%); }
 
 .ticker-tape-wrap { background: transparent; }
 
@@ -1340,21 +1303,9 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
   .brand-stack .asset-tall img { max-width: 360px; margin: 0 auto; }
 }
 
-/* Brand layer: neon hairlines, gold call to action, glowing cards. Neon and Light define the brand tokens; the classic themes fall back to their own accent so they keep their character. */
-[data-theme="kali"], [data-theme="green"], [data-theme="slate"], [data-theme="oled"] {
-  --brand-line: linear-gradient(90deg, transparent, var(--accent), transparent);
-  --brand-ring: linear-gradient(var(--border), var(--border));
-  --eyebrow: linear-gradient(90deg, var(--accent), var(--accent));
-  --cta-bg: var(--accent-glow);
-  --cta-border: var(--accent);
-  --cta-text: var(--accent);
-  --cta-glow: none;
-  --card-glow: 0 0 0 1px var(--accent);
-  --card-edge: none;
-  --page-bg: radial-gradient(1200px 420px at 50% -120px, var(--accent-glow), transparent 70%), var(--bg-primary);
-}
-::selection { background: rgba(155, 92, 255, 0.45); color: #fff; }
-:root:not([data-theme]), [data-theme="neon"] { scrollbar-color: #3a2c78 var(--bg-primary); }
+/* Brand layer: hairlines, the call to action, glowing cards and section markers. Each theme sets its own brand tokens at the top of this file. */
+::selection { background: var(--selection); color: var(--text-primary); }
+html { scrollbar-color: var(--border) var(--bg-primary); }
 
 /* Neon hairlines under the header and ticker tape, and above the footer */
 .topbar { border-bottom-color: transparent; }
@@ -1376,14 +1327,14 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .action-btn.btn-accent { background: var(--cta-bg); border-color: var(--cta-border); color: var(--cta-text); box-shadow: var(--cta-glow); font-weight: 700; }
 .action-btn.btn-accent:hover { color: var(--cta-text); filter: brightness(1.06) saturate(1.05); transform: translateY(-1px); }
 
-/* Cards: a faint top edge, and a neon glow on hover */
+/* Cards: a faint top edge, and a glow in the theme colour on hover */
 .page-section, .stat, .mover-card, .coin-hero, .table-wrap, .pop-panel, .modal-card { box-shadow: var(--card-edge); }
 .pop-panel, .modal-card { box-shadow: var(--card-edge), var(--shadow); }
 .mover-card:hover, .stat:hover { border-color: transparent; box-shadow: var(--card-glow); }
 .stat { transition: box-shadow .2s ease, border-color .2s ease; }
 .stat-bag { border-color: var(--border-accent); }
 
-/* Coin avatars wear the neon ring */
+/* Coin avatars wear the live ring (theme colours) */
 .coin-avatar { border-color: transparent; background: linear-gradient(var(--bg-tertiary), var(--bg-tertiary)) padding-box, var(--brand-ring) border-box; }
 
 /* Brand sign-offs: the mark in every footer, the animated mark on the home eyebrow */
@@ -1391,15 +1342,16 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 @media (min-width: 641px) { .hero .brand-name { display: flex; align-items: center; gap: 8px; } }
 .eyebrow-mark { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; }
 
-/* Coin logos inside the neon ring. Dark themes add a faint light halo so logos with dark parts
+/* Coin logos inside the live ring. Dark themes add a faint light halo so logos with dark parts
    stay visible; it is invisible on colourful ones. Single-tone marks (class from `mono` in
    coins.js) are flipped where they would vanish: black marks (Stellar, World, Aptos…) turn white on
    the dark themes, white marks (XRP, Algorand, Hedera…) turn dark on Light. The filters are theme
    tokens, so a widget preview in another theme than the page gets its own. */
-:root, [data-theme="neon"], [data-theme="kali"], [data-theme="green"], [data-theme="slate"], [data-theme="oled"] {
+/* Light first: ":root" matches <html> in every theme, so the dark-theme rule has to come after it to win. */
+:root, [data-theme="light"] { --logo-halo: none; --mono-dark: none; --mono-light: brightness(0); }
+[data-theme="kali"], [data-theme="parrot"] {
   --logo-halo: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.55)); --mono-dark: brightness(0) invert(1); --mono-light: none;
 }
-[data-theme="light"] { --logo-halo: none; --mono-dark: none; --mono-light: brightness(0); }
 .coin-avatar.has-logo { padding: 2px; overflow: hidden; }
 .coin-avatar.has-logo img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 50%; filter: var(--logo-halo); }
 img.mono-dark, .coin-avatar.has-logo img.mono-dark { filter: var(--mono-dark); }
@@ -1586,15 +1538,15 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
     @keyframes rise { from { transform: translateY(28px) scale(.985); } }
   }
 
-  /* Live ring (Neon, Light): one neon ring per coin page spins around the logo in the header. A
+  /* Live ring (every theme, in its own colours): one ring per coin page spins around the logo in the header. A
      ring-masked conic gradient that rotates with transform, so the compositor runs it: animating
      the gradient angle through @property cost ~30 ms/s of main thread (measured). */
-  html:not([data-theme="kali"], [data-theme="green"], [data-theme="slate"], [data-theme="oled"]) .coin-title .coin-avatar {
+  .coin-title .coin-avatar {
     position: relative; overflow: visible; border-color: transparent; background: var(--bg-tertiary) padding-box;
   }
-  html:not([data-theme="kali"], [data-theme="green"], [data-theme="slate"], [data-theme="oled"]) .coin-title .coin-avatar::before {
+  .coin-title .coin-avatar::before {
     content: ""; position: absolute; inset: -1px; border-radius: 50%; pointer-events: none;
-    background: conic-gradient(#ff3fd8, #9b5cff, #22e8ff, #ff3fd8);
+    background: var(--ring-conic, conic-gradient(#ff3fd8, #9b5cff, #22e8ff, #ff3fd8));
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
     mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
     animation: ring-spin 6s linear infinite;
@@ -1779,12 +1731,85 @@ button.screen-chip:hover{outline:1px solid var(--accent)}
 .moves-ticks{display:grid;grid-template-columns:repeat(4,1fr);max-width:640px;font-size:12px;color:var(--text-secondary)}
 .moves-table summary{cursor:pointer;font-size:14px;color:var(--text-secondary);min-height:32px}
 
+
+/* Design passes (Nov 28): measured at 375, 768 and 1280 px in dark and light. Tap targets reach 24 px (WCAG 2.2),
+   no text under 10 px, long notes stay near 75 characters a line, and the home shortcuts take one swipeable row on phones. */
+.star-btn, .more-btn { min-width: 28px; min-height: 28px; }
+.th-sort { min-height: 24px; }
+.ex-badge { font-size: 10px; }
+.hm-chg { font-size: max(10px, .62em); }
+.hm-price { font-size: max(10px, .5em); }
+.gap-note, .disclaimer { max-width: 75ch; }
+.cite-text { flex: 1 1 100%; margin: 0; resize: none; line-height: 1.4; field-sizing: content; }
+main :not(pre) > code { overflow-wrap: anywhere; }
+.conv-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.conv-tables td.col-left { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) { body:not(.is-embed) .conv-tables { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { body:not(.is-embed) .related-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Compare index, phones: the pair name over its two 1-year changes, so the second coin isn't off-screen. */
+@media (max-width: 560px) { body:not(.is-embed) .pairs-table, body:not(.is-embed) .pairs-table thead, body:not(.is-embed) .pairs-table tbody { display: block; }
+  .pairs-table tr { display: grid; grid-template-columns: 1fr 1fr; } .pairs-table thead th:first-child { display: none; } .pairs-table thead th { grid-column: 1 / -1; text-align: left; }
+  .pairs-table td.col-left { grid-column: 1 / -1; white-space: normal; padding-bottom: 2px; } .pairs-table td { text-align: left; } }
+@media (pointer: coarse) { .site-footer { line-height: 2; } }
+@media (max-width: 640px) {
+  body:not(.is-embed) .hero-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 28px 4px 4px; margin-left: -4px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .hero-links::-webkit-scrollbar { display: none; }
+  .hero-links > * { flex: none; }
+}
+
 /* ---------- Quality pass (Nov 28): stale prices readable, coin hero steady on phones ---------- */
 /* A dimmed (opacity) snapshot price failed contrast on the Light theme whenever live feeds were slow or blocked. */
 .col-price.is-stale { opacity: 1; color: var(--text-muted); }
 /* "1fr" lets a grid column grow to its widest content: while the page was still parsing, the hero laid out wider
    than the phone screen, then narrowed, so the heading re-wrapped and the chart jumped. minmax(0, 1fr) holds it. */
 @media (max-width: 860px) { .coin-hero { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Phone pass (Nov 28, three themes) ---------- */
+/* The more-button cell kept its 44px desktop width inside the 30-36px phone grid column, so it poked past the
+   home table and the table could be nudged sideways. */
+@media (max-width: 760px) { body:not(.is-embed) #cryptoTable td.col-more { width: auto; padding-left: 0; padding-right: 0; } }
+@media (max-width: 640px) {
+  /* Market report tables: peg dates and long names wrap instead of making the table scroll. */
+  body:not(.is-embed) .sector-table td, body:not(.is-embed) .sector-table th { white-space: normal; }
+  .sector-table .chg-pill { white-space: nowrap; }
+}
+/* Small phones (320-400px): tables keep their columns by trimming cell padding from 12px to 6px a side. */
+@media (max-width: 400px) {
+  body:not(.is-embed) .history-table td, body:not(.is-embed) .history-table th { padding-left: 6px; padding-right: 6px; }
+  body:not(.is-embed) .sector-table td, body:not(.is-embed) .sector-table th { padding-left: 4px; padding-right: 4px; }
+  body:not(.is-embed) .sector-table td.col-center:first-child, body:not(.is-embed) .sector-table th.col-center:first-child { width: 18px; padding-left: 2px; padding-right: 0; }
+}
+/* Compare pages, monthly closes: five columns were 563px wide on a 375px phone. Each month becomes a card:
+   the month and the winner, the two closes, then the rate. Labels come from data-label; the header stays for
+   screen readers. */
+@media (max-width: 560px) {
+  body:not(.is-embed) .month-table, body:not(.is-embed) .month-table tbody { display: block; }
+  .month-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .month-table tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .month-table td { display: block; border: 0; padding: 2px 8px; text-align: left; white-space: normal; }
+  .month-table td.col-left { font-weight: 600; color: var(--text-primary); }
+  .month-table td:nth-child(5) { grid-row: 1; grid-column: 2; text-align: right; }
+  .month-table td:nth-child(4) { grid-column: 1 / -1; }
+  .month-table td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); font-size: 12px; }
+  .month-table td:nth-child(2)::before, .month-table td:nth-child(3)::before { display: block; }
+}
+/* 320px phones: one 13-digit meme-coin price still pushed the top-movers table 2px wide. */
+@media (max-width: 340px) { body:not(.is-embed) .sector-table td { font-size: 12px; } }
+/* Newsflash heading: its "live, from exchange prices" aside was as large as the heading and wrapped into a
+   second heading-sized line on phones. */
+.flash-box h2 .muted { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+/* Report byline sat flush against the lede under it. */
+.hero .hero-title + .disclaimer { margin: 6px 0 14px; line-height: 1.5; }
+/* Long single words in coin names ("Superintelligence") break with a hyphen in narrow table cells. */
+@media (max-width: 640px) { .sector-table .coin-cell .coin-name { hyphens: auto; } }
+/* Row labels (coin names, months) read better in the text font; numbers stay monospaced so they line up. */
+.history-table td.col-left { font-family: var(--font-sans); }
+/* Coins without a logo show their ticker in the circle; four letters didn't fit the 26px phone avatar ("ASTE"). */
+@media (max-width: 640px) { .sector-table .coin-cell .coin-avatar:not(.has-logo) { font-size: 8px; letter-spacing: -.02em; } }
+/* Long paragraphs on wide screens ran past 100 characters a line. 68ch (ch is a digit's width, wider than most
+   letters) gives about 80 characters, easier to read. */
+.page-section > p, .page-section.prose p, .flash-box > p { max-width: 68ch; }
+
 /* ---------- Optimization pass (Nov 28) ---------- */
 /* The footer's "Cookie settings" button sat inside a sentence but, unlike the links around it, is a button, so it
    needs a 24 px tap target (WCAG 2.5.8; Lighthouse target-size flagged it on every page). */

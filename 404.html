@@ -1,30 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="neon">
+<html lang="en" data-theme="kali">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preload" href="/assets/app.min.css?v=efea2727bf" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=b3903fe744" as="style" />
   <title>Page not found | CryptoPriceTicker.com</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0c0822" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script>/*theme*/(function () {
-var themes = ["neon", "kali", "green", "slate", "oled", "light"];
+var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
 var q = new URLSearchParams(location.search);
-var t = q.get("theme");
-if (t === "auto") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "neon";
-if (themes.indexOf(t) < 0) {
-try { t = localStorage.getItem("cpt_theme"); } catch (e) { t = null; }
-}
+var device = function () { return window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "kali"; };
+var t = (q.get("theme") || "").toLowerCase();
+if (t === "auto") t = device();
+t = old[t] || t;
 var embed = /^\/embed\//.test(location.pathname) || q.get("embed") === "1";
-if (themes.indexOf(t) < 0 && !embed && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) t = "light";
-if (themes.indexOf(t) >= 0) document.documentElement.setAttribute("data-theme", t);
+if (themes.indexOf(t) < 0 && !embed) {
+try { t = localStorage.getItem("cpt_theme"); } catch (e) { t = null; }
+t = old[t] || t;
+}
+if (themes.indexOf(t) < 0) t = embed ? "kali" : device();
+document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=efea2727bf" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=b3903fe744" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
 </head>
 <body data-page="404">
