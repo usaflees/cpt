@@ -13,6 +13,14 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
 4. **Revenue only after AdSense approves**, per `docs/NEWS-AND-MONETIZATION.md` §6–7 (queue: "Waiting on the owner").
 5. **Low usage:** one chat at a time; record durable lessons in `docs/knowledge/facts.jsonl`, not in chat.
 
+## Backlinks (Ubersuggest, 30 Nov 2026; full analysis and rules: `docs/BACKLINKS.md`)
+- 284 referring domains, 2,745 links, DA 12, but none was earned by today's site: they are old links from the
+  domain's 2018–2022 sites, auto-directories, and 250+ spam "SEO links for cryptopriceticker.com" pages (Nov 2026).
+- The only real ones: ground.news article pages linking to old `/en/crypto-news/<id>/<slug>` addresses. Those,
+  `/market-movers` and `/icos` 301 to current pages (generator block "Old addresses that external sites still link to").
+- Never buy links, reply to the spam sites, or disavow by default: the disavow draft in `docs/BACKLINKS.md` is for
+  the owner, only after a "Unnatural links" manual action. New exports: classify sources A–D as that file says.
+
 ## Check your work
 - Full QA: `bash tests/run.sh` (local Pages emulator) or `bash tests/run.sh <preview-url>`. Must end with `QA PASSED`.
   Accessibility needs axe-core; see the header of `tests/axe.cjs`.
