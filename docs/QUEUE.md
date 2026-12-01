@@ -21,6 +21,13 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
   `rel=nofollow` advice either way. Done when: the snippet copies, renders on dark and light backgrounds, QA passes.
 
 ## Waiting on the owner
+- **When GA4 (gtag.js) loads (plugin audit, 30 Nov).** Lighthouse mobile, live home: performance 87, TBT 470 ms, of
+  which gtag.js is 313 ms even though it already waits for `load` plus idle. Options: (a) keep; (b) load it on the
+  first scroll, tap or key press, or after 8 s (visits that leave sooner without touching the page aren't counted);
+  (c) load it only after "Accept" (Consent Mode basic). Details: `docs/knowledge/research/2026-11-30-plugin-audit.md`.
+- **Build step with JS minification (plugin audit, 30 Nov).** app.js ships unminified at 125.4 of its 126 KB budget;
+  a minifier in `scripts/build-coin-pages.mjs` (like the CSS one) frees room in every at-budget file. Needs the
+  owner's OK to add a build dependency (e.g. esbuild) or a hand-written minifier and its tests.
 - **Access lock-down settings (code live Nov 23, PR #17).** Needs from the owner: the settings in
   `docs/knowledge/ACCESS.md` §3 (ruleset on `main`, Actions limits, account 2FA and token review, fewer connectors
   on Claude sessions).
