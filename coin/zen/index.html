@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=b3903fe744" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=9d61bb14ea" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -49,10 +49,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=b3903fe744" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=9d61bb14ea" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
-  <script src="/assets/app.js?v=f0b7b15843" defer></script>
+  <script src="/assets/app.js?v=0230dc56bf" defer></script>
   <script src="/assets/chart.js?v=067b63f198" defer></script>
   <script src="/assets/flash.js?v=1fd3f5d99e" defer></script>
   <script src="/assets/timemachine.js?v=cf35c8bbcf" defer></script>
@@ -127,7 +127,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">ZEN/USD</span></div>
       </div>
-      <p class="hero-facts">As of <time datetime="2026-11-29">November 29, 2026</time> (Binance daily close): Horizen closed at $3.687, down 65.7% over one year, 70.8% below its 52-week high of $12.647, ranked #90 by market cap of the 114 coins tracked here.</p>
+      <p class="hero-facts">As of <time datetime="2026-11-29">November 29, 2026</time> (Binance daily close): Horizen closed at $3.687, down 65.7% over one year, 70.8% below its 52-week high of $12.65, ranked #90 by market cap of the 114 coins tracked here.</p>
       <div class="hero-actions">
         <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="ZEN" aria-pressed="false">♡ Add to watchlist</button>
         <button type="button" class="action-btn" data-action="open-widget" data-sym="ZEN">🧩 Embed ZEN widget</button>
@@ -157,13 +157,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     
     <section class="page-section" aria-labelledby="perf-h">
       <h2 id="perf-h">ZEN price performance</h2>
-      <p class="prose">Over the past year, Horizen has fallen 65.7%. Its daily closes ranged from $3.578 (November 20, 2026) to $12.647 (January 16, 2026) over the last 52 weeks. On November 29, 2026 it closed at $3.687, 70.8% below that high, with 30-day annualized volatility of 76.4%. Its best full month was Aug 2026 (+45.06%) and its worst was Jun 2026 (-32.09%). Over the last 90 days its daily moves had a correlation of 0.59 with Bitcoin's (loosely tied; 1 would mean moving in lockstep). Its largest fall between daily closes within the year was 71.7%, from January 16, 2026 to November 20, 2026. Over one year it ranked 4th of the 5 <a href="/sector/privacy/">Privacy</a> coins tracked here with a full year of data.</p>
+      <p class="prose">Over the past year, Horizen has fallen 65.7%. Its daily closes ranged from $3.578 (November 20, 2026) to $12.65 (January 16, 2026) over the last 52 weeks. On November 29, 2026 it closed at $3.687, 70.8% below that high, with 30-day annualized volatility of 76.4%. Over one year it ranked 4th of the 5 <a href="/sector/privacy/">Privacy</a> coins tracked here with a full year of data.</p>
+      <p class="prose">Horizen's best full month was Aug 2026 (+45.06%) and its worst was Jun 2026 (-32.09%). Over the last 90 days its daily moves had a correlation of 0.59 with Bitcoin's (loosely tied; 1 would mean moving in lockstep). Its largest fall between daily closes within the year was 71.7%, from January 16, 2026 to November 20, 2026.</p>
       <div class="stat-grid">
         <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+0.49%</span></div></div>
         <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">-31.81%</span></div></div>
         <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">-34.66%</span></div></div>
         <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">-65.65%</span></div></div>
-        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$12.647</div><div class="metric-label">January 16, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$12.65</div><div class="metric-label">January 16, 2026</div></div>
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$3.578</div><div class="metric-label">November 20, 2026</div></div>
         <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.59</div><div class="metric-label">90 days, daily moves</div></div>
       </div>
@@ -184,7 +185,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <tr><td class="col-left">Feb 2026</td><td>$5.368</td><td><span class="chg-pill chg-down">-26.22%</span></td></tr>
           <tr><td class="col-left">Jan 2026</td><td>$7.276</td><td><span class="chg-pill chg-down">-20.62%</span></td></tr>
           <tr><td class="col-left">Dec 2025</td><td>$9.166</td><td><span class="chg-pill chg-down">-11.33%</span></td></tr>
-          <tr><td class="col-left">Nov 2025</td><td>$10.337</td><td><span class="chg-pill chg-down">-28.97%</span></td></tr>
+          <tr><td class="col-left">Nov 2025</td><td>$10.34</td><td><span class="chg-pill chg-down">-28.97%</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -263,9 +264,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <thead><tr><th scope="col" class="col-left">ZEN</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
             <tr><td class="col-left">1 ZEN</td><td data-cv-amt="1">$3.670</td></tr>
-            <tr><td class="col-left">5 ZEN</td><td data-cv-amt="5">$18.350</td></tr>
-            <tr><td class="col-left">10 ZEN</td><td data-cv-amt="10">$36.700</td></tr>
-            <tr><td class="col-left">25 ZEN</td><td data-cv-amt="25">$91.750</td></tr>
+            <tr><td class="col-left">5 ZEN</td><td data-cv-amt="5">$18.35</td></tr>
+            <tr><td class="col-left">10 ZEN</td><td data-cv-amt="10">$36.70</td></tr>
+            <tr><td class="col-left">25 ZEN</td><td data-cv-amt="25">$91.75</td></tr>
             <tr><td class="col-left">50 ZEN</td><td data-cv-amt="50">$183.50</td></tr>
             <tr><td class="col-left">100 ZEN</td><td data-cv-amt="100">$367.00</td></tr>
             <tr><td class="col-left">500 ZEN</td><td data-cv-amt="500">$1,835.00</td></tr>

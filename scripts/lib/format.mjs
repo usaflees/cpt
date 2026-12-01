@@ -5,8 +5,8 @@ export const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<":
 
 // Same rules as fmtPrice/fmtCompact in assets/app.js (USD only).
 export function usd(v) {
-  if (v >= 1000) return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  if (v >= 100) return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  // Cents from $10 up ($70.73, not $70.730); three decimals below that, where a cent is a bigger share of the price.
+  if (v >= 10) return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   if (v >= 1) return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   if (v >= 0.01) return "$" + v.toFixed(4);
   if (v >= 0.0001) return "$" + v.toFixed(6);

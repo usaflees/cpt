@@ -42,6 +42,9 @@ await check("/sw.js");
 await check("/embed/", { headers: { "x-robots-tag": /noindex/ } });
 await check("/this-page-does-not-exist", { status: 404 });
 await check("/coin/ton/", { status: 301, headers: { location: /\/coin\/gram\/$/ } });
+// Old addresses that external sites still link to (docs/BACKLINKS.md).
+await check("/en/crypto-news/57007/2-million-eth-stolen-opensea-users-latest-phishing-attack", { status: 301, headers: { location: /\/market\/$/ } });
+await check("/market-movers", { status: 301, headers: { location: /\/market\/$/ } });
 await check("/robots.txt", { body: /Sitemap:/ });
 // AdSense site verification and seller declaration (no ad code is loaded until the site is approved).
 await check("/ads.txt", { body: /^google\.com, pub-3149203932367096, DIRECT, f08c47fec0942fa0\s*$/ });

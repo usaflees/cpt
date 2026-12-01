@@ -205,22 +205,25 @@ const monthName = ym => new Date(ym + "-01T00:00:00Z").toLocaleDateString("en-US
 // Plain, data-derived sentences (no generated prose): what the numbers say, with dates.
 function performanceSummary(c, st) {
   const n = shortName(c);
-  const parts = [];
+  const parts = [], more = [];
   if (c.sectors.includes("Stable")) {
     parts.push(`Over the past ${st.historyDays >= 365 ? "year" : st.historyDays + " days"}, ${esc(n)} closed between ${usd(st.low52w)} and ${usd(st.high52w)} per day, a range of ${(((st.high52w - st.low52w) / st.low52w) * 100).toFixed(2)}% around its US-dollar peg.`);
   } else {
     if (st.change1y !== null) parts.push(`Over the past year, ${esc(n)} has ${st.change1y >= 0 ? "risen" : "fallen"} ${Math.abs(st.change1y).toFixed(1)}%.`);
-    parts.push(`Its daily closes ranged from ${usd(st.low52w)} (${longDate(st.low52wDate)}) to ${usd(st.high52w)} (${longDate(st.high52wDate)})${st.historyDays < 365 ? ` over the ${st.historyDays} days of data available on ${st.source}` : " over the last 52 weeks"}.`);
+    parts.push(`${st.change1y !== null ? "Its" : `${esc(n)}'s`} daily closes ranged from ${usd(st.low52w)} (${longDate(st.low52wDate)}) to ${usd(st.high52w)} (${longDate(st.high52wDate)})${st.historyDays < 365 ? ` over the ${st.historyDays} days of data available on ${st.source}` : " over the last 52 weeks"}.`);
     const fromHigh = ((st.close - st.high52w) / st.high52w) * 100;
     parts.push(`On ${longDate(st.asOf)} it closed at ${usd(st.close)}, ${Math.abs(fromHigh) < 0.5 ? "at its 52-week high" : `${Math.abs(fromHigh).toFixed(1)}% below that high`}, with 30-day annualized volatility of ${st.volatility30d}%.`);
-    const ext = monthExtremes(st);
-    if (ext) parts.push(`Its best full month was ${monthName(ext.best.month)} (${pctText(ext.best.change)}) and its worst was ${monthName(ext.worst.month)} (${pctText(ext.worst.change)}).`);
-    if (typeof st.corrBtc90d === "number") parts.push(`Over the last 90 days its daily moves had a correlation of ${st.corrBtc90d.toFixed(2)} with Bitcoin's (${corrWord(st.corrBtc90d)}; 1 would mean moving in lockstep).`);
-    if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) parts.push(`Its largest fall between daily closes within the year was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from ${longDate(st.maxDrawdownFrom)} to ${longDate(st.maxDrawdownTo)}.`);
     const sr = sectorRank(c);
     if (sr) parts.push(`Over one year it ranked ${ordinal(sr.rank)} of the ${sr.total} <a href="/sector/${sr.hub.slug}/">${esc(sr.hub.name)}</a> coins tracked here with a full year of data.`);
+    // Second short paragraph: monthly extremes, ties to Bitcoin and the largest fall.
+    const ext = monthExtremes(st);
+    if (ext) more.push(`Its best full month was ${monthName(ext.best.month)} (${pctText(ext.best.change)}) and its worst was ${monthName(ext.worst.month)} (${pctText(ext.worst.change)}).`);
+    if (typeof st.corrBtc90d === "number") more.push(`Over the last 90 days its daily moves had a correlation of ${st.corrBtc90d.toFixed(2)} with Bitcoin's (${corrWord(st.corrBtc90d)}; 1 would mean moving in lockstep).`);
+    if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) more.push(`Its largest fall between daily closes within the year was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from ${longDate(st.maxDrawdownFrom)} to ${longDate(st.maxDrawdownTo)}.`);
+    // A new paragraph can't open on a bare "its": name the coin in its first sentence.
+    if (more.length) more[0] = more[0].replace(/^Its /, `${esc(n)}'s `).replace(/^Over the last 90 days its /, `Over the last 90 days ${esc(n)}'s `);
   }
-  return parts.join(" ");
+  return parts.join(" ") + (more.length ? `</p>\n      <p class="prose">${more.join(" ")}` : "");
 }
 
 // 1-year rank among coins whose primary sector is the same (needs 3+ coins with a full year of data).
@@ -310,12 +313,18 @@ const isDay = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
 
 // "On-chain activity": figures DefiLlama measures for the coin's network or app. Nothing renders without fresh
 // data (no fake data), and every value is checked to be a number or ISO date here before it reaches the page.
+// Below $1 million a network's or app's figures are too small to say anything about the coin (DefiLlama tracks only a
+// sliver of some networks, such as Cosmos Hub or Bittensor), so the section is left out rather than shown near zero.
+const ONCHAIN_MIN = 1e6;
+const big = v => isNum(v) && v >= ONCHAIN_MIN; // each figure shown must clear the same floor
 function onchainSection(c, oc) {
-  if (!oc || !isNum(oc.tvl) || !isDay(oc.asOf) || Date.parse(updated) - Date.parse(oc.asOf) > 35 * 86400e3) return "";
+  if (!oc || !isDay(oc.asOf) || Date.parse(updated) - Date.parse(oc.asOf) > 35 * 86400e3) return "";
+  const hasTvl = big(oc.tvl), hasFees = big(oc.fees30d);
+  if (!hasTvl && !(oc.kind === "protocol" && hasFees)) return "";
   const s = esc(c.sym), n = esc(shortName(c)), when = `<time datetime="${oc.asOf}">${longDate(oc.asOf)}</time>`;
   const box = (label, val, sub = "") => `<div class="metric-box"><div class="metric-label">${label}</div><div class="metric-val">${val}</div>${sub ? `<div class="metric-label">${sub}</div>` : ""}</div>`;
   const pill = v => `<span class="chg-pill ${pctClass(v)}">${pctText(v)}</span>`;
-  const cells = [box("Value locked (TVL)", bigUsd(oc.tvl))];
+  const cells = hasTvl ? [box("Value locked (TVL)", bigUsd(oc.tvl))] : [];
   const said = [];
   let note;
   if (oc.kind === "network") {
@@ -329,29 +338,30 @@ function onchainSection(c, oc) {
       said.push(below < 0.5 ? "That is the highest DefiLlama has recorded for the network." : `The highest DefiLlama has recorded was ${bigUsd(oc.tvlAth)} on ${longDate(oc.tvlAthDate)}; TVL is ${below.toFixed(0)}% below that now.`);
       cells.push(box("Record TVL", bigUsd(oc.tvlAth), longDate(oc.tvlAthDate)));
     }
-    if (isNum(oc.stablecoins)) {
+    if (big(oc.stablecoins)) {
       said.push(`${bigUsd(oc.stablecoins)} of dollar stablecoins are held on ${net}.`);
       cells.push(box("Stablecoins on the network", bigUsd(oc.stablecoins)));
     }
-    if (isNum(oc.dex30d)) {
+    if (big(oc.dex30d)) {
       said.push(`Its decentralized exchanges handled ${bigUsd(oc.dex30d)} of trades in the last 30 days${isNum(oc.dexChange30d) ? `, ${updown(oc.dexChange30d, "on the 30 days before")}` : ""}.`);
       cells.push(box("DEX volume, 30 days", bigUsd(oc.dex30d), isNum(oc.dexChange30d) ? `${pctText(oc.dexChange30d)} on the previous 30` : ""));
     }
     note = `TVL counts tokens that users have deposited in apps on ${net}; it is not ${s}'s market cap.`;
   } else if (oc.kind === "protocol") {
-    said.push(`As of ${when}, ${n}'s contracts held ${bigUsd(oc.tvl)} of users' deposits (total value locked, or TVL).`);
-    if (isNum(oc.fees30d)) {
-      const kept = !isNum(oc.revenue30d) ? "" : oc.revenue30d >= oc.fees30d ? ", all of which DefiLlama counts as protocol revenue"
+    if (hasTvl) said.push(`As of ${when}, ${n}'s contracts held ${bigUsd(oc.tvl)} of users' deposits (total value locked, or TVL).`);
+    if (hasFees) {
+      const kept = !big(oc.revenue30d) ? "" : oc.revenue30d >= oc.fees30d ? ", all of which DefiLlama counts as protocol revenue"
         : `, of which ${bigUsd(oc.revenue30d)} (${((oc.revenue30d / oc.fees30d) * 100).toFixed(0)}%) was kept by the protocol as revenue`;
-      said.push(`Over the last 30 days its users paid ${bigUsd(oc.fees30d)} in fees${kept}.`);
+      said.push(hasTvl ? `Over the last 30 days its users paid ${bigUsd(oc.fees30d)} in fees${kept}.`
+        : `In the 30 days to ${when}, users of ${n} paid ${bigUsd(oc.fees30d)} in fees${kept}.`);
       cells.push(box("Fees, 30 days", bigUsd(oc.fees30d)));
-      if (isNum(oc.revenue30d)) cells.push(box("Revenue, 30 days", bigUsd(oc.revenue30d)));
+      if (big(oc.revenue30d)) cells.push(box("Revenue, 30 days", bigUsd(oc.revenue30d)));
     }
-    if (isNum(oc.fees1y)) {
+    if (big(oc.fees1y)) {
       said.push(`Fees over the past year came to ${bigUsd(oc.fees1y)}.`);
       cells.push(box("Fees, 1 year", bigUsd(oc.fees1y)));
     }
-    note = `TVL counts users' deposits in ${n}'s contracts; it is not ${s}'s market cap. Revenue is the part of fees the protocol keeps, as DefiLlama measures it.`;
+    note = [hasTvl && `TVL counts users' deposits in ${n}'s contracts; it is not ${s}'s market cap.`, hasFees && big(oc.revenue30d) && "Revenue is the part of fees the protocol keeps, as DefiLlama measures it."].filter(Boolean).join(" ");
   } else return "";
   return `
     <section class="page-section" aria-labelledby="chain-h">
@@ -360,7 +370,7 @@ function onchainSection(c, oc) {
       <div class="stat-grid">
         ${cells.join("\n        ")}
       </div>
-      <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of ${longDate(oc.asOf)}. Updated weekly. ${note}</p>
+      <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of ${longDate(oc.asOf)}. Updated weekly.${note ? ` ${note}` : ""}</p>
     </section>`;
 }
 
@@ -655,7 +665,17 @@ function sectorPage(x) {
     `Live prices for ${members.length} ${x.noun}, including ${top(2)}, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.`,
     `Live prices for ${members.length} ${x.noun} from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance and market caps.`
   ], 160);
-  const summary = [
+  // A stablecoin hub is about how well each peg held, not what the coins "gained": widest daily close away from $1.00.
+  const allStable = withStats.length >= 2 && withStats.every(c => c.sectors.includes("Stable"));
+  const gap = c => { const st = stats[c.sym]; return Math.abs(st.low52w - 1) >= Math.abs(st.high52w - 1) ? { v: st.low52w, d: st.low52wDate } : { v: st.high52w, d: st.high52wDate }; };
+  const byGap = allStable ? withStats.filter(c => stats[c.sym].low52w && stats[c.sym].high52w).sort((a, b) => Math.abs(gap(b).v - 1) - Math.abs(gap(a).v - 1)) : [];
+  const pegSummary = byGap.length >= 2 ? [
+    `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
+    `Over the past year the widest daily close away from $1.00 was ${esc(shortName(byGap[0]))}'s ${usd(gap(byGap[0]).v)} on ${longDate(gap(byGap[0]).d)}, ${(Math.abs(gap(byGap[0]).v - 1) * 100).toFixed(2)}% off the peg.`,
+    `${esc(shortName(byGap[byGap.length - 1]))} held closest: its daily closes never strayed more than ${(Math.abs(gap(byGap[byGap.length - 1]).v - 1) * 100).toFixed(2)}% from $1.00.`,
+    `The <a href="/market/#stablecoin-pegs">stablecoin peg check</a> ranks them all.`
+  ].join(" ") : "";
+  const summary = pegSummary || [
     `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
     m30 !== null ? `Over the last 30 days the median coin here ${m30 >= 0 ? "gained" : "lost"} ${Math.abs(m30).toFixed(1)}%${m1y !== null ? `, and over one year ${m1y >= 0 ? "gained" : "lost"} ${Math.abs(m1y).toFixed(1)}%` : ""}.` : "",
     by30.length > 1 ? `The best 30-day performer was ${esc(shortName(by30[0]))} (${pctText(stats[by30[0].sym].change30d)}) and the weakest was ${esc(shortName(by30[by30.length - 1]))} (${pctText(stats[by30[by30.length - 1].sym].change30d)}).` : "",
@@ -752,7 +772,7 @@ function sectorPage(x) {
       <p class="prose">${summary}</p>
       <div class="table-wrap" style="margin-top:12px">
         <table class="history-table sector-table">
-          <caption class="sr-only">${esc(x.name)} coins by market cap with daily-close performance</caption>
+          <caption class="sr-only">${esc(x.noun[0].toUpperCase() + x.noun.slice(1))} by market cap with daily-close performance</caption>
           <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col">Price</th><th scope="col">7d</th><th scope="col" class="hide-mobile">30d</th><th scope="col" class="hide-mobile">1 year</th><th scope="col" class="hide-mobile">Market cap</th></tr></thead>
           <tbody>
           ${rows}
@@ -1088,6 +1108,12 @@ for (const c of coins) for (const s of [nameSlug(c), slug(c.sym)]) {
   redirects.push(`/en/currencies/${s} /coin/${slug(c.sym)}/ 301`, `/en/currencies/${s}/ /coin/${slug(c.sym)}/ 301`);
 }
 redirects.push("/en / 301", "/en/ / 301", "/ru / 301", "/ru/ / 301", "/rss /market/feed.xml 301", "/rss/ /market/feed.xml 301");
+// Old addresses that external sites still link to (backlink audit, docs/BACKLINKS.md): the old news articles
+// (ground.news article pages link to /en/crypto-news/<id>/<slug>) and the old movers page go to the weekly
+// market report; the old ICO page goes home. Cloudflare folds the "//en/..." form those links use into "/en/...".
+redirects.push("/market-movers /market/ 301", "/market-movers/ /market/ 301",
+  "/en/crypto-news /market/ 301", "/en/crypto-news/ /market/ 301", "/en/crypto-news/* /market/ 301",
+  "/icos / 301", "/icos/ / 301");
 redirects.push(...compare.redirects());
 writeFileSync(ROOT + "_redirects", `# Generated by scripts/build-coin-pages.mjs — renamed tickers keep their old links working.
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
