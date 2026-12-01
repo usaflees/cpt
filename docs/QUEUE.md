@@ -49,10 +49,10 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
   "ad-free" argument under Binance's terms).
 
 ## Done
-- [x] 2026-12-01 **Recovered a lost fix: GitHub links point to `usaflees/cpt` again.** Commit ac3ab720 (Nov 30, owner
-  decision DECISIONS 2026-11-30) was pushed after its PR (#30) had merged, so it never reached `main`, and every
-  footer, Trust, About and Accessibility link kept pointing at `usaflees/CryptoPriceTicker`, which still holds only a
-  README because the mirror's deploy key isn't set (the workflow skips and passes). Re-applied to the sources and rebuilt.
+- [x] 2026-12-01 **Lost fix restored: GitHub links point to `usaflees/cpt` again (PR #54).** Commit ac3ab720 (Nov 30,
+  DECISIONS 2026-11-30) was pushed after its PR (#30) had merged, so it never reached `main`, and the site's footer,
+  Trust, About and Accessibility links pointed at `usaflees/CryptoPriceTicker`, which holds only a README while the
+  mirror's deploy key isn't set (the workflow skips and passes). Found again in the Dec 1 pending-items pass.
 - [x] 2026-12-01 **"Price data by" badge for exchanges and coin projects.** /widgets/ section "For exchanges, coin
   projects and blogs": a brand-only text link and an 88×31 SVG badge (`brand/badge-88x31.svg`), each previewed on dark
   and light backgrounds with a Copy button (existing `data-action="copy"`). Built in an owner session because the

@@ -313,12 +313,18 @@ const isDay = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
 
 // "On-chain activity": figures DefiLlama measures for the coin's network or app. Nothing renders without fresh
 // data (no fake data), and every value is checked to be a number or ISO date here before it reaches the page.
+// Below $1 million a network's or app's figures are too small to say anything about the coin (DefiLlama tracks only a
+// sliver of some networks, such as Cosmos Hub or Bittensor), so the section is left out rather than shown near zero.
+const ONCHAIN_MIN = 1e6;
+const big = v => isNum(v) && v >= ONCHAIN_MIN; // each figure shown must clear the same floor
 function onchainSection(c, oc) {
-  if (!oc || !isNum(oc.tvl) || !isDay(oc.asOf) || Date.parse(updated) - Date.parse(oc.asOf) > 35 * 86400e3) return "";
+  if (!oc || !isDay(oc.asOf) || Date.parse(updated) - Date.parse(oc.asOf) > 35 * 86400e3) return "";
+  const hasTvl = big(oc.tvl), hasFees = big(oc.fees30d);
+  if (!hasTvl && !(oc.kind === "protocol" && hasFees)) return "";
   const s = esc(c.sym), n = esc(shortName(c)), when = `<time datetime="${oc.asOf}">${longDate(oc.asOf)}</time>`;
   const box = (label, val, sub = "") => `<div class="metric-box"><div class="metric-label">${label}</div><div class="metric-val">${val}</div>${sub ? `<div class="metric-label">${sub}</div>` : ""}</div>`;
   const pill = v => `<span class="chg-pill ${pctClass(v)}">${pctText(v)}</span>`;
-  const cells = [box("Value locked (TVL)", bigUsd(oc.tvl))];
+  const cells = hasTvl ? [box("Value locked (TVL)", bigUsd(oc.tvl))] : [];
   const said = [];
   let note;
   if (oc.kind === "network") {
@@ -332,29 +338,30 @@ function onchainSection(c, oc) {
       said.push(below < 0.5 ? "That is the highest DefiLlama has recorded for the network." : `The highest DefiLlama has recorded was ${bigUsd(oc.tvlAth)} on ${longDate(oc.tvlAthDate)}; TVL is ${below.toFixed(0)}% below that now.`);
       cells.push(box("Record TVL", bigUsd(oc.tvlAth), longDate(oc.tvlAthDate)));
     }
-    if (isNum(oc.stablecoins)) {
+    if (big(oc.stablecoins)) {
       said.push(`${bigUsd(oc.stablecoins)} of dollar stablecoins are held on ${net}.`);
       cells.push(box("Stablecoins on the network", bigUsd(oc.stablecoins)));
     }
-    if (isNum(oc.dex30d)) {
+    if (big(oc.dex30d)) {
       said.push(`Its decentralized exchanges handled ${bigUsd(oc.dex30d)} of trades in the last 30 days${isNum(oc.dexChange30d) ? `, ${updown(oc.dexChange30d, "on the 30 days before")}` : ""}.`);
       cells.push(box("DEX volume, 30 days", bigUsd(oc.dex30d), isNum(oc.dexChange30d) ? `${pctText(oc.dexChange30d)} on the previous 30` : ""));
     }
     note = `TVL counts tokens that users have deposited in apps on ${net}; it is not ${s}'s market cap.`;
   } else if (oc.kind === "protocol") {
-    said.push(`As of ${when}, ${n}'s contracts held ${bigUsd(oc.tvl)} of users' deposits (total value locked, or TVL).`);
-    if (isNum(oc.fees30d)) {
-      const kept = !isNum(oc.revenue30d) ? "" : oc.revenue30d >= oc.fees30d ? ", all of which DefiLlama counts as protocol revenue"
+    if (hasTvl) said.push(`As of ${when}, ${n}'s contracts held ${bigUsd(oc.tvl)} of users' deposits (total value locked, or TVL).`);
+    if (hasFees) {
+      const kept = !big(oc.revenue30d) ? "" : oc.revenue30d >= oc.fees30d ? ", all of which DefiLlama counts as protocol revenue"
         : `, of which ${bigUsd(oc.revenue30d)} (${((oc.revenue30d / oc.fees30d) * 100).toFixed(0)}%) was kept by the protocol as revenue`;
-      said.push(`Over the last 30 days its users paid ${bigUsd(oc.fees30d)} in fees${kept}.`);
+      said.push(hasTvl ? `Over the last 30 days its users paid ${bigUsd(oc.fees30d)} in fees${kept}.`
+        : `In the 30 days to ${when}, users of ${n} paid ${bigUsd(oc.fees30d)} in fees${kept}.`);
       cells.push(box("Fees, 30 days", bigUsd(oc.fees30d)));
-      if (isNum(oc.revenue30d)) cells.push(box("Revenue, 30 days", bigUsd(oc.revenue30d)));
+      if (big(oc.revenue30d)) cells.push(box("Revenue, 30 days", bigUsd(oc.revenue30d)));
     }
-    if (isNum(oc.fees1y)) {
+    if (big(oc.fees1y)) {
       said.push(`Fees over the past year came to ${bigUsd(oc.fees1y)}.`);
       cells.push(box("Fees, 1 year", bigUsd(oc.fees1y)));
     }
-    note = `TVL counts users' deposits in ${n}'s contracts; it is not ${s}'s market cap. Revenue is the part of fees the protocol keeps, as DefiLlama measures it.`;
+    note = [hasTvl && `TVL counts users' deposits in ${n}'s contracts; it is not ${s}'s market cap.`, hasFees && big(oc.revenue30d) && "Revenue is the part of fees the protocol keeps, as DefiLlama measures it."].filter(Boolean).join(" ");
   } else return "";
   return `
     <section class="page-section" aria-labelledby="chain-h">
@@ -363,7 +370,7 @@ function onchainSection(c, oc) {
       <div class="stat-grid">
         ${cells.join("\n        ")}
       </div>
-      <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of ${longDate(oc.asOf)}. Updated weekly. ${note}</p>
+      <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of ${longDate(oc.asOf)}. Updated weekly.${note ? ` ${note}` : ""}</p>
     </section>`;
 }
 

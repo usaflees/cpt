@@ -9,7 +9,7 @@ result, and the action taken. Durable findings go in `docs/knowledge/facts.jsonl
   seo-audit 0 findings on 1 Dec).
 - Google: November core update complete 24 Nov; December core update preannounced 24 Nov (facts updated).
 - Lost work found and restored: the footer/Trust/About GitHub links pointed at the empty public mirror; they point
-  to `usaflees/cpt` again (commit ac3ab720, never merged). Backlink redirects live 30 Nov (`docs/BACKLINKS.md`).
+  to `usaflees/cpt` again (commit ac3ab720 had never merged; restored in PR #54). Backlink redirects live 30 Nov (`docs/BACKLINKS.md`).
 - Links lever: "Prices by" text link and 88×31 badge on /widgets/ (first Ready queue item). Owner: reindex /market/.
 
 ## 2026-11-19 (full SEO pass, interactive)
