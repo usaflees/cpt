@@ -8,8 +8,7 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
 
 ## Ready
 - [ ] **Widget-only bundle for /embed/.** Measured 1 Dec on the live grid widget: 66 KB transferred from our origin
-  (app.js 40 KB, app.min.css 18 KB, coins.js 6 KB, document 3 KB, Brotli). What: widgets load the whole site bundle (app.js ~33 KB gzip, app.css ~17 KB,
-  coins.js ~4 KB) inside other people's pages, and caches are per site, so every embedding site's visitors pay ~54 KB.
+  (app.js 40 KB, app.min.css 18 KB, coins.js 6 KB, document 3 KB, Brotli). What: widgets load the whole site bundle inside other people's pages, and caches are per site, so every embedding site's visitors pay that again.
   Build `assets/embed.js` + `assets/embed.css` with only the widget markup, the feeds for the shown coins and the
   formatting (move shared code into a small module both files load, or duplicate the ~3 KB of helpers). Done when:
   /embed/ transfers ≤ 15 KB of JS+CSS gzip, the three layouts and six themes look the same (screenshots before/after),
