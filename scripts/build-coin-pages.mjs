@@ -205,22 +205,25 @@ const monthName = ym => new Date(ym + "-01T00:00:00Z").toLocaleDateString("en-US
 // Plain, data-derived sentences (no generated prose): what the numbers say, with dates.
 function performanceSummary(c, st) {
   const n = shortName(c);
-  const parts = [];
+  const parts = [], more = [];
   if (c.sectors.includes("Stable")) {
     parts.push(`Over the past ${st.historyDays >= 365 ? "year" : st.historyDays + " days"}, ${esc(n)} closed between ${usd(st.low52w)} and ${usd(st.high52w)} per day, a range of ${(((st.high52w - st.low52w) / st.low52w) * 100).toFixed(2)}% around its US-dollar peg.`);
   } else {
     if (st.change1y !== null) parts.push(`Over the past year, ${esc(n)} has ${st.change1y >= 0 ? "risen" : "fallen"} ${Math.abs(st.change1y).toFixed(1)}%.`);
-    parts.push(`Its daily closes ranged from ${usd(st.low52w)} (${longDate(st.low52wDate)}) to ${usd(st.high52w)} (${longDate(st.high52wDate)})${st.historyDays < 365 ? ` over the ${st.historyDays} days of data available on ${st.source}` : " over the last 52 weeks"}.`);
+    parts.push(`${st.change1y !== null ? "Its" : `${esc(n)}'s`} daily closes ranged from ${usd(st.low52w)} (${longDate(st.low52wDate)}) to ${usd(st.high52w)} (${longDate(st.high52wDate)})${st.historyDays < 365 ? ` over the ${st.historyDays} days of data available on ${st.source}` : " over the last 52 weeks"}.`);
     const fromHigh = ((st.close - st.high52w) / st.high52w) * 100;
     parts.push(`On ${longDate(st.asOf)} it closed at ${usd(st.close)}, ${Math.abs(fromHigh) < 0.5 ? "at its 52-week high" : `${Math.abs(fromHigh).toFixed(1)}% below that high`}, with 30-day annualized volatility of ${st.volatility30d}%.`);
-    const ext = monthExtremes(st);
-    if (ext) parts.push(`Its best full month was ${monthName(ext.best.month)} (${pctText(ext.best.change)}) and its worst was ${monthName(ext.worst.month)} (${pctText(ext.worst.change)}).`);
-    if (typeof st.corrBtc90d === "number") parts.push(`Over the last 90 days its daily moves had a correlation of ${st.corrBtc90d.toFixed(2)} with Bitcoin's (${corrWord(st.corrBtc90d)}; 1 would mean moving in lockstep).`);
-    if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) parts.push(`Its largest fall between daily closes within the year was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from ${longDate(st.maxDrawdownFrom)} to ${longDate(st.maxDrawdownTo)}.`);
     const sr = sectorRank(c);
     if (sr) parts.push(`Over one year it ranked ${ordinal(sr.rank)} of the ${sr.total} <a href="/sector/${sr.hub.slug}/">${esc(sr.hub.name)}</a> coins tracked here with a full year of data.`);
+    // Second short paragraph: monthly extremes, ties to Bitcoin and the largest fall.
+    const ext = monthExtremes(st);
+    if (ext) more.push(`Its best full month was ${monthName(ext.best.month)} (${pctText(ext.best.change)}) and its worst was ${monthName(ext.worst.month)} (${pctText(ext.worst.change)}).`);
+    if (typeof st.corrBtc90d === "number") more.push(`Over the last 90 days its daily moves had a correlation of ${st.corrBtc90d.toFixed(2)} with Bitcoin's (${corrWord(st.corrBtc90d)}; 1 would mean moving in lockstep).`);
+    if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) more.push(`Its largest fall between daily closes within the year was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from ${longDate(st.maxDrawdownFrom)} to ${longDate(st.maxDrawdownTo)}.`);
+    // A new paragraph can't open on a bare "its": name the coin in its first sentence.
+    if (more.length) more[0] = more[0].replace(/^Its /, `${esc(n)}'s `).replace(/^Over the last 90 days its /, `Over the last 90 days ${esc(n)}'s `);
   }
-  return parts.join(" ");
+  return parts.join(" ") + (more.length ? `</p>\n      <p class="prose">${more.join(" ")}` : "");
 }
 
 // 1-year rank among coins whose primary sector is the same (needs 3+ coins with a full year of data).
@@ -655,7 +658,17 @@ function sectorPage(x) {
     `Live prices for ${members.length} ${x.noun}, including ${top(2)}, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.`,
     `Live prices for ${members.length} ${x.noun} from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance and market caps.`
   ], 160);
-  const summary = [
+  // A stablecoin hub is about how well each peg held, not what the coins "gained": widest daily close away from $1.00.
+  const allStable = withStats.length >= 2 && withStats.every(c => c.sectors.includes("Stable"));
+  const gap = c => { const st = stats[c.sym]; return Math.abs(st.low52w - 1) >= Math.abs(st.high52w - 1) ? { v: st.low52w, d: st.low52wDate } : { v: st.high52w, d: st.high52wDate }; };
+  const byGap = allStable ? withStats.filter(c => stats[c.sym].low52w && stats[c.sym].high52w).sort((a, b) => Math.abs(gap(b).v - 1) - Math.abs(gap(a).v - 1)) : [];
+  const pegSummary = byGap.length >= 2 ? [
+    `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
+    `Over the past year the widest daily close away from $1.00 was ${esc(shortName(byGap[0]))}'s ${usd(gap(byGap[0]).v)} on ${longDate(gap(byGap[0]).d)}, ${(Math.abs(gap(byGap[0]).v - 1) * 100).toFixed(2)}% off the peg.`,
+    `${esc(shortName(byGap[byGap.length - 1]))} held closest: its daily closes never strayed more than ${(Math.abs(gap(byGap[byGap.length - 1]).v - 1) * 100).toFixed(2)}% from $1.00.`,
+    `The <a href="/market/#stablecoin-pegs">stablecoin peg check</a> ranks them all.`
+  ].join(" ") : "";
+  const summary = pegSummary || [
     `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
     m30 !== null ? `Over the last 30 days the median coin here ${m30 >= 0 ? "gained" : "lost"} ${Math.abs(m30).toFixed(1)}%${m1y !== null ? `, and over one year ${m1y >= 0 ? "gained" : "lost"} ${Math.abs(m1y).toFixed(1)}%` : ""}.` : "",
     by30.length > 1 ? `The best 30-day performer was ${esc(shortName(by30[0]))} (${pctText(stats[by30[0].sym].change30d)}) and the weakest was ${esc(shortName(by30[by30.length - 1]))} (${pctText(stats[by30[by30.length - 1].sym].change30d)}).` : "",
@@ -752,7 +765,7 @@ function sectorPage(x) {
       <p class="prose">${summary}</p>
       <div class="table-wrap" style="margin-top:12px">
         <table class="history-table sector-table">
-          <caption class="sr-only">${esc(x.name)} coins by market cap with daily-close performance</caption>
+          <caption class="sr-only">${esc(x.noun[0].toUpperCase() + x.noun.slice(1))} by market cap with daily-close performance</caption>
           <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col">Price</th><th scope="col">7d</th><th scope="col" class="hide-mobile">30d</th><th scope="col" class="hide-mobile">1 year</th><th scope="col" class="hide-mobile">Market cap</th></tr></thead>
           <tbody>
           ${rows}
