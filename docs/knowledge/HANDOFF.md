@@ -44,6 +44,9 @@ of where things stand and what the owner wants. Details are in the files it link
     (strict CSP).
 
 ## Latest work
+- **Dec 1:** pending-items pass: daily build/SEO tasks found blocked (no repo access since mid-Nov; owner fix in
+  QUEUE); lost mirror-link fix restored; "Prices by" badge on /widgets/; queue cleaned (weekly report done); core
+  update facts refreshed. Open PRs left for the owner: #47, #52 (other threads), #53, #16 (held).
 - **Nov 30:** backlink audit from the owner's Ubersuggest export: `docs/BACKLINKS.md` (groups A–D, disavow draft for
   manual actions only); 301s for the old backlinked `/en/crypto-news/*`, `/market-movers` and `/icos`; summary in CLAUDE.md.
 - **Nov 30:** tools/connectors review and readiness for a site-wide upgrade: `research/2026-11-30-tools-and-readiness.md`
