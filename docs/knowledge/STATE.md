@@ -38,10 +38,11 @@
 - **Now possible:** CPU per request 30 s, up to 5 min (Free: 10 ms, which the Bell Worker overran at p99 23 ms);
   10M requests and 30M CPU ms a month included, with no 100,000-a-day Pages Functions cap; KV 10M reads and 1M writes a
   month; Email Service to any address (3,000 a month included, then $0.35 per 1,000); Browser Run 10 hours a month;
-  Queues keep messages 14 days; crons up to 1,000; Workers Logs kept 7 days; Logpush; Workers Builds 6,000 minutes.
+  Queues keep messages 4 days by default, up to 14; crons up to 1,000; Workers Logs kept 7 days; Logpush; Workers Builds 6,000 minutes.
 - **Unblocked builds:** email and Web Push alerts with no account, minute crons, stored spread and price-gap history,
   weekly report email (research/2026-11-30-cloudflare-paid-plan.md).
-- **Owner, still open:** set a Workers spending limit so overage can't run up a bill. Details: `node scripts/kb.mjs --find "Workers Paid"`.
+- **Owner, still open:** decide on a Workers spending limit. It caps only request and CPU overage (not KV, Email or
+  Browser Run) and, when hit, stops every Worker on the account, the Bell Worker included; billing email alerts cover the rest. Details: `node scripts/kb.mjs --find "Workers Paid"`.
 
 ## Quality (latest measurements)
 Lighthouse figures: mobile, production, Nov 2 after PRs #3–#4 (home is noisy run to run: 95–98). QA rows: Nov 4 release.
