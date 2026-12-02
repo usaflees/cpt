@@ -31,7 +31,7 @@ const routesFile = join(ROOT, "_routes.json");
 const privateRes = existsSync(routesFile) ? JSON.parse(readFileSync(routesFile, "utf8")).include.map(p => new RegExp("^" + p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$", "i")) : [];
 
 // Pages Functions with their own route (listed in _routes.json "include" but not private).
-const FUNCTIONS = { "/mcp": "functions/mcp.js", "/bell": "functions/bell.js" };
+const FUNCTIONS = { "/mcp": "functions/mcp.js", "/bell": "functions/bell.js", "/push": "functions/push.js" };
 // /bell reads Workers KV; locally CPT_BELL_JSON=<file> stands in for it (unset: /bell answers 204 as without the binding).
 const BELL = process.env.CPT_BELL_JSON ? { get: async (k, type) => { const t = readFileSync(process.env.CPT_BELL_JSON, "utf8"); return type === "json" ? JSON.parse(t) : t; } } : undefined;
 const ASSETS = { fetch: async u => {

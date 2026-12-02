@@ -2,7 +2,7 @@
 // Strategy is network-first for everything, so visitors always get the latest deploy;
 // the cache is only a fallback when the network is unavailable. Exchange APIs are never cached.
 const CACHE = "cpt-v3";
-const CORE = ["/", "/assets/app.min.css?v=9d61bb14ea", "/assets/app.js?v=0230dc56bf", "/assets/coins.js?v=0803a26b9a", "/favicon.svg", "/brand/mark.svg", "/site.webmanifest"];
+const CORE = ["/", "/assets/app.min.css?v=9d61bb14ea", "/assets/app.js?v=6fa343ad43", "/assets/coins.js?v=0803a26b9a", "/favicon.svg", "/brand/mark.svg", "/site.webmanifest"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -11,7 +11,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== PUSH_NOTES).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -42,6 +42,25 @@ self.addEventListener("notificationclick", event => {
     if (!tab) return self.clients.openWindow(url.href);
     return tab.focus().then(w => (url.hash && w ? w.navigate(url.href).catch(() => w) : w), () => self.clients.openWindow(url.href));
   }));
+});
+
+// Price alerts sent while the site is closed (scripts/alerts-worker): show them like the open page does, and note each
+// one so assets/push.js can take it off this browser's alert list next time the site opens.
+const PUSH_NOTES = "cpt-push";
+self.addEventListener("push", event => {
+  let m = {};
+  try { m = event.data ? event.data.json() : {}; } catch (e) { /* not JSON */ }
+  const sym = /^[A-Z0-9]{1,12}$/.test(m.sym || "") ? m.sym : "";
+  const url = typeof m.url === "string" && m.url.startsWith("/") && !m.url.startsWith("//") ? m.url : "/";
+  const note = sym && Number(m.target) > 0 ? caches.open(PUSH_NOTES).then(async cache => {
+    const old = await cache.match("/__push-fired").then(r => (r ? r.json() : []), () => []);
+    await cache.put("/__push-fired", new Response(JSON.stringify(old.concat({ sym, target: Number(m.target) }).slice(-50))));
+  }).catch(() => {}) : Promise.resolve();
+  // Open pages take the sent alert off their list now (assets/push.js).
+  const tell = note.then(() => self.clients.matchAll({ type: "window" })).then(list => list.forEach(w => w.postMessage({ type: "cpt-push" })));
+  event.waitUntil(Promise.all([tell, self.registration.showNotification(String(m.title || "Price alert").slice(0, 120), {
+    body: String(m.body || "").slice(0, 200), tag: sym || "alert", icon: "/icon-192.png", badge: "/icon-192.png", data: { url }
+  })]));
 });
 
 self.addEventListener("fetch", event => {

@@ -447,6 +447,7 @@ function coinPage(c) {
   <meta name="color-scheme" content="dark light" />
   <meta name="cpt-agent" content="/assets/agent.js" />
   <meta name="cpt-ondevice" content="/assets/ondevice.js" />
+  <meta name="cpt-push" content="/assets/push.js" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -1174,9 +1175,9 @@ for (const [src, min] of Object.entries(MIN_CSS)) {
   const out = minifyCss(readFileSync(ROOT + "assets/" + src, "utf8"));
   if (!existsSync(ROOT + "assets/" + min) || readFileSync(ROOT + "assets/" + min, "utf8") !== out) writeFileSync(ROOT + "assets/" + min, out);
 }
-const ASSETS = ["app.min.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.min.css", "bell.js", "bell.min.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "screener.js", "depth.js", "flow.js", "moves.js", "walls.js", "liq.js", "liq.min.css"];
+const ASSETS = ["app.min.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.min.css", "bell.js", "bell.min.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "screener.js", "depth.js", "flow.js", "moves.js", "walls.js", "liq.js", "liq.min.css", "push.js"];
 const ver = Object.fromEntries(ASSETS.map(f => [f, createHash("sha256").update(readFileSync(ROOT + "assets/" + f)).digest("hex").slice(0, 10)]));
-const assetRe = /\/assets\/(app(?:\.min)?\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race(?:\.min)?\.css|bell\.js|bell(?:\.min)?\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|screener\.js|depth\.js|flow\.js|moves\.js|walls\.js|liq\.js|liq(?:\.min)?\.css)(\?v=[0-9a-f]+)?/g;
+const assetRe = /\/assets\/(app(?:\.min)?\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race(?:\.min)?\.css|bell\.js|bell(?:\.min)?\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|screener\.js|depth\.js|flow\.js|moves\.js|walls\.js|liq\.js|liq(?:\.min)?\.css|push\.js)(\?v=[0-9a-f]+)?/g;
 const htmlFiles = [];
 const walk = dir => readdirSync(ROOT + dir, { withFileTypes: true }).forEach(d => {
   if (d.name.startsWith(".") || d.name === "node_modules") return;

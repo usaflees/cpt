@@ -1,0 +1,34 @@
+# Alerts engine cron Worker (scripts/alerts-worker/index.mjs): every minute it checks the price alerts stored in
+# the D1 database bound as ALERTS and sends the ones that crossed as Web Push notifications. The Pages project
+# binds the same database as ALERTS too (functions/push.js writes the sign-ups).
+#
+# One-time setup (not done yet; needs Workers Paid, which the account has since 2 Dec 2026):
+#   1. npx wrangler d1 create cpt-alerts                      → put the database_id below
+#   2. npx wrangler d1 execute cpt-alerts --remote --file scripts/alerts-worker/schema.sql
+#   3. node scripts/alerts-worker/vapid-keys.mjs              → prints the key pair; then
+#      npx wrangler secret put VAPID_PRIVATE_JWK --config scripts/alerts-worker/wrangler.toml
+#      and set VAPID_PUBLIC below and on the Pages project (Settings → Variables) to the printed public key
+#   4. Pages project → Settings → Bindings: D1 database cpt-alerts as ALERTS (production)
+#   5. npx wrangler deploy --config scripts/alerts-worker/wrangler.toml
+# Until steps 3–4 are done, /push answers 204 and the site doesn't offer alerts with the site closed.
+# Cost: 43,200 runs a month plus one D1 read each, inside the Workers Paid included usage.
+name = "cpt-alerts"
+main = "index.mjs"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+VAPID_PUBLIC = ""
+VAPID_SUBJECT = "https://cryptopriceticker.com"
+
+[[d1_databases]]
+binding = "ALERTS"
+database_name = "cpt-alerts"
+database_id = ""
+
+[observability]
+enabled = true
