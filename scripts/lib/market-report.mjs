@@ -199,8 +199,8 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
   board("stablecoin-pegs", "Lowest and highest daily close of each stablecoin over 52 weeks and the widest move away from one dollar", [["Lowest close"], ["Highest close"], ["Widest from $1"]], b.stable,
     r => [[`${usd(r.st.low52w)}<br><span class="muted">${shortDate(r.st.low52wDate)}</span>`], [`${usd(r.st.high52w)}<br><span class="muted">${shortDate(r.st.high52wDate)}</span>`], [`${r.dev.toFixed(2)}%`]])) : ""}`;
 
-  const title = "Weekly Crypto Market Report: Biggest Movers and Sectors";
-  const description = "Weekly crypto market report: the best and worst coins, sector medians and new 52-week highs and lows, from exchange daily closes. Updated every Monday.";
+  const title = "Weekly Crypto Market Report: Gainers, Losers & Sectors";
+  const description = "The biggest crypto gainers and losers this week, sector medians and new 52-week highs and lows, from exchange daily closes. Updated every Monday.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -258,7 +258,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
   <main class="container" id="main">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Weekly market report</span></nav>
     <section class="hero" aria-labelledby="market-h" id="week-${w.week}">
-      <h1 id="market-h" class="hero-title">Weekly crypto market report</h1>
+      <h1 id="market-h" class="hero-title">Weekly crypto market report: gainers and losers this week</h1>
       <p class="disclaimer">Week to <time datetime="${w.week}">${longDate(w.week)}</time> · Compiled by CryptoPriceTicker.com from exchange daily closes · <a href="/about/">How the data is collected</a></p>
       <p class="hero-sub">${summary(w, true)}</p>
       <p class="hero-actions"><a class="action-btn btn-accent" href="/">⚡ Live prices</a> <a class="action-btn" href="#year">📊 Year rankings</a></p>
@@ -273,17 +273,17 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
     </section>
 
     <section class="page-section" aria-labelledby="up-h">
-      <h2 id="up-h">Top 10 by 7-day change</h2>
+      <h2 id="up-h">Top crypto gainers this week</h2>
       ${moverTable("risers", "The ten coins with the largest 7-day change, excluding stablecoins", w.gainers)}
     </section>
 
     <section class="page-section" aria-labelledby="down-h">
-      <h2 id="down-h">Bottom 10 by 7-day change</h2>
+      <h2 id="down-h">Biggest crypto losers this week</h2>
       ${moverTable("fallers", "The ten coins with the biggest 7-day falls (or smallest gains), excluding stablecoins", w.losers)}
     </section>
 
     <section class="page-section" aria-labelledby="sectors-h">
-      <h2 id="sectors-h">Sectors this week</h2>
+      <h2 id="sectors-h">Crypto sectors this week</h2>
       <p class="prose">The median 7-day and 30-day change of the coins in each sector (sectors with at least three coins), best first. A coin can belong to more than one sector.</p>
       ${sectorTable}
     </section>
@@ -297,7 +297,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
 ${boards}
 ${archive ? `
     <section class="page-section prose" aria-labelledby="past-h">
-      <h2 id="past-h">Earlier weeks</h2>
+      <h2 id="past-h">Earlier weekly crypto reports</h2>
       <ul>
         ${archive}
       </ul>
@@ -305,7 +305,7 @@ ${archive ? `
 ` : ""}
     <section class="page-section prose" aria-labelledby="how-h">
       <h2 id="how-h">How this report is made</h2>
-      <p>Every Monday the site's data refresh downloads a year of daily closing prices (UTC) for each coin from Binance, Kraken or Coinbase and rebuilds this page from them. Changes compare the latest daily close with the close seven days earlier. Stablecoins are left out of the counts, the medians and the tables because they barely move. The report contains only these measured figures: no headlines, forecasts or opinions. Sources and methods are on the <a href="/about/">About page</a>; the <a href="/heatmap/">heatmap</a> shows the market live.</p>
+      <p>Every Monday the site's data refresh downloads a year of daily closing prices (UTC) for each coin from Binance, Kraken or Coinbase and rebuilds this page from them. Changes compare the latest daily close with the close seven days earlier. Each week normally runs to Sunday's daily close, which ends at 00:00 UTC on Monday. Stablecoins are left out of the counts, the medians and the tables because they barely move. The report contains only these measured figures: no headlines, forecasts or opinions. Sources and methods are on the <a href="/about/">About page</a>; the <a href="/heatmap/">heatmap</a> shows the market live.</p>
       <p>Quoting a figure from this page? Please link to it and give the date; each table above has its own link (click its heading).</p>
       <p style="display:flex;gap:8px;max-width:640px"><input type="text" class="sync-input" style="flex:1;min-width:0;margin:0" id="citeText" readonly aria-label="Citation for this report" value="${esc(`CryptoPriceTicker.com, "Weekly crypto market report", daily closes to ${longDate(w.week)}, ${pageUrl}`)}" /><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="📋 Citation copied.">📋 Copy citation</button></p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>

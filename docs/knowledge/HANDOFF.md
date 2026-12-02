@@ -44,6 +44,9 @@ of where things stand and what the owner wants. Details are in the files it link
     (strict CSP).
 
 ## Latest work
+- **Dec 2:** keyword research (Google autocomplete, Trends, 4 competitor sets) → `research/reports/Keyword targets vs
+  competitors.md`; applied to every page type (titles, H1s, headings, descriptions); four data features queued
+  (all-time high, compare overlay chart, $1,000 line, 4-coin table). DECISIONS 2026-12-02 ("Today" in titles).
 - **Nov 30:** backlink audit from the owner's Ubersuggest export: `docs/BACKLINKS.md` (groups A–D, disavow draft for
   manual actions only); 301s for the old backlinked `/en/crypto-news/*`, `/market-movers` and `/icos`; summary in CLAUDE.md.
 - **Nov 30:** tools/connectors review and readiness for a site-wide upgrade: `research/2026-11-30-tools-and-readiness.md`
