@@ -134,7 +134,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section prose" aria-labelledby="how-h">
       <h2 id="how-h">How the conversion works</h2>
       <p>Each coin's price is streamed live from the exchanges' public USD and USDT markets, and the result updates as new trades arrive. Converting one coin to another goes through its US dollar price, so 1 ETH in BTC is the ETH price divided by the BTC price.</p>
-      <p>Currencies other than the US dollar use Coinbase's public reference exchange rates, refreshed every 15 minutes. Exchanges, banks and payment apps add their own fees and spreads, so the amount you actually receive will usually be a little lower.</p>
+      <p>Currencies other than the US dollar use Coinbase's public reference exchange rates, fetched when the page loads (a copy up to 15 minutes old may be reused). Exchanges, banks and payment apps add their own fees and spreads, so the amount you actually receive will usually be a little lower.</p>
       <p>The converter remembers nothing: the address bar keeps the pair you picked, so you can bookmark or share it.</p>
       <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
     </section>

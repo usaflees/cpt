@@ -200,7 +200,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
     r => [[`${usd(r.st.low52w)}<br><span class="muted">${shortDate(r.st.low52wDate)}</span>`], [`${usd(r.st.high52w)}<br><span class="muted">${shortDate(r.st.high52wDate)}</span>`], [`${r.dev.toFixed(2)}%`]])) : ""}`;
 
   const title = "Weekly Crypto Market Report: Gainers, Losers & Sectors";
-  const description = "The biggest crypto gainers and losers this week, sector medians and new 52-week highs and lows, from exchange daily closes. Updated every Monday.";
+  const description = "This week's crypto gainers and losers by 7-day change, sector medians and new 52-week highs and lows, from exchange daily closes. Updated every Monday.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -273,12 +273,12 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
     </section>
 
     <section class="page-section" aria-labelledby="up-h">
-      <h2 id="up-h">Top crypto gainers this week</h2>
+      <h2 id="up-h">${w.gainers.every(g => g[1] > 0) ? "Top crypto gainers this week" : "Best crypto performers this week (7-day change)"}</h2>
       ${moverTable("risers", "The ten coins with the largest 7-day change, excluding stablecoins", w.gainers)}
     </section>
 
     <section class="page-section" aria-labelledby="down-h">
-      <h2 id="down-h">Biggest crypto losers this week</h2>
+      <h2 id="down-h">${w.losers.every(l => l[1] < 0) ? "Biggest crypto losers this week" : "Worst crypto performers this week (7-day change)"}</h2>
       ${moverTable("fallers", "The ten coins with the biggest 7-day falls (or smallest gains), excluding stablecoins", w.losers)}
     </section>
 

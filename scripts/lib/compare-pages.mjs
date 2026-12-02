@@ -217,7 +217,7 @@ ${body}
     </section>
 
     <section class="page-section" aria-labelledby="sum-h">
-      <h2 id="sum-h">${!sa || !sb ? `${A} vs ${B}: what the numbers show` : stablePair ? `${A} vs ${B}: which held its peg more closely?` : `Which performed better over 1 year: ${esc(na)} or ${esc(nb)}?`}</h2>
+      <h2 id="sum-h">${!sa || !sb || (!stablePair && (sa.change1y == null || sb.change1y == null)) ? `${A} vs ${B}: what the numbers show` : stablePair ? `${A} vs ${B}: which held its peg more closely?` : `Which performed better over 1 year: ${esc(na)} or ${esc(nb)}?`}</h2>
       <p class="prose">${summary(a, b, sa, sb)}</p>
     </section>
 
