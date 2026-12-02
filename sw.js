@@ -66,7 +66,8 @@ self.addEventListener("push", event => {
 self.addEventListener("fetch", event => {
   const req = event.request;
   const url = new URL(req.url);
-  if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/embed/")) return;
+  // /push is the alert sign-up endpoint (functions/push.js): never cached, always the network.
+  if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/embed/") || url.pathname === "/push") return;
   event.respondWith(
     fetch(req)
       .then(res => {

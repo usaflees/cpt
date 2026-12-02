@@ -181,7 +181,7 @@ async function decrypt(body, ua) {
   const live = (await fetch(B + '/push')).status;
   await page.goto(B + '/coin/btc/', { waitUntil: 'load' });
   await page.waitForTimeout(800);
-  if (live === 204 && await page.locator('.push-line:not([hidden])').count()) issues.push('site: offer shown while /push is 204');
+  if (live === 204 && await page.locator('.push-line button').count()) issues.push('site: offer shown while /push is 204');
   // Set up: answer /push with a key and record what the page sends.
   const posts = [];
   await page.route('**/push', async route => {
