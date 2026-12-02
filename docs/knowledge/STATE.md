@@ -41,10 +41,9 @@
   Queues keep messages 4 days by default, up to 14; crons up to 1,000; Workers Logs kept 7 days; Logpush; Workers Builds 6,000 minutes.
 - **Unblocked builds:** email and Web Push alerts with no account, minute crons, stored spread and price-gap history,
   weekly report email (research/2026-11-30-cloudflare-paid-plan.md).
-- **Owner, still open:** set a Workers spending limit in Billing > Spend limits (owner asked Dec 2 to start low and
-  raise it over time; recommended $5 with an alert email, plus a $5 account-wide budget alert). It caps only request
-  and CPU overage (not KV, Email or Browser Run) and, when hit, stops every Worker and Pages Function on the account,
-  the Bell Worker included. Details: `node scripts/kb.mjs --find "Spend limits"`.
+- **Spending limit (owner set it Dec 2):** $5 Workers limit with Block usage on, plus a $5 account-wide budget alert;
+  start low and raise as features ship. Hitting it stops every Worker and Pages Function on the account, the Bell
+  Worker included. Details: `node scripts/kb.mjs --find "Spend limits"`.
 
 ## Quality (latest measurements)
 Lighthouse figures: mobile, production, Nov 2 after PRs #3–#4 (home is noisy run to run: 95–98). QA rows: Nov 4 release.
