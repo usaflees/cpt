@@ -1095,14 +1095,15 @@
         <div class="metric-box"><div class="metric-label">Order-book depth ±2%</div><div id="${p}-depth" class="metric-val${c.feeds.includes("BN") ? `" title="Measured from the Binance order book">…` : ` metric-note">Not on Binance`}</div></div>
       </div>
       <div style="background:var(--bg-primary);border:1px solid var(--border);padding:10px;border-radius:6px">
-        <label class="metric-label" for="${p}-alert" style="display:block;margin-bottom:6px">🔔 Price alert (USD) — stored only in this browser; the page must stay open</label>
+        <label class="metric-label" for="${p}-alert" style="display:block;margin-bottom:6px">🔔 Price alert (USD)</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <input type="number" step="any" min="0" id="${p}-alert" class="bag-input" style="flex:1;min-width:140px;text-align:left;padding:6px 8px"
             placeholder="e.g. ${(c.price * 1.05).toPrecision(5)}" value="${state.alerts[sym] || ""}" />
           <button type="button" class="action-btn" data-action="save-alert" data-sym="${s}" data-input="${p}-alert">Save alert</button>
           <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="${p}-clear" ${state.alerts[sym] ? "" : "hidden"}>Clear</button>
         </div>
-      </div>`;
+        <div class="push-line metric-label" id="${p}-push" data-sym="${s}" style="margin-top:6px">Stored only in this browser; the page must stay open.</div>
+      </div>` + (queueMicrotask(pushAlerts), "");
   }
 
   function updateCoinDetail(sym, p) {
@@ -1303,6 +1304,7 @@
       if (input && document.activeElement !== input) input.value = state.alerts[sym] || "";
     });
     if (MODE === "home") renderTable();
+    pushAlerts(1);
   }
 
   // "Keep price alerts" (Newsflash tools): a fired alert stays and re-arms once the price is 0.5% away from it.
@@ -2237,7 +2239,11 @@
    * Installable app: service worker (offline fallback only — always network-first) + install prompt
    * ------------------------------------------------------------------ */
   // Read-only hooks for the modules loaded after this file (flash.js, race.js, chart.js, home-plus.js, timemachine.js).
-  if (MODE === "home" || MODE === "coin" || MODE === "race") window.CPT = { state, MODE, fmtPrice, esc, coinUrl, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, render: () => deferRender(glideTable) };
+  if (MODE === "home" || MODE === "coin" || MODE === "race") window.CPT = { state, MODE, fmtPrice, esc, coinUrl, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, render: () => deferRender(glideTable), setAlert(sym, usd) {
+    if (usd > 0) state.alerts[sym] = usd; else delete state.alerts[sym];
+    store.set("cpt_alerts", state.alerts);
+    refreshAlertUi(sym);
+  } };
   // WebMCP agent tools: only browsers with document.modelContext fetch assets/agent.js (hashed URL in
   // <meta name="cpt-agent">). The two setters below are its only write access.
   const agentSrc = document.querySelector('meta[name="cpt-agent"]')?.content;
@@ -2247,11 +2253,6 @@
       store.set("cpt_watch", Array.from(state.watchlist));
       if (MODE === "home") deferRender(glideTable); else syncFavButton();
       refreshQuickActions();
-    };
-    window.CPT.setAlert = (sym, usd) => {
-      if (usd > 0) state.alerts[sym] = usd; else delete state.alerts[sym];
-      store.set("cpt_alerts", state.alerts);
-      refreshAlertUi(sym);
     };
     const s = document.createElement("script");
     s.src = agentSrc; s.defer = true; document.head.append(s);
@@ -2265,6 +2266,17 @@
     const s = document.createElement("script");
     s.src = odSrc; s.defer = true; document.head.append(s);
   }
+
+  // Phone alerts (assets/push.js), fetched once an alert exists; pushAsked keeps an early save.
+  function pushAlerts(changed) {
+    if (window.CPT?.pushUi) return window.CPT.pushUi(changed);
+    if (changed && window.CPT) CPT.pushAsked = 1;
+    const src = window.CPT && document.querySelector('meta[name="cpt-push"]')?.content;
+    if (!src || pushAlerts.s || !Object.keys(state.alerts).length || !("PushManager" in window)) return;
+    pushAlerts.s = document.head.appendChild(document.createElement("script"));
+    pushAlerts.s.src = src;
+  }
+  if (store.get("cpt_push") === "1") pushAlerts();
 
   if (MODE !== "embed" && "serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));

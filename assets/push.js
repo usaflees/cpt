@@ -1,0 +1,110 @@
+// CryptoPriceTicker.com: price alerts that reach this device when the site is closed (Web Push).
+// Loaded by assets/app.js (pushAlerts) once a price alert exists, on the home page and coin pages. After an alert is
+// saved, and in the coin quick view, the line under the alert box (.push-line) offers "Also alert me when this site
+// is closed"; once turned on it keeps the server's copy of this browser's alerts in step (functions/push.js) and the
+// cron Worker (scripts/alerts-worker) sends the ones that cross. What leaves the browser: the push address the browser
+// makes, and each alert's coin and USD price. A sent alert comes off this browser's list (sw.js notes it).
+(() => {
+  const CPT = window.CPT;
+  if (!CPT || !("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
+  const ON = "cpt_push", isOn = () => CPT.store.get(ON) === "1" && Notification.permission === "granted";
+  const MAX = 20; // functions/push.js takes up to 20 alerts per browser
+  let key = null;
+  const getKey = async () => {
+    if (key !== null) return key;
+    try { const r = await fetch("/push"); key = r.status === 200 ? (await r.json()).key || "" : ""; } catch (e) { key = ""; }
+    return key;
+  };
+  const bytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const list = () => Object.entries(CPT.state.alerts).map(([sym, t]) => ({ sym, target: Number(t) })).filter(a => a.target > 0).slice(0, MAX);
+  const timeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timeout")), ms))]);
+
+  async function subscription(create) {
+    const reg = await timeout(navigator.serviceWorker.ready, 8000);
+    let sub = await reg.pushManager.getSubscription();
+    // Signed up with an older site key: the push service would refuse every alert, so sign up again.
+    if (sub && create && CPT.store.get("cpt_push_key") !== key) { await sub.unsubscribe().catch(() => {}); sub = null; }
+    if (!sub && create) {
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+      CPT.store.set("cpt_push_key", key);
+    }
+    return sub;
+  }
+  async function send(sub, alerts) {
+    const r = await fetch("/push", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sub: sub.toJSON(), alerts }) });
+    if (!r.ok) throw new Error("push " + r.status);
+  }
+  // Alerts the server already sent come off this browser's list first (unless "Keep price alerts"), so a sync
+  // never sends them back. Resolves true when the server has this browser's list.
+  let syncing = Promise.resolve(true);
+  const sync = () => (syncing = syncing.then(async () => {
+    if (!isOn() || !(await getKey())) return false;
+    await clearFired();
+    await send(await subscription(true), list());
+    return true;
+  }).catch(() => false));
+
+  async function turnOn() {
+    if ((await Notification.requestPermission()) !== "granted") { CPT.showToast("Notifications are blocked for this site in your browser settings."); return render(true); }
+    CPT.store.set(ON, "1");
+    if (await sync()) CPT.showToast("📱 Your price alerts now reach this device even with the site closed.");
+    else { CPT.store.set(ON, "0"); CPT.showToast("Couldn't turn this on right now. Your alerts still work while the site is open."); }
+    render(true);
+  }
+  async function turnOff() {
+    CPT.store.set(ON, "0");
+    try {
+      const sub = await subscription(false);
+      if (sub) { await send(sub, []).catch(() => {}); await sub.unsubscribe(); }
+    } catch (e) { /* nothing stored, or already gone */ }
+    CPT.showToast("Alerts now work only while the site is open.");
+    render(true);
+  }
+
+  // The line under each alert box (assets/app.js coinDetailHtml) starts as "Stored only in this browser…". The offer
+  // replaces it only after the visitor saves an alert or opens the quick view (never by itself as a page loads, so
+  // nothing below it moves); the one-line "on" status replaces it as soon as it is known.
+  const offered = new Set();
+  async function render(asked) {
+    const lines = document.querySelectorAll(".push-line");
+    if (!lines.length || !(await getKey())) return;
+    const on = isOn();
+    lines.forEach(el => {
+      if (asked || el.closest("#coinModal")) offered.add(el.id);
+      const sym = el.dataset.sym, btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "link-btn";
+      if (on) {
+        el.textContent = "📱 Also sent to this device when the site is closed. ";
+        btn.textContent = "Turn off";
+        btn.addEventListener("click", turnOff);
+        el.append(btn);
+      } else if (offered.has(el.id) && CPT.state.alerts[sym] && Notification.permission !== "denied") {
+        el.textContent = "";
+        btn.textContent = "📱 Also alert me when this site is closed";
+        btn.addEventListener("click", turnOn);
+        el.append(btn, " Sends this browser's alerts (coin and price) to our server, which checks prices every minute. No account, no email.");
+      } else el.textContent = "Stored only in this browser; the page must stay open.";
+    });
+  }
+
+  async function clearFired() {
+    try {
+      const cache = await caches.open("cpt-push"), res = await cache.match("/__push-fired");
+      if (!res) return;
+      await cache.delete("/__push-fired");
+      if (CPT.store.get("cpt_alert_repeat") === "1") return;
+      for (const f of await res.json()) if (Number(CPT.state.alerts[f.sym]) === f.target) CPT.setAlert(f.sym, 0);
+    } catch (e) { /* no note */ }
+  }
+  // A push that arrives while a page is open (sw.js tells open pages): take the alert off now.
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "cpt-push") clearFired(); });
+
+  // assets/app.js calls this after an alert changes (changed: the visitor saved or cleared one) or a box is drawn.
+  CPT.pushUi = changed => { render(changed); if (changed) sync(); };
+  (async () => {
+    await getKey();
+    if (isOn()) await sync();
+    render(CPT.pushAsked); // an alert saved while this script was loading still gets the offer
+  })();
+})();

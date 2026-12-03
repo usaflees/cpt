@@ -258,8 +258,9 @@ Whether to allow training crawlers (`GPTBot`, `Google-Extended`, `CCBot`) is a s
 **F2. Move from Pages to Workers static assets, M.**
 - **Only** together with F1, or when cron or observability is needed. The `_headers`, `_redirects` and Speculation-Rules setup must be re-verified on Workers.
 
-**F3. Web Push price alerts, L.**
-- Needs F1/F2, VAPID keys, a subscription store and consent UX. It breaks "no server, nothing leaves your browser", so it needs an explicit owner decision.
+**F3. Web Push price alerts, L.** Built 2 Dec 2026 on the owner's yes (DECISIONS): opt-in, a Pages Function for sign-ups,
+a D1 store and a cron Worker (`scripts/alerts-worker/`), so it needed neither F1 nor F2. Goes live after the one-time
+setup in `scripts/alerts-worker/wrangler.toml`.
 
 **F4. Compression dictionaries, M.**
 - Delta-compress `app.js` and `app.css` between versions. Today that needs origin logic (passthrough beta) and works only in Chrome/Edge.
