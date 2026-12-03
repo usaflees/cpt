@@ -2267,9 +2267,10 @@
     s.src = odSrc; s.defer = true; document.head.append(s);
   }
 
-  // Alerts that reach this device with the site closed (assets/push.js, Web Push): fetched once an alert exists.
+  // Phone alerts (assets/push.js), fetched once an alert exists; pushAsked keeps an early save.
   function pushAlerts(changed) {
     if (window.CPT?.pushUi) return window.CPT.pushUi(changed);
+    if (changed && window.CPT) CPT.pushAsked = 1;
     const src = window.CPT && document.querySelector('meta[name="cpt-push"]')?.content;
     if (!src || pushAlerts.s || !Object.keys(state.alerts).length || !("PushManager" in window)) return;
     pushAlerts.s = document.head.appendChild(document.createElement("script"));

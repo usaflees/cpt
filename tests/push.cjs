@@ -184,9 +184,10 @@ async function decrypt(body, ua) {
   if (live === 204 && await page.locator('.push-line button').count()) issues.push('site: offer shown while /push is 204');
   // Set up: answer /push with a key and record what the page sends.
   const posts = [];
+  let keyAsks = 0;
   await page.route('**/push', async route => {
     const req = route.request();
-    if (req.method() === 'GET') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ key: vapid.publicKey }) });
+    if (req.method() === 'GET') { keyAsks++; return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ key: vapid.publicKey }) }); }
     posts.push(JSON.parse(req.postData()));
     return route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
   });
@@ -196,7 +197,10 @@ async function decrypt(body, ua) {
   await page.fill('#cp-alert', '777777');
   await page.click('[data-action="save-alert"][data-input="cp-alert"]');
   const offer = page.locator('#cp-push button');
-  await offer.waitFor({ timeout: 8000 }).catch(() => issues.push('site: no offer after saving an alert'));
+  await offer.waitFor({ timeout: 8000 }).catch(async () => issues.push('site: no offer after saving an alert ' + JSON.stringify(await page.evaluate(() => ({
+    line: document.getElementById('cp-push')?.textContent, pushUi: typeof window.CPT?.pushUi, perm: Notification.permission,
+    script: !!document.querySelector('script[src*="/assets/push.js"]'), sw: 'serviceWorker' in navigator, alerts: window.CPT?.state.alerts
+  }))) + ' key asks ' + keyAsks));
   if (await offer.count()) {
     await offer.click();
     await page.waitForFunction(() => /Also sent to this device/.test(document.getElementById('cp-push')?.textContent || ''), null, { timeout: 8000 }).catch(() => issues.push('site: line did not change after turning on'));

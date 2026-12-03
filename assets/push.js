@@ -105,6 +105,6 @@
   (async () => {
     await getKey();
     if (isOn()) await sync();
-    render();
+    render(CPT.pushAsked); // an alert saved while this script was loading still gets the offer
   })();
 })();
