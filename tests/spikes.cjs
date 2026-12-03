@@ -119,7 +119,7 @@ function routes(page, R, hits) {
       await m.selectOption('#spikesMin', '5'); await m.waitForTimeout(300);
       const [need, have] = await m.evaluate(() => { const e = document.getElementById('spikesOut'), r = e.cloneNode(true); r.removeAttribute('id');
         r.style.minHeight = '0'; e.after(r); const h = r.offsetHeight; r.remove(); return [h, parseInt(getComputedStyle(e).minHeight)]; });
-      check(need <= have + 24, `spike box needs ${need}px at 375 px with no spikes, ${have}px reserved`);
+      check(need <= have + 24 && need >= have - 60, `spike box needs ${need}px at 375 px with no spikes, ${have}px reserved (too little moves the page, too much leaves a gap)`);
       seen.push(`no-spike answer at 375 px: ${need}/${have}px`);
       await m.selectOption('#spikesMin', '3'); await m.waitForTimeout(300);
     }
