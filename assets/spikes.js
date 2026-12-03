@@ -50,11 +50,15 @@
         // trades at a steady premium, or catches up after a quiet spell, is not one.
         const up = Math.min(h / hi - 1, h / b - 1), dn = Math.min(1 - l / lo, 1 - l / b);
         const gap = Math.max(up, dn), side = up >= dn ? "high" : "low";
+        // ...and the exchange's own close came back to within half the threshold of the others' prices in this minute
+        // or the next two, so a jump that holds (the others catching up a few minutes later) is not called a glitch.
+        const back = [t, t + MIN, t + 2 * MIN].some(u => { const r = by[ex].get(u); return r && (side === "high" ? r[4] <= hi * (1 + th / 2) : r[4] >= lo * (1 - th / 2)); });
         if (!top || gap > top.gap) top = { t, ex, side, gap };
-        if (gap >= th) {
+        if (gap >= th && back) {
           const others = {};
-          for (const x of here) if (x !== ex) { const r = by[x].get(t); others[x] = [r[3], r[2], r[4]]; }
-          spikes.push({ t, ex, side, price: side === "high" ? h : l, gap: side === "high" ? h / hi - 1 : 1 - l / lo, others });
+          let also = 0; // how far the other exchanges moved that minute themselves (a wick deeper than a real move)
+          for (const x of here) if (x !== ex) { const r = by[x].get(t); others[x] = [r[3], r[2], r[4]]; also = Math.max(also, move[x].get(t)); }
+          spikes.push({ t, ex, side, price: side === "high" ? h : l, gap: side === "high" ? h / hi - 1 : 1 - l / lo, others, also: also >= th / 2 ? also : 0 });
         } else if (move[ex].get(t) >= th && exs.some(x => x !== ex && near(x, t).some(u => move[x].get(u) >= th / 2))) {
           movers.push(ex);
           big = Math.max(big, move[ex].get(t));
@@ -116,15 +120,15 @@
     }
     const head = `<p class="tm-line">Checked ${r.checked.toLocaleString("en-US")} minutes of ${esc(c.sym)} trading on ${esc(names)}, from ${esc(hm(from))} to now (your time), for jumps of ${pct(th).replace(/\.0%$/, "%")} or more.</p>`;
     const sp = r.spikes.slice(-8).reverse().map(s => `<tr><th scope="row" class="col-left">${esc(hm(s.t))}</th><td>${NAMES[s.ex]}</td>
-      <td>${s.side === "high" ? "High" : "Low"} ${usd(s.price)}, ${pct(s.gap)} ${s.side === "high" ? "above" : "below"} the others${at(s.t)}</td>
+      <td>${s.side === "high" ? "High" : "Low"} ${usd(s.price)}, ${pct(s.gap)} ${s.side === "high" ? "above" : "below"} the others${s.also ? ` (they ${s.side === "high" ? "rose" : "fell"} too, by up to ${pct(s.also)})` : ""}${at(s.t)}</td>
       <td class="col-left">${Object.entries(s.others).map(([x, [l, h, cl]]) => `${NAMES[x]} ${usd(l)} to ${usd(h)}, closed ${usd(cl)}`).join("<br>")}</td></tr>`).join("");
     const spikes = r.spikes.length
-      ? `<p class="tm-line"><strong>${r.spikes.length === 1 ? "1 spike" : `${r.spikes.length} spikes`} happened on one exchange only</strong>: the other exchanges never traded near that price, so it was most likely a thin order book, a fat-finger trade or a bad print, not a market move.${r.spikes.length > 8 ? " The 8 most recent:" : ""}</p>
+      ? `<p class="tm-line"><strong>${r.spikes.length === 1 ? "1 spike" : `${r.spikes.length} spikes`} on one exchange only</strong>: that exchange traded beyond every other exchange's price for the minute and then came back, so it was most likely a thin order book, a fat-finger trade or a bad print rather than the market.${r.spikes.length > 8 ? " The 8 most recent:" : ""}</p>
         <div class="depth-scroll"><table class="history-table depth-table"><thead><tr><th scope="col" class="col-left">Minute</th><th scope="col">Exchange</th><th scope="col">Spike</th><th scope="col" class="col-left">Other exchanges that minute</th></tr></thead><tbody>${sp}</tbody></table></div>`
       : `<p class="tm-line">No one-exchange spikes of that size.${r.top && r.top.gap > 0 ? ` The furthest any exchange went beyond the others was ${pct(r.top.gap)} (${esc(NAMES[r.top.ex])}'s ${r.top.side} at ${esc(hm(r.top.t))}).` : ""}</p>`;
     const mv = r.moves.slice(-5).reverse().map(m => `${esc(hm(m.t))} (${pct(m.move)}, ${esc(list(m.exs.map(x => NAMES[x])))})`);
     const moves = `<p class="tm-line">${mv.length ? `Real moves of that size, seen on more than one exchange: ${mv.join("; ")}${r.moves.length > 5 ? `, and ${r.moves.length - 5} more` : ""}.` : `No minute moved that much on several exchanges either.`}</p>`;
-    box.innerHTML = head + spikes + moves + `<p class="disclaimer">One-minute candles as each exchange publishes them, in US dollars (Binance in USDT). Compared with the other exchanges in the same minute and the minutes either side. Kraken keeps minute prices for 12 hours.</p>`;
+    box.innerHTML = head + spikes + moves + `<p class="disclaimer">One-minute candles as each exchange publishes them, in US dollars (Binance in USDT). Compared with the other exchanges in the same minute and the minutes either side.${got.includes("KR") ? " Kraken keeps minute prices for 12 hours." : ""}</p>`;
   }
 
   async function load() {

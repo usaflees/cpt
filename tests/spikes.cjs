@@ -41,6 +41,14 @@ check(r.spikes.length === 0, `catching up after a quiet spell was marked: ${JSON
 // Minutes with only one exchange trading are not judged.
 r = analyze({ BN: flat(100, 30, spikeAt(5, 120)), CB: flat(100).filter((x, j) => j !== 5 && j !== 4 && j !== 6) }, 0.03);
 check(r.spikes.length === 0 && r.checked === 27, `a minute with one exchange was judged: ${r.checked} ${JSON.stringify(r.spikes)}`);
+// Binance jumps 4% and stays there; Coinbase and Kraken trade at the new level three minutes later: not a glitch.
+const hold = lag => (j, x) => { if (j >= 15 + lag) { x[1] = j === 15 + lag ? 100 : 104; x[2] = 104.1; x[3] = j === 15 + lag ? 99.9 : 103.9; x[4] = 104; } };
+r = analyze({ BN: flat(100, 30, hold(0)), CB: flat(100, 30, hold(3)), KR: flat(100, 30, hold(3)) }, 0.03);
+check(r.spikes.length === 0, `a jump that held was marked as a glitch: ${JSON.stringify(r.spikes)}`);
+// In a sell-off Binance wicks 6% down and comes back to -2.5% while the others fall 2.5%: marked, saying the others fell too.
+const fall = (j, x) => { if (j >= 15) { x[1] = j === 15 ? 100 : 97.5; x[2] = j === 15 ? 100.1 : 97.6; x[3] = 97.4; x[4] = 97.5; } };
+r = analyze({ BN: flat(100, 30, (j, x) => { fall(j, x); if (j === 15) x[3] = 94; }), CB: flat(100, 30, fall), KR: flat(100, 30, fall) }, 0.03);
+check(r.spikes.length === 1 && r.spikes[0].ex === 'BN' && r.spikes[0].side === 'low' && Math.abs(r.spikes[0].also - 0.026) < 0.001, `wick deeper than a real fall: ${JSON.stringify(r.spikes)}`);
 console.log('unit: spike comparison checked');
 
 // 2. The page, with the exchanges' minute candles replayed.
@@ -82,7 +90,7 @@ function routes(page, R, hits) {
   const t1 = await text();
   const rows = await p.evaluate(() => [...document.querySelectorAll('#spikesOut tbody tr')].map(r => r.textContent.replace(/\s+/g, ' ').trim()));
   check(/Checked 7\d\d minutes of BTC trading on Coinbase, Binance and Kraken/.test(t1), `summary: ${t1.slice(0, 200)}`);
-  check(/1 spike happened on one exchange only/.test(t1) && rows.length === 1, `spike line: ${t1.slice(0, 400)}`);
+  check(/1 spike on one exchange only/.test(t1) && rows.length === 1, `spike line: ${t1.slice(0, 400)}`);
   check(rows[0] && /Coinbase/.test(rows[0]) && /High \$62,400\.00, 4\.0% above the others/.test(rows[0]) && /Binance \$59,995\.00 to \$60,005\.00/.test(rows[0]) && /Kraken/.test(rows[0]), `spike row: ${rows[0]}`);
   check(/Real moves of that size, seen on more than one exchange: [^;]*\(3\.5%, Coinbase, Binance and Kraken\)/.test(t1), `market move: ${t1.slice(-500)}`);
   seen.push(rows[0] || 'no row');
@@ -107,6 +115,14 @@ function routes(page, R, hits) {
     check(await m.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `sideways scroll at 375 px (${theme})`);
     const col = await m.evaluate(() => { const s = getComputedStyle(document.querySelector('#spikesOut .tm-line')); return [s.color, getComputedStyle(document.body).backgroundColor]; });
     check(col[0] !== col[1], `spike text has the page's background colour (${theme}): ${col}`);
+    if (theme === 'light') { // the reserved height should hold the no-spike answer, so nothing below it moves
+      await m.selectOption('#spikesMin', '5'); await m.waitForTimeout(300);
+      const [need, have] = await m.evaluate(() => { const e = document.getElementById('spikesOut'), r = e.cloneNode(true); r.removeAttribute('id');
+        r.style.minHeight = '0'; e.after(r); const h = r.offsetHeight; r.remove(); return [h, parseInt(getComputedStyle(e).minHeight)]; });
+      check(need <= have + 24, `spike box needs ${need}px at 375 px with no spikes, ${have}px reserved`);
+      seen.push(`no-spike answer at 375 px: ${need}/${have}px`);
+      await m.selectOption('#spikesMin', '3'); await m.waitForTimeout(300);
+    }
     await m.screenshot({ path: path.join(process.env.TMPDIR || '/tmp', `cpt-spikes-${theme}-375.png`), fullPage: false });
     await m.context().close();
   }
