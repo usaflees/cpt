@@ -163,16 +163,16 @@ async function decrypt(body, ua) {
 
   // ---------- 4. The site ----------
   const b = await chromium.launch();
-  const ctx = await b.newContext();
+  // Playwright can't stand in for /push on a page a service worker controls, so the worker is blocked here and the
+  // page gets a stand-in registration with a stand-in push subscription.
+  const ctx = await b.newContext({ serviceWorkers: 'block' });
   await ctx.grantPermissions(['notifications'], { origin: B });
   await ctx.addInitScript(() => {
     localStorage.setItem('cpt_alerts', JSON.stringify({ BTC: 999999 }));
     const fake = { endpoint: 'https://fcm.googleapis.com/fcm/send/page-test', toJSON() { return { endpoint: this.endpoint, keys: { p256dh: 'BP' + 'A'.repeat(85), auth: 'A'.repeat(22) } }; }, unsubscribe: async () => true };
     let has = false;
-    if (self.PushManager) {
-      PushManager.prototype.subscribe = async () => { has = true; return fake; };
-      PushManager.prototype.getSubscription = async () => (has ? fake : null);
-    }
+    const pushManager = { subscribe: async () => { has = true; return fake; }, getSubscription: async () => (has ? fake : null) };
+    if (self.ServiceWorkerContainer) Object.defineProperty(ServiceWorkerContainer.prototype, 'ready', { get: () => Promise.resolve({ pushManager }) });
   });
   const page = await ctx.newPage();
   page.on('pageerror', e => issues.push('pageerror: ' + e.message));
