@@ -12,7 +12,7 @@
   if (!c) return;
   const $ = id => document.getElementById(id);
   const out = $("momentOut"), input = $("momentAt"), share = $("momentShare"), urlBox = $("momentUrl");
-  const MIN = 60e3, KRAKEN_SPAN = 720 * MIN, EARLIEST = Date.parse("2015-01-01T00:00:00Z");
+  const MIN = 60e3, KRAKEN_SPAN = 715 * MIN /* Kraken returns 720 rows, the newest unfinished */, EARLIEST = Date.parse("2015-01-01T00:00:00Z");
   const NAMES = { BN: "Binance", CB: "Coinbase", KR: "Kraken" };
   const KR_REST = { BTC: "XBT", DOGE: "XDG" }; // Kraken REST names that differ from the ticker
   const feeds = c.feeds.filter(f => NAMES[f]);

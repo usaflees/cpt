@@ -15,18 +15,21 @@ let calls = 0, cbEmpty = false;
 
 async function stub(ctx) {
   await ctx.route('https://data-api.binance.vision/api/v3/klines**', r => {
-    calls++; const u = new URL(r.request().url()); const t = +u.searchParams.get('startTime');
-    check(u.searchParams.get('interval') === '1m' && u.searchParams.get('symbol') === 'BTCUSDT', `Binance asked ${u.search}`);
+    const u = new URL(r.request().url()); if (u.searchParams.get('interval') !== '1m') return r.continue(); // other boxes' candles
+    calls++; const t = +u.searchParams.get('startTime');
+    check(u.searchParams.get('symbol') === 'BTCUSDT', `Binance asked ${u.search}`);
     r.fulfill({ contentType: 'application/json', body: JSON.stringify([[t, '91000.10', '91050.00', '90990.00', '91020.50', '12.3456', t + MIN - 1, '0', 812]]) });
   });
   await ctx.route('https://api.exchange.coinbase.com/products/**', r => {
-    calls++; const u = new URL(r.request().url()); const t = Date.parse(u.searchParams.get('start'));
-    check(u.pathname === '/products/BTC-USD/candles' && u.searchParams.get('granularity') === '60', `Coinbase asked ${u.pathname}${u.search}`);
+    const u = new URL(r.request().url()); if (!u.pathname.endsWith('/candles') || u.searchParams.get('granularity') !== '60') return r.continue();
+    calls++; const t = Date.parse(u.searchParams.get('start'));
+    check(u.pathname === '/products/BTC-USD/candles', `Coinbase asked ${u.pathname}${u.search}`);
     r.fulfill({ contentType: 'application/json', body: JSON.stringify(cbEmpty ? [] : [[t / 1000, 90980, 91060, 91005, 91030, 3.2]]) });
   });
   await ctx.route('https://api.kraken.com/0/public/OHLC**', r => {
-    calls++; const u = new URL(r.request().url()); const t = (+u.searchParams.get('since') + 60) * 1000;
-    check(u.searchParams.get('pair') === 'XBTUSD' && u.searchParams.get('interval') === '1', `Kraken asked ${u.search}`);
+    const u = new URL(r.request().url()); if (u.searchParams.get('interval') !== '1') return r.continue();
+    calls++; const t = (+u.searchParams.get('since') + 60) * 1000;
+    check(u.searchParams.get('pair') === 'XBTUSD', `Kraken asked ${u.search}`);
     r.fulfill({ contentType: 'application/json', body: JSON.stringify({ error: [], result: { XXBTZUSD: [[t / 1000, '91001.0', '91055.0', '90995.0', '91025.0', '91010.0', '1.5', 42]], last: t / 1000 } }) });
   });
 }

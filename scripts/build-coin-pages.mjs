@@ -570,7 +570,7 @@ function coinPage(c) {
     <section class="page-section tm" id="moment" aria-labelledby="moment-h">
       <h2 id="moment-h">What did ${s} trade at in a given minute?</h2>
       <form class="tm-form" id="momentForm">
-        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="${updated}T12:00" required /></label>
+        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="${new Date(Date.parse(updated) - 86400e3).toISOString().slice(0, 10)}T12:00" required /></label>
         <button type="submit" class="action-btn btn-accent">Show</button>
       </form>
       <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Pick a minute in UTC. The box fetches each exchange's one-minute candle for ${s} (open, high, low, close and volume) and gives you a link that opens this page on the same answer.</p></div>
