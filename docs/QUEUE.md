@@ -13,18 +13,20 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
   answer, with a Copy link button. A fragment, so no new URL family. Done when: the link opens the answer on load,
   a bad or future time shows "—" with the reason, Kraken's 12-hour minute limit is stated, QA passes.
 
+- [ ] **Price at any moment, list mode (owner, Dec 2; draft PR from branch `claude/project-thread-e66mqf`, stacked on
+  "Link to a moment").** What: a closed panel inside the Time Machine box, "Prices for a list of dates and times": up to
+  50 pasted lines (a date, or a date and time, then an optional amount), the visitor's time zone or UTC, one exchange
+  (Coinbase, Binance or Kraken), each line's price or "—" with the reason, and a CSV made on the device (open, high,
+  low, close, amount, value). Done when: 10 mixed lines return prices or "—", a time skipped by a clock change shows
+  "—", the CSV downloads, the single-date box works as before, QA passes. Left for later: a local-time option in the
+  single-minute "Link to a moment" box (UTC only there).
+
 ## Ready
 - [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** What: every alert that fires leaves a receipt
   (when the price crossed, when the alert was shown, which feed, the delay between them) in the alert history, and a
   "Send me a test alert" button checks sound, notification permission and, once PR #59 is live, push delivery, then
   says which step failed. Needs: build on PR #59 (alerts engine) after it merges; don't duplicate its push code.
   Done when: a test alert shows a receipt with a measured delay, a blocked permission names the fix, QA passes.
-
-- [ ] **Price at any moment (owner, Dec 2).** What: extend the Time Machine box (`assets/timemachine.js`), don't add
-  a second one: a "list" mode where the visitor pastes dates or date-times (one per line, up to 50) and gets each
-  one's price from the same exchanges, with a CSV made on the device. Minutes use one-minute candles (Kraken: last
-  12 hours only), days use daily closes. Done when: 10 mixed lines return prices or "—" with a reason, the CSV opens
-  in a spreadsheet, the single-date box works as before, QA passes.
 
 - [ ] **Spike check (owner, Dec 2).** What: on coin pages, when one exchange's minute candle moves more than 3% from
   the others' (a wick on one venue only), mark it and show the other exchanges' prices for that minute, using the
