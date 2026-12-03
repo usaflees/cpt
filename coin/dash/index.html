@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=9d61bb14ea" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=b02f5b3bc2" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -49,13 +49,14 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=9d61bb14ea" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=b02f5b3bc2" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
   <script src="/assets/app.js?v=0230dc56bf" defer></script>
   <script src="/assets/chart.js?v=067b63f198" defer></script>
   <script src="/assets/flash.js?v=1fd3f5d99e" defer></script>
   <script src="/assets/timemachine.js?v=cf35c8bbcf" defer></script>
+  <script src="/assets/moment.js?v=8879a0b59a" defer></script>
   <script src="/assets/depth.js?v=6ca132be09" defer></script>
   <script src="/assets/walls.js?v=bd763444ab" defer></script>
   <script src="/assets/flow.js?v=33a4fb47e6" defer></script>
@@ -221,6 +222,19 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section tm" aria-labelledby="moves-h">
       <h2 id="moves-h">When does DASH usually move?</h2>
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">DASH's hourly moves load here.</p></div>
+    </section>
+
+    <section class="page-section tm" id="moment" aria-labelledby="moment-h">
+      <h2 id="moment-h">What did DASH trade at in a given minute?</h2>
+      <form class="tm-form" id="momentForm">
+        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-11-29T12:00" required /></label>
+        <button type="submit" class="action-btn btn-accent">Show</button>
+      </form>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Pick a minute in UTC. The box fetches each exchange's one-minute candle for DASH (open, high, low, close and volume) and gives you a link that opens this page on the same answer.</p></div>
+      <div class="tm-form" id="momentShare" hidden>
+        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="🔗 Link to this moment copied.">🔗 Copy link</button>
+      </div>
     </section>
 
     <section class="page-section tm" aria-labelledby="tm-h">

@@ -6,7 +6,31 @@ chat "queue: …") instead of opening a new long chat: that is the cheapest way 
 
 Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item small enough for one run).
 
+## In progress
+- [ ] **Link to a moment (owner, Dec 2; draft PR from branch `claude/project-thread-o3ppxu`).** What: a coin-page box
+  "What did it trade at in a given minute?" that shows each listed exchange's one-minute candle (open, high, low,
+  close, volume) for a UTC minute, and a link like `/coin/btc/#at=2026-11-27T14:32Z` that opens the page on that
+  answer, with a Copy link button. A fragment, so no new URL family. Done when: the link opens the answer on load,
+  a bad or future time shows "—" with the reason, Kraken's 12-hour minute limit is stated, QA passes.
+
 ## Ready
+- [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** What: every alert that fires leaves a receipt
+  (when the price crossed, when the alert was shown, which feed, the delay between them) in the alert history, and a
+  "Send me a test alert" button checks sound, notification permission and, once PR #59 is live, push delivery, then
+  says which step failed. Needs: build on PR #59 (alerts engine) after it merges; don't duplicate its push code.
+  Done when: a test alert shows a receipt with a measured delay, a blocked permission names the fix, QA passes.
+
+- [ ] **Price at any moment (owner, Dec 2).** What: extend the Time Machine box (`assets/timemachine.js`), don't add
+  a second one: a "list" mode where the visitor pastes dates or date-times (one per line, up to 50) and gets each
+  one's price from the same exchanges, with a CSV made on the device. Minutes use one-minute candles (Kraken: last
+  12 hours only), days use daily closes. Done when: 10 mixed lines return prices or "—" with a reason, the CSV opens
+  in a spreadsheet, the single-date box works as before, QA passes.
+
+- [ ] **Spike check (owner, Dec 2).** What: on coin pages, when one exchange's minute candle moves more than 3% from
+  the others' (a wick on one venue only), mark it and show the other exchanges' prices for that minute, using the
+  same minute-candle fetch as "Link to a moment" (build that first). Done when: a known single-venue wick is marked
+  with every venue's price, a market-wide move is not marked, QA passes.
+
 - [ ] **Widget-only bundle for /embed/.** What: widgets load the whole site bundle (app.js ~33 KB gzip, app.css ~17 KB,
   coins.js ~4 KB) inside other people's pages, and caches are per site, so every embedding site's visitors pay ~54 KB.
   Build `assets/embed.js` + `assets/embed.css` with only the widget markup, the feeds for the shown coins and the
