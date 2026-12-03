@@ -173,6 +173,11 @@ async function decrypt(body, ua) {
     let has = false;
     const pushManager = { subscribe: async () => { has = true; return fake; }, getSubscription: async () => (has ? fake : null) };
     if (self.ServiceWorkerContainer) Object.defineProperty(ServiceWorkerContainer.prototype, 'ready', { get: () => Promise.resolve({ pushManager }) });
+    // Headless Chromium reports notifications as denied even after grantPermissions, so stand in for the answer.
+    if (self.Notification) {
+      Object.defineProperty(Notification, 'permission', { get: () => 'granted' });
+      Notification.requestPermission = async () => 'granted';
+    }
   });
   const page = await ctx.newPage();
   page.on('pageerror', e => issues.push('pageerror: ' + e.message));
