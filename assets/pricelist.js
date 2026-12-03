@@ -7,22 +7,27 @@
   "use strict";
   const MIN = 60e3, DAY = 86400e3, MAX = 50, EARLIEST = Date.UTC(2015, 0, 1);
   const KR_MIN_SPAN = 715 * MIN, KR_DAY_SPAN = 719 * DAY; // Kraken returns its newest 720 candles only
-  const RE = /^(\d{4})[-/](\d\d?)[-/](\d\d?)(?:[T ]+(\d\d?):(\d\d)(?::(\d\d)(?:\.\d+)?)?\s*(Z|UTC|GMT|[+-]\d\d:?\d\d)?)?(?:\s*[,;\t ]\s*\$?([\d,]*\.?\d+))?\s*$/i;
+  const RE = /^(\d{4})[-/](\d\d?)[-/](\d\d?)(?:[T ]+(\d\d?):(\d\d)(?::(\d\d)(?:\.\d+)?)?\s*(Z|UTC|GMT|[+-]\d\d:?\d\d)?)?(?:(\s*[,;\t]\s*|\s+)(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d*\.?\d+))?\s*$/i;
 
   // One pasted line → { t, kind: "minute" | "day", amount, note } or { err } (t: the minute's or UTC day's start).
   function parseLine(line, zone) {
     const m = RE.exec(String(line).trim());
+    if (!m && /\$/.test(line)) return { err: "write the amount in coins, not dollars" };
     if (!m) return { err: "can't read this line; write it like 2025-11-27 14:32, 0.5" };
     const [y, mo, d] = [+m[1], +m[2], +m[3]];
     const day = Date.UTC(y, mo - 1, d), dd = new Date(day);
     if (dd.getUTCMonth() !== mo - 1 || dd.getUTCDate() !== d) return { err: "that date doesn't exist" };
-    const amount = m[8] != null ? +m[8].replace(/,/g, "") : null;
+    const amount = m[9] != null ? +m[9].replace(/,/g, "") : null;
+    // "2025-11-27 1432" or "2025-11-27 9.30" is more likely a mistyped time than an amount: ask for a comma.
+    if (m[4] == null && m[9] != null && !/[,;\t]/.test(m[8])) return { err: "put a comma between the date and the amount, or a colon in the time (14:32)" };
     if (m[4] == null) return { t: day, kind: "day", amount, note: "" };
     const h = +m[4], mi = +m[5], s = +(m[6] || 0);
     if (h > 23 || mi > 59 || s > 59) return { err: "that time doesn't exist" };
     let t, note = "";
     if (m[7]) { // the line names its own offset: it wins over the zone setting
-      const off = /^[+-]/.test(m[7]) ? (m[7][0] === "-" ? -1 : 1) * (+m[7].slice(1, 3) * 60 + +m[7].slice(-2)) * MIN : 0;
+      const oh = /^[+-]/.test(m[7]) ? +m[7].slice(1, 3) : 0, om = /^[+-]/.test(m[7]) ? +m[7].slice(-2) : 0;
+      if (oh > 14 || om > 59) return { err: "that time-zone offset doesn't exist" };
+      const off = (m[7][0] === "-" ? -1 : 1) * (oh * 60 + om) * MIN;
       t = Date.UTC(y, mo - 1, d, h, mi, s) - off;
     } else if (zone === "utc") {
       t = Date.UTC(y, mo - 1, d, h, mi, s);
@@ -30,7 +35,7 @@
       t = new Date(y, mo - 1, d, h, mi, s).getTime();
       const same = x => { const z = new Date(x); return z.getFullYear() === y && z.getMonth() === mo - 1 && z.getDate() === d && z.getHours() === h && z.getMinutes() === mi; };
       if (!same(t)) return { err: "that time didn't happen in your time zone: the clocks went forward" };
-      if (same(t + 3600e3)) note = "clocks went back that night: the first of the two times is used";
+      if (same(t + 1800e3) || same(t + 3600e3)) note = "clocks went back that night: the first of the two times is used";
     }
     return { t: Math.floor(t / MIN) * MIN, kind: "minute", amount, note };
   }
@@ -49,8 +54,8 @@
   const NAMES = { BN: "Binance", CB: "Coinbase", KR: "Kraken" };
   const KR_REST = { BTC: "XBT", DOGE: "XDG" };
   const esc = api.esc;
-  let run = 0, csv = null;
-  const cache = new Map();
+  let run = 0, csv = null, csvEx = "";
+  const cache = new Map(), krAll = new Map();
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (tz) zoneSel.options[0].textContent = `Your time zone (${tz})`;
@@ -71,16 +76,24 @@
     },
     async KR(t, span) {
       if (Date.now() - t > (span === MIN ? KR_MIN_SPAN : KR_DAY_SPAN)) return "old";
-      const r = await getJson(`https://api.kraken.com/0/public/OHLC?pair=${KR_REST[c.tickers.KR || c.sym] || c.tickers.KR || c.sym}USD&interval=${span / MIN}&since=${(t - span) / 1000}`);
-      if (r.error && r.error.length) throw new Error(r.error[0]);
-      const key = Object.keys(r.result || {}).find(k => k !== "last");
-      const x = ((r.result || {})[key] || []).find(row => row[0] * 1000 === t); // [time, open, high, low, close, vwap, volume, count]
+      // One request per interval covers every line: Kraken returns its newest 720 candles whatever "since" says.
+      let all = krAll.get(span);
+      if (!all || all.at + MIN < Date.now()) {
+        const p = getJson(`https://api.kraken.com/0/public/OHLC?pair=${KR_REST[c.tickers.KR || c.sym] || c.tickers.KR || c.sym}USD&interval=${span / MIN}`).then(r => {
+          if (r.error && r.error.length) throw new Error(r.error[0]);
+          const key = Object.keys(r.result || {}).find(k => k !== "last");
+          return (r.result || {})[key] || [];
+        });
+        krAll.set(span, all = { at: Date.now(), p: p.catch(e => { krAll.delete(span); throw e; }) });
+      }
+      const x = (await all.p).find(row => row[0] * 1000 === t); // [time, open, high, low, close, vwap, volume, count]
       return x && +x[7] > 0 ? { o: +x[1], h: +x[2], l: +x[3], c: +x[4] } : null;
     }
   };
   function candle(ex, t, span) {
     const key = `${ex}${span}:${t}`;
-    if (!cache.has(key)) cache.set(key, FETCH[ex](t, span).catch(e => { cache.delete(key); throw e; }));
+    // A candle that closed in the last 5 minutes may not be published yet: don't keep an empty answer for it.
+    if (!cache.has(key)) cache.set(key, FETCH[ex](t, span).then(r => { if (!r && t + span + 300e3 > Date.now()) cache.delete(key); return r; }, e => { cache.delete(key); throw e; }));
     return cache.get(key);
   }
 
@@ -103,14 +116,14 @@
     e.preventDefault();
     const id = ++run, ex = exSel.value, zone = zoneSel.value;
     const raw = lines.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-    save.hidden = true; csv = null;
+    save.hidden = true; csv = null; csvEx = ex;
     if (!raw.length) return void (out.innerHTML = `<p class="tm-msg">Paste one date or date and time per line.</p>`);
     if (!FETCH[ex]) return void (out.innerHTML = `<p class="tm-msg">— Pick an exchange.</p>`);
     const list = raw.slice(0, MAX).map(s => ({ s, p: parseLine(s, zone) }));
     out.innerHTML = `<p class="tm-msg">Fetching ${list.length} ${c.sym} price${list.length > 1 ? "s" : ""} from ${NAMES[ex]}…</p>`;
     const res = new Array(list.length);
     let next = 0;
-    const worker = async () => { while (next < list.length) { const i = next++; res[i] = await lookup(list[i].p, ex); } };
+    const worker = async () => { while (next < list.length && id === run) { const i = next++; res[i] = await lookup(list[i].p, ex); } };
     await Promise.all([worker(), worker(), worker()]); // three at a time keeps inside the exchanges' rate limits
     if (id !== run) return;
     const pair = `${c.sym}-${ex === "BN" ? "USDT" : "USD"}`;
@@ -136,7 +149,7 @@
     if (!csv) return;
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    a.download = `${c.sym.toLowerCase()}-prices-${NAMES[exSel.value].toLowerCase()}.csv`;
+    a.download = `${c.sym.toLowerCase()}-prices-${NAMES[csvEx].toLowerCase()}.csv`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });

@@ -28,11 +28,17 @@ for (const [line, zone, want] of cases) {
   const bad = r.err || r.t !== want.t || r.kind !== want.kind || ('amount' in want && r.amount !== want.amount) || (want.note ? !want.note.test(r.note) : r.note);
   check(!bad, `"${line}" (${zone}): got ${JSON.stringify(r)}, want t=${new Date(want.t).toISOString()}`);
 }
-for (const [line, why] of [['2025-03-09 02:30', /went forward/], ['2025-02-30', /doesn't exist/], ['2025-11-27 24:10', /doesn't exist/], ['yesterday', /can't read/]]) {
+const bads = [['2025-03-09 02:30', /went forward/], ['2025-02-30', /doesn't exist/], ['2025-11-27 24:10', /doesn't exist/], ['yesterday', /can't read/],
+  ['2025-11-27 14:32; 0,5', /can't read/], ['2025-11-27, $500', /not dollars/], ['2025-11-27 1432', /comma/], ['2025-11-27 9.30', /comma/], ['2025-11-27 14:32 +2400', /offset/]];
+for (const [line, why] of bads) {
   const r = parseLine(line, 'local'); check(r.err && why.test(r.err), `"${line}": ${JSON.stringify(r)}`);
 }
 check(toCsv([['a,b', 'say "hi"', 3]]) === '"a,b","say ""hi""",3\r\n', 'CSV quoting');
-console.log(`line reader: ${cases.length + 4} lines checked`);
+process.env.TZ = 'Australia/Lord_Howe'; // clocks go back 30 minutes there
+const lh = parseLine('2025-04-06 01:45', 'local'); check(/clocks went back/.test(lh.note || ''), `Lord Howe repeated time not marked: ${JSON.stringify(lh)}`);
+process.env.TZ = 'America/New_York';
+check(parseLine('2025-11-27, 1,250.5', 'local').amount === 1250.5, 'thousands comma');
+console.log(`line reader: ${cases.length + bads.length + 2} lines checked`);
 
 const { chromium } = require('playwright');
 const B = process.argv[2] || 'http://localhost:8788';
@@ -59,10 +65,12 @@ async function stub(c) {
   });
   await c.route('https://api.kraken.com/0/public/OHLC**', r => {
     const u = new URL(r.request().url()); const iv = u.searchParams.get('interval'); if (!['1', '1440'].includes(iv)) return r.continue();
-    calls++; const t = (+u.searchParams.get('since') + +iv * 60) * 1000; asked.push(['KR', iv, t]);
+    // Kraken sends its newest 720 candles in one answer; the box should ask once per interval.
+    calls++; asked.push(['KR', iv]);
     check(u.searchParams.get('pair') === 'XBTUSD', `Kraken asked ${u.search}`);
-    const p = String(100 + new Date(t).getUTCDate());
-    r.fulfill({ contentType: 'application/json', body: JSON.stringify({ error: [], result: { XXBTZUSD: [[t / 1000, p, p, p, p, p, '1', 3]], last: t / 1000 } }) });
+    const step = +iv * MIN, last = Math.floor(Date.now() / step) * step;
+    const rows = Array.from({ length: 720 }, (_, i) => { const t = last - (719 - i) * step, p = String(100 + new Date(t).getUTCDate()); return [t / 1000, p, p, p, p, p, '1', 3]; });
+    r.fulfill({ contentType: 'application/json', body: JSON.stringify({ error: [], result: { XXBTZUSD: rows, last: last / 1000 } }) });
   });
 }
 const rowsOf = p => p.$$eval('#plistOut tbody tr', l => l.map(r => Array.from(r.children, x => x.textContent.trim())));
@@ -115,8 +123,11 @@ async function lookUp(p, text, ex, zone) {
   rows = await lookUp(p, '2025-06-16 10:00\n2025-11-27 09:32', 'BN', 'utc');
   check(/didn't answer/.test(rows[0]?.[4] || '') && rows[1]?.[2] === '$127.00' && /09:32 UTC/.test(rows[1]?.[1] || ''), `Binance rows ${JSON.stringify(rows)}`);
   const rec = recent.toISOString().slice(0, 16) + 'Z';
-  rows = await lookUp(p, `2025-11-27 09:32\n${rec}`, 'KR', 'local');
-  check(/12 hours/.test(rows[0]?.[4] || '') && rows[1]?.[2] === `$${100 + recent.getUTCDate()}.00`, `Kraken rows ${JSON.stringify(rows)}`);
+  const rec2 = new Date(recent - 5 * MIN).toISOString().slice(0, 16) + 'Z';
+  const krBefore = asked.filter(a => a[0] === 'KR').length;
+  rows = await lookUp(p, `2025-11-27 09:32\n${rec}\n${rec2}`, 'KR', 'local');
+  check(/12 hours/.test(rows[0]?.[4] || '') && rows[1]?.[2] === `$${100 + recent.getUTCDate()}.00` && /^\$/.test(rows[2]?.[2] || ''), `Kraken rows ${JSON.stringify(rows)}`);
+  check(asked.filter(a => a[0] === 'KR').length - krBefore === 1, 'Kraken asked more than once for two recent minutes');
 
   const m = await br.newContext({ viewport: { width: 375, height: 812 }, timezoneId: 'America/New_York' });
   await stub(m);
