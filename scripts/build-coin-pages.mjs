@@ -478,6 +478,7 @@ function coinPage(c) {
   <script src="/assets/walls.js" defer></script>
   <script src="/assets/flow.js" defer></script>
   <script src="/assets/moves.js" defer></script>
+  <script src="/assets/spikes.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body data-page="coin" data-sym="${s}">
@@ -540,6 +541,15 @@ function coinPage(c) {
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">${esc(n)} price on ${list(exNames)}</h2>
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+
+    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h">
+      <h2 id="spikes-h">Did that ${s} spike happen on every exchange?</h2>
+${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
+        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
+        <button type="submit" class="action-btn">Check again</button>
+      </form>
+` : ""}      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">${c.feeds.length > 1 ? `Compares ${s}'s minute-by-minute prices on ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} over the last 12 hours, to tell a jump on one exchange only (likely a glitch) from a real move.` : `${s} trades on one exchange this site reads, so there is no second exchange to compare a spike with.`}</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="flow-h">
@@ -1192,9 +1202,9 @@ for (const [src, min] of Object.entries(MIN_CSS)) {
   const out = minifyCss(readFileSync(ROOT + "assets/" + src, "utf8"));
   if (!existsSync(ROOT + "assets/" + min) || readFileSync(ROOT + "assets/" + min, "utf8") !== out) writeFileSync(ROOT + "assets/" + min, out);
 }
-const ASSETS = ["app.min.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.min.css", "bell.js", "bell.min.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "moment.js", "screener.js", "depth.js", "flow.js", "moves.js", "walls.js", "liq.js", "liq.min.css"];
+const ASSETS = ["app.min.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.min.css", "bell.js", "bell.min.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "moment.js", "screener.js", "depth.js", "flow.js", "moves.js", "spikes.js", "walls.js", "liq.js", "liq.min.css"];
 const ver = Object.fromEntries(ASSETS.map(f => [f, createHash("sha256").update(readFileSync(ROOT + "assets/" + f)).digest("hex").slice(0, 10)]));
-const assetRe = /\/assets\/(app(?:\.min)?\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race(?:\.min)?\.css|bell\.js|bell(?:\.min)?\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|moment\.js|screener\.js|depth\.js|flow\.js|moves\.js|walls\.js|liq\.js|liq(?:\.min)?\.css)(\?v=[0-9a-f]+)?/g;
+const assetRe = /\/assets\/(app(?:\.min)?\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race(?:\.min)?\.css|bell\.js|bell(?:\.min)?\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|moment\.js|screener\.js|depth\.js|flow\.js|moves\.js|spikes\.js|walls\.js|liq\.js|liq(?:\.min)?\.css)(\?v=[0-9a-f]+)?/g;
 const htmlFiles = [];
 const walk = dir => readdirSync(ROOT + dir, { withFileTypes: true }).forEach(d => {
   if (d.name.startsWith(".") || d.name === "node_modules") return;
