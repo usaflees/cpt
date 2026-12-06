@@ -24,7 +24,7 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
 
 ## Check your work
 - Full QA: `bash tests/run.sh` (local Pages emulator) or `bash tests/run.sh <preview-url>`. Must end with `QA PASSED`.
-  Accessibility needs axe-core; see the header of `tests/axe.cjs`.
+  Accessibility needs axe-core and the minifier check needs acorn; see the headers of `tests/axe.cjs` and `tests/minify.cjs`.
 - Quick: `node scripts/build-coin-pages.mjs && node scripts/seo-lint.mjs` (0 errors) and `node tests/links.mjs`.
 - SEO pass: `node scripts/seo-audit.mjs` before and after (reports what crawlers see on every page; seo-lint is the gate).
 - Learned something durable (a platform change, a measurement)? Add a line to `docs/knowledge/facts.jsonl` (format in

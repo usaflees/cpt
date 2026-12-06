@@ -70,7 +70,7 @@ jobs:
         if: steps.refresh.outputs.code == '0'
         # Exact versions, and --ignore-scripts so no package can run code at install time.
         run: |
-          npm i --no-save --no-audit --no-fund --ignore-scripts --prefix "$QA" playwright@1.63.0 axe-core@4.10.2
+          npm i --no-save --no-audit --no-fund --ignore-scripts --prefix "$QA" playwright@1.63.0 axe-core@4.10.2 acorn@8.18.0
           "$QA/node_modules/.bin/playwright" install --with-deps chromium
 
       - name: Full QA
