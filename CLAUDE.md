@@ -1,8 +1,8 @@
 # CryptoPriceTicker.com: notes for Claude
 
-Static site on Cloudflare Pages, deployed from `main` (repo root, no build step). The repo is **public** until the owner
-switches it to private; the served files will be mirrored to the public `usaflees/CryptoPriceTicker` once its deploy key
-is set up, and until then the site's GitHub links point here (DECISIONS 2026-11-23, 2026-11-30).
+Static site on Cloudflare Pages, deployed from `main` (repo root, no build step). This repo is meant to be **private**;
+the served files and data scripts are mirrored to the public `usaflees/CryptoPriceTicker`, where the site's GitHub
+links point (DECISIONS 2026-12-06, owner steps in `docs/PRIVATE-REPO.md`).
 New session? Run `node scripts/kb.mjs` (digest of the knowledge store: open owner actions, next builds, facts due for a
 re-check), then read `docs/knowledge/HANDOFF.md`. Roadmap: `docs/STRATEGY.md`. Knowledge base: `docs/knowledge/README.md` (playbook, decisions, current state, Opus 5.5
 guide, research). How sessions work here (cloud/Duet threads, feature recipe): `docs/knowledge/CLAUDE-CODE-WORKFLOW.md`.

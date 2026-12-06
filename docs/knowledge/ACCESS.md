@@ -109,10 +109,9 @@ you), and the shipped HTML, CSS and JavaScript stay readable in every browser.
 | Actions minutes | Unlimited | 2,000 a month (this repository uses a small fraction) | 3,000 |
 | Cloudflare Pages, Claude, Dependabot | Work | Work | Work |
 
-Before the switch, in one release: reword "public source code" and remove the GitHub links (trust and about pages,
-footers, README, `llms.txt`, JSON-LD `sameAs`, `security.txt`, SECURITY.md) and give security reports a new
-contact, which needs an address from the owner. If the repository goes private, take GitHub Pro with it so §3.2's
-ruleset keeps working.
+Superseded 6 Dec 2026 by `docs/PRIVATE-REPO.md`: the public mirror keeps "public source code" and the GitHub
+issue and security links true, so nothing is reworded away. GitHub Pro is optional: on 6 Dec 2026 `cpt` had no
+ruleset or branch protection to lose.
 
 ## 5. Why Claude does not hold GitHub admin rights
 
