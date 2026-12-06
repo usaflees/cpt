@@ -7,7 +7,7 @@
   <meta name="description" content="Add a free, ad-free live crypto price ticker to your website, blog, Notion or WordPress in one copy-paste. Real-time prices from Coinbase, Binance and Kraken." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/widgets/" />
-  <link rel="preload" href="/assets/app.min.css?v=324113e6f7" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=1deb9e8764" as="style" />
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -60,7 +60,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=324113e6f7" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=1deb9e8764" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
   <script src="/assets/app.js?v=0230dc56bf" defer></script>
@@ -131,6 +131,26 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <p>Add <code>&amp;overlay=1</code> to any widget link and use it as a <em>Browser source</em> in OBS, Streamlabs or a similar app: the background turns transparent, the type gets larger and prices keep a soft shadow so they stay readable over video. For a ticker bar across the bottom of a 1920 × 1080 scene, set the source to 1920 × 200 and use:</p>
       <p><code class="code-inline">https://cryptopriceticker.com/embed/?layout=marquee&amp;coins=BTC,ETH,SOL,XRP&amp;overlay=1</code></p>
       <p>The widget lives in a lazy-loaded iframe, so it adds no JavaScript to your page and doesn't slow down your first paint. It works on phones and in dark or light designs (pick the matching theme).</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="badge-h">
+      <h2 id="badge-h">For exchanges, coin projects and blogs</h2>
+      <p>Showing our prices, or just want to say where they come from? Paste one of these into your footer or a coin page. It is a plain link: no script, no tracking, nothing that slows your page.</p>
+      <div class="badge-snips">
+        <div class="badge-snip">
+          <h3>Text link</h3>
+          <div class="badge-swatches" aria-hidden="true"><span class="badge-swatch is-dark"><a href="https://cryptopriceticker.com/" tabindex="-1">Prices by CryptoPriceTicker.com</a></span><span class="badge-swatch is-light"><a href="https://cryptopriceticker.com/" tabindex="-1">Prices by CryptoPriceTicker.com</a></span></div>
+          <textarea class="sync-input cite-text" rows="2" id="badgeText" readonly aria-label="Text link HTML">&lt;a href="https://cryptopriceticker.com/"&gt;Prices by CryptoPriceTicker.com&lt;/a&gt;</textarea>
+          <button type="button" class="action-btn" data-action="copy" data-target="badgeText" data-msg="📋 Link copied.">📋 Copy link HTML</button>
+        </div>
+        <div class="badge-snip">
+          <h3>88 × 31 badge</h3>
+          <div class="badge-swatches" aria-hidden="true"><span class="badge-swatch is-dark"><img src="/brand/badge-88x31.svg" width="88" height="31" alt="" loading="lazy"></span><span class="badge-swatch is-light"><img src="/brand/badge-88x31.svg" width="88" height="31" alt="" loading="lazy"></span></div>
+          <textarea class="sync-input cite-text" rows="3" id="badgeImg" readonly aria-label="Badge HTML">&lt;a href="https://cryptopriceticker.com/"&gt;&lt;img src="https://cryptopriceticker.com/brand/badge-88x31.svg" width="88" height="31" alt="Prices by CryptoPriceTicker.com"&gt;&lt;/a&gt;</textarea>
+          <button type="button" class="action-btn" data-action="copy" data-target="badgeImg" data-msg="📋 Badge copied.">📋 Copy badge HTML</button>
+        </div>
+      </div>
+      <p>On a page about one coin, point the link at that coin's page instead, for example <code>https://cryptopriceticker.com/coin/btc/</code>.</p>
     </section>
 
     <section class="page-section prose faq" aria-labelledby="wfaq-h">
