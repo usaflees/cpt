@@ -31,6 +31,24 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
   /embed/ transfers ≤ 15 KB of JS+CSS gzip, the three layouts and six themes look the same (screenshots before/after),
   widget tests and full QA pass, and the site's own pages are unchanged.
 
+- [ ] **All-time high on coin pages (keyword research, 1 Dec).** What: the highest daily close in the stored exchange
+  history, its date and how far today's close is below it, in the coin performance section and the key-facts sentence,
+  labelled with its basis ("highest daily close on <exchange> since <first date>"), "—" where history is too short.
+  "<coin> all time high" and "drawdown from ath" are the strongest phrases the pages lack; Coinbase, Binance and
+  CoinDesk all show it. Done when: BTC, ETH and two small coins show a verified figure, seo-lint and full QA pass.
+- [ ] **1-year overlay chart on compare pages (keyword research, 1 Dec).** What: an SVG drawn at build time from the
+  stored daily closes, both coins rebased to 100, space reserved; then switch compare titles from "Price & Performance"
+  to "Chart & Performance" and the index title to "Coin vs Coin Charts & Performance". "<a> vs <b> chart" and "chart
+  overlay" are the top modifiers after every pair. Done when: 20 pages show the chart in both themes at 375 px, no
+  layout shift, budgets hold, QA passes.
+- [ ] **Server-rendered "$1,000 a year ago" line in the Time Machine (keyword research, 1 Dec).** What: one sentence
+  from the stored 1-year change ("$1,000 of <coin> bought on <date> was worth $X at the <date> close"), so the answer
+  to "if i invested 1000 in <coin>" is in the HTML, not only after JavaScript. Done when: present on every coin with a
+  year of data, "—" otherwise, QA passes.
+- [ ] **Bitcoin vs Ethereum vs Solana vs XRP table on /compare/ (keyword research, 1 Dec).** What: one dated table of
+  1-year performance, volatility and largest fall for the four, from stored closes, on the existing index page (no new
+  URL). Done when: table renders on phones without sideways scroll, QA passes.
+
 ## Waiting on the owner
 - **Give the daily build and SEO tasks repository access (blocks this whole queue).** Since mid-November both stop at
   their access test (git proxy 403), so nothing in "Ready" ships unattended and the SEO log stopped on 19 Nov (fact
