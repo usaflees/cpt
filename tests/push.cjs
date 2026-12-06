@@ -120,6 +120,14 @@ async function decrypt(body, ua) {
   if (nSubs() !== 1) issues.push('function: one browser should be one sign-up');
   await call('POST', { sub, alerts: [] });
   if (nSubs() !== 0 || rows() !== '') issues.push('function: empty list should delete everything');
+  // The self-test: one waiting test alert per browser, signed up if it wasn't; the test name can't be set as a coin.
+  r = await call('POST', { sub, test: 1 });
+  await call('POST', { sub, test: 1 });
+  if (r.status !== 200 || rows() !== '_TEST:1:up' || nSubs() !== 1) issues.push('function: test request stored ' + r.status + ' ' + rows());
+  if ((await call('POST', { sub: { ...sub, endpoint: 'https://attacker.example/x' }, test: 1 })).status !== 400) issues.push('function: test request with a bad push address should be 400');
+  if (validate({ sub, alerts: [{ sym: '_TEST', target: 1 }] })) issues.push('validate: accepted the test name as a coin');
+  await call('POST', { sub, alerts: [] });
+  if (nSubs() !== 0 || rows() !== '') issues.push('function: empty list should delete the test too');
 
   // ---------- 3. The cron Worker ----------
   const coinsJs = fs.readFileSync(path.join(ROOT, 'assets/coins.js'), 'utf8');
@@ -158,8 +166,18 @@ async function decrypt(body, ua) {
     try {
       const m = JSON.parse(await decrypt(pushed[0].init.body, ua));
       if (m.title !== 'BTC crossed $60,000' || !/Bitcoin is now \$61,001 on Binance/.test(m.body) || m.url !== '/coin/btc/#from-alert' || m.target !== 60000) issues.push('worker: message ' + JSON.stringify(m));
+      if (m.feed !== 'Binance' || !(m.at > 0) || m.test) issues.push('worker: receipt fields ' + JSON.stringify(m));
     } catch (e) { issues.push('worker: message does not decrypt: ' + e.message); }
   } else issues.push('worker: nothing pushed');
+  // A test alert goes out on the next run whatever the prices, and only once.
+  await call('POST', { sub, test: 1 });
+  pushed.length = 0;
+  const rep3 = await worker.run(wenv, { now: Date.parse('2026-12-02T10:07:00Z'), fetchFn: fakeFetch });
+  if (rep3.sent !== 1 || rows() !== 'ETH:9000:up KAS:1:up') issues.push('worker: test run ' + JSON.stringify(rep3) + ' left ' + rows());
+  try {
+    const m = pushed[0] && JSON.parse(await decrypt(pushed[0].init.body, ua));
+    if (!m || m.test !== 1 || !(m.at > 0) || m.url !== '/' || !/Test alert/.test(m.title)) issues.push('worker: test message ' + JSON.stringify(m));
+  } catch (e) { issues.push('worker: test message does not decrypt: ' + e.message); }
 
   // ---------- 4. The site ----------
   const b = await chromium.launch();
@@ -221,6 +239,55 @@ async function decrypt(body, ua) {
     await page.waitForTimeout(500);
     if (!posts.some(p => p.alerts.length === 0) || (await page.evaluate(() => localStorage.getItem('cpt_push'))) !== '0') issues.push('site: Turn off did not send an empty list');
   }
+
+  // ---------- 5. Alert receipts and the self-test (home page, assets/receipts.js) ----------
+  const t0 = Date.now() - 60e3;
+  await page.evaluate(t => localStorage.setItem('cpt_alertlog', JSON.stringify([
+    { t: t + 700, msg: 'BTC crossed $70000', sym: 'BTC', f: 'BN', x: t },
+    { t: t + 3100, msg: 'ETH crossed $3000', sym: 'ETH', f: 'Binance', x: t, push: 1 }
+  ])), t0);
+  await page.goto(B + '/', { waitUntil: 'load' });
+  if (await page.locator('script[src*="/assets/receipts.js"]').count()) issues.push('receipts: loaded before its box was opened');
+  await page.click('.flash-tools summary');
+  await page.waitForFunction(() => window.CPT && window.CPT.renderLog, null, { timeout: 8000 }).catch(() => issues.push('receipts: script did not load when the box opened'));
+  const hist = () => page.locator('#alertLog').textContent();
+  let h = await hist();
+  if (!/BTC crossed \$70000 Receipt: Binance price at \S+ \(Binance's clock\), alert at \S+, 0\.7 s later\./.test(h)) issues.push('receipts: page alert receipt: ' + h);
+  if (!/our server read the Binance price at \S+, alert at \S+, 3\.1 s later\. Sent while the site was closed\./.test(h)) issues.push('receipts: pushed alert receipt: ' + h);
+  const out = () => page.locator('#alertTestOut').textContent();
+  // Phone alerts off here: sound and notification checks, a local test alert with its receipt, and how to turn them on.
+  await page.click('#alertTest');
+  await page.waitForFunction(() => /off in this browser/.test(document.getElementById('alertTestOut').textContent), null, { timeout: 8000 }).catch(() => {});
+  let o = await out();
+  if (!/Sound:/.test(o) || !/Notifications: allowed/.test(o) || !/off in this browser/.test(o)) issues.push('self-test (push off): ' + o);
+  if (!/Test alert Receipt: you pressed the button at \S+, alert at \S+, \d+\.\d s later\./.test(await hist())) issues.push('self-test: no receipt for the test alert: ' + await hist());
+  // Phone alerts on: the page asks the server for a test, then the service worker's note ends the wait.
+  await page.evaluate(() => localStorage.setItem('cpt_push', '1'));
+  await page.click('#alertTest');
+  await page.waitForFunction(() => /next check/.test(document.getElementById('alertTestOut').textContent), null, { timeout: 8000 }).catch(() => {});
+  if (!posts.some(p => p.test === 1 && p.sub && p.sub.endpoint === 'https://fcm.googleapis.com/fcm/send/page-test')) issues.push('self-test: no test request sent: ' + JSON.stringify(posts.slice(-2)) + ' ' + await out());
+  await page.evaluate(async () => {
+    const c = await caches.open('cpt-push');
+    await c.put('/__push-fired', new Response(JSON.stringify([{ sym: '', target: 0, test: true, at: Date.now() - 1500, feed: '', shown: Date.now() }])));
+    navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: { type: 'cpt-push', test: true, shown: Date.now() } }));
+  });
+  await page.waitForFunction(() => /the test arrived/.test(document.getElementById('alertTestOut').textContent), null, { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  o = await out();
+  if (!/the test arrived \S+ s after you pressed/.test(o)) issues.push('self-test (push on): ' + o);
+  if (!/Test alert from our server Receipt: our server sent it at \S+, alert at \S+, 1\.5 s later\. Sent while the site was closed/.test(await hist())) issues.push('self-test: server test not in the history: ' + await hist());
+  // Blocked notifications name the fix.
+  const ctx2 = await b.newContext({ serviceWorkers: 'block' });
+  await ctx2.addInitScript(() => { if (self.Notification) Object.defineProperty(Notification, 'permission', { get: () => 'denied' }); });
+  const p2 = await ctx2.newPage();
+  p2.on('pageerror', e => issues.push('pageerror: ' + e.message));
+  await p2.goto(B + '/', { waitUntil: 'load' });
+  await p2.click('.flash-tools summary');
+  await p2.waitForFunction(() => window.CPT && window.CPT.renderLog, null, { timeout: 8000 }).catch(() => {});
+  await p2.click('#alertTest');
+  await p2.waitForTimeout(500);
+  const o2 = await p2.locator('#alertTestOut').textContent();
+  if (!/blocked for this site.*set Notifications to Allow/.test(o2)) issues.push('self-test (blocked): ' + o2);
   await b.close();
   if (issues.length) { console.log(issues.join('\n')); console.log(`push: ${issues.length} problem(s)`); process.exit(1); }
   console.log('push: all checks passed');

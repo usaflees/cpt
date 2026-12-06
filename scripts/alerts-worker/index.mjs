@@ -16,6 +16,7 @@ const UA = { "user-agent": "cryptopriceticker.com alerts", accept: "application/
 const KRAKEN_REST = { BTC: "XBT", DOGE: "XDG" };
 const MAX_SENDS = 300, BUDGET_MS = 40e3; // per run (cron runs are a minute apart); the rest go next minute
 const MAX_AGE_MS = 180 * 864e5;
+export const TEST = "_TEST"; // the self-test's alert row (functions/push.js); no coin can have this name
 
 export default {
   async scheduled(event, env, ctx) {
@@ -110,6 +111,7 @@ export async function run(env, { now = Date.now(), fetchFn = fetch } = {}) {
   const reg = await loadRegistry(fetchFn, now);
   const wanted = [...new Set(alerts.map(a => a.sym))].map(s => reg.get(s)).filter(Boolean);
   const { prices, source } = await getPrices(wanted, fetchFn);
+  const checked = Date.now(); // when these prices were read: the page's alert receipt measures from here
   // A new or changed alert gets its direction from this run's price (not the page's, which can be an old snapshot):
   // "up" fires when the price rises to the target, "down" when it falls to it. It can fire from the next run on.
   const fresh = alerts.filter(a => a.dir === "new" && prices.get(a.sym) > 0);
@@ -118,9 +120,10 @@ export async function run(env, { now = Date.now(), fetchFn = fetch } = {}) {
       .bind(prices.get(a.sym) < a.target ? "up" : "down", a.sub_id, a.sym, a.target)));
     report.armed = fresh.length;
   }
+  // A test alert (the alert history's self-test, functions/push.js) is sent on the first run after it is asked for.
   const fired = alerts.filter(a => {
     const p = prices.get(a.sym);
-    return p > 0 && (a.dir === "up" ? p >= a.target : a.dir === "down" && p <= a.target);
+    return a.sym === TEST || p > 0 && (a.dir === "up" ? p >= a.target : a.dir === "down" && p <= a.target);
   });
   report.fired = fired.length;
 
@@ -134,11 +137,14 @@ export async function run(env, { now = Date.now(), fetchFn = fetch } = {}) {
     const c = reg.get(a.sym), p = prices.get(a.sym);
     // Same tag as the alert the open page shows (assets/app.js checkAlert), so a device that gets both shows one
     // notification. `target` lets the site clear the fired alert from this browser's list (assets/push.js).
-    const payload = JSON.stringify({
-      title: `${a.sym} crossed ${usd(a.target)}`,
-      body: `${c.name} is now ${usd(p)} on ${source.get(a.sym)}`,
-      sym: a.sym, target: a.target, url: `/coin/${a.sym.toLowerCase()}/#from-alert`
-    });
+    // `at` and `feed` are the alert's receipt (sw.js keeps them; the alert history shows the delay).
+    const payload = JSON.stringify(a.sym === TEST
+      ? { title: "Test alert from CryptoPriceTicker", body: "Price alerts reach this device even when the site is closed.", test: 1, at: checked, url: "/" }
+      : {
+        title: `${a.sym} crossed ${usd(a.target)}`,
+        body: `${c.name} is now ${usd(p)} on ${source.get(a.sym)}`,
+        sym: a.sym, target: a.target, at: checked, feed: source.get(a.sym), url: `/coin/${a.sym.toLowerCase()}/#from-alert`
+      });
     let res;
     try { res = await sendPush(a, payload, vapid, { topic: a.sym, fetchFn }); }
     catch (e) { console.log("push:", e.message); report.retry++; continue; }

@@ -207,7 +207,7 @@
   /* ------------------------------------------------------------------
    * Formatting
    * ------------------------------------------------------------------ */
-  // USD value of one unit of the display currency; null while a fiat rate hasn't loaded (prices show "—").
+  // USD value of one unit of the display currency; null until a fiat rate loads (prices show "—").
   function getRate(curr = state.currency) {
     if (curr === "USD") return 1;
     if (FIAT_SIGN[curr]) return fx[curr] ? 1 / fx[curr] : null;
@@ -459,7 +459,7 @@
 
   /* 7-day trend: 4-hour Binance candles, fetched lazily (4 at a time) for rows that scroll into view.
    * Coins without a Binance market fall back to the live ticks collected since the page opened. */
-  // Binance's rolling 7-day open (loadOpen7) when loaded, so the column and the 7-day movers agree; else the first 4-hour candle.
+  // Binance's rolling 7-day open (loadOpen7) once loaded, so the column matches 7-day movers; else the first 4-hour candle.
   const change7d = c => (c.open7 > 0 ? ((c.price - c.open7) / c.open7) * 100 : c.spark7 && c.spark7[0] > 0 ? ((c.price - c.spark7[0]) / c.spark7[0]) * 100 : null);
   const pct7 = c => {
     const v = change7d(c);
@@ -616,6 +616,7 @@
     const prev = c.price;
     c.price = price;
     c.lastSource = source;
+    c.evAt = o.at; // exchange's time (alert receipts)
     c.exPrices[source] = price;
     (c.exAt || (c.exAt = {}))[source] = Date.now(); // read by assets/agent.js to skip stale quotes
     if (o.change24h !== undefined && isFinite(o.change24h)) c.change24h = o.change24h;
@@ -891,7 +892,8 @@
       change24h: open > 0 ? ((close - open) / open) * 100 : undefined,
       high24h: +(t.h ?? t.highPrice),
       low24h: +(t.l ?? t.lowPrice),
-      quoteVol: +(t.q ?? t.quoteVolume)
+      quoteVol: +(t.q ?? t.quoteVolume),
+      at: t.E
     });
   }
 
@@ -947,7 +949,8 @@
             change24h: open > 0 ? ((p - open) / open) * 100 : undefined,
             high24h: +m.high_24h,
             low24h: +m.low_24h,
-            quoteVol: +m.volume_24h * p
+            quoteVol: +m.volume_24h * p,
+            at: Date.parse(m.time)
           });
         } catch (_) {}
       };
@@ -1307,7 +1310,7 @@
     pushAlerts(1);
   }
 
-  // "Keep price alerts" (Newsflash tools): a fired alert stays and re-arms once the price is 0.5% away from it.
+  // "Keep price alerts": a fired alert stays and re-arms once the price is 0.5% away from it.
   const alertPaused = new Set();
   function checkAlert(c, oldPrice, newPrice) {
     const target = state.alerts[c.sym];
@@ -1326,7 +1329,7 @@
   }
 
   // System notification for alerts (only if the visitor allowed it when saving an alert).
-  // A tap opens the coin's page at its buyers/sellers box (sw.js notificationclick), or the home page.
+  // A tap opens the coin page's buyers/sellers box (sw.js notificationclick), or the home page.
   function notify(title, body, tag) {
     if (!("Notification" in window) || Notification.permission !== "granted") return;
     const sym = String(tag || "").replace(/^move-/, ""), url = REGISTRY.some(x => x.sym === sym) ? coinUrl(sym) + "#from-alert" : "/";
@@ -2064,7 +2067,7 @@
       updateSummary(true);
     },
     "move-fav"(el) {
-      // Swap with the neighbour shown on screen, but save the order of the whole watchlist (a search may hide some).
+      // Swap with the on-screen neighbour; save the whole watchlist's order (a search may hide some).
       const shown = filteredSorted().map(c => c.sym), i = shown.indexOf(el.dataset.sym), j = i + +el.dataset.dir;
       if (i < 0 || j < 0 || j >= shown.length) return;
       const all = Array.from(state.watchlist).sort((a, b) => { const p = s => { const k = state.order.indexOf(s); return k < 0 ? 1e6 + (state.coins.get(s)?.rank || 0) : k; }; return p(a) - p(b); });
@@ -2238,7 +2241,7 @@
   /* ------------------------------------------------------------------
    * Installable app: service worker (offline fallback only — always network-first) + install prompt
    * ------------------------------------------------------------------ */
-  // Read-only hooks for the modules loaded after this file (flash.js, race.js, chart.js, home-plus.js, timemachine.js).
+  // Read-only hooks for the modules loaded after this file.
   if (MODE === "home" || MODE === "coin" || MODE === "race") window.CPT = { state, MODE, fmtPrice, esc, coinUrl, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, render: () => deferRender(glideTable), setAlert(sym, usd) {
     if (usd > 0) state.alerts[sym] = usd; else delete state.alerts[sym];
     store.set("cpt_alerts", state.alerts);

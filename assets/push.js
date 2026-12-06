@@ -93,12 +93,24 @@
       const cache = await caches.open("cpt-push"), res = await cache.match("/__push-fired");
       if (!res) return;
       await cache.delete("/__push-fired");
+      const fired = await res.json();
+      // Into the alert history, with its receipt (assets/receipts.js).
+      for (const f of fired) CPT.logAlert?.(f.test ? "Test alert from our server" : `${f.sym} crossed $${f.target}`, f.sym, { f: f.feed, x: f.at, t: f.shown, push: 1 });
       if (CPT.store.get("cpt_alert_repeat") === "1") return;
-      for (const f of await res.json()) if (Number(CPT.state.alerts[f.sym]) === f.target) CPT.setAlert(f.sym, 0);
+      for (const f of fired) if (!f.test && Number(CPT.state.alerts[f.sym]) === f.target) CPT.setAlert(f.sym, 0);
     } catch (e) { /* no note */ }
   }
   // A push that arrives while a page is open (sw.js tells open pages): take the alert off now.
   navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "cpt-push") clearFired(); });
+
+  // Self-test (assets/receipts.js): the server sends one test alert on its next check. Resolves to its HTTP status, or 0.
+  CPT.pushTest = async () => {
+    try {
+      if (!isOn() || !(await getKey())) return 0;
+      const sub = await subscription(true);
+      return (await fetch("/push", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sub: sub.toJSON(), test: 1 }) })).status;
+    } catch (e) { return 0; }
+  };
 
   // assets/app.js calls this after an alert changes (changed: the visitor saved or cleared one) or a box is drawn.
   CPT.pushUi = changed => { render(changed); if (changed) sync(); };
