@@ -6,6 +6,7 @@
 import { execSync } from "node:child_process";
 import vm from "node:vm";
 import { ROOT, loadRegistry } from "./lib/registry.mjs";
+import { cleanBell, newestCutoff } from "./lib/bell-check.mjs";
 
 const base = process.argv[2] || "main";
 const fork = execSync(`git merge-base ${base} HEAD`, { cwd: ROOT, encoding: "utf8" }).trim();
@@ -13,7 +14,7 @@ const changed = execSync(`git diff --name-only ${fork}`, { cwd: ROOT, encoding: 
 const untracked = execSync("git ls-files --others --exclude-standard", { cwd: ROOT, encoding: "utf8" }).trim().split("\n").filter(Boolean);
 const reasons = [];
 
-const DATA_FILES = [/^assets\/coins\.js$/, /^content\/coin-stats\.json$/, /^content\/onchain\.json$/, /^coin\/[a-z0-9]+\/index\.html$/, /^sector\/[a-z0-9-]+\/index\.html$/, /^compare\/([a-z0-9-]+\/)?index\.html$/, /^convert\/index\.html$/, /^heatmap\/index\.html$/, /^market\/(index\.html|feed\.xml)$/, /^content\/market-reports\.json$/, /^sitemap(-coins|-sectors|-pages)?\.xml$/, /^index\.html$/];
+const DATA_FILES = [/^assets\/coins\.js$/, /^content\/coin-stats\.json$/, /^content\/onchain\.json$/, /^content\/bell\.json$/, /^coin\/[a-z0-9]+\/index\.html$/, /^sector\/[a-z0-9-]+\/index\.html$/, /^compare\/([a-z0-9-]+\/)?index\.html$/, /^convert\/index\.html$/, /^heatmap\/index\.html$/, /^market\/(index\.html|feed\.xml)$/, /^content\/market-reports\.json$/, /^sitemap(-coins|-sectors|-pages)?\.xml$/, /^index\.html$/];
 // A refresh changes assets/coins.js, and build-coin-pages.mjs then re-stamps its content hash
 // (/assets/coins.js?v=…) in every page and in sw.js. A file whose only difference is those hashes
 // is part of the data refresh, not a code change.
@@ -47,6 +48,17 @@ const onlyGeneratedPageDates = f => {
 };
 for (const f of [...changed, ...untracked]) if (!DATA_FILES.some(r => r.test(f)) && !onlyAssetHashes(f) && !onlyGeneratedBlock(f) && !onlyGeneratedPageDates(f)) reasons.push(`${f} is not a data file`);
 
+// Bell Brief snapshot (scripts/fetch-bell.mjs): data only when it has exactly the checked shape and is not older.
+if (changed.includes("content/bell.json")) {
+  try {
+    const after = JSON.parse(read("content/bell.json"));
+    if (JSON.stringify(cleanBell(after)) !== JSON.stringify(after)) reasons.push("content/bell.json has fields the Bell Brief check does not know");
+    let before = null;
+    try { before = JSON.parse(show("content/bell.json")); } catch (_) {}
+    if (newestCutoff(before) && newestCutoff(after) < newestCutoff(before)) reasons.push("content/bell.json is older than before");
+  } catch (e) { reasons.push(`content/bell.json: ${e.message}`); }
+}
+
 // Registry: only supply/price numbers may change — not the coin list, names, sectors, feeds or tickers.
 // First as plain text, without running the new file: it ships to every visitor and the build evaluates it, so
 // anything beyond changed numbers and the update date (an added line, a string where a number was) is refused
@@ -62,9 +74,10 @@ if (changed.includes("assets/coins.js") && numbersOut(execSync(`git show ${fork}
   if (shape(sandbox.CPT_COINS) !== shape(loadRegistry().coins)) reasons.push("coin list, names, sectors, feeds or tickers changed in assets/coins.js");
 }
 
-// index.html: only the generated coin-index block, the home table snapshot rows and their dated caption may differ.
+// index.html: only the generated coin-index and bell-brief blocks, the home table snapshot rows and their dated
+// caption may differ (data-refresh.yml's publish job then rebuilds and requires the same page).
 if (changed.includes("index.html")) {
-  const strip = s => s.replace(/<!-- coin-index:start[\s\S]*?<!-- coin-index:end -->/, "")
+  const strip = s => s.replace(/<!-- coin-index:start[\s\S]*?<!-- coin-index:end -->/, "").replace(/<!-- bell-brief:start[\s\S]*?<!-- bell-brief:end -->/, "")
     .replace(/<tbody id="tableBody">[\s\S]*?<\/tbody>/, "").replace(/ Prices shown before live data loads are from [^.<]*\./, "");
   const before = execSync(`git show ${fork}:index.html`, { cwd: ROOT, encoding: "utf8" });
   const after = execSync("cat index.html", { cwd: ROOT, encoding: "utf8" });
