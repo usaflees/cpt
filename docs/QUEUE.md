@@ -48,6 +48,27 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
 - [ ] **Bitcoin vs Ethereum vs Solana vs XRP table on /compare/ (keyword research, 1 Dec).** What: one dated table of
   1-year performance, volatility and largest fall for the four, from stored closes, on the existing index page (no new
   URL). Done when: table renders on phones without sideways scroll, QA passes.
+- [ ] **Claim Check (research/2026-12-06-claude-ideas.md #1).** What: a box on coin pages (and the home page) where a
+  visitor pastes a claim about past performance ("SOL is up 300% this year", "BTC never fell 50% after a halving"); a
+  deterministic parser reads coin, change, period and direction, and the answer uses stored daily closes: True / False /
+  Depends on the start date, with the exact closes, dates and exchange, plus the range of results for start dates within
+  15 days either side (the cherry-pick check). Parse failures say what was understood. Add `check_price_claim` to
+  `functions/mcp.js`. Test fixtures: a few hundred claim phrasings (may be generated once with Claude Haiku 5.5 in a
+  session; commit the fixtures, never call a model from the page). No new URL. Done when: the fixtures pass, wrong or
+  unsupported claims never return True, QA passes on the preview.
+- [ ] **Skill over MCP: "answer like an auditor" (idea #3).** What: first read the skills-over-MCP spec (beta, 24 Nov),
+  then have `/mcp` deliver one skill: give closes with date and exchange, say which figures are live, separate the
+  coin's move from the market's, never predict, cite the coin page. Done when: Claude Code 2.1.331+ lists the skill
+  after adding the connector, and `check-live` still passes.
+- [ ] **Release markers on the 1-year chart (idea #4).** What: `content/coin-repos.json` maps each coin to its main
+  client repository (proposed with a source link per coin, reviewed in the PR; coins without a clear client are left
+  out); the weekly refresh reads the GitHub Releases API (unauthenticated, cached) and the coin page draws ticks with
+  tag, date and link; security releases marked from release labels or "security" in the title. Done when: markers show
+  on at least 20 coin pages, dates match GitHub, no layout shift, QA passes.
+- [ ] **Release reaction table for the Bell Brief (idea #5, data part).** What: from `content/bell.json` history and
+  Coinbase 1-minute candles, a dated table per recurring release (CPI, jobs report, FOMC statement) of BTC's change over
+  the 5, 15 and 60 minutes after each release time, on the existing home Bell Brief section (no new page). The released
+  figure itself (needs extraction) is a later step. Done when: every row's numbers recompute from the candles, QA passes.
 
 ## Waiting on the owner
 - **Give the daily build and SEO tasks repository access (blocks this whole queue).** Since mid-November both stop at
