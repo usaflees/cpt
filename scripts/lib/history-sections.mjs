@@ -36,7 +36,7 @@ export function historySections(h) {
     if (!st || !hub || isStable(c)) return "";
     const peers = membersOf(hub).filter(o => !isStable(o) && stats[o.sym]);
     if (peers.length < 3 || risky.length < 10) return "";
-    const s = esc(c.sym), n = esc(shortName(c)), hn = esc(hub.name);
+    const s = esc(c.sym), n = esc(shortName(c)), hn = esc(hub.name), one = esc(hub.noun.replace(/s$/, ""));
     const ups = o => { const ms = (stats[o.sym].monthly || []).filter(m => isNum(m.change)); return ms.length ? { up: ms.filter(m => m.change > 0).length, n: ms.length } : null; };
     const mine = ups(c);
     const share = u => Math.round((u.up / u.n) * 100);
@@ -59,19 +59,19 @@ export function historySections(h) {
     const lines = [];
     const p1y = median(peers.map(o => stats[o.sym].change1y)), m1y = median(risky.map(o => stats[o.sym].change1y));
     if (st.historyDays >= 365 && isNum(st.change1y) && isNum(p1y) && isNum(m1y)) {
-      const cmp = (a, b) => (a > b ? "better" : a < b ? "worse" : "the same");
-      lines.push(`Over one year ${n} did ${cmp(st.change1y, p1y)} than the median ${hn} coin (${pctText(st.change1y)} against ${pctText(p1y)}) and ${cmp(st.change1y, m1y)} than the median of the ${risky.length} non-stablecoins tracked here (${pctText(m1y)}).`);
+      const cmp = (a, b, who) => (a > b ? `did better than ${who}` : a < b ? `did worse than ${who}` : `matched ${who}`);
+      lines.push(`Over one year ${n} ${cmp(st.change1y, p1y, `the median ${one}`)} (${pctText(st.change1y)} against ${pctText(p1y)}) and ${cmp(st.change1y, m1y, `the median of the ${risky.length} non-stablecoins tracked here`)} (${pctText(m1y)}).`);
       const worth = v => "$" + Math.round(1000 * (1 + v / 100)).toLocaleString("en-US");
       lines.push(`$1,000 of ${n} bought at the daily close one year earlier was worth about ${worth(st.change1y)} at the ${longDate(st.asOf)} close, before fees.`);
     }
     return `
     <section class="page-section" aria-labelledby="peers-h">
-      <h2 id="peers-h">How ${s} compares with other ${hn} coins</h2>
+      <h2 id="peers-h">How ${s} compares with other ${esc(hub.noun)}</h2>
       ${lines.length ? `<p class="prose">${lines.join(" ")}</p>` : ""}
       <div class="table-wrap">
         <table class="history-table peers-table">
-          <caption class="sr-only">${n} next to the median ${hn} coin and the median non-stablecoin</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">${s}</th><th scope="col">${hn} median</th><th scope="col">All coins median</th></tr></thead>
+          <caption class="sr-only">${n} next to the median ${one} and the median non-stablecoin</caption>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">${s}</th><th scope="col">${hn} median</th><th scope="col">Non-stablecoin median</th></tr></thead>
           <tbody>
           ${rows}
           </tbody>
@@ -95,7 +95,7 @@ export function historySections(h) {
     return `
     <section class="page-section" aria-labelledby="months-h">
       <h2 id="months-h">${name} month by month</h2>
-      <p class="prose">In ${upMonths} of the last ${rows.length} complete months the median ${esc(x.noun.replace(/s$/, ""))} closed the month higher. The strongest month was ${monthName(best.month)} (median ${pctText(best.med)}) and the weakest was ${monthName(worst.month)} (median ${pctText(worst.med)}).</p>
+      <p class="prose">In ${upMonths} of the ${rows.length} complete months to ${monthName(rows[rows.length - 1].month)} the median ${esc(x.noun.replace(/s$/, ""))} closed the month higher. The strongest month was ${monthName(best.month)} (median ${pctText(best.med)}) and the weakest was ${monthName(worst.month)} (median ${pctText(worst.med)}).</p>
       <div class="table-wrap">
         <table class="history-table sector-months">
           <caption class="sr-only">Each month's median change among ${esc(x.noun)}, how many rose, and the best and worst one that month</caption>
@@ -123,7 +123,7 @@ export function historySections(h) {
     return `
     <section class="page-section" aria-labelledby="months-h">
       <h2 id="months-h">${esc(x.name)} month-end closes</h2>
-      ${far ? `<p class="prose">Across the last ${ms.length} complete months, the month-end close furthest from $1.00 was ${esc(shortName(far.c))}'s $${far.v.toFixed(4)} at the end of ${monthName(far.m)}, ${(off(far.v) * 100).toFixed(2)}% off the peg.</p>` : ""}
+      ${far ? `<p class="prose">Across the ${ms.length} complete months to ${monthName(ms[ms.length - 1])}, the month-end close furthest from $1.00 was ${esc(shortName(far.c))}'s $${far.v.toFixed(4)} at the end of ${monthName(far.m)}, ${(off(far.v) * 100).toFixed(2)}% off the peg.</p>` : ""}
       <div class="table-wrap">
         <table class="history-table sector-months">
           <caption class="sr-only">Month-end daily closing price in US dollars of each stablecoin on this page</caption>
@@ -156,7 +156,7 @@ export function historySections(h) {
     return `
     <section class="page-section" aria-labelledby="sector-months-h">
       <h2 id="sector-months-h">Sector heatmap by month</h2>
-      <p class="prose">The median coin of each sector, month by month, from month-end daily closes. Across all ${risky.length} non-stablecoins, the median coin closed higher in ${upAll} of the last ${all.length} complete months.${leader ? ` ${esc(leader[0].x.name)} had the best median in ${leader[1]} of them.` : ""}</p>
+      <p class="prose">The median coin of each sector, month by month, from month-end daily closes. Across all ${risky.length} non-stablecoins, the median coin closed higher in ${upAll} of the ${all.length} complete months to ${monthName(all[all.length - 1].month)}.${leader ? ` ${esc(leader[0].x.name)} had the best median in ${leader[1]} of them.` : ""}</p>
       <div class="table-wrap">
         <table class="history-table sector-heat">
           <caption class="sr-only">Median monthly change of each sector's coins, newest month first</caption>
@@ -180,7 +180,7 @@ export function historySections(h) {
     const repeat = [...wins].filter(([, k]) => k >= 2).sort((a, b) => b[1] - a[1]);
     const btcBeat = btc ? rows.filter(r => { const v = changeOf(btc, r.month); return v !== null && v > r.med; }).length : 0;
     const tr = r => `<tr><td class="col-left">${monthName(r.month)}</td><td>${coinLink(r.best.c)} ${pill(r.best.v)}</td><td>${coinLink(r.worst.c)} ${pill(r.worst.v)}</td><td class="hide-mobile">${btc ? pill(changeOf(btc, r.month)) : "—"}</td><td class="hide-mobile">${pill(r.med)}</td></tr>`;
-    const lines = [!repeat.length ? `Of the ${risky.length} non-stablecoins tracked here, no coin won more than one of the last ${rows.length} complete months.` : `Over the last ${rows.length} complete months, ${repeat.map(([c, k]) => `${esc(nameSym(shortName(c), c.sym))} won ${k} times`).join(", ")}; every other month had a different winner.`];
+    const lines = [!repeat.length ? `Of the ${risky.length} non-stablecoins tracked here, no coin won more than one of the ${rows.length} complete months to ${monthName(rows[rows.length - 1].month)}.` : `Over the ${rows.length} complete months to ${monthName(rows[rows.length - 1].month)}, ${repeat.map(([c, k]) => `${esc(nameSym(shortName(c), c.sym))} won ${k} times`).join(", ")}; every other month had a different winner.`];
     if (btc) lines.push(`Bitcoin beat the median coin in ${btcBeat} of those months.`);
     return `
     <section class="page-section" aria-labelledby="winners-h">
