@@ -144,8 +144,13 @@ ${body}
     const sa = stats[a.sym], sb = stats[b.sym];
     const na = shortName(a), nb = shortName(b);
     const A = esc(a.sym), B = esc(b.sym);
-    const title = firstFit([`${na} vs ${nb}: ${a.sym} vs ${b.sym} Price Comparison`, `${na} vs ${nb} (${a.sym} vs ${b.sym}) Compared`, `${a.sym} vs ${b.sym}: Price & Performance Compared`], 60);
+    // Keyword research (1 Dec 2026): people type the pair, then "chart", "price", "which is better". "Chart" waits for
+    // an overlay chart on these pages; a stablecoin pair is searched by ticker and is about the peg.
+    const stablePair = isStable(a) && isStable(b);
+    const title = stablePair ? firstFit([`${a.sym} vs ${b.sym}: ${na} vs ${nb} Peg and Market Cap`, `${a.sym} vs ${b.sym}: Peg and Market Cap Compared`], 60)
+      : firstFit([`${na} vs ${nb}: ${a.sym} vs ${b.sym} Price & Performance`, `${na} vs ${nb} (${a.sym} vs ${b.sym}) Compared`, `${a.sym} vs ${b.sym}: Price & Performance Compared`], 60);
     const description = firstFit([
+      `${na === a.sym ? na : `${na} (${a.sym})`} vs ${nb === b.sym ? nb : `${nb} (${b.sym})`} side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.`,
       `${na === a.sym ? na : `${na} (${a.sym})`} vs ${nb === b.sym ? nb : `${nb} (${b.sym})`} side by side: market cap, 1-year performance, volatility, 52-week range and monthly closes from daily exchange data.`,
       `${na} vs ${nb} side by side: market cap, 1-year performance, volatility, 52-week range and monthly closes.`,
       `${a.sym} vs ${b.sym} side by side: market cap, performance, volatility and monthly closes.`
@@ -206,18 +211,18 @@ ${body}
     };
     const body = `    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <a href="/compare/">Coin comparisons</a> › <span aria-current="page">${A} vs ${B}</span></nav>
     <section class="hero" aria-labelledby="cmp-h">
-      <div class="coin-title">${avatarHtml(a, true)}${avatarHtml(b, true)}<h1 id="cmp-h" class="hero-title">${esc(na)} vs ${esc(nb)} (${A} vs ${B})</h1></div>
+      <div class="coin-title">${avatarHtml(a, true)}${avatarHtml(b, true)}<h1 id="cmp-h" class="hero-title">${stablePair ? `${A} vs ${B} (${esc(na)} vs ${esc(nb)})` : `${esc(na)} vs ${esc(nb)} (${A} vs ${B})`}</h1></div>
       <p class="hero-facts">As of ${when} (${esc(source)} daily close): ${esc(na)} closed at ${usd(pa)} and ${esc(nb)} at ${usd(pb)}, so ${ratio(a, pa, b, pb)}.</p>
       <p class="hero-actions"><a class="action-btn btn-accent" href="/coin/${a.sym.toLowerCase()}/">⚡ Live ${A} price</a> <a class="action-btn btn-accent" href="/coin/${b.sym.toLowerCase()}/">⚡ Live ${B} price</a> <a class="action-btn" href="/convert/?from=${a.sym.toLowerCase()}&amp;to=${b.sym.toLowerCase()}">🔁 Convert ${A} to ${B}</a></p>
     </section>
 
     <section class="page-section" aria-labelledby="sum-h">
-      <h2 id="sum-h">${A} vs ${B}: what the numbers show</h2>
+      <h2 id="sum-h">${!sa || !sb || (!stablePair && (sa.change1y == null || sb.change1y == null)) ? `${A} vs ${B}: what the numbers show` : stablePair ? `${A} vs ${B}: which held its peg more closely?` : `Which performed better over 1 year: ${esc(na)} or ${esc(nb)}?`}</h2>
       <p class="prose">${summary(a, b, sa, sb)}</p>
     </section>
 
     <section class="page-section" aria-labelledby="tbl-h">
-      <h2 id="tbl-h">${A} and ${B} side by side</h2>
+      <h2 id="tbl-h">${A} vs ${B} market cap, volatility and 52-week range</h2>
       <div class="table-wrap">
         <table class="history-table compare-table">
           <caption class="sr-only">${esc(na)} and ${esc(nb)} compared: price, market cap, performance, range, volatility and correlation</caption>
@@ -256,8 +261,8 @@ ${months.length ? `
   }
 
   function hubPage() {
-    const title = "Crypto Comparisons: Coins Side by Side";
-    const description = `${pairs.length} side-by-side crypto comparisons such as Bitcoin vs Ethereum: market cap, 1-year performance, volatility and monthly closes from daily data.`;
+    const title = "Crypto Comparisons: Coin vs Coin Performance Side by Side";
+    const description = `${pairs.length} crypto comparisons, from ${pairs.some(p => p.slug === "usdt-vs-usdc") ? "Bitcoin vs Ethereum to USDT vs USDC" : "Bitcoin vs Ethereum and more"}: 1-year performance, volatility, market cap and monthly closes from daily exchange data.`;
     const asOf = Object.values(stats).map(s => s.asOf).filter(Boolean).sort().pop() || updated;
     // Complete months in which each coin of the pair rose more than the other (as on the pair page).
     const betterMonths = p => {
@@ -296,12 +301,12 @@ ${months.length ? `
     };
     const body = `    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Coin comparisons</span></nav>
     <section class="hero" aria-labelledby="hub-h">
-      <h1 id="hub-h" class="hero-title">Crypto comparisons: coins side by side</h1>
+      <h1 id="hub-h" class="hero-title">Crypto comparisons: coin vs coin, side by side</h1>
       <p class="hero-sub">Each page puts two coins next to each other using the same daily exchange closes as their price pages: market cap, performance over 7 days to 1 year, 52-week range, volatility, largest fall and month-by-month closes.</p>
     </section>
 
     <section class="page-section" aria-labelledby="list-h">
-      <h2 id="list-h">All ${pairs.length} comparisons</h2>
+      <h2 id="list-h">All ${pairs.length} coin vs coin comparisons</h2>
       ${hubSummary}
       <div class="table-wrap">
         <table class="history-table pairs-table">

@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crypto Heatmap: Live Market Map of the Top 100 Coins</title>
-  <meta name="description" content="See the whole crypto market at a glance: every coin sized by market cap and coloured by its live 24-hour price change, grouped by sector if you like." />
+  <title>Crypto Heatmap Today: Live Market Cap Map of Top 100 Coins</title>
+  <meta name="description" content="Live crypto heatmap of the top 100 coins: each tile sized by market cap and coloured by its 24-hour price change. Group by sector. Free, no sign-up." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/heatmap/" />
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
@@ -15,7 +15,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=466626900e" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=1deb9e8764" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -23,11 +23,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CryptoPriceTicker.com" />
   <meta property="og:title" content="Live crypto heatmap" />
-  <meta property="og:description" content="See the whole crypto market at a glance: every coin sized by market cap and coloured by its live 24-hour price change, grouped by sector if you like." />
+  <meta property="og:description" content="Live crypto heatmap of the top 100 coins: each tile sized by market cap and coloured by its 24-hour price change. Group by sector. Free, no sign-up." />
   <meta property="og:url" content="https://cryptopriceticker.com/heatmap/" />
   <meta property="og:image" content="https://cryptopriceticker.com/og/heatmap.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cryptopriceticker.com/heatmap/","url":"https://cryptopriceticker.com/heatmap/","name":"Crypto Heatmap: Live Market Map of the Top 100 Coins","description":"See the whole crypto market at a glance: every coin sized by market cap and coloured by its live 24-hour price change, grouped by sector if you like.","isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"Crypto heatmap","item":"https://cryptopriceticker.com/heatmap/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cryptopriceticker.com/heatmap/","url":"https://cryptopriceticker.com/heatmap/","name":"Crypto Heatmap Today: Live Market Cap Map of Top 100 Coins","description":"Live crypto heatmap of the top 100 coins: each tile sized by market cap and coloured by its 24-hour price change. Group by sector. Free, no sign-up.","isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"Crypto heatmap","item":"https://cryptopriceticker.com/heatmap/"}]}]}</script>
   <script>/*theme*/(function () {
 var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
 var q = new URLSearchParams(location.search);
@@ -45,7 +45,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=466626900e" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=1deb9e8764" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
   <script src="/assets/app.js?v=0230dc56bf" defer></script>
@@ -94,7 +94,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Crypto heatmap</span></nav>
     <section class="hm-head" aria-labelledby="hm-h">
       <div>
-        <h1 id="hm-h" class="hero-title">Crypto heatmap</h1>
+        <h1 id="hm-h" class="hero-title">Crypto heatmap: live market cap map of the top coins</h1>
         <p class="hero-sub">Each box is a coin: bigger means a larger market cap, green is up and red is down over 24 hours. Live from Coinbase, Binance and Kraken.</p>
       </div>
       <div class="hm-controls">
@@ -147,14 +147,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <section class="page-section prose" aria-labelledby="read-h">
-      <h2 id="read-h">How to read the heatmap</h2>
+      <h2 id="read-h">How to read the crypto heat map</h2>
       <p>Bigger boxes mean a larger market cap (live price × circulating supply). By default the map is “balanced”: box area follows the square root of market cap, with a minimum size so the smallest coins stay readable and easy to tap; the order is unchanged. Choose “True market cap” to make every area exactly proportional, which shows how much of the market Bitcoin really is. The colour shows the price change over the last 24 hours, from deep red at −8% or worse through grey to deep green at +8% or better. Stablecoins are hidden by default because they barely move; switch them on to see their share of the market.</p>
       <p>“By sector” groups coins by their main category, which makes it easy to spot when a whole sector, such as AI tokens or memecoins, moves together. Tap any box for that coin's live price page.</p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
     </section>
 
     <nav class="page-section" aria-labelledby="sec-h">
-      <h2 id="sec-h">Sector performance tables</h2>
+      <h2 id="sec-h">Crypto sector performance</h2>
       <div class="coin-index">
         <a href="/sector/layer-1/">Layer 1</a>
         <a href="/sector/layer-2/">Layer 2</a>

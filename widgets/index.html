@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Live Crypto Price Widget for Any Website</title>
-  <meta name="description" content="Add a free, ad-free live crypto price ticker to your website, blog, Notion or WordPress in one copy-paste. Real-time prices from Coinbase, Binance and Kraken." />
+  <title>Free Crypto Price Widget &amp; Ticker for Websites and Streams</title>
+  <meta name="description" content="Free live crypto price widget for any website: an HTML ticker bar, coin cards or one coin. Works in WordPress, Notion and as an OBS stream overlay. No ads." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/widgets/" />
-  <link rel="preload" href="/assets/app.min.css?v=466626900e" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=1deb9e8764" as="style" />
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -30,7 +30,7 @@
         "@type": "WebPage",
         "@id": "https://cryptopriceticker.com/widgets/",
         "url": "https://cryptopriceticker.com/widgets/",
-        "name": "Free Live Crypto Price Widget for Any Website",
+        "name": "Free Crypto Price Widget & Ticker for Websites and Streams",
         "isPartOf": { "@id": "https://cryptopriceticker.com/#website" }
       },
       {
@@ -60,7 +60,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=466626900e" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=1deb9e8764" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
   <script src="/assets/app.js?v=0230dc56bf" defer></script>
@@ -95,13 +95,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Widgets</span></nav>
 
     <section class="hero" aria-labelledby="w-h">
-      <h1 id="w-h" class="hero-title">A free live crypto ticker for your website</h1>
+      <h1 id="w-h" class="hero-title">Free crypto price widget and ticker for your website</h1>
       <p class="hero-sub">One copy-paste. No scripts on your page, no ads, no account. Prices stream live from Coinbase, Binance and Kraken.</p>
       <p class="hero-actions"><button type="button" class="action-btn btn-accent" data-action="open-widget">🧩 Build your widget</button></p>
     </section>
 
     <section class="page-section" aria-labelledby="ex-h">
-      <h2 id="ex-h">Three layouts</h2>
+      <h2 id="ex-h">Scrolling ticker tape, coin cards or one coin</h2>
       <h3>Scrolling ticker bar</h3>
       <p class="prose">A slim, full-width bar for headers, footers or the top of an article.</p>
       <iframe class="widget-demo" src="/embed/?layout=marquee&amp;coins=BTC,ETH,SOL,XRP,HYPE,TAO,KAS,SUI" height="54" loading="lazy" title="Example: scrolling crypto ticker"></iframe>
@@ -114,7 +114,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <section class="page-section prose" aria-labelledby="how-h">
-      <h2 id="how-h">How to add it</h2>
+      <h2 id="how-h">Add the crypto widget HTML to your site</h2>
       <ol class="steps">
         <li>Click <strong>Build your widget</strong>, pick a layout, coins, theme and currency.</li>
         <li>Click <strong>Copy HTML</strong>.</li>
@@ -127,7 +127,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </ul>
         </li>
       </ol>
-      <h3>Use it in a live stream</h3>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="obs-h">
+      <h2 id="obs-h">Crypto price overlay for OBS streams</h2>
       <p>Add <code>&amp;overlay=1</code> to any widget link and use it as a <em>Browser source</em> in OBS, Streamlabs or a similar app: the background turns transparent, the type gets larger and prices keep a soft shadow so they stay readable over video. For a ticker bar across the bottom of a 1920 × 1080 scene, set the source to 1920 × 200 and use:</p>
       <p><code class="code-inline">https://cryptopriceticker.com/embed/?layout=marquee&amp;coins=BTC,ETH,SOL,XRP&amp;overlay=1</code></p>
       <p>The widget lives in a lazy-loaded iframe, so it adds no JavaScript to your page and doesn't slow down your first paint. It works on phones and in dark or light designs (pick the matching theme).</p>
