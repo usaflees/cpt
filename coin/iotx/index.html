@@ -61,6 +61,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <script src="/assets/walls.js?v=bd763444ab" defer></script>
   <script src="/assets/flow.js?v=33a4fb47e6" defer></script>
   <script src="/assets/moves.js?v=0364ca409e" defer></script>
+  <script src="/assets/spikes.js?v=420d11ed47" defer></script>
 </head>
 <body data-page="coin" data-sym="IOTX">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -209,6 +210,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">IOTX price on each exchange</h2>
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+
+    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h">
+      <h2 id="spikes-h">Did that IOTX spike happen on every exchange?</h2>
+      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">IOTX trades on one exchange this site reads, so there is no second exchange to compare a spike with.</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="flow-h">
