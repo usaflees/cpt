@@ -472,11 +472,7 @@ function coinPage(c) {
   <script src="/assets/app.js" defer></script>
   <script src="/assets/chart.js" defer></script>
   <script src="/assets/flash.js" defer></script>
-  <script src="/assets/timemachine.js" defer></script>
-  <script src="/assets/depth.js" defer></script>
-  <script src="/assets/walls.js" defer></script>
-  <script src="/assets/flow.js" defer></script>
-  <script src="/assets/moves.js" defer></script>
+  <script src="/assets/lazy.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body data-page="coin" data-sym="${s}">
@@ -541,12 +537,12 @@ function coinPage(c) {
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="flow-h">
+    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.js" data-lazy-hash="#from-alert">
       <h2 id="flow-h">Who's buying ${s} right now, and who's selling?</h2>
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live ${s} trades load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="depth-h">
+    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.js">
       <h2 id="depth-h">What would a big ${s} order cost?</h2>
       <form class="tm-form" id="depthForm">
         <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
@@ -556,17 +552,17 @@ function coinPage(c) {
       <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} order books. Exchange fees are not included.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="walls-h">
+    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.js">
       <h2 id="walls-h">Where are the big ${s} orders waiting?</h2>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live ${s} order books load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="moves-h">
+    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.js">
       <h2 id="moves-h">When does ${s} usually move?</h2>
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">${s}'s hourly moves load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="tm-h">
+    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.js">
       <h2 id="tm-h">What would ${s} be worth now?</h2>
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
@@ -1174,9 +1170,9 @@ for (const [src, min] of Object.entries(MIN_CSS)) {
   const out = minifyCss(readFileSync(ROOT + "assets/" + src, "utf8"));
   if (!existsSync(ROOT + "assets/" + min) || readFileSync(ROOT + "assets/" + min, "utf8") !== out) writeFileSync(ROOT + "assets/" + min, out);
 }
-const ASSETS = ["app.min.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.min.css", "bell.js", "bell.min.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "screener.js", "depth.js", "flow.js", "moves.js", "walls.js", "liq.js", "liq.min.css"];
+const ASSETS = ["app.min.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.min.css", "bell.js", "bell.min.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "screener.js", "depth.js", "flow.js", "moves.js", "walls.js", "liq.js", "liq.min.css", "lazy.js"];
 const ver = Object.fromEntries(ASSETS.map(f => [f, createHash("sha256").update(readFileSync(ROOT + "assets/" + f)).digest("hex").slice(0, 10)]));
-const assetRe = /\/assets\/(app(?:\.min)?\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race(?:\.min)?\.css|bell\.js|bell(?:\.min)?\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|screener\.js|depth\.js|flow\.js|moves\.js|walls\.js|liq\.js|liq(?:\.min)?\.css)(\?v=[0-9a-f]+)?/g;
+const assetRe = /\/assets\/(app(?:\.min)?\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race(?:\.min)?\.css|bell\.js|bell(?:\.min)?\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|screener\.js|depth\.js|flow\.js|moves\.js|walls\.js|liq\.js|liq(?:\.min)?\.css|lazy\.js)(\?v=[0-9a-f]+)?/g;
 const htmlFiles = [];
 const walk = dir => readdirSync(ROOT + dir, { withFileTypes: true }).forEach(d => {
   if (d.name.startsWith(".") || d.name === "node_modules") return;

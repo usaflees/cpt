@@ -55,11 +55,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <script src="/assets/app.js?v=0230dc56bf" defer></script>
   <script src="/assets/chart.js?v=067b63f198" defer></script>
   <script src="/assets/flash.js?v=1fd3f5d99e" defer></script>
-  <script src="/assets/timemachine.js?v=cf35c8bbcf" defer></script>
-  <script src="/assets/depth.js?v=6ca132be09" defer></script>
-  <script src="/assets/walls.js?v=bd763444ab" defer></script>
-  <script src="/assets/flow.js?v=33a4fb47e6" defer></script>
-  <script src="/assets/moves.js?v=0364ca409e" defer></script>
+  <script src="/assets/lazy.js?v=52c8b226b8" defer></script>
 </head>
 <body data-page="coin" data-sym="SHIB">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -198,12 +194,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="flow-h">
+    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.js?v=33a4fb47e6" data-lazy-hash="#from-alert">
       <h2 id="flow-h">Who's buying SHIB right now, and who's selling?</h2>
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live SHIB trades load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="depth-h">
+    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.js?v=6ca132be09">
       <h2 id="depth-h">What would a big SHIB order cost?</h2>
       <form class="tm-form" id="depthForm">
         <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
@@ -213,17 +209,17 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="walls-h">
+    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.js?v=bd763444ab">
       <h2 id="walls-h">Where are the big SHIB orders waiting?</h2>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live SHIB order books load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="moves-h">
+    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.js?v=0364ca409e">
       <h2 id="moves-h">When does SHIB usually move?</h2>
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">SHIB's hourly moves load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="tm-h">
+    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.js?v=cf35c8bbcf">
       <h2 id="tm-h">What would SHIB be worth now?</h2>
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
