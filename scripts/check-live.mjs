@@ -101,7 +101,7 @@ if (IS_PROD) {
     else ok.push("pages.dev noindex");
   } catch (e) { problems.push(`cryptopriceticker.pages.dev: request failed (${e.message})`); }
 }
-await check("/assets/app.js");
+await check("/assets/app.min.js");
 const sitemap = await check("/sitemap.xml", { body: /<urlset/ });
 if (sitemap) {
   const n = (sitemap.match(/<loc>/g) || []).length;

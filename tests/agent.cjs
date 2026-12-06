@@ -23,7 +23,7 @@ const fake = () => {
     const p = await b.newPage(); const urls = [];
     p.on('request', r => urls.push(r.url()));
     await p.goto(B + '/'); await p.waitForTimeout(1200);
-    check(!urls.some(u => u.includes('/assets/agent.js')), 'agent.js was requested in a browser without WebMCP');
+    check(!urls.some(u => /\/assets\/agent(\.min)?\.js/.test(u)), 'agent.js was requested in a browser without WebMCP');
     await p.close();
   }
 

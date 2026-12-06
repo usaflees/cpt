@@ -2,7 +2,7 @@
  *
  * Each box's <section> carries data-lazy-script="/assets/<name>.js?v=…" (scripts/build-coin-pages.mjs), so the
  * first load of a coin page skips the Time Machine, big-order cost, walls, buyers-vs-sellers and hourly-moves
- * code (about 18 KB compressed). A box's script loads once its section is within 600 px of the screen, on a tap
+ * code (about 18 KB gzip). A box's script loads once its section is within 600 px of the screen, on a tap
  * or focus inside it, or at once when the address points into it. A form submitted before its script arrives
  * waits for it and then runs as usual. data-lazy-hash names one more address that loads the box at once
  * (#from-alert brings the buyers-vs-sellers box into view after a price alert). Without IntersectionObserver

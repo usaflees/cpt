@@ -50,7 +50,7 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
 - Strict CSP: no `on*` attributes and no inline scripts except the theme script the build inlines (allowed by its hash).
   Wire UI through `data-action` and the `actions` map in `assets/app.js`.
 - Asset URLs carry a content hash (`?v=…`) that the build stamps: after editing anything in `assets/`, run
-  `node scripts/build-coin-pages.mjs`. seo-lint enforces size budgets and a CSP origin allowlist.
+  `node scripts/build-coin-pages.mjs`. Pages load generated `*.min.css` and `*.min.js` copies: edit the normal file, rebuild. seo-lint enforces size budgets and a CSP origin allowlist.
 - Widgets (`/embed/`) run in narrow iframes: phone-width rules for the site must be scoped to `body:not(.is-embed)`.
 - Prices start as a build-time snapshot (`is-stale`) and go live in the browser. Don't put opacity on the largest
   element, and reserve space for anything JavaScript fills in (layout shift).

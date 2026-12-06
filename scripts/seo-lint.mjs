@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { ROOT, loadRegistry, logoTone } from "./lib/registry.mjs";
 import { minifyCss } from "./lib/minify-css.mjs";
+import { minifyJs } from "./lib/minify-js.mjs";
 
 const SITE = "https://cryptopriceticker.com";
 const COOLDOWN_DAYS = 28;
@@ -209,7 +210,9 @@ for (const c of coins) {
 // Nov 28: stylesheets are served minified, so the budgets apply to the .min.css copies (app.css 91 KB raw = 70.3 KB minified);
 // comments in the source files cost visitors nothing.
 // app.min.css 72 → 74 KB (Nov 29, PR 44): the three theme token sets and phone layouts for the compare and market tables.
-const BUDGET = { "assets/app.js": 126_000, "assets/app.min.css": 74_000, "assets/coins.js": 25_000, "assets/consent.js": 6_000, "assets/flash.js": 20_000, "assets/bell.js": 6_000, "assets/bell.min.css": 5_000, "assets/race.js": 10_000, "assets/race.min.css": 4_000, "assets/agent.js": 14_000, "assets/ondevice.js": 14_000, "assets/chart.js": 8_000, "assets/home-plus.js": 9_000, "assets/timemachine.js": 7_000, "assets/screener.js": 22_000, "assets/depth.js": 7_000, "assets/flow.js": 12_500, "assets/moves.js": 7_000, "assets/walls.js": 12_500, "assets/liq.js": 12_500, "assets/liq.min.css": 3_500, "assets/lazy.js": 3_000 };
+// Dec 6: scripts are served minified too (scripts/lib/minify-js.mjs), so the budgets apply to the .min.js copies, each the
+// old source budget scaled by its file's minified/source ratio (app.js 126 KB source = 92 KB minified).
+const BUDGET = { "assets/app.min.js": 92_000, "assets/app.min.css": 74_000, "assets/coins.min.js": 19_500, "assets/consent.min.js": 4_000, "assets/flash.min.js": 14_500, "assets/bell.min.js": 4_000, "assets/bell.min.css": 5_000, "assets/race.min.js": 7_000, "assets/race.min.css": 4_000, "assets/agent.min.js": 10_500, "assets/ondevice.min.js": 10_500, "assets/chart.min.js": 6_000, "assets/home-plus.min.js": 6_500, "assets/timemachine.min.js": 5_500, "assets/screener.min.js": 17_000, "assets/depth.min.js": 5_500, "assets/flow.min.js": 9_000, "assets/moves.min.js": 5_500, "assets/walls.min.js": 9_000, "assets/liq.min.js": 8_500, "assets/liq.min.css": 3_500, "assets/lazy.min.js": 2_000 };
 for (const [f, max] of Object.entries(BUDGET)) {
   const size = statSync(join(ROOT, f)).size;
   if (size > max) err(`budget: ${f} is ${size} bytes (budget ${max})`);
@@ -227,6 +230,21 @@ for (const name of ["app", "bell", "race", "liq"]) {
   const min = join(ROOT, `assets/${name}.min.css`);
   if (!existsSync(min) || readFileSync(min, "utf8") !== minifyCss(readFileSync(join(ROOT, `assets/${name}.css`), "utf8")))
     err(`cache: assets/${name}.min.css is missing or older than assets/${name}.css (run node scripts/build-coin-pages.mjs)`);
+}
+// Scripts too: every assets/*.js except theme-init.js (inlined by the build) has a generated .min.js that pages link.
+const minJs = readdirSync(join(ROOT, "assets")).filter(f => f.endsWith(".js") && !f.endsWith(".min.js") && f !== "theme-init.js").map(f => f.slice(0, -3));
+for (const name of minJs) {
+  const min = join(ROOT, `assets/${name}.min.js`);
+  let want = null;
+  try { want = minifyJs(readFileSync(join(ROOT, `assets/${name}.js`), "utf8")); } catch (e) { err(`cache: assets/${name}.js does not minify: ${e.message}`); continue; }
+  if (!existsSync(min) || readFileSync(min, "utf8") !== want)
+    err(`cache: assets/${name}.min.js is missing or older than assets/${name}.js (run node scripts/build-coin-pages.mjs)`);
+}
+const rawJsRe = new RegExp(`/assets/(${minJs.join("|")})\\.js\\b`);
+for (const p of [...pages, "embed/index.html", "404.html", "sw.js"]) {
+  if (!existsSync(join(ROOT, p))) continue;
+  const rawJs = readFileSync(join(ROOT, p), "utf8").match(rawJsRe);
+  if (rawJs) err(`cache: ${p} links ${rawJs[0]} instead of the minified copy (run node scripts/build-coin-pages.mjs)`);
 }
 for (const p of [...pages, "embed/index.html", "404.html", "sw.js"]) {
   if (!existsSync(join(ROOT, p))) continue;
