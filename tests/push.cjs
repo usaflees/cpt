@@ -256,15 +256,15 @@ async function decrypt(body, ua) {
   await page.waitForFunction(() => window.CPT && window.CPT.renderLog, null, { timeout: 8000 }).catch(() => issues.push('receipts: script did not load when the box opened'));
   const hist = () => page.locator('#alertLog').textContent();
   let h = await hist();
-  if (!/BTC crossed \$70000 Receipt: Binance price at \S+ \(Binance's clock\), alert at \S+, 0\.7 s later\./.test(h)) issues.push('receipts: page alert receipt: ' + h);
-  if (!/our server read the Binance price at \S+, alert at \S+, 3\.1 s later\. Sent while the site was closed\./.test(h)) issues.push('receipts: pushed alert receipt: ' + h);
+  if (!/BTC crossed \$70000 Receipt: Binance price at \d[^,]*\.\d[^,]* \(Binance's clock\), alert at \d[^,]*, 0\.7 s later\./.test(h)) issues.push('receipts: page alert receipt: ' + h);
+  if (!/our server read the Binance price at \d[^,]*, alert at \d[^,]*, 3\.1 s later by this device's clock\. Sent while the site was closed\./.test(h)) issues.push('receipts: pushed alert receipt: ' + h);
   const out = () => page.locator('#alertTestOut').textContent();
   // Phone alerts off here: sound and notification checks, a local test alert with its receipt, and how to turn them on.
   await page.click('#alertTest');
   await page.waitForFunction(() => /off in this browser/.test(document.getElementById('alertTestOut').textContent), null, { timeout: 8000 }).catch(() => {});
   let o = await out();
   if (!/Sound:/.test(o) || !/Notifications: allowed/.test(o) || !/off in this browser/.test(o)) issues.push('self-test (push off): ' + o);
-  if (!/Test alert Receipt: you pressed the button at \S+, alert at \S+, \d+\.\d s later\./.test(await hist())) issues.push('self-test: no receipt for the test alert: ' + await hist());
+  if (!/Test alert Receipt: you pressed the button at \d[^,]*, alert at \d[^,]*, \d+\.\d s later\./.test(await hist())) issues.push('self-test: no receipt for the test alert: ' + await hist());
   // Phone alerts on: the page asks the server for a test, then the service worker's note ends the wait.
   await page.evaluate(() => localStorage.setItem('cpt_push', '1'));
   await page.click('#alertTest');
@@ -279,7 +279,7 @@ async function decrypt(body, ua) {
   await page.waitForTimeout(500);
   o = await out();
   if (!/the test arrived \S+ s after you pressed/.test(o)) issues.push('self-test (push on): ' + o);
-  if (!/Test alert from our server Receipt: our server sent it at \S+, alert at \S+, 1\.5 s later\. Sent while the site was closed/.test(await hist())) issues.push('self-test: server test not in the history: ' + await hist());
+  if (!/Test alert from our server Receipt: our server sent it at \d[^,]*, alert at \d[^,]*, 1\.5 s later by this device's clock\. Sent while the site was closed/.test(await hist())) issues.push('self-test: server test not in the history: ' + await hist());
   // Blocked notifications name the fix.
   const ctx2 = await b.newContext({ serviceWorkers: 'block' });
   await ctx2.addInitScript(() => { if (self.Notification) Object.defineProperty(Notification, 'permission', { get: () => 'denied' }); });
