@@ -22,11 +22,12 @@ for (let i = 0; i < args.length; i++) {
 }
 
 const done = msg => { console.log(`bell: ${msg}`); process.exit(0); };
-const current = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null;
+let current = null;
+try { current = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null; } catch (_) {}
 const have = newestCutoff(current);
 
 let raw;
-if (from) raw = JSON.parse(readFileSync(from, "utf8"));
+if (from) { try { raw = JSON.parse(readFileSync(from, "utf8")); } catch (e) { done(`kept ${have || "no edition"} (${from}: ${e.message})`); } }
 else {
   let res;
   try { res = await fetch(URL_LIVE, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(20_000) }); }

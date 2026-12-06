@@ -3,7 +3,7 @@
 // publish). cleanBell() rebuilds the JSON from known fields only and throws on anything unexpected, so nothing the
 // network returns reaches the home page unless it has the shape scripts/lib/bell-core.mjs writes. The Worker's
 // pre-rendered "html" field is dropped: the build renders the section itself (scripts/lib/bell-html.mjs).
-const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;   // as Date#toISOString() writes it, so text order is time order
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 // The agencies in bell-core.mjs FEEDS; a link must be https on one of these domains or a subdomain.
 const HOSTS = ["federalreserve.gov", "bls.gov", "bea.gov", "sec.gov", "cftc.gov"];
@@ -39,7 +39,7 @@ export function cleanBell(raw) {
         const v = `${w}.items[${j}]`;
         if (!it || typeof it !== "object") fail(v, "not an object");
         return {
-          feed: /^[a-z0-9-]{1,24}$/.test(it.feed) ? it.feed : fail(`${v}.feed`, "not a feed id"),
+          feed: typeof it.feed === "string" && /^[a-z0-9-]{1,24}$/.test(it.feed) ? it.feed : fail(`${v}.feed`, "not a feed id"),
           source: text(it.source, `${v}.source`, 60), topic: text(it.topic, `${v}.topic`, 80), title: text(it.title, `${v}.title`, 300),
           link: link(it.link, `${v}.link`), published: iso(it.published, `${v}.published`),
           score: num(it.score, `${v}.score`), btcChange: numOrNull(it.btcChange, `${v}.btcChange`),
