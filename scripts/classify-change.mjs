@@ -6,6 +6,7 @@
 import { execSync } from "node:child_process";
 import vm from "node:vm";
 import { ROOT, loadRegistry } from "./lib/registry.mjs";
+import { minifyJs } from "./lib/minify-js.mjs";
 
 const base = process.argv[2] || "main";
 const fork = execSync(`git merge-base ${base} HEAD`, { cwd: ROOT, encoding: "utf8" }).trim();
@@ -45,7 +46,13 @@ const onlyGeneratedPageDates = f => {
     return [...keys].every(k => JSON.stringify(before[k]) === JSON.stringify(after[k]) || pages.includes(k));
   } catch (_) { return false; }
 };
-for (const f of [...changed, ...untracked]) if (!DATA_FILES.some(r => r.test(f)) && !onlyAssetHashes(f) && !onlyGeneratedBlock(f) && !onlyGeneratedPageDates(f)) reasons.push(`${f} is not a data file`);
+// assets/coins.min.js is what visitors load, so it counts as data only when it is exactly the build's minified copy
+// of the new assets/coins.js (which the checks below hold to changed numbers). Any other content is refused.
+const isMinifiedRegistry = f => {
+  if (f !== "assets/coins.min.js") return false;
+  try { return read(f) === minifyJs(read("assets/coins.js")); } catch (_) { return false; }
+};
+for (const f of [...changed, ...untracked]) if (!DATA_FILES.some(r => r.test(f)) && !onlyAssetHashes(f) && !onlyGeneratedBlock(f) && !onlyGeneratedPageDates(f) && !isMinifiedRegistry(f)) reasons.push(`${f} is not a data file`);
 
 // Registry: only supply/price numbers may change — not the coin list, names, sectors, feeds or tickers.
 // First as plain text, without running the new file: it ships to every visitor and the build evaluates it, so
