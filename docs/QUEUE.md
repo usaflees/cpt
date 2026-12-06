@@ -7,18 +7,12 @@ chat "queue: …") instead of opening a new long chat: that is the cheapest way 
 Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item small enough for one run).
 
 ## Ready
-- [ ] **Widget-only bundle for /embed/.** What: widgets load the whole site bundle (app.js ~33 KB gzip, app.css ~17 KB,
-  coins.js ~4 KB) inside other people's pages, and caches are per site, so every embedding site's visitors pay ~54 KB.
+- [ ] **Widget-only bundle for /embed/.** Measured 1 Dec on the live grid widget: 66 KB transferred from our origin
+  (app.js 40 KB, app.min.css 18 KB, coins.js 6 KB, document 3 KB, Brotli). What: widgets load the whole site bundle inside other people's pages, and caches are per site, so every embedding site's visitors pay that again.
   Build `assets/embed.js` + `assets/embed.css` with only the widget markup, the feeds for the shown coins and the
   formatting (move shared code into a small module both files load, or duplicate the ~3 KB of helpers). Done when:
   /embed/ transfers ≤ 15 KB of JS+CSS gzip, the three layouts and six themes look the same (screenshots before/after),
   widget tests and full QA pass, and the site's own pages are unchanged.
-
-- [ ] **"Price data by" badge for exchanges and coin projects (backlinks, Nov 24).** What: a short section on
-  /widgets/ ("For exchanges, coin projects and blogs") with a copy-paste footer badge: one small link
-  `Prices by CryptoPriceTicker.com` (text, plus an optional 88×31 SVG badge from `/brand/`) that links to the home
-  page or the coin's page, with a Copy button (existing `data-action="copy"`). Brand-only anchor text, no
-  `rel=nofollow` advice either way. Done when: the snippet copies, renders on dark and light backgrounds, QA passes.
 
 - [ ] **All-time high on coin pages (keyword research, 1 Dec).** What: the highest daily close in the stored exchange
   history, its date and how far today's close is below it, in the coin performance section and the key-facts sentence,
@@ -39,6 +33,10 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
   URL). Done when: table renders on phones without sideways scroll, QA passes.
 
 ## Waiting on the owner
+- **Give the daily build and SEO tasks repository access (blocks this whole queue).** Since mid-November both stop at
+  their access test (git proxy 403), so nothing in "Ready" ships unattended and the SEO log stopped on 19 Nov (fact
+  `scheduled-tasks-no-repo`). claude.ai/code → Scheduled tasks → CPT daily build, then CPT daily SEO → Edit →
+  Repository → add `usaflees/cpt`.
 - **When GA4 (gtag.js) loads (plugin audit, 30 Nov).** Lighthouse mobile, live home: performance 87, TBT 470 ms, of
   which gtag.js is 313 ms even though it already waits for `load` plus idle. Options: (a) keep; (b) load it on the
   first scroll, tap or key press, or after 8 s (visits that leave sooner without touching the page aren't counted);
@@ -49,20 +47,11 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
 - **Access lock-down settings (code live Nov 23, PR #17).** Needs from the owner: the settings in
   `docs/knowledge/ACCESS.md` §3 (ruleset on `main`, Actions limits, account 2FA and token review, fewer connectors
   on Claude sessions).
-- **Weekly market report page with a feed (makes the site a "regularly updated source").** Google's Preferred
-  Sources tool and feed readers only list sources that publish on a schedule. Build `/market/` (one page, replaced
-  each week by the data refresh: the week's biggest movers, sector medians, new highs/lows, all computed from
-  `content/coin-stats.json`, dated) plus `/market/feed.xml` (Atom, one entry per week). Needs the owner's OK that a
-  computed data report is fine under `docs/NEWS-AND-MONETIZATION.md` §9 (it carries no headlines and no AI text).
-  Then re-add the Preferred Sources link once Google's tool finds the domain (fact `google-preferred-sources-ineligible`).
-- **Redirect the 2022 site's old addresses.** The domain's earlier site was the owner's own price site (a
-  CodeCanyon PHP script), and Googlebot still requests its addresses and gets 404. Needs from the owner: the
-  Search Console exports in `docs/INDEXING-PLAN.md` §A.5 (404 examples and externally linked pages), or the old
-  address shape (e.g. `/currency/bitcoin`). Then: add rules to the `_redirects` generator in
-  `scripts/build-coin-pages.mjs` (this item names that file) mapping each old coin address to `/coin/<sym>/` and
-  old list or home variants to `/`; never redirect an address with no matching page (Google treats that as a soft
-  404). Don't commit the exports, only the rules. Done when: a sample of old addresses returns 301 to the right
-  page on the preview and `check-live` has one such check.
+- **Redirect the 2022 site's remaining old addresses.** Done so far (Nov 2026): `/en/currencies/<coin>` → `/coin/<sym>/`,
+  `/en`, `/ru`, `/rss`, and from the backlink audit `/en/crypto-news/*` and `/market-movers` → `/market/`, `/icos` → `/`
+  (`docs/BACKLINKS.md`). Still needs from the owner: Search Console → Crawl stats → Not found (404) examples and
+  Links → Top linked pages, to find any other old address shapes. Then add rules in the generator block "Old addresses
+  that external sites still link to" in `scripts/build-coin-pages.mjs`, only where a matching page exists.
 - **AdSense ads (after Google approves the site).** Verification is live (`ads.txt` and the home-page meta tag).
   When AdSense shows "Ready": build ad slots per `docs/NEWS-AND-MONETIZATION.md` §6 (never in the price table,
   heatmap, converter result or widgets; reserved space; loaded after the page), switch consent to Google's
@@ -77,6 +66,18 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
   "ad-free" argument under Binance's terms).
 
 ## Done
+- [x] 2026-12-01 **Lost fix restored: GitHub links point to `usaflees/cpt` again (PR #54).** Commit ac3ab720 (Nov 30,
+  DECISIONS 2026-11-30) was pushed after its PR (#30) had merged, so it never reached `main`, and the site's footer,
+  Trust, About and Accessibility links pointed at `usaflees/CryptoPriceTicker`, which holds only a README while the
+  mirror's deploy key isn't set (the workflow skips and passes). Found again in the Dec 1 pending-items pass.
+- [x] 2026-12-01 **"Price data by" badge for exchanges and coin projects.** /widgets/ section "For exchanges, coin
+  projects and blogs": a brand-only text link and an 88×31 SVG badge (`brand/badge-88x31.svg`), each previewed on dark
+  and light backgrounds with a Copy button (existing `data-action="copy"`). Built in an owner session because the
+  daily build task is blocked (no repository access since mid-November).
+- [x] 2026-11-30 **Weekly market report with a feed** (was under "Waiting on the owner"). `/market/` and
+  `/market/feed.xml` are live, rebuilt by the weekly data refresh, with feed autodiscovery on the home page and the
+  report. Still open: re-add the Preferred Sources link once Google's tool lists the domain (fact
+  `google-preferred-sources-ineligible`, re-check by 15 Jan).
 - [x] 2026-11-24 **Eight features in one owner-chat release** (In progress Nov 23). Fiat display currencies (EUR, GBP, CAD, AUD, JPY, INR, BRL, KRW; picker beside $ ₿ Ξ ◎, also in the widget builder); holdings profit and loss (average buy price in My bag and quick view; CSV, sync link, backup); table column choice and the visitor's own watchlist order (▲▼); movers 24 h / 7 d (Binance rolling 7-day open, shared with the 7d column); exchange price gaps on the home page (quotes < 60 s, Binance USDT converted at Coinbase's USDT price); Market TV (`/?tv=1`, wake lock, Esc); Time Machine on coin pages (Binance, then Coinbase, then Kraken's last 720 days; BTC 2018-01-01 close $13,380.00 matches); stream overlay `/embed/?overlay=1`. New: `assets/home-plus.js`, `assets/timemachine.js`, `https://api.kraken.com` in connect-src. A review subagent's 8 findings were fixed before release.
 - [x] 2026-11-19 **Backup and restore.** Home menu "Back up my data" / "Restore from a backup file" (`assets/flash.js`): one JSON file with watchlist, holdings, alerts, alert settings and history, theme, currency, density and pin; caches and the cookie choice excluded; foreign files refused; asks before replacing. `tests/backup.cjs` (in `tests/run.sh`) covers export → clear → import.
 - [x] 2026-11-19 **PR #14 (wait-deploy false timeouts).** Already on main (4f72fc3 skips `assets/`); PR #14 closed as superseded.
