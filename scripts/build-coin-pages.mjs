@@ -7,6 +7,7 @@
 //   heatmap/index.html      the live market heatmap page
 //   market/index.html       the weekly market report, and market/feed.xml (scripts/lib/market-report.mjs)
 //   index.html              the "Live price pages" link list between the coin-index markers
+//                           and the "Crypto lists by sector" links between the sector-index markers
 //   coin-icons/sprite.svg   every coin logo in one file (scripts/lib/sprite.mjs); its ?v= hash is
 //                           stamped into assets/app.js (LOGO_SPRITE) and the static coin badges
 //
