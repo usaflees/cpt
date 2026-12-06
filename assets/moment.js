@@ -112,8 +112,13 @@
     const t = parse(s);
     if (!isNaN(t)) input.value = isoMin(t);
     lookup(t);
+    // Boxes above still grow after the first scroll (chart, tables), so land again until the visitor scrolls.
     const box = $("moment");
-    if (box) box.scrollIntoView({ block: "start" });
+    if (!box) return;
+    let held = false;
+    const go = () => held || box.scrollIntoView({ block: "start" });
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(e => addEventListener(e, () => { held = true; }, { once: true, passive: true }));
+    [0, 500, 1500, 3000].forEach(ms => setTimeout(go, ms));
   }
   window.addEventListener("hashchange", fromHash);
   fromHash();

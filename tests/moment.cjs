@@ -61,6 +61,11 @@ const rowsOf = p => p.$$eval('#momentOut tbody tr', l => l.map(r => Array.from(r
   check(link.endsWith(`/coin/btc/#at=${iso(recent)}`), `link is ${link}`);
   check(await p.inputValue('#momentAt') === iso(recent).slice(0, 16), 'box not filled from the link');
   check(await p.evaluate(() => { const r = document.getElementById('moment').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'box not scrolled into view');
+  // Content above that grows after the first scroll (chart, tables) must not leave the visitor past the box.
+  await p.goto(`${B}/coin/btc/#at=${iso(recent)}`);
+  await p.evaluate(() => { const d = document.createElement('div'); d.style.height = '2000px'; document.querySelector('main').prepend(d); });
+  await p.waitForTimeout(1700);
+  check(await p.evaluate(() => { const r = document.getElementById('moment').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'box out of view after content above grew');
   await p.click('#momentShare button');
   await p.waitForSelector('.toast', { timeout: 3000 }).catch(() => issues.push('no toast after Copy link'));
 
@@ -91,6 +96,6 @@ const rowsOf = p => p.$$eval('#momentOut tbody tr', l => l.map(r => Array.from(r
   await mp.goto(`${B}/coin/btc/#at=${iso(recent)}`);
   await mp.waitForSelector('#momentOut table', { timeout: 15000 }).catch(() => {});
   check(await mp.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'sideways scroll at 375 px with the moment table');
-  console.log(`moment: ${issues.length ? 'ISSUES (' + issues.length + ')\n' + issues.join('\n') : 'link, old minute, empty minute, 3 bad times and phone width checked'}`);
+  console.log(`moment: ${issues.length ? 'ISSUES (' + issues.length + ')\n' + issues.join('\n') : 'link, landing after late content, old minute, empty minute, 3 bad times and phone width checked'}`);
   process.exitCode = issues.length ? 1 : 0; await br.close();
 })().catch(e => { console.error(e); process.exitCode = 1; });
