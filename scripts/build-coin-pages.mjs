@@ -374,13 +374,21 @@ function onchainSection(c, oc) {
     </section>`;
 }
 
+// "Similar projects": ranked neighbours from content/similar-coins.json (scripts/similar-coins.mjs, embeddings made
+// at build time). No file, or no entry for a coin, means no such list on that page; nothing is guessed in its place.
+const similarFile = existsSync(ROOT + "content/similar-coins.json") ? JSON.parse(readFileSync(ROOT + "content/similar-coins.json", "utf8")) : {};
+const similarOf = c => (Array.isArray(similarFile.coins?.[c.sym]) ? similarFile.coins[c.sym] : [])
+  .map(s => coins.find(o => o.sym === s)).filter(o => o && o !== c);
+
 function relatedCoins(c) {
   const primary = c.sectors[0];
   const same = byCap.filter(o => o.sym !== c.sym && o.sectors.includes(primary)).slice(0, 8);
+  // Up to 6, leaving out coins already linked in the sector list, so each list adds new links.
+  const similar = similarOf(c).filter(o => !same.includes(o)).slice(0, 6);
   const i = byCap.indexOf(c);
-  const nearby = byCap.slice(Math.max(0, i - 3), i + 4).filter(o => o !== c);
-  const top = byCap.filter(o => o.sym !== c.sym && !same.includes(o) && !nearby.includes(o)).slice(0, Math.max(4, 12 - same.length));
-  return { primary, same, nearby, top };
+  const nearby = byCap.slice(Math.max(0, i - 3), i + 4).filter(o => o !== c && !similar.includes(o));
+  const top = byCap.filter(o => o.sym !== c.sym && !same.includes(o) && !similar.includes(o) && !nearby.includes(o)).slice(0, Math.max(4, 12 - same.length));
+  return { primary, same, similar, nearby, top };
 }
 
 function coinPage(c) {
@@ -389,7 +397,7 @@ function coinPage(c) {
   const mcap = c.price * c.supply * 1e6;
   const exNames = c.feeds.map(f => EXCHANGES[f]);
   const pairs = c.feeds.map(f => `${EXCHANGES[f]} (${PAIR[f](c.tickers?.[f] || c.sym)})`);
-  const { primary, same, nearby, top } = relatedCoins(c);
+  const { primary, same, similar, nearby, top } = relatedCoins(c);
   const st = stats[c.sym];
   const o = overrides[c.sym] || {};
   const hub = sectorOf(c.sectors[0]);
@@ -596,7 +604,12 @@ function coinPage(c) {
       <h2 id="rel-h">More ${esc(SECTOR_NAMES[primary] || primary)} prices</h2>
       <div class="related-list">
           ${relatedLinks(same)}
+      </div>${similar.length ? `
+      <h3>Similar projects</h3>
+      <div class="related-list">
+          ${relatedLinks(similar)}
       </div>
+      <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>` : ""}
       <h3>Similar market cap</h3>
       <div class="related-list">
           ${relatedLinks(nearby)}

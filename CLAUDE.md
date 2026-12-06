@@ -56,8 +56,8 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
   element, and reserve space for anything JavaScript fills in (layout shift).
 - `scripts/`, `tests/`, `_headers`, `.github/`, `assets/app.*`, `CLAUDE.md` are off-limits to the automated daily build and the data-refresh workflow
   (enforced by `seo-lint --base` on `claude/seo-*` branches and by `classify-change`).
-- Workflows are linted (seo-lint section 3c): SHA-pinned `actions/*` only, no secrets (one exception: the public mirror's
-  deploy key in `publish-public.yml`), no `${{ }}` inside `run:` scripts
+- Workflows are linted (seo-lint section 3c): SHA-pinned `actions/*` only, no secrets (two exceptions: the public mirror's
+  deploy key in `publish-public.yml`, the Workers AI token in `data-refresh.yml` job `similar`), no `${{ }}` inside `run:` scripts
   (use `env`), and only `data-refresh.yml` job `publish` may hold a write token. Who can publish: `docs/knowledge/ACCESS.md`.
 
 ## Decisions (details in docs/knowledge/DECISIONS.md)

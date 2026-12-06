@@ -112,19 +112,22 @@ for (const line of read("robots.txt").split("\n")) {
 {
   const dir = ".github/workflows";
   const WRITERS = { "data-refresh.yml": ["publish"], "bell-brief.yml": ["publish"] };   // file → jobs that may hold a write token
-  const SECRETS = { "publish-public.yml": { mirror: ["PUBLIC_MIRROR_KEY"] } };            // file → job → secrets it may read
+  const SECRETS = {                                                                     // file → job → secrets it may read
+    "publish-public.yml": { mirror: ["PUBLIC_MIRROR_KEY"] },
+    "data-refresh.yml": { similar: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_AI_TOKEN"] }     // DECISIONS 2026-12-06
+  };
   for (const f of existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).filter(n => /\.ya?ml$/.test(n)) : []) {
     const p = `${dir}/${f}`, lines = read(p).split("\n");
     const text = lines.filter(l => !/^\s*#/.test(l)).map(l => l.replace(/\s+#.*$/, "")).join("\n");
     if (!/^permissions: \{\}$/m.test(text)) err(`${p}: needs a top-level "permissions: {}" (each job then asks for what it needs)`);
     if (/pull_request_target|workflow_run|issue_comment|\bissues:|repository_dispatch/.test(text)) err(`${p}: trigger not allowed (it would run with a privileged token on outside input)`);
-    // One exception (DECISIONS 2026-11-23): the public mirror's deploy key, read only by the job that pushes the
-    // served files to usaflees/CryptoPriceTicker. That job installs nothing and can't write to this repository.
+    // Two exceptions, each read by one job that installs nothing and can't write to this repository: the public
+    // mirror's deploy key (DECISIONS 2026-11-23), and a Workers AI token for the "similar projects" embeddings in the
+    // weekly refresh (DECISIONS 2026-12-06; the token can run AI models and nothing else).
     const allowed = SECRETS[f] || {};
     const textNoAllowed = text.replace(/\bsecrets\.([A-Z0-9_]+)\b(?![\w.[(])/g, (m, n) => Object.values(allowed).flat().includes(n) ? "" : m);
     // Any other mention of secrets or vars (toJSON(secrets), secrets['X'], secrets.X) is refused.
     if (/\bsecrets\b|\bvars\b/.test(textNoAllowed)) err(`${p}: uses a repository secret or variable; workflows here run without any (decide in DECISIONS.md first)`);
-    if (Object.keys(allowed).length && /npm |npx |setup-node|pip |apt-get|curl |wget /.test(text)) err(`${p}: a job that reads a secret must install and download nothing`);
     for (const m of text.matchAll(/^\s*(?:-\s*)?uses:\s*(\S+)/gm)) {
       if (!/^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/.test(m[1])) err(`${p}: "${m[1]}" must be pinned to a full commit SHA`);
       else if (!/^actions\//.test(m[1])) err(`${p}: "${m[1]}" is not a GitHub-maintained action (actions/*); add it to seo-lint.mjs if intended`);
@@ -133,6 +136,7 @@ for (const line of read("robots.txt").split("\n")) {
     if ((text.match(/persist-credentials: false/g) || []).length !== checkouts) err(`${p}: every actions/checkout needs "persist-credentials: false" (keeps the token out of .git/config)`);
     // Expressions belong in "key: ${{ … }}" lines (if, env, with), never inside a shell script.
     let job = "", inRun = false, runIndent = 0;
+    const jobText = {};
     // (A comment line inside a run script counts too: Actions fills in expressions there as well.)
     for (const raw of lines) {
       const indent = raw.search(/\S/);
@@ -142,6 +146,7 @@ for (const line of read("robots.txt").split("\n")) {
       const l = inRun ? raw : raw.replace(/\s+#.*$/, "");
       const j = l.match(/^  ([\w-]+):\s*$/);
       if (j) job = j[1];
+      jobText[job] = (jobText[job] || "") + l + "\n";
       const run = l.match(/^(\s*)(?:-\s*)?run:\s*(.*)$/);
       if (run) {
         runIndent = l.search(/r/);
@@ -155,6 +160,9 @@ for (const line of read("robots.txt").split("\n")) {
       if (/\bsecrets\b/.test(l) && !/\bsecrets\.[A-Z0-9_]+\b/.test(l)) err(`${p}: job "${job}" reads secrets in a form other than secrets.NAME`);
       for (const m of l.matchAll(/\bsecrets\.([A-Z0-9_]+)/g)) if (!((SECRETS[f] || {})[job] || []).includes(m[1])) err(`${p}: job "${job}" reads secrets.${m[1]}; only ${JSON.stringify(SECRETS)} may`);
     }
+    // A job that reads a secret installs, downloads and takes in nothing (no packages, no artifacts from other jobs),
+    // so no outside code or file can run next to the secret. Other jobs in the same file may.
+    for (const job of Object.keys(allowed)) if (/npm |npx |setup-node|pip |apt-get|curl |wget |download-artifact/.test(jobText[job] || "")) err(`${p}: job "${job}" reads a secret, so it must install and download nothing`);
     if (/permissions:\s*write-all/.test(text)) err(`${p}: "write-all" is never allowed`);
   }
   if (!/^\*\s+@usaflees\s*$/m.test(existsSync(join(ROOT, ".github/CODEOWNERS")) ? read(".github/CODEOWNERS") : "")) err(".github/CODEOWNERS: must give every file to @usaflees");
