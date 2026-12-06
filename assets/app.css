@@ -1,7 +1,7 @@
-/* Three themes (Nov 28): Light carries the full CryptoPriceTicker branding and is the default; Kali and Parrot
-   are original dark styles inspired by those desktops (no logos or artwork). Every text colour passes WCAG AA
-   on every background of its theme (measured, see docs/knowledge/DECISIONS.md). Old theme names map on load:
-   neon, slate and oled to Kali, green to Parrot (assets/theme-init.js, app.js). */
+/* Two themes (Dec 6), both from the /brand/ kit: Light (default on light devices) and Neon (dark devices and
+   widgets). Every text colour passes WCAG AA on every background of its theme (measured, see
+   docs/knowledge/DECISIONS.md). Old theme names (kali, parrot, slate, oled, green) map to Neon on load
+   (assets/theme-init.js, app.js). */
 :root, [data-theme="light"] {
   color-scheme: light;
   --bg-primary: #f7f5ff;
@@ -38,72 +38,43 @@
     var(--bg-primary);
 }
 
-/* Kali style: blue-black desktop, one strong blue, crisp hairlines, no glow. */
-[data-theme="kali"] {
+/* Neon (Dec 6): the dark theme, straight from the /brand/ kit. Midnight ground, Deep Indigo panels, the logo's
+   Magenta > Violet > Cyan ring for light and glow, Signal Gold as the one warm element (the call to action).
+   Text measured >= 7:1 (primary) and >= 4.5:1 (muted) on every panel colour. */
+[data-theme="neon"] {
   color-scheme: dark;
-  --bg-primary: #0b0e14;
-  --bg-secondary: #121722;
-  --bg-tertiary: #1a2130;
-  --bg-hover: rgba(54, 123, 240, 0.09);
-  --border: #253046;
-  --border-accent: #367bf0;
-  --text-primary: #eef2f8;
-  --text-secondary: #a9b6cc;
-  --text-muted: #8f9cb5;
-  --accent: #5b9bff;
-  --accent-glow: rgba(54, 123, 240, 0.18);
-  --up: #34d399;
-  --up-bg: rgba(52, 211, 153, 0.14);
-  --down: #ff6b81;
-  --down-bg: rgba(255, 107, 129, 0.15);
-  --warn: #f5b83d;
-  --brand-line: linear-gradient(90deg, transparent, #367bf0 25%, #5bc0ff 75%, transparent);
-  --brand-ring: linear-gradient(45deg, #367bf0, #5bc0ff);
-  --eyebrow: linear-gradient(90deg, #5b9bff, #7dd3fc);
-  --cta-bg: #2a62d6;
-  --cta-border: #367bf0;
-  --cta-text: #ffffff;
-  --cta-glow: 0 6px 20px -10px rgba(54, 123, 240, 0.7);
-  --card-glow: 0 0 0 1px rgba(91, 155, 255, 0.55);
-  --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --selection: rgba(54, 123, 240, 0.45);
-  --ring-conic: conic-gradient(#367bf0, #5bc0ff, #367bf0);
-  --page-bg: radial-gradient(1000px 420px at 85% -180px, rgba(54, 123, 240, 0.20), transparent 70%), var(--bg-primary);
-}
-
-/* Parrot style: deep teal-charcoal, teal accent, lime for the warm call to action. */
-[data-theme="parrot"] {
-  color-scheme: dark;
-  --bg-primary: #0b1214;
-  --bg-secondary: #111b1e;
-  --bg-tertiary: #172428;
-  --bg-hover: rgba(51, 214, 196, 0.08);
-  --border: #22363b;
-  --border-accent: #1fc8b4;
-  --text-primary: #e8f5f2;
-  --text-secondary: #a3c2bd;
-  --text-muted: #87a8a3;
-  --accent: #33d6c4;
-  --accent-glow: rgba(51, 214, 196, 0.16);
-  --up: #8ee05a;
-  --up-bg: rgba(142, 224, 90, 0.14);
-  --down: #ff7b7b;
-  --down-bg: rgba(255, 123, 123, 0.15);
-  --warn: #ffd166;
-  --brand-line: linear-gradient(90deg, transparent, #1fc8b4 25%, #9be15d 75%, transparent);
-  --brand-ring: linear-gradient(45deg, #1fc8b4, #9be15d);
-  --eyebrow: linear-gradient(90deg, #33d6c4, #a3e36a);
-  --cta-bg: linear-gradient(135deg, #1fc8b4, #9be15d);
-  --cta-border: #1fc8b4;
-  --cta-text: #062019;
-  --cta-glow: 0 6px 22px -10px rgba(31, 200, 180, 0.7);
-  --card-glow: 0 0 0 1px rgba(51, 214, 196, 0.5), 0 14px 30px -18px rgba(31, 200, 180, 0.5);
-  --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --selection: rgba(31, 200, 180, 0.40);
-  --ring-conic: conic-gradient(#1fc8b4, #9be15d, #1fc8b4);
+  --bg-primary: #08051c;
+  --bg-secondary: #100a29;
+  --bg-tertiary: #1a1140;
+  --bg-hover: rgba(155, 92, 255, 0.12);
+  --border: #2b1f5e;
+  --border-accent: #9b5cff;
+  --text-primary: #f5f1ff;
+  --text-secondary: #c9c0ec;
+  --text-muted: #a99ed6;
+  --accent: #5ee6ff;
+  --accent-glow: rgba(34, 232, 255, 0.16);
+  --up: #3ff0ad;
+  --up-bg: rgba(63, 240, 173, 0.13);
+  --down: #ff6fa8;
+  --down-bg: rgba(255, 111, 168, 0.15);
+  --warn: #ffc63a;
+  --brand-line: linear-gradient(90deg, transparent, #ff3fd8 18%, #9b5cff 50%, #22e8ff 82%, transparent);
+  --brand-ring: linear-gradient(45deg, #ff3fd8, #9b5cff 50%, #22e8ff);
+  --eyebrow: linear-gradient(90deg, #ffc63a, #ff3fd8 45%, #22e8ff);
+  --cta-bg: linear-gradient(135deg, #fff3b4, #ffc63a 40%, #ff9a2e);
+  --cta-border: #ffc63a;
+  --cta-text: #1c0d00;
+  --cta-glow: 0 0 0 1px rgba(255, 198, 58, 0.35), 0 10px 30px -10px rgba(255, 154, 46, 0.75);
+  --card-glow: 0 0 0 1px rgba(155, 92, 255, 0.7), 0 0 28px -6px rgba(255, 63, 216, 0.45), 0 18px 40px -20px rgba(34, 232, 255, 0.45);
+  --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --selection: rgba(255, 63, 216, 0.40);
+  --ring-conic: conic-gradient(#ff3fd8, #9b5cff, #22e8ff, #ff3fd8);
+  --shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(155, 92, 255, 0.18);
   --page-bg:
-    radial-gradient(900px 420px at 90% -170px, rgba(31, 200, 180, 0.18), transparent 70%),
-    radial-gradient(700px 380px at -4% -90px, rgba(155, 225, 93, 0.08), transparent 70%),
+    radial-gradient(1100px 520px at 92% -220px, rgba(155, 92, 255, 0.30), transparent 70%),
+    radial-gradient(800px 420px at -6% -120px, rgba(255, 63, 216, 0.18), transparent 70%),
+    radial-gradient(900px 600px at 50% 110%, rgba(34, 232, 255, 0.07), transparent 70%),
     var(--bg-primary);
 }
 
@@ -904,15 +875,13 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .menu-list .theme-btn { padding: 4px; border-radius: 50%; }
 .swatch { display: block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.15); }
 .sw-light { background: linear-gradient(135deg, #f7f5ff 50%, #6d28d9 50%); box-shadow: 0 0 0 2px #ff3fd8; }
-.sw-kali { background: linear-gradient(135deg, #0b0e14 50%, #367bf0 50%); }
-.sw-parrot { background: linear-gradient(135deg, #0b1214 50%, #1fc8b4 50%); }
+.sw-neon { background: linear-gradient(135deg, #08051c 50%, #ff3fd8 50%, #9b5cff 72%, #22e8ff); box-shadow: 0 0 0 2px #ffc63a; }
 
 .ticker-tape-wrap { background: transparent; }
 
 /* Hero */
 .hero { padding: 26px 0 10px; }
-.hero .brand-name { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.hero-title { font-size: clamp(24px, 3.4vw, 38px); line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; margin: 6px 0 8px; max-width: 22ch; }
+.hero .brand-name { font-weight: 700; }
 .hero-sub { color: var(--text-secondary); font-size: 15.5px; }
 .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .stat { display: flex; flex-direction: column; gap: 2px; padding: 10px 16px; border-radius: 12px; background: var(--bg-secondary); border: 1px solid var(--border); min-width: 140px; }
@@ -1047,7 +1016,6 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .metric-box { border-radius: 10px; }
 
 @media (max-width: 640px) {
-  .hero-title { font-size: 25px; }
   .hero-sub { font-size: 14px; }
   .hero-stats { flex-wrap: nowrap; gap: 8px; }
   .stat { flex: 1 1 0; padding: 8px 10px; }
@@ -1154,10 +1122,9 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .hero-links a:hover { color: var(--text-primary); border-color: var(--accent); }
 
 /* ---------- Readability pass: one type scale, larger small text, roomier touch targets ---------- */
-.page-section h2 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 12px; }
+.page-section h2 { margin-bottom: 12px; }
 .page-section h3 { font-size: 15px; line-height: 1.35; margin: 18px 0 8px; }
 .page-section > h2:first-child { margin-top: 0; }
-.coin-hero h1, .coin-title h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; }
 .metric-label { font-size: 12px; line-height: 1.35; }
 .metric-val { font-size: 14.5px; }
 .tag-badge { font-size: 11px; padding: 2px 6px; border-radius: 5px; }
@@ -1171,9 +1138,7 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .notfound h1 { font-size: 30px; letter-spacing: -0.02em; }
 
 @media (max-width: 640px) {
-  .coin-hero h1, .coin-title h1 { font-size: 22px; }
   .page-section { padding: 16px 14px; }
-  .page-section h2 { font-size: 17px; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Exchange prices and other 3-up metric rows: one labelled row each instead of cramped columns */
   body:not(.is-embed) .bento-metrics { grid-template-columns: 1fr; gap: 6px; }
@@ -1187,8 +1152,6 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
   .hm-toggle { min-height: 38px; }
   .conv-field select { max-width: 52%; font-size: 13px; padding: 0 6px; }
 }
-.section-head h2 { font-size: 18px; }
-@media (max-width: 640px) { .section-head h2 { font-size: 17px; } }
 @media (max-width: 640px) {
   /* Converter: amount on its own full-width line so long decimals are never cut off */
   .conv-field { flex-direction: column; }
@@ -1349,7 +1312,7 @@ html { scrollbar-color: var(--border) var(--bg-primary); }
    tokens, so a widget preview in another theme than the page gets its own. */
 /* Light first: ":root" matches <html> in every theme, so the dark-theme rule has to come after it to win. */
 :root, [data-theme="light"] { --logo-halo: none; --mono-dark: none; --mono-light: brightness(0); }
-[data-theme="kali"], [data-theme="parrot"] {
+[data-theme="neon"] {
   --logo-halo: drop-shadow(0 0 1.2px rgba(255, 255, 255, 0.55)); --mono-dark: brightness(0) invert(1); --mono-light: none;
 }
 .coin-avatar.has-logo { padding: 2px; overflow: hidden; }
@@ -1844,3 +1807,136 @@ p code, li code { overflow-wrap: anywhere; }
 .badge-swatch.is-dark a { color: #8fb8ff; }
 .badge-swatch.is-light { background: #ffffff; }
 .badge-swatch.is-light a { color: #3b5bdb; }
+
+/* ---------- Brand revamp (Dec 6): two themes, display type, lit sections ----------
+   Built from the /brand/ kit. One display face (Unbounded, OFL, self-hosted, 17 KB, weights 600-900, basic Latin)
+   for headings only; body text stays the system face, numbers stay monospaced so columns line up.
+   font-display: optional + a preload: the face is used when it arrives within the first ~100 ms (always on repeat
+   visits, it is cached for a year), otherwise the page keeps the fallback, so headings never re-flow (no CLS). */
+@font-face {
+  font-family: "CPT Display"; src: url("/assets/fonts/unbounded-600-900.woff2") format("woff2");
+  font-weight: 600 900; font-style: normal; font-display: optional;
+}
+:root { --font-display: "CPT Display", var(--font-sans); --radius: 16px; --sec: #9b5cff; --sec-2: #22e8ff; }
+[data-theme="neon"] { --shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(155, 92, 255, 0.18); }
+
+/* Type scale (ratio ~1.25 from a 15 px body): display headings carry the brand, body text gets room to read. */
+.hero-title, .coin-hero h1, .coin-title h1, .page-section h2, .section-head h2, .flash-box h2, .bell-box h2,
+.gaps h2, .liq h2, .brand-word, .notfound h1, main > h1 {
+  font-family: var(--font-display); font-weight: 800; letter-spacing: -0.015em;
+}
+.hero-title {
+  font-size: clamp(30px, 3.2vw + 16px, 62px); line-height: 1.04; letter-spacing: -0.025em;
+  max-width: 19ch; margin: 10px 0 14px; text-box: trim-both cap alphabetic;
+}
+.coin-hero h1, .coin-title h1 { font-size: clamp(22px, 1.4vw + 16px, 34px); line-height: 1.12; }
+.page-section h2, .section-head h2, .flash-box h2, .bell-box h2, .gaps h2, .liq h2 {
+  font-size: clamp(18px, 0.9vw + 13px, 25px); line-height: 1.2; font-weight: 700;
+}
+.brand-word { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+/* Asides inside a heading ("· live, from exchange prices") stay in the text face, smaller. */
+:is(h1, h2, h3) .muted { font-family: var(--font-sans); font-size: 0.62em; font-weight: 500; letter-spacing: 0; text-shadow: none; }
+.hero-sub { font-size: clamp(15px, 0.35vw + 13.5px, 18px); line-height: 1.55; max-width: 60ch; color: var(--text-secondary); }
+.prose p, .prose li, .page-section > p { font-size: 15px; line-height: 1.65; }
+.hero-price { font-size: clamp(32px, 2vw + 22px, 46px); letter-spacing: -0.03em; }
+.stat-val { font-size: 20px; letter-spacing: -0.02em; }
+.hero .brand-name { text-transform: none; letter-spacing: 0; font-size: 13px; }
+
+/* Neon: headings glow like the logo ring; Light: deep ink with a coloured underglow. */
+[data-theme="neon"] .hero-title, [data-theme="neon"] .coin-hero h1 {
+  color: #fff; text-shadow: 0 0 22px rgba(255, 63, 216, 0.38), 0 0 56px rgba(155, 92, 255, 0.32);
+}
+[data-theme="light"] .hero-title, [data-theme="light"] .coin-hero h1 { color: #1a0f45; text-shadow: 0 10px 30px rgba(155, 92, 255, 0.22); }
+
+/* The hero's signature: a light bar in the ring colours under the main heading, drawn once on load. */
+.hero-title::after {
+  content: ""; display: block; width: min(240px, 46%); height: 5px; margin-top: 16px; border-radius: 5px;
+  background: var(--brand-ring); box-shadow: 0 0 18px rgba(255, 63, 216, 0.55), 0 0 36px rgba(34, 232, 255, 0.25);
+  transform-origin: left;
+}
+
+/* Lit sections: each panel takes the next hue of the logo ring (magenta, violet, cyan) for a glow in its top
+   corner, a lit top edge and its heading marker. The hue only decorates; no meaning is carried by colour. */
+main > :nth-child(3n+1) { --sec: #ff3fd8; --sec-2: #9b5cff; }
+main > :nth-child(3n+2) { --sec: #9b5cff; --sec-2: #22e8ff; }
+main > :nth-child(3n) { --sec: #22e8ff; --sec-2: #ff3fd8; }
+body:not(.is-embed) :is(.page-section, .flash-box, .bell-box, .coin-hero, .table-wrap) {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(var(--glow, 520px 180px) at 0% 0%, color-mix(in oklab, var(--sec) 13%, transparent), transparent 72%) padding-box,
+    radial-gradient(var(--glow, 420px 160px) at 100% 0%, color-mix(in oklab, var(--sec-2) 7%, transparent), transparent 72%) padding-box,
+    linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
+    linear-gradient(160deg, color-mix(in oklab, var(--sec) 65%, var(--border)), var(--border) 38%, var(--border) 72%, color-mix(in oklab, var(--sec-2) 45%, var(--border))) border-box;
+}
+body:not(.is-embed) .table-wrap { background-attachment: local, local, local, scroll; }
+[data-theme="neon"] body:not(.is-embed) :is(.page-section, .flash-box, .bell-box, .coin-hero) {
+  box-shadow: var(--card-edge), 0 24px 60px -36px color-mix(in oklab, var(--sec) 70%, transparent);
+}
+[data-theme="light"] body:not(.is-embed) :is(.page-section, .flash-box, .bell-box, .coin-hero) {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 18px 44px -30px color-mix(in oklab, var(--sec) 60%, transparent);
+}
+.page-section h2::before {
+  width: 6px; height: 0.9em; border-radius: 6px; background: linear-gradient(180deg, var(--sec), var(--sec-2));
+  box-shadow: 0 0 12px color-mix(in oklab, var(--sec) 70%, transparent);
+}
+@supports (corner-shape: squircle) {
+  body:not(.is-embed) :is(.page-section, .flash-box, .bell-box, .coin-hero, .table-wrap, .modal-card, .pop-panel) { border-radius: 28px; corner-shape: squircle; }
+}
+
+/* Hero stats and link chips: brighter edges, the value in the section hue on hover. */
+.stat { border-radius: 14px; background: linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box, linear-gradient(140deg, color-mix(in oklab, #9b5cff 55%, var(--border)), var(--border) 55%, color-mix(in oklab, #22e8ff 40%, var(--border))) border-box; border: 1px solid transparent; }
+.hero-links a, .hero-links button { transition: color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.hero-links a:hover, .hero-links button:hover { box-shadow: 0 0 0 1px var(--accent), 0 6px 22px -8px var(--accent); transform: translateY(-1px); }
+
+/* Table: a lit header rule and a glowing edge on the row under the pointer. */
+th { background: color-mix(in oklab, var(--bg-tertiary) 88%, var(--sec)); letter-spacing: 0.02em; }
+thead tr { box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--sec) 50%, var(--border)); }
+tbody tr:hover { background-color: var(--bg-hover); box-shadow: inset 3px 0 0 var(--accent); }
+
+/* Calls to action: gold on Neon (the brand's one warm accent), violet on Light; both glow. */
+.action-btn.btn-accent { border-radius: 12px; letter-spacing: 0.01em; }
+[data-theme="light"] { --cta-bg: linear-gradient(135deg, #7c3aed, #6d28d9 55%, #a21caf); --cta-glow: 0 0 0 1px rgba(124, 58, 237, 0.25), 0 10px 26px -10px rgba(162, 28, 175, 0.6); }
+
+/* Light theme: more colour in the page, still calm behind text. */
+[data-theme="light"] {
+  --page-bg:
+    radial-gradient(1000px 480px at 92% -200px, rgba(155, 92, 255, 0.24), transparent 70%),
+    radial-gradient(760px 400px at -6% -110px, rgba(255, 63, 216, 0.14), transparent 70%),
+    radial-gradient(900px 560px at 50% 112%, rgba(34, 184, 224, 0.10), transparent 70%),
+    var(--bg-primary);
+}
+
+/* Header: brighter hairline, the wordmark in the display face. */
+.topbar::after { height: 2px; opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 63, 216, 0.55)); }
+.site-footer::before { height: 2px; opacity: .9; }
+
+/* One orchestrated load moment (home and hub heroes): the light bar draws, then the chips and stats step in.
+   Not on the heading or price (the largest elements keep full opacity from the first frame). */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title::after { animation: cpt-draw .9s cubic-bezier(.2, .8, .2, 1) .15s both; }
+  .hero-links > *, .hero-stats > .stat { animation: cpt-rise .5s cubic-bezier(.2, .8, .2, 1) .25s both; }
+  @supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .hero-links > *, .hero-stats > .stat { animation-delay: calc(0.2s + sibling-index() * 45ms); }
+  }
+}
+@keyframes cpt-draw { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes cpt-rise { from { transform: translateY(8px); opacity: 0; } }
+
+/* Interaction feel: name the properties that animate (never "all", which also eases layout), a quick press on tap,
+   and a focus ring that glows in the accent colour. */
+.theme-btn, .action-btn, .chip, .seg-btn {
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .18s ease, transform .12s ease, filter .15s ease;
+}
+:is(.action-btn, .chip, .seg-btn, .hero-links a, .hero-links button):active { transform: scale(0.97); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 5px var(--accent-glow); }
+[data-theme="neon"] .chip.active { background: linear-gradient(135deg, #5ee6ff, #b48cff); border-color: transparent; color: #08051c; box-shadow: 0 0 22px -4px rgba(94, 230, 255, 0.6); }
+[data-theme="light"] .chip.active { background: linear-gradient(135deg, #6d28d9, #a21caf); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px rgba(162, 28, 175, 0.7); }
+
+/* Embeds keep their compact type: widgets sit in narrow iframes on other people's sites. */
+body.is-embed .hero-title, body.is-embed .page-section h2 { font-family: var(--font-sans); }
+@media (max-width: 640px) {
+  .hero-title { max-width: none; }
+  .hero-title::after { margin-top: 12px; height: 4px; }
+  .stat-val { font-size: 18px; }
+  body:not(.is-embed) { --glow: 300px 130px; }
+}

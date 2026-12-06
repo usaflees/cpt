@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="kali">
+<html lang="en" data-theme="neon">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,15 +8,15 @@
   <meta name="robots" content="noindex, indexifembedded" />
   <link rel="canonical" href="https://cryptopriceticker.com/" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="/assets/app.min.css?v=1deb9e8764" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=767a4a9920" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
   <link rel="dns-prefetch" href="https://ws.kraken.com" />
   <script>/*theme*/(function () {
-var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
+var themes = ["light", "neon"], old = { kali: "neon", parrot: "neon", slate: "neon", oled: "neon", green: "neon" };
 var q = new URLSearchParams(location.search);
-var device = function () { return window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "kali"; };
+var device = function () { return window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "neon"; };
 var t = (q.get("theme") || "").toLowerCase();
 if (t === "auto") t = device();
 t = old[t] || t;
@@ -25,14 +25,14 @@ if (themes.indexOf(t) < 0 && !embed) {
 try { t = localStorage.getItem("cpt_theme"); } catch (e) { t = null; }
 t = old[t] || t;
 }
-if (themes.indexOf(t) < 0) t = embed ? "kali" : device();
+if (themes.indexOf(t) < 0) t = embed ? "neon" : device();
 document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=1deb9e8764" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=767a4a9920" />
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
-  <script src="/assets/app.js?v=0230dc56bf" defer></script>
+  <script src="/assets/app.js?v=a033961d08" defer></script>
 </head>
 <body data-page="embed">
   <main id="embedShell">

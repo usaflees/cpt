@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="kali">
+<html lang="en" data-theme="neon">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,8 +7,8 @@
   <meta name="description" content="Free live crypto price widget for any website: an HTML ticker bar, coin cards or one coin. Works in WordPress, Notion and as an OBS stream overlay. No ads." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/widgets/" />
-  <link rel="preload" href="/assets/app.min.css?v=1deb9e8764" as="style" />
-  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
+  <link rel="preload" href="/assets/app.min.css?v=767a4a9920" as="style" />
+  <meta name="theme-color" content="#08051c" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -44,9 +44,9 @@
   }
   </script>
   <script>/*theme*/(function () {
-var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
+var themes = ["light", "neon"], old = { kali: "neon", parrot: "neon", slate: "neon", oled: "neon", green: "neon" };
 var q = new URLSearchParams(location.search);
-var device = function () { return window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "kali"; };
+var device = function () { return window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "neon"; };
 var t = (q.get("theme") || "").toLowerCase();
 if (t === "auto") t = device();
 t = old[t] || t;
@@ -55,15 +55,16 @@ if (themes.indexOf(t) < 0 && !embed) {
 try { t = localStorage.getItem("cpt_theme"); } catch (e) { t = null; }
 t = old[t] || t;
 }
-if (themes.indexOf(t) < 0) t = embed ? "kali" : device();
+if (themes.indexOf(t) < 0) t = embed ? "neon" : device();
 document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=1deb9e8764" />
+  <link rel="preload" href="/assets/fonts/unbounded-600-900.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/app.min.css?v=767a4a9920" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
-  <script src="/assets/app.js?v=0230dc56bf" defer></script>
+  <script src="/assets/app.js?v=a033961d08" defer></script>
 </head>
 <body data-page="widgets">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -81,7 +82,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <summary aria-label="Menu">☰</summary>
         <div class="pop-panel menu-list">
           <p class="pop-title">Theme</p>
-          <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
+          <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light" aria-label="Theme: Light"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="neon" title="Neon (dark)" aria-label="Theme: Neon (dark)"><span class="swatch sw-neon"></span></button></div>
           <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
           <a class="menu-item" href="/race/">🏁 Coin Race</a>
           <a class="menu-item" href="/convert/">🔁 Crypto converter</a>
