@@ -210,9 +210,10 @@ for (const c of coins) {
 // Nov 28: stylesheets are served minified, so the budgets apply to the .min.css copies (app.css 91 KB raw = 70.3 KB minified);
 // comments in the source files cost visitors nothing.
 // app.min.css 72 → 74 KB (Nov 29, PR 44): the three theme token sets and phone layouts for the compare and market tables.
+// moment.js 8.5 KB (Dec 3; 6.5 KB minified, loaded by lazy.js since Dec 6): "Link to a moment" box on coin pages; fetches only on Show or a #at= link.
 // Dec 6: scripts are served minified too (scripts/lib/minify-js.mjs), so the budgets apply to the .min.js copies, each the
 // old source budget scaled by its file's minified/source ratio (app.js 126 KB source = 92 KB minified).
-const BUDGET = { "assets/app.min.js": 92_000, "assets/app.min.css": 74_000, "assets/coins.min.js": 19_500, "assets/consent.min.js": 4_000, "assets/flash.min.js": 14_500, "assets/bell.min.js": 4_000, "assets/bell.min.css": 5_000, "assets/race.min.js": 7_000, "assets/race.min.css": 4_000, "assets/agent.min.js": 10_500, "assets/ondevice.min.js": 10_500, "assets/chart.min.js": 6_000, "assets/home-plus.min.js": 6_500, "assets/timemachine.min.js": 5_500, "assets/screener.min.js": 17_000, "assets/depth.min.js": 5_500, "assets/flow.min.js": 9_000, "assets/moves.min.js": 5_500, "assets/walls.min.js": 9_000, "assets/liq.min.js": 8_500, "assets/liq.min.css": 3_500, "assets/lazy.min.js": 2_000 };
+const BUDGET = { "assets/app.min.js": 92_000, "assets/app.min.css": 74_000, "assets/coins.min.js": 19_500, "assets/consent.min.js": 4_000, "assets/flash.min.js": 14_500, "assets/bell.min.js": 4_000, "assets/bell.min.css": 5_000, "assets/race.min.js": 7_000, "assets/race.min.css": 4_000, "assets/agent.min.js": 10_500, "assets/ondevice.min.js": 10_500, "assets/chart.min.js": 6_000, "assets/home-plus.min.js": 6_500, "assets/timemachine.min.js": 5_500, "assets/moment.min.js": 6_500, "assets/screener.min.js": 17_000, "assets/depth.min.js": 5_500, "assets/flow.min.js": 9_000, "assets/moves.min.js": 5_500, "assets/walls.min.js": 9_000, "assets/liq.min.js": 8_500, "assets/liq.min.css": 3_500, "assets/lazy.min.js": 2_000 };
 for (const [f, max] of Object.entries(BUDGET)) {
   const size = statSync(join(ROOT, f)).size;
   if (size > max) err(`budget: ${f} is ${size} bytes (budget ${max})`);

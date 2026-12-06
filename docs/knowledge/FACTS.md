@@ -350,8 +350,8 @@ Confidence: **official** (the platform's own docs), **measured** (on this site),
 
 ## performance (20)
 
-- ✅ **Coin pages loaded five below-the-fold box scripts on every visit (Time Machine 2.7, big-order cost 2.7, walls 4.9, buyers vs sellers 4.9, hourly moves 2.9 KB gzip, 18 KB together), though their data was already fetched only once in view.**
-  → assets/lazy.js now loads each box's script within 600 px of the screen, on a tap or focus in the box, or at once when the address points into it (#from-alert). Keep new coin-page boxes below the fold on data-lazy-script rather than a deferred <script> tag.
+- ✅ **Coin pages loaded six below-the-fold box scripts on every visit (Time Machine 2.7, link to a moment 3.3, big-order cost 2.7, walls 4.9, buyers vs sellers 4.9, hourly moves 2.9 KB gzip, about 21 KB together), though their data was already fetched only once in view or on a tap.**
+  → assets/lazy.js now loads each box's script within 600 px of the screen, on a tap or focus in the box, or at once when the address starts with the box's data-lazy-hash (#from-alert, #at=). Keep new coin-page boxes below the fold on data-lazy-script rather than a deferred <script> tag.
   _2026-12-06 · measured · `coin-page-lazy-boxes` · [lazy.js](assets/lazy.js), [build-coin-pages.mjs](scripts/build-coin-pages.mjs)_
 - 🔜 **Seven assets are within 5% of their seo-lint budgets on 30 Nov (app.js 125.4/126 KB, app.min.css 70.4/72 KB, consent.js, flash.js, chart.js, screener.js, flow.js).**
   → A build step with per-page code splitting should come before more home or coin features.

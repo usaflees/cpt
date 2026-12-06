@@ -563,6 +563,19 @@ function coinPage(c) {
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">${s}'s hourly moves load here.</p></div>
     </section>
 
+    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.js" data-lazy-hash="#at=">
+      <h2 id="moment-h">What did ${s} trade at in a given minute?</h2>
+      <form class="tm-form" id="momentForm">
+        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="${new Date(Date.parse(updated) - 86400e3).toISOString().slice(0, 10)}T12:00" required /></label>
+        <button type="submit" class="action-btn btn-accent">Show</button>
+      </form>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Pick a minute in UTC. The box fetches each exchange's one-minute candle for ${s} (open, high, low, close and volume) and gives you a link that opens this page on the same answer.</p></div>
+      <div class="tm-form" id="momentShare" hidden>
+        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="🔗 Link to this moment copied.">🔗 Copy link</button>
+      </div>
+    </section>
+
     <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.js">
       <h2 id="tm-h">What would ${s} be worth now?</h2>
       <form class="tm-form" id="tmForm">
@@ -1170,7 +1183,7 @@ const MIN_CSS = { "app.css": "app.min.css", "bell.css": "bell.min.css", "race.cs
 // Scripts likewise (Dec 6): assets/<name>.min.js is generated from assets/<name>.js (the file to edit) by
 // scripts/lib/minify-js.mjs, and pages, meta tags, data-lazy-script and sw.js point at the .min.js. theme-init.js
 // is not listed: the build inlines it (below).
-const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "screener", "depth", "flow", "moves", "walls", "liq", "lazy"];
+const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "screener", "depth", "flow", "moves", "walls", "liq", "lazy"];
 const MIN = { ...MIN_CSS, ...Object.fromEntries(JS.map(n => [n + ".js", n + ".min.js"])) };
 for (const [src, min] of Object.entries(MIN)) {
   const text = readFileSync(ROOT + "assets/" + src, "utf8");

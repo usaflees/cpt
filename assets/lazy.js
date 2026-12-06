@@ -1,11 +1,12 @@
 /* CryptoPriceTicker.com — loads a coin page's lower boxes only when the visitor gets near them.
  *
  * Each box's <section> carries data-lazy-script="/assets/<name>.js?v=…" (scripts/build-coin-pages.mjs), so the
- * first load of a coin page skips the Time Machine, big-order cost, walls, buyers-vs-sellers and hourly-moves
- * code (about 18 KB gzip). A box's script loads once its section is within 600 px of the screen, on a tap
+ * first load of a coin page skips the Time Machine, link-to-a-moment, big-order cost, walls, buyers-vs-sellers
+ * and hourly-moves code (about 21 KB gzip). A box's script loads once its section is within 600 px of the screen, on a tap
  * or focus inside it, or at once when the address points into it. A form submitted before its script arrives
- * waits for it and then runs as usual. data-lazy-hash names one more address that loads the box at once
- * (#from-alert brings the buyers-vs-sellers box into view after a price alert). Without IntersectionObserver
+ * waits for it and then runs as usual. data-lazy-hash is the start of one more address that loads the box at
+ * once (#from-alert brings the buyers-vs-sellers box into view after a price alert; #at=… opens the
+ * link-to-a-moment box on a minute). Without IntersectionObserver
  * every box loads straight away, as before.
  */
 (function () {
@@ -31,7 +32,8 @@
   const wanted = box => {
     const h = location.hash;
     if (!h) return false;
-    if (h === box.getAttribute("data-lazy-hash")) return true;
+    const start = box.getAttribute("data-lazy-hash");
+    if (start && h.startsWith(start)) return true;
     try { return !!box.querySelector(h) || box.matches(h); } catch (e) { return false; }
   };
   const byHash = () => boxes.forEach(b => { if (wanted(b)) load(b).catch(() => {}); });

@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=003ddfc5e4" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=466626900e" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -49,13 +49,13 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=003ddfc5e4" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=466626900e" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=c7ad4ce71f" defer></script>
   <script src="/assets/app.min.js?v=c9fbb6ae8c" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=1530683c11" defer></script>
-  <script src="/assets/lazy.min.js?v=e3d6e1a670" defer></script>
+  <script src="/assets/lazy.min.js?v=ec032369d1" defer></script>
 </head>
 <body data-page="coin" data-sym="IMX">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -229,6 +229,19 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
       <h2 id="moves-h">When does IMX usually move?</h2>
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">IMX's hourly moves load here.</p></div>
+    </section>
+
+    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.min.js?v=93fe8fcd73" data-lazy-hash="#at=">
+      <h2 id="moment-h">What did IMX trade at in a given minute?</h2>
+      <form class="tm-form" id="momentForm">
+        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-11-29T12:00" required /></label>
+        <button type="submit" class="action-btn btn-accent">Show</button>
+      </form>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Pick a minute in UTC. The box fetches each exchange's one-minute candle for IMX (open, high, low, close and volume) and gives you a link that opens this page on the same answer.</p></div>
+      <div class="tm-form" id="momentShare" hidden>
+        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="🔗 Link to this moment copied.">🔗 Copy link</button>
+      </div>
     </section>
 
     <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
