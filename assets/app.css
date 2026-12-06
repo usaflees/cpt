@@ -1826,3 +1826,14 @@ p code, li code { overflow-wrap: anywhere; }
   .breadcrumb a { padding-block: 5px; }
   .site-footer a:not(.link-btn) { padding-block: 4.5px; }
 }
+
+/* ---------- "Prices by" badge on /widgets/ (Dec 1): two snippets, each previewed on a dark and a light background ---------- */
+.badge-snips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 12px 0; }
+.badge-snip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; align-content: start; min-width: 0; }
+.badge-snip h3 { flex: 1 1 100%; margin: 0; }
+.badge-swatches { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.badge-swatch { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; text-align: center; }
+.badge-swatch.is-dark { background: #0b0e14; }
+.badge-swatch.is-dark a { color: #8fb8ff; }
+.badge-swatch.is-light { background: #ffffff; }
+.badge-swatch.is-light a { color: #3b5bdb; }
