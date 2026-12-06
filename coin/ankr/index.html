@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=1deb9e8764" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=682be9cfc5" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -49,7 +49,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=1deb9e8764" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
   <script src="/assets/app.js?v=0230dc56bf" defer></script>
@@ -57,6 +57,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <script src="/assets/flash.js?v=1fd3f5d99e" defer></script>
   <script src="/assets/timemachine.js?v=cf35c8bbcf" defer></script>
   <script src="/assets/moment.js?v=8879a0b59a" defer></script>
+  <script src="/assets/pricelist.js?v=435febf365" defer></script>
   <script src="/assets/depth.js?v=6ca132be09" defer></script>
   <script src="/assets/walls.js?v=bd763444ab" defer></script>
   <script src="/assets/flow.js?v=33a4fb47e6" defer></script>
@@ -274,6 +275,18 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="submit" class="action-btn btn-accent">Calculate</button>
       </form>
       <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date. The box fetches ANKR's daily closes and shows what it would be worth at today's live price, and its low and high points along the way.</p></div>
+      <details class="plist" id="plist">
+        <summary>Prices for a list of dates and times (CSV for your records)</summary>
+        <form class="tm-form" id="plistForm">
+          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional ANKR amount
+            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
+          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
+          <label for="plistEx">Exchange<select id="plistEx"><option value="CB">Coinbase</option><option value="BN">Binance (USDT)</option><option value="KR">Kraken</option></select></label>
+          <button type="submit" class="action-btn btn-accent">Look up</button>
+        </form>
+        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute ANKR price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">⬇ Download CSV</button></p>
+      </details>
     </section>
 
     <section class="page-section prose" aria-labelledby="about-h">

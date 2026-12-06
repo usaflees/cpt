@@ -385,6 +385,27 @@ function relatedCoins(c) {
   return { primary, same, nearby, top };
 }
 
+// Price at any moment, list mode (assets/pricelist.js): inside the Time Machine box, closed until opened. Only for
+// coins with a Coinbase, Binance or Kraken feed; Coinbase first, as it prices in US dollars.
+function priceList(c) {
+  const ex = ["CB", "BN", "KR"].filter(f => c.feeds.includes(f));
+  if (!ex.length) return "";
+  const s = c.sym;
+  return `
+      <details class="plist" id="plist">
+        <summary>Prices for a list of dates and times (CSV for your records)</summary>
+        <form class="tm-form" id="plistForm">
+          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional ${s} amount
+            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
+          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
+          <label for="plistEx">Exchange<select id="plistEx">${ex.map(f => `<option value="${f}">${EXCHANGES[f]}${f === "BN" ? " (USDT)" : ""}</option>`).join("")}</select></label>
+          <button type="submit" class="action-btn btn-accent">Look up</button>
+        </form>
+        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute ${s} price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">⬇ Download CSV</button></p>
+      </details>`;
+}
+
 function coinPage(c) {
   const s = esc(c.sym);
   const name = esc(c.name);
@@ -476,6 +497,7 @@ function coinPage(c) {
   <script src="/assets/flash.js" defer></script>
   <script src="/assets/timemachine.js" defer></script>
   <script src="/assets/moment.js" defer></script>
+  <script src="/assets/pricelist.js" defer></script>
   <script src="/assets/depth.js" defer></script>
   <script src="/assets/walls.js" defer></script>
   <script src="/assets/flow.js" defer></script>
@@ -599,7 +621,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
         <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
         <button type="submit" class="action-btn btn-accent">Calculate</button>
       </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date. The box fetches ${s}'s daily closes and shows what it would be worth at today's live price, and its low and high points along the way.</p></div>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date. The box fetches ${s}'s daily closes and shows what it would be worth at today's live price, and its low and high points along the way.</p></div>${priceList(c)}
     </section>
 
     <section class="page-section prose" aria-labelledby="about-h">
@@ -1206,9 +1228,9 @@ for (const [src, min] of Object.entries(MIN_CSS)) {
   const out = minifyCss(readFileSync(ROOT + "assets/" + src, "utf8"));
   if (!existsSync(ROOT + "assets/" + min) || readFileSync(ROOT + "assets/" + min, "utf8") !== out) writeFileSync(ROOT + "assets/" + min, out);
 }
-const ASSETS = ["app.min.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.min.css", "bell.js", "bell.min.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "moment.js", "screener.js", "depth.js", "flow.js", "moves.js", "spikes.js", "walls.js", "liq.js", "liq.min.css"];
+const ASSETS = ["app.min.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.min.css", "bell.js", "bell.min.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "moment.js", "pricelist.js", "screener.js", "depth.js", "flow.js", "moves.js", "spikes.js", "walls.js", "liq.js", "liq.min.css"];
 const ver = Object.fromEntries(ASSETS.map(f => [f, createHash("sha256").update(readFileSync(ROOT + "assets/" + f)).digest("hex").slice(0, 10)]));
-const assetRe = /\/assets\/(app(?:\.min)?\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race(?:\.min)?\.css|bell\.js|bell(?:\.min)?\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|moment\.js|screener\.js|depth\.js|flow\.js|moves\.js|spikes\.js|walls\.js|liq\.js|liq(?:\.min)?\.css)(\?v=[0-9a-f]+)?/g;
+const assetRe = /\/assets\/(app(?:\.min)?\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race(?:\.min)?\.css|bell\.js|bell(?:\.min)?\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|moment\.js|pricelist\.js|screener\.js|depth\.js|flow\.js|moves\.js|spikes\.js|walls\.js|liq\.js|liq(?:\.min)?\.css)(\?v=[0-9a-f]+)?/g;
 const htmlFiles = [];
 const walk = dir => readdirSync(ROOT + dir, { withFileTypes: true }).forEach(d => {
   if (d.name.startsWith(".") || d.name === "node_modules") return;
