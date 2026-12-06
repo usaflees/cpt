@@ -1084,7 +1084,7 @@ for (const [path, file] of Object.entries(STATIC_PAGES)) {
   // Asset names and script order are not content: the build links the minified stylesheet (.min.css) and moves
   // consent.js among the scripts, so both are left out of the hash. The theme buttons, toolbar colour and default
   // theme are chrome the build syncs, so they are left out too.
-  const norm = readFileSync(ROOT + file, "utf8").replace(/\?v=[0-9a-f]+/g, "").replace(/\.min\.css/g, ".css").replace(/\n[ \t]*<script src="\/assets\/consent\.js" defer><\/script>/g, "").replace(/<script>\/\*theme\*\/[\s\S]*?<\/script>|<script src="\/assets\/theme-init\.js"><\/script>|<footer[\s\S]*?<\/footer>|<div class="theme-switcher"[\s\S]*?<\/div>|<meta name="theme-color"[^>]*>| data-theme="[a-z]+"/g, "");
+  const norm = readFileSync(ROOT + file, "utf8").replace(/\?v=[0-9a-f]+/g, "").replace(/\.min\.css/g, ".css").replace(/\n[ \t]*<script src="\/assets\/consent\.js" defer><\/script>/g, "").replace(/\n[ \t]*<link rel="preload" href="\/assets\/fonts\/[^"]+"[^>]*>/g, "").replace(/<script>\/\*theme\*\/[\s\S]*?<\/script>|<script src="\/assets\/theme-init\.js"><\/script>|<footer[\s\S]*?<\/footer>|<div class="theme-switcher"[\s\S]*?<\/div>|<meta name="theme-color"[^>]*>| data-theme="[a-z]+"/g, "");
   const hash = createHash("sha256").update(norm).digest("hex").slice(0, 16);
   if (!pageDates[path] || pageDates[path].hash !== hash) pageDates[path] = { hash, date: today };
 }
