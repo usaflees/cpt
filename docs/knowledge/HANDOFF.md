@@ -44,6 +44,10 @@ of where things stand and what the owner wants. Details are in the files it link
     (strict CSP).
 
 ## Latest work
+- **Dec 1:** pending-items pass (PR #56): daily build/SEO tasks found blocked (no repo access since mid-Nov; owner
+  fix at the top of QUEUE "Waiting on the owner"); "Prices by" badge on /widgets/; queue cleaned (weekly report
+  done); core-update facts refreshed. Merged the same day: #47, #52, #53 (liquidations fix), #54 (GitHub links back
+  to usaflees/cpt). Still open: #16 (held, INDEXING-PLAN §E), #33 (its fact correction is carried in #56).
 - **Nov 30:** backlink audit from the owner's Ubersuggest export: `docs/BACKLINKS.md` (groups A–D, disavow draft for
   manual actions only); 301s for the old backlinked `/en/crypto-news/*`, `/market-movers` and `/icos`; summary in CLAUDE.md.
 - **Nov 30:** tools/connectors review and readiness for a site-wide upgrade: `research/2026-11-30-tools-and-readiness.md`
