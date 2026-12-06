@@ -138,7 +138,8 @@ jobs:
 
   publish:
     needs: refresh
-    if: needs.refresh.outputs.code == '0'
+    # !cancelled(): a failed similar job (two jobs up) must not stop the publish; refresh must still have passed.
+    if: ${{ !cancelled() && needs.refresh.result == 'success' && needs.refresh.outputs.code == '0' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

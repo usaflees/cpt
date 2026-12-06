@@ -162,7 +162,7 @@ for (const line of read("robots.txt").split("\n")) {
     }
     // A job that reads a secret installs, downloads and takes in nothing (no packages, no artifacts from other jobs),
     // so no outside code or file can run next to the secret. Other jobs in the same file may.
-    for (const job of Object.keys(allowed)) if (/npm |npx |setup-node|pip |apt-get|curl |wget |download-artifact/.test(jobText[job] || "")) err(`${p}: job "${job}" reads a secret, so it must install and download nothing`);
+    for (const job of Object.keys(allowed)) if (/npm |npx |setup-|pip |apt-get|curl |wget |download-artifact|actions\/cache|^\s*(container|services):/m.test(jobText[job] || "")) err(`${p}: job "${job}" reads a secret, so it must install and download nothing`);
     if (/permissions:\s*write-all/.test(text)) err(`${p}: "write-all" is never allowed`);
   }
   if (!/^\*\s+@usaflees\s*$/m.test(existsSync(join(ROOT, ".github/CODEOWNERS")) ? read(".github/CODEOWNERS") : "")) err(".github/CODEOWNERS: must give every file to @usaflees");

@@ -62,7 +62,7 @@ if (mode === "lists") { save(JSON.parse(readFileSync(listsFile, "utf8")), "lists
 if (previous?.model === MODEL && previous?.inputs === inputs) { console.log("similar-coins: texts unchanged since the last run, nothing to do"); process.exit(0); }
 const { CLOUDFLARE_ACCOUNT_ID: account, CLOUDFLARE_API_TOKEN: token } = process.env;
 if (!account || !token) { console.log((process.env.GITHUB_ACTIONS ? "::notice::" : "") + "similar-coins: the coin texts changed, but CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN is not set, so the existing lists stay"); process.exit(0); }
-if (!/^[0-9a-f]{32}$/.test(account)) { console.error("similar-coins: CLOUDFLARE_ACCOUNT_ID should be 32 hex characters"); process.exit(1); }
+if (!/^[0-9a-f]{32}$/.test(account)) { warn("CLOUDFLARE_ACCOUNT_ID should be 32 hex characters; kept the existing lists"); process.exit(0); }
 
 async function embed(batch) {
   for (let attempt = 1; ; attempt++) {
@@ -72,7 +72,8 @@ async function embed(batch) {
       body: JSON.stringify({ input: batch })
     });
     if (res.ok) {
-      const json = await res.json();
+      let json;
+      try { json = await res.json(); } catch { throw new Error("Workers AI answered with something other than JSON"); }
       const data = (json.result || json).data;
       if (!Array.isArray(data) || data.length !== batch.length) throw new Error("unexpected response shape");
       return data.sort((a, b) => a.index - b.index).map(d => d.embedding);
@@ -87,8 +88,9 @@ let vectors = [];
 try {
   for (let i = 0; i < texts.length; i += 32) vectors.push(...await embed(texts.slice(i, i + 32)));
 } catch (e) {
-  // Keep last week's lists: a failed call must not stop the data refresh.
-  warn(`${e.message}; kept the existing lists`);
+  // Keep last week's lists: a failed call must not stop the data refresh. Only messages written here are printed
+  // (a runtime error's message can quote the response body).
+  warn(`${/^(Workers AI|unexpected response)/.test(e.message) ? e.message : "the request to Workers AI failed"}; kept the existing lists`);
   process.exit(0);
 }
 if (vectors.some(v => !Array.isArray(v) || !v.length || v.some(x => !Number.isFinite(x)))) { warn("an embedding was not a list of numbers; kept the existing lists"); process.exit(0); }
