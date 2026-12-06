@@ -24,7 +24,7 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
 
 ## Check your work
 - Full QA: `bash tests/run.sh` (local Pages emulator) or `bash tests/run.sh <preview-url>`. Must end with `QA PASSED`.
-  Accessibility needs axe-core; see the header of `tests/axe.cjs`.
+  Accessibility needs axe-core and the minifier check needs acorn; see the headers of `tests/axe.cjs` and `tests/minify.cjs`.
 - Quick: `node scripts/build-coin-pages.mjs && node scripts/seo-lint.mjs` (0 errors) and `node tests/links.mjs`.
 - SEO pass: `node scripts/seo-audit.mjs` before and after (reports what crawlers see on every page; seo-lint is the gate).
 - Learned something durable (a platform change, a measurement)? Add a line to `docs/knowledge/facts.jsonl` (format in
@@ -50,7 +50,7 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
 - Strict CSP: no `on*` attributes and no inline scripts except the theme script the build inlines (allowed by its hash).
   Wire UI through `data-action` and the `actions` map in `assets/app.js`.
 - Asset URLs carry a content hash (`?v=…`) that the build stamps: after editing anything in `assets/`, run
-  `node scripts/build-coin-pages.mjs`. seo-lint enforces size budgets and a CSP origin allowlist.
+  `node scripts/build-coin-pages.mjs`. Pages load generated `*.min.css` and `*.min.js` copies: edit the normal file, rebuild. seo-lint enforces size budgets and a CSP origin allowlist.
 - Widgets (`/embed/`) run in narrow iframes: phone-width rules for the site must be scoped to `body:not(.is-embed)`.
 - Prices start as a build-time snapshot (`is-stale`) and go live in the browser. Don't put opacity on the largest
   element, and reserve space for anything JavaScript fills in (layout shift).

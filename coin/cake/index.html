@@ -11,8 +11,8 @@
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="cpt-agent" content="/assets/agent.js?v=859a9b39a2" />
-  <meta name="cpt-ondevice" content="/assets/ondevice.js?v=099447d5ca" />
+  <meta name="cpt-agent" content="/assets/agent.min.js?v=76aa5f26a0" />
+  <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3cf78e391f" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -50,18 +50,12 @@ if (!embed && "documentPictureInPicture" in window) document.documentElement.cla
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=1deb9e8764" />
-  <script src="/assets/consent.js?v=ff680b0c20" defer></script>
-  <script src="/assets/coins.js?v=0803a26b9a" defer></script>
-  <script src="/assets/app.js?v=0230dc56bf" defer></script>
-  <script src="/assets/chart.js?v=067b63f198" defer></script>
-  <script src="/assets/flash.js?v=1fd3f5d99e" defer></script>
-  <script src="/assets/timemachine.js?v=cf35c8bbcf" defer></script>
-  <script src="/assets/moment.js?v=8879a0b59a" defer></script>
-  <script src="/assets/depth.js?v=6ca132be09" defer></script>
-  <script src="/assets/walls.js?v=bd763444ab" defer></script>
-  <script src="/assets/flow.js?v=33a4fb47e6" defer></script>
-  <script src="/assets/moves.js?v=0364ca409e" defer></script>
-  <script src="/assets/spikes.js?v=420d11ed47" defer></script>
+  <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
+  <script src="/assets/coins.min.js?v=c7ad4ce71f" defer></script>
+  <script src="/assets/app.min.js?v=c9fbb6ae8c" defer></script>
+  <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
+  <script src="/assets/flash.min.js?v=1530683c11" defer></script>
+  <script src="/assets/lazy.min.js?v=ec032369d1" defer></script>
 </head>
 <body data-page="coin" data-sym="CAKE">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -211,7 +205,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
-    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h">
+    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
       <h2 id="spikes-h">Did that CAKE spike happen on every exchange?</h2>
       <form class="tm-form" id="spikesForm">
         <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
@@ -220,12 +214,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares CAKE's minute-by-minute prices on Coinbase, Binance and Kraken over the last 12 hours, to tell a jump on one exchange only (likely a glitch) from a real move.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="flow-h">
+    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=2a086d77b1" data-lazy-hash="#from-alert">
       <h2 id="flow-h">CAKE buy and sell pressure: who's buying right now?</h2>
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live CAKE trades load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="depth-h">
+    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=d014dbecd9">
       <h2 id="depth-h">CAKE slippage: what would a big order cost?</h2>
       <form class="tm-form" id="depthForm">
         <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
@@ -235,17 +229,17 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="walls-h">
+    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=83ec1161fe">
       <h2 id="walls-h">CAKE order book: where are the big orders waiting?</h2>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live CAKE order books load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="moves-h">
+    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
       <h2 id="moves-h">CAKE price by hour: when does it usually move?</h2>
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">CAKE's hourly moves load here.</p></div>
     </section>
 
-    <section class="page-section tm" id="moment" aria-labelledby="moment-h">
+    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.min.js?v=93fe8fcd73" data-lazy-hash="#at=">
       <h2 id="moment-h">What did CAKE trade at in a given minute?</h2>
       <form class="tm-form" id="momentForm">
         <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-11-29T12:00" required /></label>
@@ -258,7 +252,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="tm-h">
+    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
       <h2 id="tm-h">If you had invested in PancakeSwap: what would it be worth now?</h2>
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>

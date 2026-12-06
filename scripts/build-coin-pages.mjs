@@ -22,6 +22,7 @@ import { buildMarketReport } from "./lib/market-report.mjs";
 import { buildSprite } from "./lib/sprite.mjs";
 import { esc, usd, pctText, pctClass } from "./lib/format.mjs";
 import { minifyCss } from "./lib/minify-css.mjs";
+import { minifyJs } from "./lib/minify-js.mjs";
 import { bellSection } from "./lib/bell-html.mjs";
 if (process.argv.length > 2) { console.error("Unknown argument(s): " + process.argv.slice(2).join(" ") + "\nUsage: node scripts/build-coin-pages.mjs   (no options; regenerates pages, sitemap, _redirects, hashes)"); process.exit(1); }
 
@@ -472,13 +473,7 @@ function coinPage(c) {
   <script src="/assets/app.js" defer></script>
   <script src="/assets/chart.js" defer></script>
   <script src="/assets/flash.js" defer></script>
-  <script src="/assets/timemachine.js" defer></script>
-  <script src="/assets/moment.js" defer></script>
-  <script src="/assets/depth.js" defer></script>
-  <script src="/assets/walls.js" defer></script>
-  <script src="/assets/flow.js" defer></script>
-  <script src="/assets/moves.js" defer></script>
-  <script src="/assets/spikes.js" defer></script>
+  <script src="/assets/lazy.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body data-page="coin" data-sym="${s}">
@@ -543,7 +538,7 @@ function coinPage(c) {
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
-    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h">
+    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.js">
       <h2 id="spikes-h">Did that ${s} spike happen on every exchange?</h2>
 ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
         <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
@@ -552,12 +547,12 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
 ` : ""}      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">${c.feeds.length > 1 ? `Compares ${s}'s minute-by-minute prices on ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} over the last 12 hours, to tell a jump on one exchange only (likely a glitch) from a real move.` : `${s} trades on one exchange this site reads, so there is no second exchange to compare a spike with.`}</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="flow-h">
+    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.js" data-lazy-hash="#from-alert">
       <h2 id="flow-h">${s} buy and sell pressure: who's buying right now?</h2>
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live ${s} trades load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="depth-h">
+    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.js">
       <h2 id="depth-h">${s} slippage: what would a big order cost?</h2>
       <form class="tm-form" id="depthForm">
         <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
@@ -567,17 +562,17 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
       <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} order books. Exchange fees are not included.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="walls-h">
+    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.js">
       <h2 id="walls-h">${s} order book: where are the big orders waiting?</h2>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live ${s} order books load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="moves-h">
+    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.js">
       <h2 id="moves-h">${s} price by hour: when does it usually move?</h2>
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">${s}'s hourly moves load here.</p></div>
     </section>
 
-    <section class="page-section tm" id="moment" aria-labelledby="moment-h">
+    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.js" data-lazy-hash="#at=">
       <h2 id="moment-h">What did ${s} trade at in a given minute?</h2>
       <form class="tm-form" id="momentForm">
         <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="${new Date(Date.parse(updated) - 86400e3).toISOString().slice(0, 10)}T12:00" required /></label>
@@ -590,7 +585,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
       </div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="tm-h">
+    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.js">
       <h2 id="tm-h">If you had invested in ${esc(n)}: what would it be worth now?</h2>
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
@@ -1198,13 +1193,19 @@ writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice
 // Stylesheets are served minified: assets/<name>.min.css is generated here from assets/<name>.css (the file to
 // edit), and every page links the .min.css (scripts/lib/minify-css.mjs; seo-lint checks the copy is current).
 const MIN_CSS = { "app.css": "app.min.css", "bell.css": "bell.min.css", "race.css": "race.min.css", "liq.css": "liq.min.css" };
-for (const [src, min] of Object.entries(MIN_CSS)) {
-  const out = minifyCss(readFileSync(ROOT + "assets/" + src, "utf8"));
+// Scripts likewise (Dec 6): assets/<name>.min.js is generated from assets/<name>.js (the file to edit) by
+// scripts/lib/minify-js.mjs, and pages, meta tags, data-lazy-script and sw.js point at the .min.js. theme-init.js
+// is not listed: the build inlines it (below).
+const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "spikes", "screener", "depth", "flow", "moves", "walls", "liq", "lazy"];
+const MIN = { ...MIN_CSS, ...Object.fromEntries(JS.map(n => [n + ".js", n + ".min.js"])) };
+for (const [src, min] of Object.entries(MIN)) {
+  const text = readFileSync(ROOT + "assets/" + src, "utf8");
+  const out = src.endsWith(".css") ? minifyCss(text) : minifyJs(text);
   if (!existsSync(ROOT + "assets/" + min) || readFileSync(ROOT + "assets/" + min, "utf8") !== out) writeFileSync(ROOT + "assets/" + min, out);
 }
-const ASSETS = ["app.min.css", "app.js", "coins.js", "theme-init.js", "consent.js", "flash.js", "race.js", "race.min.css", "bell.js", "bell.min.css", "agent.js", "ondevice.js", "chart.js", "home-plus.js", "timemachine.js", "moment.js", "screener.js", "depth.js", "flow.js", "moves.js", "spikes.js", "walls.js", "liq.js", "liq.min.css"];
+const ASSETS = ["theme-init.js", ...Object.values(MIN)];
 const ver = Object.fromEntries(ASSETS.map(f => [f, createHash("sha256").update(readFileSync(ROOT + "assets/" + f)).digest("hex").slice(0, 10)]));
-const assetRe = /\/assets\/(app(?:\.min)?\.css|app\.js|coins\.js|theme-init\.js|consent\.js|flash\.js|race\.js|race(?:\.min)?\.css|bell\.js|bell(?:\.min)?\.css|agent\.js|ondevice\.js|chart\.js|home-plus\.js|timemachine\.js|moment\.js|screener\.js|depth\.js|flow\.js|moves\.js|spikes\.js|walls\.js|liq\.js|liq(?:\.min)?\.css)(\?v=[0-9a-f]+)?/g;
+const assetRe = new RegExp(String.raw`\/assets\/((?:app|bell|race|liq)(?:\.min)?\.css|theme-init\.js|(?:${JS.join("|")})(?:\.min)?\.js)(\?v=[0-9a-f]+)?`, "g");
 const htmlFiles = [];
 const walk = dir => readdirSync(ROOT + dir, { withFileTypes: true }).forEach(d => {
   if (d.name.startsWith(".") || d.name === "node_modules") return;
@@ -1225,7 +1226,7 @@ const darkColorRe = /<meta name="theme-color" content="#[0-9a-f]{6}" media="\(pr
 // script before it (app.js, coins.js, flash.js ...): Lighthouse mobile put the home page's LCP at 4.1 s while
 // the heading painted at 1.4 s. consent.js needs nothing from them, so it runs first among the deferred scripts.
 function consentFirst(html) {
-  const tag = html.match(/\n[ \t]*<script src="\/assets\/consent\.js\?v=[0-9a-f]+" defer><\/script>/);
+  const tag = html.match(/\n[ \t]*<script src="\/assets\/consent(?:\.min)?\.js\?v=[0-9a-f]+" defer><\/script>/);
   if (!tag) return html;
   const rest = html.replace(tag[0], "");
   const first = rest.search(/\n[ \t]*<script src="\/assets\/[\w.-]+\?v=[0-9a-f]+" defer><\/script>/);
@@ -1233,7 +1234,7 @@ function consentFirst(html) {
 }
 for (const f of [...htmlFiles, "sw.js"]) {
   const before = readFileSync(ROOT + f, "utf8");
-  const after = consentFirst(before.replace(assetRe, (_, name) => { const n = MIN_CSS[name] || name; return `/assets/${n}?v=${ver[n]}`; }).replace(themeRe, () => themeTag)
+  const after = consentFirst(before.replace(assetRe, (_, name) => { const n = MIN[name.replace(".min.", ".")] || name; return `/assets/${n}?v=${ver[n]}`; }).replace(themeRe, () => themeTag)
     .replace(switcherRe, (_, open, close) => open + themeButtons + close)
     .replace(darkColorRe, `<meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />`));
   if (after !== before) writeFileSync(ROOT + f, after);
