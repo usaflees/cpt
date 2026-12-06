@@ -68,16 +68,17 @@ for (const need of [...NEEDS, ...BRAND.map(q => ({ q, brand: true }))]) {
   const hn = await getJSON("hn", need.q, `https://hn.algolia.com/api/v1/search_by_date?query=${q}&tags=(story,comment)&numericFilters=created_at_i>${ts}&hitsPerPage=20`);
   for (const h of hn?.hits || []) add({
     source: "Hacker News", need, time: (h.created_at_i || 0) * 1000,
-    title: strip(h.title || h.story_title || h.comment_text).slice(0, 140), text: strip(`${h.title || ""} ${h.comment_text || ""} ${h.url || ""}`),
+    // A comment is judged by its own words (the story title is context only).
+    title: strip(h.title || h.comment_text).slice(0, 140), text: strip(`${h.title || h.story_title || ""} ${h.comment_text || ""} ${h.url || ""}`),
     url: `https://news.ycombinator.com/item?id=${h.objectID}`,
     open: !h.title,   // a comment asking for something is a reply chance; a story is more often a launch
     engagement: (h.points || 0) + (h.num_comments || 0),
   });
   // Stack Exchange: unanswered questions are the clearest chance.
   for (const site of SE_SITES) {
-    const se = await getJSON("se", `${site}:${need.q}`, `https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=creation&q=${q}&site=${site}&fromdate=${ts}&pagesize=20`);
+    const se = await getJSON("se", `${site}:${need.q}`, `https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=creation&q=${q}&site=${site}&fromdate=${ts}&pagesize=20&filter=withbody`);
     for (const it of se?.items || []) add({
-      source: `Stack Exchange (${site})`, need, time: it.creation_date * 1000, title: strip(it.title), text: strip(it.title), url: it.link,
+      source: `Stack Exchange (${site})`, need, time: it.creation_date * 1000, title: strip(it.title), text: strip(`${it.title} ${it.body || ""}`), url: it.link,
       open: !it.is_answered, engagement: (it.score || 0) + (it.answer_count || 0) + Math.log10(1 + (it.view_count || 0)),
     });
     if (se?.backoff) await sleep(se.backoff * 1000);
@@ -104,13 +105,17 @@ const score = it => {
   const age = (Date.now() - it.time) / 86400000;
   return hit * 50 + (it.open ? 20 : 0) + Math.min(15, it.engagement * 2) + Math.max(0, 15 - age / 2);
 };
-const best = new Map();
-for (const it of found) { it.score = Math.round(score(it)); if (!best.has(it.url) || best.get(it.url).score < it.score) best.set(it.url, it); }
 // A mention must name the site (search engines also match split words); a chance needs two thirds of the need's
-// words in its title.
+// words in its title. Filter first, then keep the best copy of each URL, so a thread found by two queries survives.
 const named = it => /cryptopriceticker/i.test(it.text || "");
 const onTopic = it => { const t = new Set(words(it.title)), w = words(it.need.q); return w.filter(x => t.has(x)).length / w.length >= 2 / 3; };
-const ranked = [...best.values()].filter(it => it.need.brand ? named(it) : onTopic(it)).sort((a, b) => b.score - a.score).slice(0, 40);
+const best = new Map();
+for (const it of found) {
+  if (!(it.need.brand ? named(it) : onTopic(it))) continue;
+  it.score = Math.round(score(it));
+  if (!best.has(it.url) || best.get(it.url).score < it.score) best.set(it.url, it);
+}
+const ranked = [...best.values()].sort((a, b) => b.score - a.score).slice(0, 40);
 const mentions = ranked.filter(it => it.need.brand), chances = ranked.filter(it => !it.need.brand);
 const date = t => new Date(t).toISOString().slice(0, 10);
 

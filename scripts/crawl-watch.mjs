@@ -10,7 +10,7 @@
 //
 // Getting the rows: in a Claude session, run the printed query through the Cloudflare connector (POST /graphql,
 // zone cryptopriceticker.com) once per crawler and save the result as { "<crawler>": [ { "count", "status", "host",
-// "path" } ] }. Outside Claude, the same query works with an API token that has Zone Analytics: Read. No token is
+// "path" } ] } in /tmp, never in the repo (CLAUDE.md: no analytics in this public repo). Outside Claude, the same query works with an API token that has Zone Analytics: Read. No token is
 // read or stored by this script, and the GitHub workflows never hold one (seo-lint 3c).
 //
 // Cloudflare matches crawlers by user agent, which anyone can fake, so treat small counts as approximate.
@@ -70,12 +70,15 @@ const kindOf = p => /^\/(robots\.txt|ads\.txt|sitemap[^/]*|llms\.txt|.*feed\.xml
   : /\.[a-z0-9]{2,5}$/i.test(p) ? "asset" : "page";
 const servedPage = p => sitemap.has(p) || sitemap.has(p.endsWith("/") ? p : p + "/") || existsSync(join(ROOT, p.replace(/^\//, ""), "index.html"));
 
-// A redirect target for an old address: a coin named in any path segment (old script: /<lang>/currencies/<name>).
+// A redirect target for an old address. Only the old script's coin pages qualify (/<lang>/currencies/<name>): a coin
+// symbol in any other path is too often an ordinary word ("link", "near", "flow"), and these lines get pasted into
+// the generator.
 function suggest(path) {
   if (redirects.has(path)) return { already: redirects.get(path) };
-  const segs = path.split("/").filter(Boolean).map(slug);
-  for (const s of segs.slice().reverse()) if (coinBy.has(s)) return { target: coinBy.get(s) };
-  return null;
+  if (servedPage(path)) return null;
+  const m = path.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?currencies\/([^/]+)\/?$/i);
+  const target = m && coinBy.get(slug(m[1]));
+  return target && target !== path ? { target } : null;
 }
 
 const report = {};

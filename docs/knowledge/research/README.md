@@ -5,7 +5,7 @@ Each file is a dated, sourced snapshot of web research done for this site. Facts
 
 | File | Topic | Key takeaways |
 | --- | --- | --- |
-| [2026-12-06-crawl-and-outreach.md](2026-12-06-crawl-and-outreach.md) | What crawlers fetch (Cloudflare logs); automated outreach within platform rules | Google reads 2 pages, Bing and ChatGPT search most of them; automate finding and drafting, never posting; `crawl-watch` and `outreach-scan` scripts |
+| [2026-12-06-crawl-and-outreach.md](2026-12-06-crawl-and-outreach.md) | What crawlers fetch (Cloudflare logs); automated outreach within platform rules | Google reads almost nothing beyond the home page; Bing and ChatGPT search read most pages; automate finding and drafting, never posting; `crawl-watch` and `outreach-scan` scripts |
 | [2026-11-30-cloudflare-paid-plan.md](2026-11-30-cloudflare-paid-plan.md) | Would a paid Cloudflare plan take the site to a new level? Usage, free vs Workers Paid, features ranked, cost, risks | Workers Paid ($5) when the first server feature ships (Web Push alerts first); not Pro; data terms decide history/API |
 | [2026-11-30-tools-and-readiness.md](2026-11-30-tools-and-readiness.md) | Connectors, plugins and repos sessions can use; Nov 24–30 releases; baseline and decisions before a site-wide upgrade | Windsor.ai (Search Console) is the connector to finish; 7 assets at budget; build step and hosting shape to decide |
 | [2026-11-27-new-tech-ideas-round3.md](2026-11-27-new-tech-ideas-round3.md) | New-tech ideas, round 3 | Prompt API structured output (built: plain-words table filter); depth and slippage; one-click install (Chrome 158); self-sizing widget iframes (154); Cloudflare Search for Agents is the owner's toggle |
