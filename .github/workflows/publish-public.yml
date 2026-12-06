@@ -1,7 +1,7 @@
-# Public mirror: copies the files the live site serves to the public repository usaflees/CryptoPriceTicker,
-# so this repository (code, knowledge store, plans, history) can be private while visitors can still check
-# the site's files on GitHub (DECISIONS 2026-11-23). scripts/build-public-mirror.mjs picks the files: exactly
-# what a browser can already download, nothing from scripts/, docs/, content/, tests/, .claude/ or .github/.
+# Public mirror: copies the files the live site serves, plus its data scripts and Cloudflare code, to the public
+# repository usaflees/CryptoPriceTicker, so this repository (knowledge store, plans, tooling, history) can be
+# private while the site's "public source code" claim stays true (DECISIONS 2026-11-23, 2026-12-06).
+# scripts/build-public-mirror.mjs picks the files; nothing from docs/, content/, tests/, .claude/ or .github/.
 #
 # Access (docs/knowledge/ACCESS.md): this repository's own token stays read-only. The push to the mirror uses a
 # deploy key that can write to that one public repository and nothing else, so even a stolen key cannot change

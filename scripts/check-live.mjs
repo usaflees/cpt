@@ -109,6 +109,19 @@ if (sitemap) {
   if (!expected) problems.push(`/sitemap.xml: ${n} URLs; expected all ${coins.length} coin pages and the sector pages`);
 }
 
+// The footers, Trust and About pages send visitors to the public mirror for the site's code and for issues
+// (DECISIONS 2026-12-06): it must hold the site's files and its data scripts, not just a README.
+if (IS_PROD) {
+  const MIRROR = "https://raw.githubusercontent.com/usaflees/CryptoPriceTicker/main/";
+  for (const [file, re] of [["index.html", /<h1/], ["scripts/build-coin-pages.mjs", /STATIC_PAGES/]]) {
+    try {
+      const r = await fetch(MIRROR + file, { headers: { "user-agent": "cryptopriceticker-check/1.0" } });
+      if (r.status !== 200 || !re.test(await r.text())) problems.push(`public mirror: ${file} missing (HTTP ${r.status}); the site's GitHub links lead to an incomplete repository`);
+      else ok.push(`mirror ${file}`);
+    } catch (e) { problems.push(`public mirror: request failed (${e.message})`); }
+  }
+}
+
 console.log(`${BASE}: ${ok.length} checks passed, ${problems.length} problem(s)`);
 for (const p of problems) console.log("PROBLEM " + p);
 process.exit(problems.length ? 1 : 0);

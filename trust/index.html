@@ -114,9 +114,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section prose" aria-labelledby="host-h">
       <h2 id="host-h">How it is built and hosted</h2>
       <ul class="brand-rules">
-        <li><strong>Public source code.</strong> The complete site, including every data script, is public in the GitHub repository <a href="https://github.com/usaflees/cpt">usaflees/cpt</a>. Every change is a public commit.</li>
-        <li><strong>Hosted on Cloudflare Pages.</strong> Cloudflare builds the site straight from the repository's <code>main</code> branch and serves it over HTTPS. The project's Cloudflare address is <a href="https://cryptopriceticker.pages.dev/">cryptopriceticker.pages.dev</a>, which serves the same files.</li>
-        <li><strong>Static files only.</strong> Pages are plain files; the only code that runs on the server is a small rule that refuses requests for the site's internal working files. There is no database, no login system and nothing that handles visitor data. Live prices come straight from the public market-data feeds of Coinbase, Binance and Kraken (see <a href="/about/">About &amp; methodology</a>).</li>
+        <li><strong>Public source code.</strong> The complete site, including every data script, is public in the GitHub repository <a href="https://github.com/usaflees/CryptoPriceTicker">usaflees/CryptoPriceTicker</a>. Every change to those files is published there as a public commit.</li>
+        <li><strong>Hosted on Cloudflare Pages.</strong> Cloudflare builds the site from the <code>main</code> branch of its working repository and serves it over HTTPS; the public repository receives the same files. The project's Cloudflare address is <a href="https://cryptopriceticker.pages.dev/">cryptopriceticker.pages.dev</a>, which serves the same files.</li>
+        <li><strong>Static files, little server code.</strong> Pages are plain files. The only code that runs on Cloudflare's servers is published with the rest: a rule that refuses requests for the site's internal working files, the Bell Brief edition at <code>/bell</code> and the read-only tools for AI apps at <code>/mcp</code>. There is no database, no login system and nothing that handles visitor data. Live prices come straight from the public market-data feeds of Coinbase, Binance and Kraken (see <a href="/about/">About &amp; methodology</a>).</li>
         <li><strong>Locked-down browser security.</strong> Every page sends a strict Content-Security-Policy that lists each outside address the page may contact: the three exchanges, Cloudflare and Google Analytics (only after you accept cookies). HTTPS is enforced with HSTS.</li>
       </ul>
     </section>
@@ -126,7 +126,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <ol class="brand-rules">
         <li><strong>Google Safe Browsing:</strong> <a href="https://transparencyreport.google.com/safe-browsing/search?url=cryptopriceticker.com" rel="noopener">site status for cryptopriceticker.com</a>. On 6 November 2026 it reported no unsafe content.</li>
         <li><strong>Domain registration:</strong> <a href="https://lookup.icann.org/en/lookup?name=cryptopriceticker.com" rel="noopener">ICANN lookup</a>. The domain was registered on 22 October 2026 through Cloudflare Registrar; the site launched the next day.</li>
-        <li><strong>Source code:</strong> compare what your browser receives (View source) with the files in the <a href="https://github.com/usaflees/cpt">GitHub repository</a>, and see the full history of changes in its commit log.</li>
+        <li><strong>Source code:</strong> compare what your browser receives (View source) with the files in the <a href="https://github.com/usaflees/CryptoPriceTicker">GitHub repository</a>, and see when each file changed in its commit log.</li>
         <li><strong>Hosting:</strong> your browser's developer tools show the response header <code>server: cloudflare</code> and the Content-Security-Policy on every page.</li>
         <li><strong>Security contact:</strong> <a href="/.well-known/security.txt">security.txt</a>.</li>
       </ol>
@@ -139,13 +139,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section prose" aria-labelledby="report-h">
       <h2 id="report-h">Report a problem or an impersonator</h2>
-      <p>If you see a copy of this site at another address, a message that uses our name, or anything on this site that looks wrong, please <a href="https://github.com/usaflees/cpt/issues">open an issue on GitHub</a>. Security reports follow <a href="/.well-known/security.txt">security.txt</a>.</p>
+      <p>If you see a copy of this site at another address, a message that uses our name, or anything on this site that looks wrong, please <a href="https://github.com/usaflees/CryptoPriceTicker/issues">open an issue on GitHub</a>. Security reports follow <a href="/.well-known/security.txt">security.txt</a>.</p>
       <p class="disclaimer">Not financial advice. Crypto assets are volatile; data can be delayed, incomplete or wrong. Verify prices with your exchange before trading.</p>
     </section>
   </main>
 
   <footer class="container site-footer" style="padding-top:0">
-    <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a> — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
+    <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a> — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/CryptoPriceTicker">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
   </footer>
 </body>
 </html>
