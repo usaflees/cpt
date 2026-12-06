@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crypto Converter: Live Rates for Coins &amp; 20 Currencies</title>
-  <meta name="description" content="Crypto converter: convert 114 cryptocurrencies to each other or to USD, EUR, GBP, INR and 16 more currencies at live exchange prices. Free, no sign-up." />
+  <title>Crypto Converter &amp; Calculator: Live Rates in 20 Currencies</title>
+  <meta name="description" content="Crypto converter and calculator: convert 114 coins to each other or to USD, EUR, GBP, INR, NGN and 15 more currencies at live exchange prices. No sign-up." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/convert/" />
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
@@ -15,7 +15,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=466626900e" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=1deb9e8764" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -24,11 +24,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CryptoPriceTicker.com" />
   <meta property="og:title" content="Live crypto converter" />
-  <meta property="og:description" content="Crypto converter: convert 114 cryptocurrencies to each other or to USD, EUR, GBP, INR and 16 more currencies at live exchange prices. Free, no sign-up." />
+  <meta property="og:description" content="Crypto converter and calculator: convert 114 coins to each other or to USD, EUR, GBP, INR, NGN and 15 more currencies at live exchange prices. No sign-up." />
   <meta property="og:url" content="https://cryptopriceticker.com/convert/" />
   <meta property="og:image" content="https://cryptopriceticker.com/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://cryptopriceticker.com/convert/#app","name":"CryptoPriceTicker crypto converter","url":"https://cryptopriceticker.com/convert/","description":"Crypto converter: convert 114 cryptocurrencies to each other or to USD, EUR, GBP, INR and 16 more currencies at live exchange prices. Free, no sign-up.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"Crypto converter","item":"https://cryptopriceticker.com/convert/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://cryptopriceticker.com/convert/#app","name":"CryptoPriceTicker crypto converter","url":"https://cryptopriceticker.com/convert/","description":"Crypto converter and calculator: convert 114 coins to each other or to USD, EUR, GBP, INR, NGN and 15 more currencies at live exchange prices. No sign-up.","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"Crypto converter","item":"https://cryptopriceticker.com/convert/"}]}]}</script>
   <script>/*theme*/(function () {
 var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
 var q = new URLSearchParams(location.search);
@@ -46,7 +46,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=466626900e" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=1deb9e8764" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=c7ad4ce71f" defer></script>
   <script src="/assets/app.min.js?v=c9fbb6ae8c" defer></script>
@@ -94,8 +94,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <main class="container" id="main">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Crypto converter</span></nav>
     <section class="hero" aria-labelledby="conv-h">
-      <h1 id="conv-h" class="hero-title">Crypto converter</h1>
-      <p class="hero-sub">Convert between 114 coins and 20 currencies at the live price from Coinbase, Binance and Kraken. Type in either box.</p>
+      <h1 id="conv-h" class="hero-title">Crypto converter and calculator</h1>
+      <p class="hero-sub">Convert between 114 coins and 20 currencies at the live price from Coinbase, Binance and Kraken. Type in either box. Convert to USDT, Indian rupees or Nigerian naira from the same box.</p>
     </section>
 
     <section class="page-section conv-page" aria-label="Converter">
@@ -134,13 +134,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section prose" aria-labelledby="how-h">
       <h2 id="how-h">How the conversion works</h2>
       <p>Each coin's price is streamed live from the exchanges' public USD and USDT markets, and the result updates as new trades arrive. Converting one coin to another goes through its US dollar price, so 1 ETH in BTC is the ETH price divided by the BTC price.</p>
-      <p>Currencies other than the US dollar use Coinbase's public reference exchange rates, refreshed every 15 minutes. Exchanges, banks and payment apps add their own fees and spreads, so the amount you actually receive will usually be a little lower.</p>
+      <p>Currencies other than the US dollar use Coinbase's public reference exchange rates, fetched when the page loads (a copy up to 15 minutes old may be reused). Exchanges, banks and payment apps add their own fees and spreads, so the amount you actually receive will usually be a little lower.</p>
       <p>The converter remembers nothing: the address bar keeps the pair you picked, so you can bookmark or share it.</p>
       <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
     </section>
 
     <nav class="page-section" aria-labelledby="pop-h">
-      <h2 id="pop-h">Coin to US dollar converters</h2>
+      <h2 id="pop-h">Crypto to USD converters for every coin</h2>
       <div class="coin-index">
         <a href="/coin/btc/#convert">BTC to USD</a>
         <a href="/coin/eth/#convert">ETH to USD</a>

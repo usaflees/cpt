@@ -218,11 +218,11 @@ function performanceSummary(c, st) {
     if (sr) parts.push(`Over one year it ranked ${ordinal(sr.rank)} of the ${sr.total} <a href="/sector/${sr.hub.slug}/">${esc(sr.hub.name)}</a> coins tracked here with a full year of data.`);
     // Second short paragraph: monthly extremes, ties to Bitcoin and the largest fall.
     const ext = monthExtremes(st);
-    if (ext) more.push(`Its best full month was ${monthName(ext.best.month)} (${pctText(ext.best.change)}) and its worst was ${monthName(ext.worst.month)} (${pctText(ext.worst.change)}).`);
+    if (ext) more.push(`In the last 12 months its best full month was ${monthName(ext.best.month)} (${pctText(ext.best.change)}) and its worst was ${monthName(ext.worst.month)} (${pctText(ext.worst.change)}).`);
     if (typeof st.corrBtc90d === "number") more.push(`Over the last 90 days its daily moves had a correlation of ${st.corrBtc90d.toFixed(2)} with Bitcoin's (${corrWord(st.corrBtc90d)}; 1 would mean moving in lockstep).`);
-    if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) more.push(`Its largest fall between daily closes within the year was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from ${longDate(st.maxDrawdownFrom)} to ${longDate(st.maxDrawdownTo)}.`);
+    if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) more.push(`Its largest fall between daily closes within the year (drawdown) was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from ${longDate(st.maxDrawdownFrom)} to ${longDate(st.maxDrawdownTo)}.`);
     // A new paragraph can't open on a bare "its": name the coin in its first sentence.
-    if (more.length) more[0] = more[0].replace(/^Its /, `${esc(n)}'s `).replace(/^Over the last 90 days its /, `Over the last 90 days ${esc(n)}'s `);
+    if (more.length) more[0] = more[0].replace(/^Its /, `${esc(n)}'s `).replace(/^Over the last 90 days its /, `Over the last 90 days ${esc(n)}'s `).replace(/^In the last 12 months its /, `In the last 12 months ${esc(n)}'s `);
   }
   return parts.join(" ") + (more.length ? `</p>\n      <p class="prose">${more.join(" ")}` : "");
 }
@@ -274,7 +274,7 @@ function statsSection(c, st) {
     `<tr><td class="col-left">${monthName(m.month)}</td><td>${usd(m.close)}</td><td><span class="chg-pill ${pctClass(m.change)}">${pctText(m.change)}</span></td></tr>`).join("\n          ");
   return `
     <section class="page-section" aria-labelledby="perf-h">
-      <h2 id="perf-h">${s} price performance</h2>
+      <h2 id="perf-h">${s} price performance and 52-week range</h2>
       <p class="prose">${performanceSummary(c, st)}</p>
       <div class="stat-grid">
         ${cell("7 days", st.change7d)}
@@ -285,7 +285,7 @@ function statsSection(c, st) {
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">${usd(st.low52w)}</div><div class="metric-label">${longDate(st.low52wDate)}</div></div>
         ${typeof st.corrBtc90d === "number" && !c.sectors.includes("Stable") ? `<div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">${st.corrBtc90d.toFixed(2)}</div><div class="metric-label">90 days, daily moves</div></div>` : ""}
       </div>
-      <h3>${s} monthly closing prices</h3>
+      <h3>${s} monthly returns and closing prices</h3>
       <div class="table-wrap">
         <table class="history-table">
           <caption class="sr-only">${esc(shortName(c))} month-end closing price in USD and monthly change</caption>
@@ -397,16 +397,16 @@ function coinPage(c) {
   const n = shortName(c);
   // Titles skip the brand suffix: Google shows the site name separately, and ≤60 chars avoids truncation.
   const title = o.title || firstFit([
-    `${nameSym(n, c.sym)} Price: Live Chart & Market Cap`,
-    `${nameSym(n, c.sym)} Price & Live Chart`,
-    `${nameSym(n, c.sym)} Live Price`
+    `${nameSym(n, c.sym)} Price Today in USD: Live Chart`,
+    `${nameSym(n, c.sym)} Price Today & Live Chart`,
+    `${nameSym(n, c.sym)} Price Today`
   ], 60);
   const description = o.description || firstFit([
-    `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}. 24h change, chart, market cap, 1-year performance and 52-week range.`,
+    `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}: chart, market cap, 52-week range and monthly returns.`,
     `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}. Chart, market cap and 1-year performance.`,
     `Live ${nameSym(n, c.sym)} price in USD with chart, market cap and 1-year performance.`
   ], 160);
-  const h1 = o.h1 || `${nameSym(c.name, c.sym)} price`;
+  const h1 = o.h1 || `${nameSym(c.name, c.sym)} price today`;
   const supplyText = c.supply >= 1000 ? compact(c.supply * 1e6, "") : (c.supply * 1e6).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const relatedLinks = arr => arr.map(o => `<a href="/coin/${slug(o.sym)}/">${esc(o.sym)} <span>${esc(o.name)}</span></a>`).join("\n          ");
   const jsonLd = {
@@ -534,17 +534,26 @@ function coinPage(c) {
     ${statsSection(c, st)}${onchainSection(c, onchainFile.coins[c.sym])}
 
     <section class="page-section" aria-labelledby="ex-h">
-      <h2 id="ex-h">${s} price on each exchange</h2>
+      <h2 id="ex-h">${esc(n)} price on ${list(exNames)}</h2>
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
+    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.js">
+      <h2 id="spikes-h">Did that ${s} spike happen on every exchange?</h2>
+${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
+        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
+        <button type="submit" class="action-btn">Check again</button>
+      </form>
+` : ""}      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">${c.feeds.length > 1 ? `Compares ${s}'s minute-by-minute prices on ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} over the last 12 hours, to tell a jump on one exchange only (likely a glitch) from a real move.` : `${s} trades on one exchange this site reads, so there is no second exchange to compare a spike with.`}</p></div>
+    </section>
+
     <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.js" data-lazy-hash="#from-alert">
-      <h2 id="flow-h">Who's buying ${s} right now, and who's selling?</h2>
+      <h2 id="flow-h">${s} buy and sell pressure: who's buying right now?</h2>
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live ${s} trades load here.</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.js">
-      <h2 id="depth-h">What would a big ${s} order cost?</h2>
+      <h2 id="depth-h">${s} slippage: what would a big order cost?</h2>
       <form class="tm-form" id="depthForm">
         <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
         <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
@@ -554,12 +563,12 @@ function coinPage(c) {
     </section>
 
     <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.js">
-      <h2 id="walls-h">Where are the big ${s} orders waiting?</h2>
+      <h2 id="walls-h">${s} order book: where are the big orders waiting?</h2>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live ${s} order books load here.</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.js">
-      <h2 id="moves-h">When does ${s} usually move?</h2>
+      <h2 id="moves-h">${s} price by hour: when does it usually move?</h2>
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">${s}'s hourly moves load here.</p></div>
     </section>
 
@@ -577,7 +586,7 @@ function coinPage(c) {
     </section>
 
     <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.js">
-      <h2 id="tm-h">What would ${s} be worth now?</h2>
+      <h2 id="tm-h">If you had invested in ${esc(n)}: what would it be worth now?</h2>
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
         <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
@@ -670,10 +679,14 @@ function sectorPage(x) {
   const title = x.title;
   // Naming the largest members makes each sector's snippet its own (they were one template apart from the noun).
   const top = k => list(members.slice(0, k).map(shortName));
+  // Lead with what people search for (keyword research, 1 Dec 2026): "<sector> list", ranked by market cap. The
+  // stablecoin hub is about the peg, not performance.
+  const ln = x.listNoun || x.noun;
+  const what = x.slug === "stablecoins" ? "live prices and how far each peg moved from $1.00 over the year" : "live prices, 7-day, 30-day and 1-year performance, sector median";
   const description = firstFit([
-    `Live prices for ${members.length} ${x.noun}, including ${top(3)}, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.`,
-    `Live prices for ${members.length} ${x.noun}, including ${top(2)}, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.`,
-    `Live prices for ${members.length} ${x.noun} from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance and market caps.`
+    `${members.length} ${ln} ranked by market cap, including ${top(3)}: ${what}.`,
+    `${members.length} ${ln} ranked by market cap, including ${top(2)}: ${what}.`,
+    `${members.length} ${ln} ranked by market cap: ${what}.`
   ], 160);
   // A stablecoin hub is about how well each peg held, not what the coins "gained": widest daily close away from $1.00.
   const allStable = withStats.length >= 2 && withStats.every(c => c.sectors.includes("Stable"));
@@ -778,7 +791,7 @@ function sectorPage(x) {
     </section>
 
     <section class="page-section" aria-labelledby="perf-h">
-      <h2 id="perf-h">${esc(x.name)} performance</h2>
+      <h2 id="perf-h">Top ${esc(x.listNoun || x.noun)} by market cap</h2>
       <p class="prose">${summary}</p>
       <div class="table-wrap" style="margin-top:12px">
         <table class="history-table sector-table">
@@ -793,7 +806,7 @@ function sectorPage(x) {
     </section>
 
     ${coinLines ? `<section class="page-section prose" aria-labelledby="each-h">
-      <h2 id="each-h">${esc(x.noun[0].toUpperCase() + x.noun.slice(1))} one by one</h2>
+      <h2 id="each-h">${x.slug === "stablecoins" ? "How each stablecoin's peg held over the year" : `${esc((x.listNoun || x.noun)[0].toUpperCase() + (x.listNoun || x.noun).slice(1))}: 1-year performance and rank`}</h2>
       <ul class="brand-rules">
         ${coinLines}
       </ul>
@@ -801,7 +814,7 @@ function sectorPage(x) {
     </section>` : ""}
 
     <nav class="page-section" aria-labelledby="more-h">
-      <h2 id="more-h">Other sectors</h2>
+      <h2 id="more-h">Other crypto sectors</h2>
       <div class="coin-index">
         ${others}
       </div>
@@ -832,8 +845,8 @@ const compareUrls = compare.write();
 // 1c. Converter page
 function convertPage() {
   const pageUrl = `${SITE}/convert/`;
-  const title = "Crypto Converter: Live Rates for Coins & 20 Currencies";
-  const description = `Crypto converter: convert ${coins.length} cryptocurrencies to each other or to USD, EUR, GBP, INR and 16 more currencies at live exchange prices. Free, no sign-up.`;
+  const title = "Crypto Converter & Calculator: Live Rates in 20 Currencies";
+  const description = `Crypto converter and calculator: convert ${coins.length} coins to each other or to USD, EUR, GBP, INR, NGN and 15 more currencies at live exchange prices. No sign-up.`;
   const btc = coins.find(c => c.sym === "BTC");
   const pairs = [["BTC", "USD"], ["ETH", "USD"], ["SOL", "USD"], ["XRP", "USD"], ["BTC", "EUR"], ["BTC", "GBP"], ["BTC", "INR"], ["ETH", "BTC"],
     ["SOL", "ETH"], ["USDT", "EUR"], ["DOGE", "USD"], ["USD", "BTC", 100], ["EUR", "ETH", 100]]
@@ -896,8 +909,8 @@ function convertPage() {
   <main class="container" id="main">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Crypto converter</span></nav>
     <section class="hero" aria-labelledby="conv-h">
-      <h1 id="conv-h" class="hero-title">Crypto converter</h1>
-      <p class="hero-sub">Convert between ${coins.length} coins and 20 currencies at the live price from Coinbase, Binance and Kraken. Type in either box.</p>
+      <h1 id="conv-h" class="hero-title">Crypto converter and calculator</h1>
+      <p class="hero-sub">Convert between ${coins.length} coins and 20 currencies at the live price from Coinbase, Binance and Kraken. Type in either box. Convert to USDT, Indian rupees or Nigerian naira from the same box.</p>
     </section>
 
     <section class="page-section conv-page" aria-label="Converter">
@@ -911,13 +924,13 @@ function convertPage() {
     <section class="page-section prose" aria-labelledby="how-h">
       <h2 id="how-h">How the conversion works</h2>
       <p>Each coin's price is streamed live from the exchanges' public USD and USDT markets, and the result updates as new trades arrive. Converting one coin to another goes through its US dollar price, so 1 ETH in BTC is the ETH price divided by the BTC price.</p>
-      <p>Currencies other than the US dollar use Coinbase's public reference exchange rates, refreshed every 15 minutes. Exchanges, banks and payment apps add their own fees and spreads, so the amount you actually receive will usually be a little lower.</p>
+      <p>Currencies other than the US dollar use Coinbase's public reference exchange rates, fetched when the page loads (a copy up to 15 minutes old may be reused). Exchanges, banks and payment apps add their own fees and spreads, so the amount you actually receive will usually be a little lower.</p>
       <p>The converter remembers nothing: the address bar keeps the pair you picked, so you can bookmark or share it.</p>
       <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
     </section>
 
     <nav class="page-section" aria-labelledby="pop-h">
-      <h2 id="pop-h">Coin to US dollar converters</h2>
+      <h2 id="pop-h">Crypto to USD converters for every coin</h2>
       <div class="coin-index">
         ${top}
       </div>
@@ -937,8 +950,8 @@ writeFileSync(ROOT + "convert/index.html", convertPage());
 // 1d. Heatmap page
 function heatmapPage() {
   const pageUrl = `${SITE}/heatmap/`;
-  const title = "Crypto Heatmap: Live Market Map of the Top 100 Coins";
-  const description = "See the whole crypto market at a glance: every coin sized by market cap and coloured by its live 24-hour price change, grouped by sector if you like.";
+  const title = "Crypto Heatmap Today: Live Market Cap Map of Top 100 Coins";
+  const description = "Live crypto heatmap of the top 100 coins: each tile sized by market cap and coloured by its 24-hour price change. Group by sector. Free, no sign-up.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -994,7 +1007,7 @@ function heatmapPage() {
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Crypto heatmap</span></nav>
     <section class="hm-head" aria-labelledby="hm-h">
       <div>
-        <h1 id="hm-h" class="hero-title">Crypto heatmap</h1>
+        <h1 id="hm-h" class="hero-title">Crypto heatmap: live market cap map of the top coins</h1>
         <p class="hero-sub">Each box is a coin: bigger means a larger market cap, green is up and red is down over 24 hours. Live from Coinbase, Binance and Kraken.</p>
       </div>
       <div class="hm-controls">
@@ -1016,14 +1029,14 @@ function heatmapPage() {
     ${weeklyMovesHtml("moves-h")}
 
     <section class="page-section prose" aria-labelledby="read-h">
-      <h2 id="read-h">How to read the heatmap</h2>
+      <h2 id="read-h">How to read the crypto heat map</h2>
       <p>Bigger boxes mean a larger market cap (live price × circulating supply). By default the map is “balanced”: box area follows the square root of market cap, with a minimum size so the smallest coins stay readable and easy to tap; the order is unchanged. Choose “True market cap” to make every area exactly proportional, which shows how much of the market Bitcoin really is. The colour shows the price change over the last 24 hours, from deep red at −8% or worse through grey to deep green at +8% or better. Stablecoins are hidden by default because they barely move; switch them on to see their share of the market.</p>
       <p>“By sector” groups coins by their main category, which makes it easy to spot when a whole sector, such as AI tokens or memecoins, moves together. Tap any box for that coin's live price page.</p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
     </section>
 
     <nav class="page-section" aria-labelledby="sec-h">
-      <h2 id="sec-h">Sector performance tables</h2>
+      <h2 id="sec-h">Crypto sector performance</h2>
       <div class="coin-index">
         ${sectorLinks}
       </div>
@@ -1183,7 +1196,7 @@ const MIN_CSS = { "app.css": "app.min.css", "bell.css": "bell.min.css", "race.cs
 // Scripts likewise (Dec 6): assets/<name>.min.js is generated from assets/<name>.js (the file to edit) by
 // scripts/lib/minify-js.mjs, and pages, meta tags, data-lazy-script and sw.js point at the .min.js. theme-init.js
 // is not listed: the build inlines it (below).
-const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "screener", "depth", "flow", "moves", "walls", "liq", "lazy"];
+const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "spikes", "screener", "depth", "flow", "moves", "walls", "liq", "lazy"];
 const MIN = { ...MIN_CSS, ...Object.fromEntries(JS.map(n => [n + ".js", n + ".min.js"])) };
 for (const [src, min] of Object.entries(MIN)) {
   const text = readFileSync(ROOT + "assets/" + src, "utf8");

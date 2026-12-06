@@ -1,8 +1,8 @@
 /* CryptoPriceTicker.com — loads a coin page's lower boxes only when the visitor gets near them.
  *
  * Each box's <section> carries data-lazy-script="/assets/<name>.js?v=…" (scripts/build-coin-pages.mjs), so the
- * first load of a coin page skips the Time Machine, link-to-a-moment, big-order cost, walls, buyers-vs-sellers
- * and hourly-moves code (about 21 KB gzip). A box's script loads once its section is within 600 px of the screen, on a tap
+ * first load of a coin page skips the spike check, Time Machine, link-to-a-moment, big-order cost, walls,
+ * buyers-vs-sellers and hourly-moves code (about 25 KB gzip). A box's script loads once its section is within 600 px of the screen, on a tap
  * or focus inside it, or at once when the address points into it. A form submitted before its script arrives
  * waits for it and then runs as usual. data-lazy-hash is the start of one more address that loads the box at
  * once (#from-alert brings the buyers-vs-sellers box into view after a price alert; #at=… opens the
