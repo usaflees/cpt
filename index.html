@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Live Crypto Prices &amp; Real-Time Ticker | CryptoPriceTicker</title>
-  <meta name="description" content="Privacy-first live crypto prices from Coinbase, Binance and Kraken: 110+ coins, alerts and free widgets. No account or ads; your watchlist stays on your device." />
+  <meta name="description" content="Live crypto prices from Coinbase, Binance and Kraken for 110+ coins, plus live liquidations, exchange price gaps and alerts. No account, no ads." />
   <meta name="robots" content="index, follow, max-image-preview:large" id="metaRobots" />
   <link rel="canonical" href="https://cryptopriceticker.com/" />
   <link rel="alternate" type="application/atom+xml" title="CryptoPriceTicker weekly market report" href="/market/feed.xml" />
@@ -21,7 +21,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Cloudflare Pages turns preload/preconnect links into 103 Early Hints automatically -->
-  <link rel="preload" href="/assets/app.min.css?v=9dfe49939e" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=682be9cfc5" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -94,7 +94,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=9dfe49939e" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
   <script src="/assets/app.js?v=0230dc56bf" defer></script>
@@ -266,7 +266,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
       <section class="movers" aria-labelledby="movers-h">
         <div class="section-head">
-          <h2 id="movers-h">Biggest movers <span class="muted">· <span id="moversTf">24h</span></span></h2>
+          <h2 id="movers-h">Crypto gainers and losers <span class="muted">· <span id="moversTf">24h</span></span></h2>
           <div class="seg" role="group" aria-label="Show">
             <button type="button" class="seg-btn active" data-action="movers" data-mode="gainers" aria-pressed="true">Gainers</button>
             <button type="button" class="seg-btn" data-action="movers" data-mode="losers" aria-pressed="false">Losers</button>
@@ -280,14 +280,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </section>
 
       <section class="gaps" aria-labelledby="gaps-h">
-        <div class="section-head"><h2 id="gaps-h">Exchange price gaps <span class="muted">· live</span></h2></div>
+        <div class="section-head"><h2 id="gaps-h">Crypto price difference between exchanges <span class="muted">· live</span></h2></div>
         <p class="gap-note">The same coin can cost a little more on one exchange than another. These are the widest gaps between Coinbase, Binance and Kraken right now, from quotes less than a minute old (Binance's USDT prices converted at Coinbase's USDT price). Fees and transfer times aren't included; this is a price comparison, not trading advice. <span class="muted">Updated <span id="gapTime">—</span></span></p>
         <ol class="gap-list" id="gapList"><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li></ol>
       </section>
 
       <link rel="stylesheet" href="/assets/liq.min.css?v=577bf8f50f" />
       <section class="liq" id="liqBox" aria-labelledby="liq-h">
-        <div class="section-head"><h2 id="liq-h">Liquidations <span class="muted">· live</span></h2></div>
+        <div class="section-head"><h2 id="liq-h">Crypto liquidations <span class="muted">· live</span></h2></div>
         <p class="liq-note">When a leveraged futures trade loses too much, the exchange closes it by force. These are the forced closes Kraken, OKX, Bybit and Binance publish, as they happen, in US dollars. The Rekt scale works like an earthquake magnitude: 5.0 is $100K closed within one minute, 6.0 is $1M, 7.0 is $10M. Exchanges don't publish every liquidation, so treat the totals as a floor.</p>
         <div class="liq-stats">
           <div class="liq-stat"><span class="liq-label">Rekt scale, last minute</span><span class="liq-num" id="liqMag">—</span><span class="liq-sub" id="liqMagUsd">Starts when you scroll here</span></div>
@@ -389,6 +389,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <details>
           <summary>Can I add a live crypto ticker to my own website?</summary>
           <p>Yes, for free. Open the menu (☰) and choose <strong>Get a free website widget</strong>, or go to the <a href="/widgets/">widgets page</a>, to pick a scrolling bar, a card grid or a single-coin card, then paste the HTML snippet into your page. The widget runs in a lazy-loaded iframe, so it adds no scripts to your site.</p>
+        </details>
+        <details>
+          <summary>Can I keep a crypto ticker on my desktop?</summary>
+          <p>Yes, with nothing to install. In Chrome or Edge on a computer, click <strong>⧉ Pop-out ticker</strong> near the top of this page: up to 8 coins from your watchlist (or the top 8 coins) open in a small window that stays on top of your other windows and keeps updating live. Other browsers don't support it yet; there, keep this page open in its own window.</p>
+        </details>
+        <details>
+          <summary>Can I see crypto prices in EUR, GBP, INR and more?</summary>
+          <p>Yes. Pick a currency in the <strong>Fiat</strong> menu at the top: EUR, GBP, CAD, AUD, JPY, INR, BRL or KRW. Prices are still streamed in US dollars and converted at Coinbase's public reference rates, fetched when the page loads. The <a href="/convert/">crypto converter</a> covers 20 currencies.</p>
         </details>
         <details>
           <summary>Is this investment advice?</summary>
