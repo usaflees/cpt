@@ -58,7 +58,9 @@ export async function onRequest({ request, env }) {
   if (!v) return json({ error: "invalid" }, 400);
   const id = await subId(v.endpoint), now = Date.now();
   if (!v.alerts.length && !test) {
-    await db.batch([db.prepare("DELETE FROM alerts WHERE sub_id = ?").bind(id), db.prepare("DELETE FROM subs WHERE id = ?").bind(id)]);
+    // A waiting self-test stays (the page's own sync can run while it waits); the Worker sends it and then, as the
+    // browser has no alerts left, the hourly clean-up deletes the sign-up.
+    await db.batch([db.prepare("DELETE FROM alerts WHERE sub_id = ? AND sym != ?").bind(id, TEST), db.prepare("DELETE FROM subs WHERE id = ? AND NOT EXISTS (SELECT 1 FROM alerts WHERE sub_id = subs.id)").bind(id)]);
     return json({ ok: true, alerts: 0 });
   }
   const known = await db.prepare("SELECT 1 FROM subs WHERE id = ?").bind(id).first();
@@ -73,7 +75,7 @@ export async function onRequest({ request, env }) {
   }
   const stmts = [
     upsert,
-    db.prepare(`DELETE FROM alerts WHERE sub_id = ? AND sym NOT IN (${v.alerts.map(() => "?").join(", ")})`).bind(id, ...v.alerts.map(a => a.sym))
+    db.prepare(`DELETE FROM alerts WHERE sub_id = ? AND sym NOT IN (${v.alerts.map(() => "?").join(", ")}, ?)`).bind(id, ...v.alerts.map(a => a.sym), TEST)
   ];
   // The Worker sets a new or changed alert's direction from its own next price ('new' until then); an unchanged
   // alert keeps its direction.

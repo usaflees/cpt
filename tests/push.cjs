@@ -126,8 +126,12 @@ async function decrypt(body, ua) {
   if (r.status !== 200 || rows() !== '_TEST:1:up' || nSubs() !== 1) issues.push('function: test request stored ' + r.status + ' ' + rows());
   if ((await call('POST', { sub: { ...sub, endpoint: 'https://attacker.example/x' }, test: 1 })).status !== 400) issues.push('function: test request with a bad push address should be 400');
   if (validate({ sub, alerts: [{ sym: '_TEST', target: 1 }] })) issues.push('validate: accepted the test name as a coin');
+  // The page's own sync can run while a test waits (it loads assets/push.js): the waiting test stays.
+  await call('POST', { sub, alerts: [{ sym: 'BTC', target: 1 }] });
+  if (rows() !== 'BTC:1:new _TEST:1:up') issues.push('function: a sync removed the waiting test: ' + rows());
   await call('POST', { sub, alerts: [] });
-  if (nSubs() !== 0 || rows() !== '') issues.push('function: empty list should delete the test too');
+  if (nSubs() !== 1 || rows() !== '_TEST:1:up') issues.push('function: an empty list should keep only the waiting test: ' + rows());
+  db.raw.exec('DELETE FROM alerts; DELETE FROM subs');
 
   // ---------- 3. The cron Worker ----------
   const coinsJs = fs.readFileSync(path.join(ROOT, 'assets/coins.js'), 'utf8');

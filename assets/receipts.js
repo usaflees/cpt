@@ -13,7 +13,7 @@
   const FEED = { BN: "Binance", CB: "Coinbase", KR: "Kraken" };
   const clock = t => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + "." + Math.floor((t % 1000) / 100);
   const secs = ms => (ms < 10e3 ? (ms / 1000).toFixed(1) : Math.round(ms / 1000)) + " s";
-  const lag = d => (d > -2000 && d < 6 * 3600e3 ? (d < 0 ? "under a second later (the two clocks differ slightly)" : secs(d) + " later") : "");
+  const lag = d => (d > -1000 && d < 6 * 3600e3 ? (d < 0 ? "under a second later (the two clocks differ slightly)" : secs(d) + " later") : "");
 
   function receipt(e) {
     const feed = FEED[e.f] || e.f || "", from = e.pressed || e.x || e.g;
@@ -23,7 +23,11 @@
         : e.push ? (feed ? `our server read the ${feed} price at` : "our server sent it at")
         : e.x ? `${feed} price at` : `${feed} price reached this page at`;
       const own = e.x && !e.push && !e.pressed ? ` (${feed}'s clock)` : "";
-      s = `Receipt: ${src} ${clock(from)}${own}, alert at ${clock(e.t)}, ${lag(e.t - from) || "no delay shown because this device's clock disagrees with the other one"}.`;
+      // A price that seems to reach the page more than a second before, or 5 s after, the exchange sent it means the
+      // two clocks disagree, so no delay is shown. The server's clock can't be checked that way: that delay says whose.
+      const skewed = e.x && e.g && !e.push && (e.g - e.x < -1000 || e.g - e.x > 5000);
+      const d = skewed ? "" : lag(e.t - from);
+      s = `Receipt: ${src} ${clock(from)}${own}, alert at ${clock(e.t)}, ${d ? d + (e.push ? " by this device's clock" : "") : "no delay shown because this device's clock disagrees with the other one"}.`;
     }
     if (e.push) s += " Sent while the site was closed.";
     else if (e.hidden) s += " The tab was in the background, where browsers slow pages down.";
@@ -67,6 +71,10 @@
     let n = 0;
     const iv = setInterval(() => { if (api.pushTest || ++n > 50) { clearInterval(iv); res(!!api.pushTest); } }, 100);
   });
+
+  // Alerts sent while the site was closed wait in sw.js's notes until assets/push.js reads them, which it does only
+  // once loaded: load it now that the history is open.
+  if (api.store.get("cpt_push") === "1") pushReady();
 
   async function phoneTest(t0) {
     if (!("serviceWorker" in navigator) || !("PushManager" in window)) {

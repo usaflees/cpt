@@ -238,6 +238,7 @@
    * for the price and when this page alerted. assets/receipts.js shows the list and the self-test once the box opens. ---------------- */
   function logAlert(msg, sym, r) {
     const c = state.coins.get(sym), log = (store.json("cpt_alertlog", []) || []).slice(0, 19);
+    if (r && r.push && log.some(e => e.msg === msg && Math.abs(e.t - r.t) < 3e5)) return; // the open page already logged it
     log.unshift({ t: Date.now(), msg, sym, hidden: document.hidden, ...(r || (c && { f: c.lastSource, x: c.evAt, g: c.exAt && c.exAt[c.lastSource] })) });
     store.set("cpt_alertlog", log);
     if (api.renderLog) api.renderLog();
