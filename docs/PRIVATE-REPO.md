@@ -19,11 +19,12 @@ private stops new reading; it does not erase those.
 | Claim (where) | Kept true by |
 | --- | --- |
 | "Public source code", "the complete site, including every data script, is public" (footers on every page, Trust, About, `llms.txt`, home JSON-LD) | The mirror publishes served files, `functions/`, `scripts/build-*`, `fetch-*`, `refresh-*`, `scripts/lib/` and every `scripts/*-worker/` (`scripts/build-public-mirror.mjs`). New data scripts and Workers named that way are published automatically |
-| "Every change is a public commit" (Trust) | Reworded to "every change is published there as a public commit within a day": the mirror commits on each push to `main`, and its daily run catches pushes made by the weekly data refresh |
+| "Every change is a public commit" (Trust) | Reworded to "every change to those files is published there as a public commit": the mirror commits on each push to `main`, and its daily run catches pushes made by the weekly data refresh (GitHub can delay scheduled runs) |
 | "Compare what your browser receives with the files on GitHub" (Trust) | The mirror holds byte-for-byte the files Cloudflare serves. "Full history" became "when each file changed": the mirror's history starts at its first run |
 | "Hosted on Cloudflare Pages straight from that repository" (Trust, About) | Reworded: Cloudflare builds from the working repository's `main`; the public repository receives the same files |
 | "Open an issue on GitHub" (Trust, About, Accessibility) and the security contact (`security.txt`) | Point to the mirror's Issues, which the owner turns on (step 2). A private repository's issues can't be opened by visitors |
 | "Code changes are public on GitHub every week" (About) | Same mirror |
+| "The only code that runs on the server is a small rule" (Trust, SECURITY.md) | Was already out of date (`/bell` and `/mcp` run there too); now names all three, and their code is in the mirror. Price alerts (PR 59) will need this line updated again |
 | No accounts, no payments, no wallets, no tracking without consent, hosting on Cloudflare | Not affected: no served file changes because of the switch |
 | Site ownership checks (IndexNow key file, `ads.txt`, Search Console, Bing) | Not affected: they read the live site, not GitHub |
 
