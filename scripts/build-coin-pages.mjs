@@ -1194,6 +1194,17 @@ const startLineEnd = html.indexOf("\n", start) + 1;
 const links = byCap.map(c => `          <a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a>`).join("\n");
 writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice(end));
 
+// 4b. Sector hub links on the home page: the home page is the page Google crawls most, and without this list the
+// nine hubs were linked only from the heatmap, the weekly report and coin pages (seo-audit: 13–41 inbound links).
+{
+  const h = readFileSync(indexPath, "utf8");
+  const a = h.indexOf("<!-- sector-index:start"), b = h.indexOf("<!-- sector-index:end -->");
+  if (a < 0 || b < 0) throw new Error("sector-index markers not found in index.html");
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const hubs = sectors.map(x => `          <a href="/sector/${x.slug}/">${esc(cap(x.listNoun))}</a>`).join("\n");
+  writeFileSync(indexPath, h.slice(0, h.indexOf("\n", a) + 1) + hubs + "\n" + h.slice(b));
+}
+
 // 5. Home table snapshot: the top 25 rows as the first HTML, so crawlers and AI answer engines that
 // don't run scripts see names, prices, market caps and links. The markup matches the first render of
 // rowHtml() in assets/app.js (registry seed price marked is-stale, "—" until live data arrives), so the
