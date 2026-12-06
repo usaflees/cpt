@@ -1,0 +1,7 @@
+[
+  { "headers": ["symbol", "id", "price", "circulating_supply", "name"],
+    "rows": [["AAA", "1", 11.5, 102000000, "Alpha"], ["BBB", "2", 2000, 50000000, "Bravo"]] },
+  [ { "id": "3", "name": "Charlie", "symbol": "CCC", "price": 0.52, "circulating_supply": 26000000 } ],
+  { "headers": ["id", "name", "symbol", "price", "circulating_supply"],
+    "rows": [["4", "Delta New", "DDN", 1.01, 1000000000], ["5", "Echo", "EEE", null, null]] }
+]
