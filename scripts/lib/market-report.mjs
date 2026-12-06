@@ -246,7 +246,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script src="/assets/theme-init.js"></script>
-  <link rel="preload" href="/assets/fonts/unbounded-600-900.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/unbounded-600-900.1e3d3638.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/app.css" />
   <script src="/assets/coins.js" defer></script>
   <script src="/assets/app.js" defer></script>

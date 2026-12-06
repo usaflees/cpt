@@ -1812,9 +1812,10 @@ p code, li code { overflow-wrap: anywhere; }
    Built from the /brand/ kit. One display face (Unbounded, OFL, self-hosted, 17 KB, weights 600-900, basic Latin)
    for headings only; body text stays the system face, numbers stay monospaced so columns line up.
    font-display: optional + a preload: the face is used when it arrives within the first ~100 ms (always on repeat
-   visits, it is cached for a year), otherwise the page keeps the fallback, so headings never re-flow (no CLS). */
+   visits, it is cached for a year), otherwise the page keeps the fallback, so headings never re-flow (no CLS).
+   The file name carries the first 8 hex digits of its SHA-256 (/assets/* is immutable): a new subset gets a new name. */
 @font-face {
-  font-family: "CPT Display"; src: url("/assets/fonts/unbounded-600-900.woff2") format("woff2");
+  font-family: "CPT Display"; src: url("/assets/fonts/unbounded-600-900.1e3d3638.woff2") format("woff2");
   font-weight: 600 900; font-style: normal; font-display: optional;
 }
 :root { --font-display: "CPT Display", var(--font-sans); --radius: 16px; --sec: #9b5cff; --sec-2: #22e8ff; }
@@ -1822,12 +1823,12 @@ p code, li code { overflow-wrap: anywhere; }
 
 /* Type scale (ratio ~1.25 from a 15 px body): display headings carry the brand, body text gets room to read. */
 .hero-title, .coin-hero h1, .coin-title h1, .page-section h2, .section-head h2, .flash-box h2, .bell-box h2,
-.gaps h2, .liq h2, .brand-word, .notfound h1, main > h1 {
+.gaps h2, .liq h2, .brand-word, .notfound h1 {
   font-family: var(--font-display); font-weight: 800; letter-spacing: -0.015em;
 }
 .hero-title {
   font-size: clamp(30px, 3.2vw + 16px, 62px); line-height: 1.04; letter-spacing: -0.025em;
-  max-width: 19ch; margin: 10px 0 14px; text-box: trim-both cap alphabetic;
+  max-width: 19ch; margin: 10px 0 14px; text-box: trim-both cap alphabetic; overflow-wrap: anywhere;
 }
 .coin-hero h1, .coin-title h1 { font-size: clamp(22px, 1.4vw + 16px, 34px); line-height: 1.12; }
 .page-section h2, .section-head h2, .flash-box h2, .bell-box h2, .gaps h2, .liq h2 {
@@ -1935,7 +1936,7 @@ tbody tr:hover { background-color: var(--bg-hover); box-shadow: inset 3px 0 0 va
 /* Embeds keep their compact type: widgets sit in narrow iframes on other people's sites. */
 body.is-embed .hero-title, body.is-embed .page-section h2 { font-family: var(--font-sans); }
 @media (max-width: 640px) {
-  .hero-title { max-width: none; }
+  .hero-title { max-width: none; font-size: clamp(25px, 6.4vw + 4px, 34px); }
   .hero-title::after { margin-top: 12px; height: 4px; }
   .stat-val { font-size: 18px; }
   body:not(.is-embed) { --glow: 300px 130px; }

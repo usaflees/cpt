@@ -1,4 +1,4 @@
-Unbounded (variable, subset to weights 600-900 and basic Latin by this repo; file: unbounded-600-900.woff2)
+Unbounded (variable, subset to weights 600-900 and basic Latin by this repo; file: unbounded-600-900.1e3d3638.woff2)
 Source: @fontsource-variable/unbounded 5.3.1 (Google Fonts). Licensed under the SIL Open Font License 1.1, reproduced below.
 
 Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
