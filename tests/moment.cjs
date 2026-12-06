@@ -62,10 +62,15 @@ const rowsOf = p => p.$$eval('#momentOut tbody tr', l => l.map(r => Array.from(r
   check(await p.inputValue('#momentAt') === iso(recent).slice(0, 16), 'box not filled from the link');
   check(await p.evaluate(() => { const r = document.getElementById('moment').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'box not scrolled into view');
   // Content above that grows after the first scroll (chart, tables) must not leave the visitor past the box.
-  await p.goto(`${B}/coin/btc/#at=${iso(recent)}`);
-  await p.evaluate(() => { const d = document.createElement('div'); d.style.height = '2000px'; document.querySelector('main').prepend(d); });
-  await p.waitForTimeout(1700);
-  check(await p.evaluate(() => { const r = document.getElementById('moment').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'box out of view after content above grew');
+  // A fresh page, scroll anchoring off (Chromium would otherwise keep the box in place by itself), and 2000 px
+  // added above the box after the first landing: only the later landings bring it back.
+  const lp = await ctx.newPage();
+  await lp.goto(`${B}/coin/btc/#at=${iso(recent - 5 * MIN)}`, { waitUntil: 'domcontentloaded' });
+  await lp.waitForTimeout(100);
+  await lp.evaluate(() => { document.documentElement.style.overflowAnchor = 'none'; const d = document.createElement('div'); d.style.height = '2000px'; document.querySelector('main').prepend(d); });
+  await lp.waitForTimeout(3400);
+  check(await lp.evaluate(() => { const r = document.getElementById('moment').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'box out of view after content above grew');
+  await lp.close();
   await p.click('#momentShare button');
   await p.waitForSelector('.toast', { timeout: 3000 }).catch(() => issues.push('no toast after Copy link'));
 

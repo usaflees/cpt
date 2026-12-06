@@ -104,6 +104,8 @@
   });
 
   // #at=2026-11-27T14:32Z: fill the box, show the answer and bring the box into view.
+  let landing = [], held = false;
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(e => addEventListener(e, () => { held = true; }, { passive: true }));
   function fromHash() {
     const m = /^#at=([^&]+)/.exec(location.hash);
     if (!m) return;
@@ -115,10 +117,10 @@
     // Boxes above still grow after the first scroll (chart, tables), so land again until the visitor scrolls.
     const box = $("moment");
     if (!box) return;
-    let held = false;
+    landing.forEach(clearTimeout);
+    held = false;
     const go = () => held || box.scrollIntoView({ block: "start" });
-    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(e => addEventListener(e, () => { held = true; }, { once: true, passive: true }));
-    [0, 500, 1500, 3000].forEach(ms => setTimeout(go, ms));
+    landing = [0, 500, 1500, 3000].map(ms => setTimeout(go, ms));
   }
   window.addEventListener("hashchange", fromHash);
   fromHash();
