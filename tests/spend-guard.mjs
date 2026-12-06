@@ -20,7 +20,10 @@ let c = cycleOf(new Date("2026-12-06T12:00:00Z"), 2);
 check(c.start.toISOString() === "2026-12-02T00:00:00.000Z" && c.end.toISOString() === "2027-01-02T00:00:00.000Z", `cycle from the 2nd: ${c.start.toISOString()}`);
 c = cycleOf(new Date("2027-01-01T23:00:00Z"), 2);
 check(c.start.toISOString() === "2026-12-02T00:00:00.000Z", `Jan 1 is still in the Dec 2 cycle: ${c.start.toISOString()}`);
-check(cycleOf(new Date("2026-03-15T00:00:00Z"), 31).start.getUTCDate() === 28, "a cycle day past 28 is clamped to 28");
+c = cycleOf(new Date("2027-03-15T00:00:00Z"), 31);
+check(c.start.toISOString() === "2027-02-28T00:00:00.000Z" && c.end.toISOString() === "2027-03-31T00:00:00.000Z", `a cycle on the 31st renews on Feb 28, then Mar 31: ${c.start.toISOString()} to ${c.end.toISOString()}`);
+c = cycleOf(new Date("2027-03-30T00:00:00Z"), 31);
+check(c.start.toISOString() === "2027-02-28T00:00:00.000Z", "Mar 30 is still in the cycle that renewed Feb 28");
 
 // Usage parsing: Workers + Pages requests add up; CPU in ms
 const u = usageFrom(answer({ requests: 145, cpuUs: 280801, pages: 354, kvRead: 159, kvWrite: 6, rows: 104 }));

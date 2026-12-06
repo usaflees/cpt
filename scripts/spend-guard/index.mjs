@@ -29,7 +29,12 @@ export async function run(env, at, fetchImpl = fetch) {
 export default {
   async scheduled(event, env, ctx) {
     // A failed run keeps the last verdict; guard.mjs treats a verdict older than 6 hours as "ok".
-    ctx.waitUntil(run(env, new Date(event.scheduledTime)).catch(e => console.error(JSON.stringify({ msg: "spend-guard failed", error: String(e.message || e) }))));
+    // The error goes to the log and to KV key "spend-guard-error", so a run that keeps failing can be seen.
+    ctx.waitUntil(run(env, new Date(event.scheduledTime)).catch(async e => {
+      const error = { msg: "spend-guard failed", error: String(e.message || e), at: new Date().toISOString() };
+      console.error(JSON.stringify(error));
+      await env.BELL?.put(`${KEY}-error`, JSON.stringify(error)).catch(() => {});
+    }));
   },
   async fetch() {
     return new Response("Not found", { status: 404 });

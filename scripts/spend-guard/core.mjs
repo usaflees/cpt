@@ -17,15 +17,18 @@ export const SAVE_AT = 0.7;      // used this share of any allowance: heavy extr
 export const STOP_AT = 0.9;      // used this share: heavy extras stop until the next cycle
 export const MIN_ELAPSED = 0.1;  // judge the pace (projected use) only after ~3 days of the cycle
 
-// The billing cycle that contains `at`, starting on `cycleDay` of a month (UTC midnight).
+// The billing cycle that contains `at`, renewing on `cycleDay` of each month (UTC midnight). In a month shorter than
+// that day, the cycle renews on the month's last day.
 export function cycleOf(at, cycleDay = 1) {
-  const day = Math.min(Math.max(1, Math.trunc(cycleDay) || 1), 28);
+  const want = Math.min(Math.max(1, Math.trunc(cycleDay) || 1), 31);
+  const renewal = (y, m) => new Date(Date.UTC(y, m, Math.min(want, new Date(Date.UTC(y, m + 1, 0)).getUTCDate())));
   const y = at.getUTCFullYear(), m = at.getUTCMonth();
-  const start = at.getUTCDate() >= day ? new Date(Date.UTC(y, m, day)) : new Date(Date.UTC(y, m - 1, day));
-  const end = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, day));
-  return { start, end };
+  const start = at >= renewal(y, m) ? renewal(y, m) : renewal(y, m - 1);
+  return { start, end: renewal(start.getUTCFullYear(), start.getUTCMonth() + 1) };
 }
 
+// One query for all four datasets. Each allows a 32-day range and 90 days of history (the settings node, read
+// 2026-12-06), so a cycle of up to 31 days fits.
 export const USAGE_QUERY = `query($a: String!, $since: Time!, $until: Time!, $d0: Date!, $d1: Date!) { viewer { accounts(filter: { accountTag: $a }) {
   workers: workersInvocationsAdaptive(limit: 1000, filter: { datetime_geq: $since, datetime_leq: $until }) { sum { requests cpuTimeUs } }
   pages: pagesFunctionsInvocationsAdaptiveGroups(limit: 1000, filter: { datetime_geq: $since, datetime_leq: $until }) { sum { requests } }

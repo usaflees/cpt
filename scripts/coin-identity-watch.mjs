@@ -56,12 +56,12 @@ function quoteRows(v) {
 }
 const quotes = new Map(quoteRows(JSON.parse(readFileSync(from, "utf8"))).map(q => [String(q.id), q]));
 
-const num = v => (v === null || v === undefined || v === "" ? null : Number(v));
+const num = v => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
 const fmt = n => (n >= 1 ? n.toLocaleString("en-US", { maximumFractionDigits: 2 }) : n.toPrecision(3));
 const pct = r => `${r > 0 ? "+" : ""}${(r * 100).toFixed(1)}%`;
 
 const findings = [];
-let checked = 0, drift = 0;
+let checked = 0, drift = 0, noSupply = 0;
 for (const c of coins) {
   const m = map[c.sym];
   if (!m) { findings.push({ sym: c.sym, kind: "unmapped", note: `no CoinMarketCap id in content/coin-identity.json` }); continue; }
@@ -81,6 +81,7 @@ for (const c of coins) {
     }
   }
   const supply = num(q.circulating_supply);
+  if (!supply) noSupply++;
   if (supply && c.supply > 0) {
     const theirs = supply / 1e6, diff = theirs / c.supply - 1;
     if (Math.abs(diff) > SUPPLY_DRIFT && Math.abs(diff) <= SUPPLY_TOLERANCE) drift++;
@@ -94,10 +95,11 @@ for (const c of coins) {
 const order = ["ticker", "price scale", "inactive", "supply", "unmapped", "no quote"];
 findings.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || a.sym.localeCompare(b.sym));
 if (json) {
-  console.log(JSON.stringify({ coins: coins.length, checked, supplyDrift5to25: drift, findings }, null, 2));
+  console.log(JSON.stringify({ coins: coins.length, checked, supplyDrift5to25: drift, noSupply, findings }, null, 2));
 } else {
   console.log(`identity: ${checked} of ${coins.length} coins checked against CoinMarketCap, ${findings.length} to look at`);
   for (const f of findings) console.log(`  ${f.sym.padEnd(8)} ${f.kind.padEnd(12)} ${f.note}`);
   if (!findings.length) console.log("  Every coin matches: same ticker, price on the same scale, supply within 25%.");
+  if (noSupply) console.log(`  (${noSupply} quote${noSupply === 1 ? "" : "s"} had no circulating supply, so supply was not checked for them)`);
   if (drift) console.log(`  (${drift} more coin${drift === 1 ? "" : "s"} with supply 5-25% apart: normal between sources, not listed)`);
 }

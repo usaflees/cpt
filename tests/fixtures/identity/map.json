@@ -1,8 +1,32 @@
-{ "coins": {
-  "AAA": { "cmc": 1, "name": "Alpha" },
-  "BBB": { "cmc": 2, "name": "Bravo" },
-  "CCC": { "cmc": 3, "name": "Charlie" },
-  "DDD": { "cmc": 4, "name": "Delta" },
-  "EEE": { "cmc": 5, "name": "Echo" },
-  "GGG": { "cmc": 99, "name": "Golf" }
-} }
+{
+  "coins": {
+    "AAA": {
+      "cmc": 1,
+      "name": "Alpha"
+    },
+    "BBB": {
+      "cmc": 2,
+      "name": "Bravo"
+    },
+    "CCC": {
+      "cmc": 3,
+      "name": "Charlie"
+    },
+    "DDD": {
+      "cmc": 4,
+      "name": "Delta"
+    },
+    "EEE": {
+      "cmc": 5,
+      "name": "Echo"
+    },
+    "GGG": {
+      "cmc": 99,
+      "name": "Golf"
+    },
+    "HHH": {
+      "cmc": 8,
+      "name": "Hotel"
+    }
+  }
+}
