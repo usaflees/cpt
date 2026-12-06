@@ -7,6 +7,23 @@ chat "queue: …") instead of opening a new long chat: that is the cheapest way 
 Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item small enough for one run).
 
 ## Ready
+- [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** What: every alert that fires leaves a receipt
+  (when the price crossed, when the alert was shown, which feed, the delay between them) in the alert history, and a
+  "Send me a test alert" button checks sound, notification permission and, once PR #59 is live, push delivery, then
+  says which step failed. Needs: build on PR #59 (alerts engine) after it merges; don't duplicate its push code.
+  Done when: a test alert shows a receipt with a measured delay, a blocked permission names the fix, QA passes.
+
+- [ ] **Price at any moment (owner, Dec 2).** What: extend the Time Machine box (`assets/timemachine.js`), don't add
+  a second one: a "list" mode where the visitor pastes dates or date-times (one per line, up to 50) and gets each
+  one's price from the same exchanges, with a CSV made on the device. Minutes use one-minute candles (Kraken: last
+  12 hours only), days use daily closes. Done when: 10 mixed lines return prices or "—" with a reason, the CSV opens
+  in a spreadsheet, the single-date box works as before, QA passes.
+
+- [ ] **Spike check (owner, Dec 2).** What: on coin pages, when one exchange's minute candle moves more than 3% from
+  the others' (a wick on one venue only), mark it and show the other exchanges' prices for that minute, using the
+  same minute-candle fetch as "Link to a moment" (build that first). Done when: a known single-venue wick is marked
+  with every venue's price, a market-wide move is not marked, QA passes.
+
 - [ ] **Widget-only bundle for /embed/.** Measured 1 Dec on the live grid widget: 66 KB transferred from our origin
   (app.js 40 KB, app.min.css 18 KB, coins.js 6 KB, document 3 KB, Brotli). What: widgets load the whole site bundle inside other people's pages, and caches are per site, so every embedding site's visitors pay that again.
   Build `assets/embed.js` + `assets/embed.css` with only the widget markup, the feeds for the shown coins and the
@@ -48,6 +65,7 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
   "ad-free" argument under Binance's terms).
 
 ## Done
+- [x] 2026-12-06 **Link to a moment** (PR #60, owner said merge all that pass). Coin-page box: each exchange's one-minute candle for a UTC minute, the gap between closes, and a `#at=` link that opens the page on the same answer (`assets/moment.js`, `tests/moment.cjs`).
 - [x] 2026-12-01 **Lost fix restored: GitHub links point to `usaflees/cpt` again (PR #54).** Commit ac3ab720 (Nov 30,
   DECISIONS 2026-11-30) was pushed after its PR (#30) had merged, so it never reached `main`, and the site's footer,
   Trust, About and Accessibility links pointed at `usaflees/CryptoPriceTicker`, which holds only a README while the
