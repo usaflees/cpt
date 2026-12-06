@@ -234,22 +234,21 @@
     });
   }
 
-  /* ---------------- Alert history (this browser only), with a note when a background tab may have delayed it ---------------- */
-  function logAlert(msg, sym) {
-    const log = (store.json("cpt_alertlog", []) || []).slice(0, 19);
-    log.unshift({ t: Date.now(), msg, sym, hidden: document.hidden });
+  /* ---------------- Alert history (this browser only). Each alert keeps a receipt: the feed, the exchange's own time
+   * for the price and when this page alerted. assets/receipts.js shows the list and the self-test once the box opens. ---------------- */
+  function logAlert(msg, sym, r) {
+    const c = state.coins.get(sym), log = (store.json("cpt_alertlog", []) || []).slice(0, 19);
+    if (r && r.push && log.some(e => e.msg === msg && Math.abs(e.t - r.t) < 3e5)) return; // the open page already logged it
+    log.unshift({ t: Date.now(), msg, sym, hidden: document.hidden, ...(r || (c && { f: c.lastSource, x: c.evAt, g: c.exAt && c.exAt[c.lastSource] })) });
     store.set("cpt_alertlog", log);
-    renderLog();
+    if (api.renderLog) api.renderLog();
   }
   api.logAlert = logAlert;
-  function renderLog() {
-    const el = $("alertLog");
-    if (!el) return;
-    const log = store.json("cpt_alertlog", []) || [];
-    el.innerHTML = log.length
-      ? log.slice(0, 8).map(e => `<li><time datetime="${new Date(e.t).toISOString()}">${new Date(e.t).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time> ${esc(e.msg)}${e.hidden ? ` <span class="muted">(tab in the background: browsers check about once a minute there, so this can be up to a minute late)</span>` : ""}</li>`).join("")
-      : `<li class="muted">No alerts yet. Price alerts (the ⋯ button on any coin) and move alerts are listed here.</li>`;
-  }
+  const tools = document.querySelector(".flash-tools[data-src]");
+  if (tools) tools.addEventListener("toggle", () => {
+    if (!tools.open || api.renderLog || tools.querySelector("script")) return;
+    tools.append(Object.assign(document.createElement("script"), { src: tools.dataset.src }));
+  });
 
   /* ---------------- Coin page: this coin versus the market over 24 hours ---------------- */
   async function marketLine() {
@@ -342,7 +341,6 @@
   }
 
   render();
-  renderLog();
   setInterval(sample, SAMPLE_MS);
   setTimeout(sample, 5e3);
   if (MODE === "coin") { setTimeout(marketLine, 2e3); setInterval(marketLine, 5 * 60e3); }

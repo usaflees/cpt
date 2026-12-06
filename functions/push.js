@@ -5,12 +5,15 @@
 //                 doesn't offer it)
 //   POST /push  {"sub": PushSubscription JSON, "alerts": [{"sym","target"}]} → replaces this browser's alerts;
 //                 an empty list deletes the browser's sign-up. Same-site requests only.
+//   POST /push  {"sub": PushSubscription JSON, "test": 1} → the alert history's self-test (assets/receipts.js):
+//                 one test alert, sent by the Worker on its next minute check. One waiting test per browser.
 //
 // Stores only what sending needs (push address, its two keys, coin, USD price, direction) in D1 (bound as ALERTS).
 // No IP, cookie or account; nothing is logged. Runs only for /push (listed in /_routes.json).
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^web\.push\.apple\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/];
 // Caps keep the Worker's minute-by-minute read (every alert) inside the plan: 5,000 × 20 rows × 43,200 runs a month.
 const MAX_ALERTS = 20, MAX_SUBS = 5000, MAX_BODY = 4096;
+const TEST = "_TEST"; // same as scripts/alerts-worker TEST; validate() refuses it as a coin
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex", ...extra } });
 const b64uLen = (s, n) => typeof s === "string" && /^[A-Za-z0-9_-]+={0,2}$/.test(s) && Math.floor((s.replace(/=+$/, "").length * 3) / 4) === n;
 
@@ -50,11 +53,14 @@ export async function onRequest({ request, env }) {
   if (text.length > MAX_BODY) return json({ error: "size" }, 413);
   let body;
   try { body = JSON.parse(text); } catch (e) { return json({ error: "json" }, 400); }
-  const v = validate(body);
+  const test = body && body.test === 1;
+  const v = validate(test ? { sub: body.sub, alerts: [] } : body);
   if (!v) return json({ error: "invalid" }, 400);
   const id = await subId(v.endpoint), now = Date.now();
-  if (!v.alerts.length) {
-    await db.batch([db.prepare("DELETE FROM alerts WHERE sub_id = ?").bind(id), db.prepare("DELETE FROM subs WHERE id = ?").bind(id)]);
+  if (!v.alerts.length && !test) {
+    // A waiting self-test stays (the page's own sync can run while it waits); the Worker sends it and then, as the
+    // browser has no alerts left, the hourly clean-up deletes the sign-up.
+    await db.batch([db.prepare("DELETE FROM alerts WHERE sub_id = ? AND sym != ?").bind(id, TEST), db.prepare("DELETE FROM subs WHERE id = ? AND NOT EXISTS (SELECT 1 FROM alerts WHERE sub_id = subs.id)").bind(id)]);
     return json({ ok: true, alerts: 0 });
   }
   const known = await db.prepare("SELECT 1 FROM subs WHERE id = ?").bind(id).first();
@@ -62,9 +68,14 @@ export async function onRequest({ request, env }) {
     const n = await db.prepare("SELECT COUNT(*) AS n FROM subs").first();
     if (n && n.n >= MAX_SUBS) return json({ error: "full" }, 503, { "retry-after": "86400" });
   }
+  const upsert = db.prepare("INSERT INTO subs (id, endpoint, p256dh, auth, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth, created = excluded.created").bind(id, v.endpoint, v.p256dh, v.auth, now);
+  if (test) {
+    await db.batch([upsert, db.prepare("INSERT INTO alerts (sub_id, sym, target, dir, created) VALUES (?, ?, 1, 'up', ?) ON CONFLICT (sub_id, sym) DO UPDATE SET created = excluded.created").bind(id, TEST, now)]);
+    return json({ ok: true, test: true });
+  }
   const stmts = [
-    db.prepare("INSERT INTO subs (id, endpoint, p256dh, auth, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth, created = excluded.created").bind(id, v.endpoint, v.p256dh, v.auth, now),
-    db.prepare(`DELETE FROM alerts WHERE sub_id = ? AND sym NOT IN (${v.alerts.map(() => "?").join(", ")})`).bind(id, ...v.alerts.map(a => a.sym))
+    upsert,
+    db.prepare(`DELETE FROM alerts WHERE sub_id = ? AND sym NOT IN (${v.alerts.map(() => "?").join(", ")}, ?)`).bind(id, ...v.alerts.map(a => a.sym), TEST)
   ];
   // The Worker sets a new or changed alert's direction from its own next price ('new' until then); an unchanged
   // alert keeps its direction.
