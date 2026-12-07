@@ -43,8 +43,8 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
 - Scripts reject unknown flags; read a script's header comment for its usage instead of trying `--help`.
 
 ## Where the code misleads
-- `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, `sitemap.xml`, `_redirects`, the home table rows in `index.html` (`tableBody`) and the coin list in `index.html` (between the
-  `coin-index` markers) are generated. Edit `scripts/build-coin-pages.mjs` or `content/*.json`, then rebuild.
+- `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, `sitemap.xml`, `_redirects`, the home table rows in `index.html` (`tableBody`) and the coin and sector lists in `index.html` (between the
+  `coin-index` and `sector-index` markers) are generated. Edit `scripts/build-coin-pages.mjs` or `content/*.json`, then rebuild.
 - `assets/app.css` is layered: later sections override earlier ones. Add changes in the matching late section and check
   both dark and light themes and a 375 px viewport.
 - Strict CSP: no `on*` attributes and no inline scripts except the theme script the build inlines (allowed by its hash).
@@ -61,7 +61,9 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
   (use `env`), and only `data-refresh.yml` job `publish` may hold a write token. Who can publish: `docs/knowledge/ACCESS.md`.
 
 ## Decisions (details in docs/knowledge/DECISIONS.md)
-- No live prices or dates in titles; titles ≤ 60, descriptions ≤ 160 (seo-lint enforces).
+- No live prices or dates in titles ("Today" is fine); titles ≤ 60, descriptions ≤ 160 (seo-lint enforces).
+- Keyword targets per page type (titles, H1s, section headings): `docs/knowledge/research/reports/Keyword targets vs competitors.md`.
+  Keep searchers' words ("price today in USD", "<sector> list by market cap", "slippage", "order book") when editing.
 - No FAQ/Product/Dataset markup, no AI filler text, no per-currency or price-prediction pages.
 - Widget credit links are brand-only.
 - Never commit telemetry, search queries, analytics or personal data; telemetry lives in the private `usaflees/cpt-telemetry`.
