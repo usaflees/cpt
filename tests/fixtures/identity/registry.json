@@ -1,0 +1,50 @@
+[
+  {
+    "sym": "AAA",
+    "name": "Alpha",
+    "supply": 100,
+    "price": 10
+  },
+  {
+    "sym": "BBB",
+    "name": "Bravo",
+    "supply": 50,
+    "price": 2
+  },
+  {
+    "sym": "CCC",
+    "name": "Charlie",
+    "supply": 20,
+    "price": 0.5
+  },
+  {
+    "sym": "DDD",
+    "name": "Delta",
+    "supply": 1000,
+    "price": 1
+  },
+  {
+    "sym": "EEE",
+    "name": "Echo",
+    "supply": 10,
+    "price": 3
+  },
+  {
+    "sym": "FFF",
+    "name": "Foxtrot",
+    "supply": 5,
+    "price": 7
+  },
+  {
+    "sym": "GGG",
+    "name": "Golf",
+    "supply": 5,
+    "price": 7
+  },
+  {
+    "sym": "HHH",
+    "name": "Hotel",
+    "supply": 5,
+    "price": 4
+  }
+]
