@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.usaflees/cryptopriceticker",
+  "title": "CryptoPriceTicker",
+  "description": "Dated coin stats from exchange daily closes, sector tables and live Coinbase/Kraken prices.",
+  "version": "0.1.0",
+  "websiteUrl": "https://cryptopriceticker.com/",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://cryptopriceticker.com/mcp" }
+  ]
+}

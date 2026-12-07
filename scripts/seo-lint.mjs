@@ -112,6 +112,9 @@ for (const line of read("robots.txt").split("\n")) {
 {
   const dir = ".github/workflows";
   const WRITERS = { "data-refresh.yml": ["publish"], "bell-brief.yml": ["publish"] };   // file → jobs that may hold a write token
+  // file → jobs that may ask for an OIDC token (id-token: write) and no other write permission: it proves the run's
+  // repository to an outside service and can't change this repository (DECISIONS 2026-12-07, MCP Registry listing).
+  const OIDC = { "mcp-registry.yml": ["publish"] };
   const SECRETS = {                                                                     // file → job → secrets it may read
     "publish-public.yml": { mirror: ["PUBLIC_MIRROR_KEY"] },
     "data-refresh.yml": { similar: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_AI_TOKEN"] }     // DECISIONS 2026-12-06
@@ -155,7 +158,8 @@ for (const line of read("robots.txt").split("\n")) {
         continue;
       }
       if (inRun && l.includes("${{")) err(`${p}: expression inside a run script; pass it through env instead: ${l.trim()}`);
-      if (/:\s*write\b/.test(l) && !(WRITERS[f] || []).includes(job)) err(`${p}: job "${job || "(workflow)"}" asks for a write permission; only ${JSON.stringify(WRITERS)} may`);
+      const oidcOk = /^\s*id-token:\s*write\s*$/.test(l) && (OIDC[f] || []).includes(job);
+      if (/:\s*write\b/.test(l) && !oidcOk && !(WRITERS[f] || []).includes(job)) err(`${p}: job "${job || "(workflow)"}" asks for a write permission; only ${JSON.stringify(WRITERS)} may`);
       if (/\bgithub\.token\b|GITHUB_TOKEN/.test(l) && !(WRITERS[f] || []).includes(job)) err(`${p}: job "${job}" reads the token; only the publishing job may`);
       if (/\bsecrets\b/.test(l) && !/\bsecrets\.[A-Z0-9_]+\b/.test(l)) err(`${p}: job "${job}" reads secrets in a form other than secrets.NAME`);
       for (const m of l.matchAll(/\bsecrets\.([A-Z0-9_]+)/g)) if (!((SECRETS[f] || {})[job] || []).includes(m[1])) err(`${p}: job "${job}" reads secrets.${m[1]}; only ${JSON.stringify(SECRETS)} may`);

@@ -1,0 +1,50 @@
+# Lists the site's public MCP server (https://cryptopriceticker.com/mcp) in the official MCP Registry
+# (registry.modelcontextprotocol.io), where AI apps and MCP directories look up servers. The listing is
+# scripts/mcp-registry/server.json; the registry stores that metadata only and never calls the server.
+#
+# Runs only when someone presses "Run workflow" in the Actions tab: a listing is public, so the owner decides
+# when it goes out (and re-runs it after changing server.json, with a higher "version").
+# No secret: the job proves it runs in a usaflees repository with GitHub's OIDC token (id-token: write), which
+# lets it publish names under io.github.usaflees/ and nothing else; it can't write to this repository.
+# mcp-publisher comes from the registry's own release, pinned by version and SHA-256 (seo-lint 3c allows
+# id-token for this job only).
+name: MCP Registry listing
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    timeout-minutes: 10
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.21
+      MCP_PUBLISHER_SHA256: ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download and check mcp-publisher
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          curl -fsSL -o "$RUNNER_TEMP/$archive" "https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION/$archive"
+          echo "$MCP_PUBLISHER_SHA256  $RUNNER_TEMP/$archive" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Validate the listing
+        run: |
+          node tests/mcp-registry.mjs
+          "$RUNNER_TEMP/mcp-publisher" validate scripts/mcp-registry/server.json
+      - name: Publish
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish scripts/mcp-registry/server.json | tee -a "$GITHUB_STEP_SUMMARY"

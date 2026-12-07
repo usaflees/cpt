@@ -8,10 +8,16 @@
 //
 // IndexNow asks sites not to resubmit unchanged URLs, so prefer the <git-ref> form. "Changed" ignores
 // asset version stamps (?v=…) and the inlined theme script: a CSS/JS release alone sends nothing.
-// Runs automatically after every push to main (.github/workflows/site-checks.yml, job "indexnow").
+// Runs automatically after every push to main (.github/workflows/site-checks.yml, job "indexnow") and after the
+// weekly data refresh (data-refresh.yml, job "publish").
+//
+// With <git-ref>, it also tells Google's WebSub hub when market/feed.xml changed (the feed names that hub), so feed
+// readers and Google's feed fetcher get the new weekly report without waiting to poll. A failed hub ping is
+// reported but doesn't fail the run: IndexNow's answer decides the exit code, as before.
 import { readFileSync, readdirSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { ROOT } from "./lib/registry.mjs";
+import { WEBSUB_HUB } from "./lib/market-report.mjs";
 
 const SITE = "https://cryptopriceticker.com";
 const keyFile = readdirSync(ROOT).find(f => /^[0-9a-f]{32}\.txt$/.test(f));
@@ -36,8 +42,24 @@ if (arg === "--all") {
     .filter(([st, f]) => st !== "M" || norm(git(`git show ${arg}:${f}`)) !== norm(readFileSync(ROOT + f, "utf8")))
     .map(([, f]) => `${SITE}/${f.replace(/index\.html$/, "")}`);
 }
-if (!urls.length) { console.log("IndexNow: nothing changed, nothing sent."); process.exit(0); }
-if (dry) { console.log(`IndexNow (dry run): would send ${urls.length} URL(s)\n` + urls.join("\n")); process.exit(0); }
+// The feed changed (added or edited; a deleted feed has nothing to fetch) and the new one names the hub.
+const FEED = "market/feed.xml";
+const feedChanged = arg !== "--all" && git(`git diff --name-status --no-renames ${arg} HEAD -- ${FEED}`).split("\n")
+  .some(l => /^[AM]\t/.test(l)) && readFileSync(ROOT + FEED, "utf8").includes(`<link rel="hub" href="${WEBSUB_HUB}"`);
+
+async function pingHub() {
+  if (!feedChanged) return;
+  const feedUrl = `${SITE}/${FEED}`;
+  if (dry) { console.log(`WebSub (dry run): would tell ${WEBSUB_HUB} that ${feedUrl} changed`); return; }
+  try {
+    const r = await fetch(WEBSUB_HUB, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ "hub.mode": "publish", "hub.url": feedUrl }), signal: AbortSignal.timeout(20000) });
+    console.log(`WebSub: HTTP ${r.status} from the hub for ${feedUrl}${r.ok ? "" : " (not fatal)"}`);
+  } catch (e) { console.log(`WebSub: hub not reached (${e.message}); not fatal`); }
+}
+
+if (!urls.length) { console.log("IndexNow: nothing changed, nothing sent."); await pingHub(); process.exit(0); }
+if (dry) { console.log(`IndexNow (dry run): would send ${urls.length} URL(s)\n` + urls.join("\n")); await pingHub(); process.exit(0); }
 
 const res = await fetch("https://api.indexnow.org/indexnow", {
   method: "POST",
@@ -45,4 +67,5 @@ const res = await fetch("https://api.indexnow.org/indexnow", {
   body: JSON.stringify({ host: "cryptopriceticker.com", key, keyLocation: `${SITE}/${keyFile}`, urlList: urls.slice(0, 10000) })
 });
 console.log(`IndexNow: HTTP ${res.status} for ${urls.length} URL(s)`);
+await pingHub();   // also when IndexNow failed: the workflow's one retry pings again, which the hub takes as a refetch
 process.exit(res.ok ? 0 : 1);
