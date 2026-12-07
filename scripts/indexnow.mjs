@@ -61,11 +61,15 @@ async function pingHub() {
 if (!urls.length) { console.log("IndexNow: nothing changed, nothing sent."); await pingHub(); process.exit(0); }
 if (dry) { console.log(`IndexNow (dry run): would send ${urls.length} URL(s)\n` + urls.join("\n")); await pingHub(); process.exit(0); }
 
-const res = await fetch("https://api.indexnow.org/indexnow", {
-  method: "POST",
-  headers: { "content-type": "application/json; charset=utf-8" },
-  body: JSON.stringify({ host: "cryptopriceticker.com", key, keyLocation: `${SITE}/${keyFile}`, urlList: urls.slice(0, 10000) })
-});
-console.log(`IndexNow: HTTP ${res.status} for ${urls.length} URL(s)`);
-await pingHub();   // also when IndexNow failed: the workflow's one retry pings again, which the hub takes as a refetch
+// The hub hears of the feed whatever IndexNow answers (even a network error); the workflow's one retry after a
+// failure pings again, which the hub takes as one more fetch.
+let res;
+try {
+  res = await fetch("https://api.indexnow.org/indexnow", {
+    method: "POST",
+    headers: { "content-type": "application/json; charset=utf-8" },
+    body: JSON.stringify({ host: "cryptopriceticker.com", key, keyLocation: `${SITE}/${keyFile}`, urlList: urls.slice(0, 10000) })
+  });
+  console.log(`IndexNow: HTTP ${res.status} for ${urls.length} URL(s)`);
+} finally { await pingHub(); }
 process.exit(res.ok ? 0 : 1);

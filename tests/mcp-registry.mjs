@@ -5,6 +5,7 @@
 // The registry's own rules (read 2026-12-07, modelcontextprotocol.io/registry): description at most 100
 // characters; a GitHub OIDC login may publish only io.github.<repository owner>/ names; remotes use streamable-http.
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -36,5 +37,13 @@ const hub = /export const WEBSUB_HUB = "([^"]+)"/.exec(read("scripts/lib/market-
 check(hub === "https://pubsubhubbub.appspot.com/", `unexpected WebSub hub ${hub}`);
 check(feed.includes(`<link rel="hub" href="${hub}" />`) && feed.includes('<link rel="self" type="application/atom+xml" href="https://cryptopriceticker.com/market/feed.xml" />'),
   "market/feed.xml must name the hub and its own address (rebuild with scripts/build-coin-pages.mjs)");
-check(/import \{ WEBSUB_HUB \}/.test(read("scripts/indexnow.mjs")), "scripts/indexnow.mjs no longer pings the hub");
+// indexnow.mjs --dry: a feed change since <ref> prints the ping; --all never pings. The first check needs git
+// history (CI's shallow checkouts have none), so it is skipped there.
+const run = a => execFileSync("node", ["scripts/indexnow.mjs", ...a], { cwd: root, encoding: "utf8" });
+check(!/WebSub/.test(run(["--all", "--dry"])), "indexnow.mjs --all must not ping the hub");
+const lastFeed = (() => { try { return execFileSync("git", ["rev-list", "-1", "HEAD", "--", "market/feed.xml"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } })();
+let parent = "";
+try { parent = execFileSync("git", ["rev-parse", "--verify", "-q", `${lastFeed}^`], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch {}
+if (parent) check(/^WebSub \(dry run\): would tell https:\/\/pubsubhubbub\.appspot\.com\/ that https:\/\/cryptopriceticker\.com\/market\/feed\.xml changed$/m.test(run([parent, "--dry"])),
+  "indexnow.mjs <ref> --dry should print the WebSub ping when the feed changed since <ref>");
 console.log(`discovery test: ${passed} passed`);

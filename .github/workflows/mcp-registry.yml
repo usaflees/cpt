@@ -21,6 +21,8 @@ concurrency:
 
 jobs:
   publish:
+    # Only main's server.json is ever published, whichever branch "Run workflow" was pointed at.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -42,9 +44,11 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP" mcp-publisher
       - name: Validate the listing
         run: |
+          set -euo pipefail
           node tests/mcp-registry.mjs
           "$RUNNER_TEMP/mcp-publisher" validate scripts/mcp-registry/server.json
       - name: Publish
         run: |
+          set -euo pipefail  # tee would otherwise hide a failed publish
           "$RUNNER_TEMP/mcp-publisher" login github-oidc
           "$RUNNER_TEMP/mcp-publisher" publish scripts/mcp-registry/server.json | tee -a "$GITHUB_STEP_SUMMARY"
