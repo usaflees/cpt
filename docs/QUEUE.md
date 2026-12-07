@@ -7,12 +7,57 @@ chat "queue: …") instead of opening a new long chat: that is the cheapest way 
 Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item small enough for one run).
 
 ## Ready
+- [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** What: every alert that fires leaves a receipt
+  (when the price crossed, when the alert was shown, which feed, the delay between them) in the alert history, and a
+  "Send me a test alert" button checks sound, notification permission and, once PR #59 is live, push delivery, then
+  says which step failed. Needs: build on PR #59 (alerts engine) after it merges; don't duplicate its push code.
+  Done when: a test alert shows a receipt with a measured delay, a blocked permission names the fix, QA passes.
+
 - [ ] **Widget-only bundle for /embed/.** Measured 1 Dec on the live grid widget: 66 KB transferred from our origin
   (app.js 40 KB, app.min.css 18 KB, coins.js 6 KB, document 3 KB, Brotli). What: widgets load the whole site bundle inside other people's pages, and caches are per site, so every embedding site's visitors pay that again.
   Build `assets/embed.js` + `assets/embed.css` with only the widget markup, the feeds for the shown coins and the
   formatting (move shared code into a small module both files load, or duplicate the ~3 KB of helpers). Done when:
   /embed/ transfers ≤ 15 KB of JS+CSS gzip, the three layouts and six themes look the same (screenshots before/after),
   widget tests and full QA pass, and the site's own pages are unchanged.
+
+- [ ] **All-time high on coin pages (keyword research, 1 Dec).** What: the highest daily close in the stored exchange
+  history, its date and how far today's close is below it, in the coin performance section and the key-facts sentence,
+  labelled with its basis ("highest daily close on <exchange> since <first date>"), "—" where history is too short.
+  "<coin> all time high" and "drawdown from ath" are the strongest phrases the pages lack; Coinbase, Binance and
+  CoinDesk all show it. Done when: BTC, ETH and two small coins show a verified figure, seo-lint and full QA pass.
+- [ ] **1-year overlay chart on compare pages (keyword research, 1 Dec).** What: an SVG drawn at build time from the
+  stored daily closes, both coins rebased to 100, space reserved; then switch compare titles from "Price & Performance"
+  to "Chart & Performance" and the index title to "Coin vs Coin Charts & Performance". "<a> vs <b> chart" and "chart
+  overlay" are the top modifiers after every pair. Done when: 20 pages show the chart in both themes at 375 px, no
+  layout shift, budgets hold, QA passes.
+- [ ] **Server-rendered "$1,000 a year ago" line in the Time Machine (keyword research, 1 Dec).** What: one sentence
+  from the stored 1-year change ("$1,000 of <coin> bought on <date> was worth $X at the <date> close"), so the answer
+  to "if i invested 1000 in <coin>" is in the HTML, not only after JavaScript. Done when: present on every coin with a
+  year of data, "—" otherwise, QA passes.
+- [ ] **Bitcoin vs Ethereum vs Solana vs XRP table on /compare/ (keyword research, 1 Dec).** What: one dated table of
+  1-year performance, volatility and largest fall for the four, from stored closes, on the existing index page (no new
+  URL). Done when: table renders on phones without sideways scroll, QA passes.
+- [ ] **Claim Check (research/2026-12-06-claude-ideas.md #1).** What: a box on coin pages (and the home page) where a
+  visitor pastes a claim about past performance ("SOL is up 300% this year", "BTC never fell 50% after a halving"); a
+  deterministic parser reads coin, change, period and direction, and the answer uses stored daily closes: True / False /
+  Depends on the start date, with the exact closes, dates and exchange, plus the range of results for start dates within
+  15 days either side (the cherry-pick check). Parse failures say what was understood. Add `check_price_claim` to
+  `functions/mcp.js`. Test fixtures: a few hundred claim phrasings (may be generated once with Claude Haiku 5.5 in a
+  session; commit the fixtures, never call a model from the page). No new URL. Done when: the fixtures pass, wrong or
+  unsupported claims never return True, QA passes on the preview.
+- [ ] **Skill over MCP: "answer like an auditor" (idea #3).** What: first read the skills-over-MCP spec (beta, 24 Nov),
+  then have `/mcp` deliver one skill: give closes with date and exchange, say which figures are live, separate the
+  coin's move from the market's, never predict, cite the coin page. Done when: Claude Code 2.1.331+ lists the skill
+  after adding the connector, and `check-live` still passes.
+- [ ] **Release markers on the 1-year chart (idea #4).** What: `content/coin-repos.json` maps each coin to its main
+  client repository (proposed with a source link per coin, reviewed in the PR; coins without a clear client are left
+  out); the weekly refresh reads the GitHub Releases API (unauthenticated, cached) and the coin page draws ticks with
+  tag, date and link; security releases marked from release labels or "security" in the title. Done when: markers show
+  on at least 20 coin pages, dates match GitHub, no layout shift, QA passes.
+- [ ] **Release reaction table for the Bell Brief (idea #5, data part).** What: from `content/bell.json` history and
+  Coinbase 1-minute candles, a dated table per recurring release (CPI, jobs report, FOMC statement) of BTC's change over
+  the 5, 15 and 60 minutes after each release time, on the existing home Bell Brief section (no new page). The released
+  figure itself (needs extraction) is a later step. Done when: every row's numbers recompute from the candles, QA passes.
 
 ## Waiting on the owner
 - **Give the daily build and SEO tasks repository access (blocks this whole queue).** Since mid-November both stop at
@@ -48,6 +93,9 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
   "ad-free" argument under Binance's terms).
 
 ## Done
+- [x] 2026-12-06 **Price at any moment, list mode** (PR #62, owner said merge all that pass). A closed panel in the Time Machine box: up to 50 pasted dates or date-times, each line's price or "—" with the reason, and a CSV made on the device (`assets/pricelist.js`, `tests/pricelist.cjs`). Left for later: a local-time option in the single-minute "Link to a moment" box (UTC only there).
+- [x] 2026-12-06 **Spike check** (PR #61, owner said merge all that pass). Coin-page box comparing each exchange's minute prices over the last 12 hours: a jump on one exchange only is marked with the others' prices; a market-wide move is not (`assets/spikes.js`, `tests/spikes.cjs`).
+- [x] 2026-12-06 **Link to a moment** (PR #60, owner said merge all that pass). Coin-page box: each exchange's one-minute candle for a UTC minute, the gap between closes, and a `#at=` link that opens the page on the same answer (`assets/moment.js`, `tests/moment.cjs`).
 - [x] 2026-12-01 **Lost fix restored: GitHub links point to `usaflees/cpt` again (PR #54).** Commit ac3ab720 (Nov 30,
   DECISIONS 2026-11-30) was pushed after its PR (#30) had merged, so it never reached `main`, and the site's footer,
   Trust, About and Accessibility links pointed at `usaflees/CryptoPriceTicker`, which holds only a README while the
