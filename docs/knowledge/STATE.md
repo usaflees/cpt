@@ -30,8 +30,26 @@
 - **Nov 28 features (PR #41):** plain-words filter on the home table (`assets/screener.js`, loads on search focus; on-device AI only on a button press); coin pages add "What would a big order cost?" (`depth.js`), buyers vs sellers over 1/5/15 min (`flow.js`), "When does it usually move?" by hour on the visitor's clock (`moves.js`) and order-book walls within 2% (`walls.js`); move alerts open the coin page (`#from-alert`).
 - **Nov 28 quality pass (PR #46):** coin hero holds still on phones (`minmax(0, 1fr)`, layout shift 0.12–0.18 → 0.004); stale home prices use the muted colour (Light contrast); coins named like their ticker show the name once; sector descriptions name their top coins; seo-lint caps descriptions at 160; home links the weekly report's Atom feed.
 - **Dec 6 features (PRs #60–#62, owner said merge all that pass):** coin pages add "What did it trade at in a given minute?" (`assets/moment.js`: each exchange's one-minute candle for a UTC minute, the gap between closes, and a `#at=YYYY-MM-DDTHH:MMZ` link that reopens the answer; a fragment, so no new URLs), "Did that spike happen on every exchange?" (`assets/spikes.js`: last 12 hours of minute prices, a jump on one exchange only is marked with the others' prices), and a list mode in the Time Machine (`assets/pricelist.js`: up to 50 dates or date-times, each line's price or "—", CSV made on the device). Kraken keeps minute candles for about 12 hours only.
+- **Crawl and outreach watch (Dec 6, PR #68, owner said push what is fully automated):** `scripts/crawl-watch.mjs` (per-crawler report
+- **Coin identity watch and spend guard (Dec 7, PR #72, owner said "Merge it, run weekly"):** `scripts/coin-identity-watch.mjs` checks every coin's ticker, price scale and supply against CoinMarketCap quotes (ids in `content/coin-identity.json`); a weekly Tuesday routine runs it. First run: all tickers and prices match, 20 coins' supply is more than 25% apart (fact `coin-supply-coinlore-vs-cmc`). `scripts/spend-guard/` (hourly Worker, ok/save/stop in KV) is merged but **not deployed**: it waits for the owner's Account Analytics: Read token and their yes.
+  from Cloudflare request rows; rows stay in /tmp), `scripts/outreach-scan.mjs` (public questions a page answers, and site mentions, from
+  Hacker News, Stack Exchange and GitHub; reads only) and `.github/workflows/outreach-watch.yml` (Mondays, run summary only, no token).
+  Four guessed sitemap names (`/sitemap_index.xml`, `/sitemap.xml.gz`, `/sitemaps.xml`, `/sitemap.txt`) 301 to `/sitemap.xml`.
 - **Tools:** live heatmap (balanced or true market-cap sizing, by sector), converter (114 coins × 20 currencies),
   embeddable widget in three layouts and six themes plus "Auto" (follows the visitor's light/dark setting), quick coin search on every sub-page.
+
+## Hosting plan (Dec 2)
+- **Cloudflare Workers Paid, $5 a month, since 2 Dec 2026** (owner bought it in the dashboard; the Cloudflare
+  connector can't read billing, so this rests on the owner's word). The site still deploys as Cloudflare Pages from `main`.
+- **Now possible:** CPU per request 30 s, up to 5 min (Free: 10 ms, which the Bell Worker overran at p99 23 ms);
+  10M requests and 30M CPU ms a month included, with no 100,000-a-day Pages Functions cap; KV 10M reads and 1M writes a
+  month; Email Service to any address (3,000 a month included, then $0.35 per 1,000); Browser Run 10 hours a month;
+  Queues keep messages 4 days by default, up to 14; crons up to 1,000; Workers Logs kept 7 days; Logpush; Workers Builds 6,000 minutes.
+- **Unblocked builds:** email and Web Push alerts with no account, minute crons, stored spread and price-gap history,
+  weekly report email (research/2026-11-30-cloudflare-paid-plan.md).
+- **Spending limit (owner set it Dec 2):** $5 Workers limit with Block usage on, plus a $5 account-wide budget alert;
+  start low and raise as features ship. Hitting it stops every Worker and Pages Function on the account, the Bell
+  Worker included. Details: `node scripts/kb.mjs --find "Spend limits"`.
 
 ## Quality (latest measurements)
 Lighthouse figures: mobile, production, Nov 2 after PRs #3–#4 (home is noisy run to run: 95–98). QA rows: Nov 4 release.

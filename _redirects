@@ -829,6 +829,10 @@
 /en/crypto-news/* /market/ 301
 /icos / 301
 /icos/ / 301
+/sitemap_index.xml /sitemap.xml 301
+/sitemap.xml.gz /sitemap.xml 301
+/sitemaps.xml /sitemap.xml 301
+/sitemap.txt /sitemap.xml 301
 /compare/eth-vs-btc /compare/btc-vs-eth/ 301
 /compare/eth-vs-btc/ /compare/btc-vs-eth/ 301
 /compare/sol-vs-eth /compare/eth-vs-sol/ 301
