@@ -45,6 +45,8 @@ await check("/coin/ton/", { status: 301, headers: { location: /\/coin\/gram\/$/ 
 // Old addresses that external sites still link to (docs/BACKLINKS.md).
 await check("/en/crypto-news/57007/2-million-eth-stolen-opensea-users-latest-phishing-attack", { status: 301, headers: { location: /\/market\/$/ } });
 await check("/market-movers", { status: 301, headers: { location: /\/market\/$/ } });
+// Sitemap names Bingbot guesses (crawler report, 7 Dec 2026).
+for (const p of ["/sitemap_index.xml", "/sitemap.xml.gz", "/sitemaps.xml", "/sitemap.txt"]) await check(p, { status: 301, headers: { location: /\/sitemap\.xml$/ } });
 await check("/robots.txt", { body: /Sitemap:/ });
 // AdSense site verification and seller declaration (no ad code is loaded until the site is approved).
 await check("/ads.txt", { body: /^google\.com, pub-3149203932367096, DIRECT, f08c47fec0942fa0\s*$/ });
