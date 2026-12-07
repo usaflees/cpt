@@ -44,6 +44,9 @@ of where things stand and what the owner wants. Details are in the files it link
     (strict CSP).
 
 ## Latest work
+- **Dec 2:** keyword research (Google autocomplete, Trends, 4 competitor sets) → `research/reports/Keyword targets vs
+  competitors.md`; applied to every page type (titles, H1s, headings, descriptions); four data features queued
+  (all-time high, compare overlay chart, $1,000 line, 4-coin table). DECISIONS 2026-12-02 ("Today" in titles).
 - **Dec 1:** pending-items pass (PR #56): daily build/SEO tasks found blocked (no repo access since mid-Nov; owner
   fix at the top of QUEUE "Waiting on the owner"); "Prices by" badge on /widgets/; queue cleaned (weekly report
   done); core-update facts refreshed. Merged the same day: #47, #52, #53 (liquidations fix), #54 (GitHub links back

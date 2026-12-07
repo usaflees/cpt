@@ -5,10 +5,11 @@
       "L1"
     ],
     "name": "Layer 1",
-    "title": "Layer 1 Crypto Prices: Live Blockchain Coin Prices",
-    "h1": "Layer 1 blockchain coins: live prices",
+    "title": "Layer 1 Crypto List: Blockchain Coins by Market Cap",
+    "h1": "Layer 1 crypto list: blockchain coins by market cap",
     "intro": "Layer 1 coins are the native assets of base blockchains such as Bitcoin, Ethereum and Solana. They pay transaction fees and, on proof-of-stake chains, secure the network through staking.",
-    "noun": "Layer 1 coins"
+    "noun": "Layer 1 coins",
+    "listNoun": "Layer 1 crypto coins"
   },
   {
     "slug": "layer-2",
@@ -16,10 +17,11 @@
       "L2"
     ],
     "name": "Layer 2",
-    "title": "Layer 2 Crypto Prices: Live Rollup Token Prices",
-    "h1": "Layer 2 tokens: live prices",
+    "title": "Layer 2 Crypto List: Rollup Tokens by Market Cap",
+    "h1": "Layer 2 crypto list: rollup tokens by market cap",
     "intro": "Layer 2 networks process transactions off a base chain, usually Ethereum, and post the results back to it, making transfers faster and cheaper. Their tokens are mostly used for governance, fees and staking.",
-    "noun": "Layer 2 tokens"
+    "noun": "Layer 2 tokens",
+    "listNoun": "Layer 2 crypto tokens"
   },
   {
     "slug": "ai",
@@ -27,10 +29,11 @@
       "AI"
     ],
     "name": "AI",
-    "title": "AI Crypto Coins: Live Prices & Performance",
-    "h1": "AI crypto coins: live prices",
+    "title": "AI Crypto Coins List: Top AI Tokens by Market Cap",
+    "h1": "AI crypto coins list: top AI tokens by market cap",
     "intro": "AI tokens belong to networks that coordinate machine-learning work, GPU compute, autonomous agents or the data they use, from decentralized model training to marketplaces for spare graphics cards.",
-    "noun": "AI coins"
+    "noun": "AI coins",
+    "listNoun": "AI crypto coins"
   },
   {
     "slug": "depin",
@@ -38,10 +41,11 @@
       "DePIN"
     ],
     "name": "DePIN",
-    "title": "DePIN Crypto Prices: Live Infrastructure Token Prices",
-    "h1": "DePIN tokens: live prices",
+    "title": "DePIN Crypto Projects List: Tokens by Market Cap",
+    "h1": "DePIN crypto projects list: tokens by market cap",
     "intro": "DePIN (decentralized physical infrastructure networks) projects pay people in tokens for providing real-world resources such as storage, wireless coverage, GPUs, bandwidth or sensor data.",
-    "noun": "DePIN tokens"
+    "noun": "DePIN tokens",
+    "listNoun": "DePIN crypto projects"
   },
   {
     "slug": "defi",
@@ -50,10 +54,11 @@
       "RWA"
     ],
     "name": "DeFi & real-world assets",
-    "title": "DeFi & RWA Crypto Prices: Live Token Prices",
-    "h1": "DeFi and real-world asset tokens: live prices",
+    "title": "DeFi Tokens List: DeFi & RWA Coins by Market Cap",
+    "h1": "DeFi tokens list: DeFi and RWA coins by market cap",
     "intro": "DeFi tokens govern on-chain exchanges, lending markets and derivatives protocols. Real-world asset (RWA) tokens represent off-chain assets such as gold or US Treasuries on a blockchain.",
-    "noun": "DeFi and RWA tokens"
+    "noun": "DeFi and RWA tokens",
+    "listNoun": "DeFi and RWA tokens"
   },
   {
     "slug": "privacy",
@@ -61,10 +66,11 @@
       "Privacy"
     ],
     "name": "Privacy",
-    "title": "Privacy Coin Prices: Live Monero, Zcash & More",
-    "h1": "Privacy coins: live prices",
+    "title": "Privacy Coins List: Top Privacy Coins by Market Cap",
+    "h1": "Privacy coins list: top privacy coins by market cap",
     "intro": "Privacy coins hide some or all transaction details, such as sender, receiver or amount, using techniques like ring signatures, stealth addresses or zero-knowledge proofs.",
-    "noun": "privacy coins"
+    "noun": "privacy coins",
+    "listNoun": "privacy coins"
   },
   {
     "slug": "gaming",
@@ -72,10 +78,11 @@
       "Gaming"
     ],
     "name": "Gaming",
-    "title": "Gaming Crypto Prices: Live GameFi Token Prices",
-    "h1": "Gaming and metaverse tokens: live prices",
+    "title": "Gaming Crypto Coins List: GameFi Tokens by Market Cap",
+    "h1": "Gaming crypto coins list: GameFi tokens by market cap",
     "intro": "Gaming tokens are used inside blockchain games and virtual worlds for purchases, rewards, staking and governance, and by the networks built specifically for games.",
-    "noun": "gaming tokens"
+    "noun": "gaming tokens",
+    "listNoun": "gaming crypto coins"
   },
   {
     "slug": "memecoins",
@@ -83,10 +90,11 @@
       "Meme"
     ],
     "name": "Memecoins",
-    "title": "Memecoin Prices: Live Dogecoin, Pepe & More",
-    "h1": "Memecoins: live prices",
+    "title": "Meme Coins List: Top Meme Coins by Market Cap",
+    "h1": "Meme coins list: top meme coins by market cap",
     "intro": "Memecoins are tokens built around internet jokes, animals or communities rather than a product. Their prices are driven mostly by attention and sentiment, which makes them some of the most volatile assets on this site.",
-    "noun": "memecoins"
+    "noun": "memecoins",
+    "listNoun": "meme coins"
   },
   {
     "slug": "stablecoins",
@@ -94,9 +102,10 @@
       "Stable"
     ],
     "name": "Stablecoins",
-    "title": "Stablecoin Prices: Live USDT, USDC & Peg Tracker",
-    "h1": "Stablecoins: live prices and peg",
+    "title": "Stablecoin List by Market Cap: USDT, USDC & Peg Tracker",
+    "h1": "Stablecoin list by market cap, with peg tracker",
     "intro": "Stablecoins aim to hold a steady value, usually one US dollar, backed by cash and short-term government debt, crypto collateral or hedged positions. Small moves away from $1.00 show how well each peg is holding.",
-    "noun": "stablecoins"
+    "noun": "stablecoins",
+    "listNoun": "stablecoins"
   }
 ]

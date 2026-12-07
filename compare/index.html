@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crypto Comparisons: Coins Side by Side</title>
-  <meta name="description" content="20 side-by-side crypto comparisons such as Bitcoin vs Ethereum: market cap, 1-year performance, volatility and monthly closes from daily data." />
+  <title>Crypto Comparisons: Coin vs Coin Performance Side by Side</title>
+  <meta name="description" content="20 crypto comparisons, from Bitcoin vs Ethereum to USDT vs USDC: 1-year performance, volatility, market cap and monthly closes from daily exchange data." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/compare/" />
-  <link rel="preload" href="/assets/app.min.css?v=003ddfc5e4" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=682be9cfc5" as="style" />
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -18,12 +18,12 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CryptoPriceTicker.com" />
-  <meta property="og:title" content="Crypto Comparisons: Coins Side by Side" />
-  <meta property="og:description" content="20 side-by-side crypto comparisons such as Bitcoin vs Ethereum: market cap, 1-year performance, volatility and monthly closes from daily data." />
+  <meta property="og:title" content="Crypto Comparisons: Coin vs Coin Performance Side by Side" />
+  <meta property="og:description" content="20 crypto comparisons, from Bitcoin vs Ethereum to USDT vs USDC: 1-year performance, volatility, market cap and monthly closes from daily exchange data." />
   <meta property="og:url" content="https://cryptopriceticker.com/compare/" />
   <meta property="og:image" content="https://cryptopriceticker.com/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://cryptopriceticker.com/compare/","url":"https://cryptopriceticker.com/compare/","name":"Crypto Comparisons: Coins Side by Side","description":"20 side-by-side crypto comparisons such as Bitcoin vs Ethereum: market cap, 1-year performance, volatility and monthly closes from daily data.","dateModified":"2026-11-30","isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"Coin comparisons","item":"https://cryptopriceticker.com/compare/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://cryptopriceticker.com/compare/","url":"https://cryptopriceticker.com/compare/","name":"Crypto Comparisons: Coin vs Coin Performance Side by Side","description":"20 crypto comparisons, from Bitcoin vs Ethereum to USDT vs USDC: 1-year performance, volatility, market cap and monthly closes from daily exchange data.","dateModified":"2026-11-30","isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"Coin comparisons","item":"https://cryptopriceticker.com/compare/"}]}]}</script>
   <script>/*theme*/(function () {
 var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
 var q = new URLSearchParams(location.search);
@@ -41,7 +41,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=003ddfc5e4" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
   <script src="/assets/consent.js?v=ff680b0c20" defer></script>
   <script src="/assets/coins.js?v=0803a26b9a" defer></script>
   <script src="/assets/app.js?v=0230dc56bf" defer></script>
@@ -79,137 +79,157 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <main class="container" id="main">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Coin comparisons</span></nav>
     <section class="hero" aria-labelledby="hub-h">
-      <h1 id="hub-h" class="hero-title">Crypto comparisons: coins side by side</h1>
+      <h1 id="hub-h" class="hero-title">Crypto comparisons: coin vs coin, side by side</h1>
       <p class="hero-sub">Each page puts two coins next to each other using the same daily exchange closes as their price pages: market cap, performance over 7 days to 1 year, 52-week range, volatility, largest fall and month-by-month closes.</p>
     </section>
 
     <section class="page-section" aria-labelledby="list-h">
-      <h2 id="list-h">All 20 comparisons</h2>
+      <h2 id="list-h">All 20 coin vs coin comparisons</h2>
       <p class="prose">Over the past year, the widest performance gap among these pairs was Dogecoin vs Pepe (37.2 points, in Pepe's favour) and the narrowest was Ethereum vs Solana (2.9 points, in Ethereum's favour). Bitcoin did better than the other coin in all 5 pairs that include it.</p>
       <div class="table-wrap">
         <table class="history-table pairs-table">
-          <caption class="sr-only">Coin comparisons with each coin's 1-year change and how many times larger the bigger market cap is</caption>
-          <thead><tr><th scope="col" class="col-left">Comparison</th><th scope="col" colspan="2">1-year change</th><th scope="col" class="hide-mobile">Market-cap multiple</th></tr></thead>
+          <caption class="sr-only">Coin comparisons with each coin's 1-year change, how many times larger the bigger market cap is, and in how many complete months each coin did better</caption>
+          <thead><tr><th scope="col" class="col-left">Comparison</th><th scope="col" colspan="2">1-year change</th><th scope="col" class="hide-mobile">Market-cap multiple</th><th scope="col" class="hide-mobile">Better months</th></tr></thead>
           <tbody>
           <tr>
             <td class="col-left"><a href="/compare/btc-vs-eth/">Bitcoin vs Ethereum</a></td>
             <td>BTC <span class="chg-pill chg-down">-33.91%</span></td>
             <td>ETH <span class="chg-pill chg-down">-44.59%</span></td>
             <td class="hide-mobile">5.9×</td>
+            <td class="hide-mobile">BTC 7 · ETH 5</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/eth-vs-sol/">Ethereum vs Solana</a></td>
             <td>ETH <span class="chg-pill chg-down">-44.59%</span></td>
             <td>SOL <span class="chg-pill chg-down">-47.47%</span></td>
             <td class="hide-mobile">5.2×</td>
+            <td class="hide-mobile">ETH 7 · SOL 5</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/btc-vs-sol/">Bitcoin vs Solana</a></td>
             <td>BTC <span class="chg-pill chg-down">-33.91%</span></td>
             <td>SOL <span class="chg-pill chg-down">-47.47%</span></td>
             <td class="hide-mobile">31×</td>
+            <td class="hide-mobile">BTC 8 · SOL 4</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/btc-vs-xrp/">Bitcoin vs XRP</a></td>
             <td>BTC <span class="chg-pill chg-down">-33.91%</span></td>
             <td>XRP <span class="chg-pill chg-down">-57.31%</span></td>
             <td class="hide-mobile">21×</td>
+            <td class="hide-mobile">BTC 8 · XRP 4</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/xrp-vs-eth/">XRP vs Ethereum</a></td>
             <td>XRP <span class="chg-pill chg-down">-57.31%</span></td>
             <td>ETH <span class="chg-pill chg-down">-44.59%</span></td>
             <td class="hide-mobile">3.6×</td>
+            <td class="hide-mobile">XRP 5 · ETH 7</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/xrp-vs-sol/">XRP vs Solana</a></td>
             <td>XRP <span class="chg-pill chg-down">-57.31%</span></td>
             <td>SOL <span class="chg-pill chg-down">-47.47%</span></td>
             <td class="hide-mobile">1.4×</td>
+            <td class="hide-mobile">XRP 6 · SOL 6</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/xrp-vs-xlm/">XRP vs Stellar</a></td>
             <td>XRP <span class="chg-pill chg-down">-57.31%</span></td>
             <td>XLM <span class="chg-pill chg-down">-51.93%</span></td>
             <td class="hide-mobile">14×</td>
+            <td class="hide-mobile">XRP 7 · XLM 5</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/xrp-vs-ada/">XRP vs Cardano</a></td>
             <td>XRP <span class="chg-pill chg-down">-57.31%</span></td>
             <td>ADA <span class="chg-pill chg-down">-65.20%</span></td>
             <td class="hide-mobile">11×</td>
+            <td class="hide-mobile">XRP 9 · ADA 3</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/ada-vs-eth/">Cardano vs Ethereum</a></td>
             <td>ADA <span class="chg-pill chg-down">-65.20%</span></td>
             <td>ETH <span class="chg-pill chg-down">-44.59%</span></td>
             <td class="hide-mobile">39×</td>
+            <td class="hide-mobile">ADA 4 · ETH 8</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/ada-vs-sol/">Cardano vs Solana</a></td>
             <td>ADA <span class="chg-pill chg-down">-65.20%</span></td>
             <td>SOL <span class="chg-pill chg-down">-47.47%</span></td>
             <td class="hide-mobile">7.5×</td>
+            <td class="hide-mobile">ADA 5 · SOL 7</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/doge-vs-shib/">Dogecoin vs Shiba Inu</a></td>
             <td>DOGE <span class="chg-pill chg-down">-61.25%</span></td>
             <td>SHIB <span class="chg-pill chg-down">-57.80%</span></td>
             <td class="hide-mobile">4.5×</td>
+            <td class="hide-mobile">DOGE 5 · SHIB 7</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/doge-vs-pepe/">Dogecoin vs Pepe</a></td>
             <td>DOGE <span class="chg-pill chg-down">-61.25%</span></td>
             <td>PEPE <span class="chg-pill chg-down">-24.07%</span></td>
             <td class="hide-mobile">6.7×</td>
+            <td class="hide-mobile">DOGE 6 · PEPE 6</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/btc-vs-ltc/">Bitcoin vs Litecoin</a></td>
             <td>BTC <span class="chg-pill chg-down">-33.91%</span></td>
             <td>LTC <span class="chg-pill chg-down">-47.99%</span></td>
             <td class="hide-mobile">350×</td>
+            <td class="hide-mobile">BTC 8 · LTC 4</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/btc-vs-bch/">Bitcoin vs Bitcoin Cash</a></td>
             <td>BTC <span class="chg-pill chg-down">-33.91%</span></td>
             <td>BCH <span class="chg-pill chg-down">-59.64%</span></td>
             <td class="hide-mobile">282×</td>
+            <td class="hide-mobile">BTC 7 · BCH 5</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/eth-vs-etc/">Ethereum vs Ethereum Classic</a></td>
             <td>ETH <span class="chg-pill chg-down">-44.59%</span></td>
             <td>ETC <span class="chg-pill chg-down">-58.24%</span></td>
             <td class="hide-mobile">229×</td>
+            <td class="hide-mobile">ETH 6 · ETC 6</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/eth-vs-bnb/">Ethereum vs BNB</a></td>
             <td>ETH <span class="chg-pill chg-down">-44.59%</span></td>
             <td>BNB <span class="chg-pill chg-down">-36.41%</span></td>
             <td class="hide-mobile">2.6×</td>
+            <td class="hide-mobile">ETH 7 · BNB 5</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/sol-vs-avax/">Solana vs Avalanche</a></td>
             <td>SOL <span class="chg-pill chg-down">-47.47%</span></td>
             <td>AVAX <span class="chg-pill chg-down">-55.14%</span></td>
             <td class="hide-mobile">14×</td>
+            <td class="hide-mobile">SOL 8 · AVAX 4</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/sol-vs-sui/">Solana vs Sui</a></td>
             <td>SOL <span class="chg-pill chg-down">-47.47%</span></td>
             <td>SUI <span class="chg-pill chg-down">-56.21%</span></td>
             <td class="hide-mobile">17×</td>
+            <td class="hide-mobile">SOL 9 · SUI 3</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/arb-vs-op/">Arbitrum vs Optimism</a></td>
             <td>ARB <span class="chg-pill chg-down">-48.58%</span></td>
             <td>OP <span class="chg-pill chg-down">-78.64%</span></td>
             <td class="hide-mobile">4.8×</td>
+            <td class="hide-mobile">ARB 7 · OP 5</td>
           </tr>
           <tr>
             <td class="col-left"><a href="/compare/usdt-vs-usdc/">Tether vs USD Coin</a></td>
             <td>USDT <span class="chg-pill chg-down">-0.12%</span></td>
             <td>USDC <span class="chg-pill chg-up">+0.13%</span></td>
             <td class="hide-mobile">2.5×</td>
+            <td class="hide-mobile">—</td>
           </tr>
           </tbody>
         </table>
