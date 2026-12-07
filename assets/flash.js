@@ -17,7 +17,7 @@
   "use strict";
   const api = window.CPT;
   if (!api || (api.MODE !== "home" && api.MODE !== "coin")) return;
-  const { state, MODE, esc, coinUrl, store } = api;
+  const { state, MODE, esc, coinUrl, hrefAttr, store } = api;
   const $ = id => document.getElementById(id);
   const list = $("flashList");
   if (!list) return;
@@ -64,7 +64,7 @@
     list.innerHTML = shown.slice(0, PAGE_SYM ? 5 : 8).map(i =>
       `<li class="flash-item flash-${i.kind}"><time datetime="${new Date(i.t).toISOString()}">${clock(i.t)}</time><span class="flash-tag">${TAGS[i.kind] || ""}</span><span class="flash-text">${i.html}</span></li>`).join("");
   }
-  const link = c => (c.hasPage ? `<a href="${coinUrl(c.sym)}">${esc(c.sym)}</a>` : esc(c.sym));
+  const link = c => (c.hasPage ? `<a ${hrefAttr(coinUrl(c.sym))}>${esc(c.sym)}</a>` : esc(c.sym));
 
   // Price change over the last `ms` from our own samples, or null until we have that much history.
   function changeOver(sym, ms, now) {
