@@ -48,6 +48,17 @@ let sc = r.json.result?.structuredContent;
 check(r.status === 200 && sc?.close_usd > 0, `legacy get_coin_stats BTC: ${JSON.stringify(r.json).slice(0, 160)}`);
 check(sc.cite?.url === `${SITE}/coin/btc/` && sc.cite.as_of === sc.as_of && sc.cite.publisher === "CryptoPriceTicker.com" && sc.cite.text.includes(sc.as_of),
   `get_coin_stats cite: ${JSON.stringify(sc.cite)}`);
+// Legacy clients that send the header (2025-06-18 and later), or that negotiated 2026-07-28 through initialize before
+// 0.2.0 and send it with no _meta, stay legacy.
+for (const v of ["2025-11-25", V]) {
+  r = await post({ jsonrpc: "2.0", id: 4, method: "tools/list" }, { "mcp-protocol-version": v });
+  check(r.status === 200 && r.json.result?.tools?.length === 5 && !("resultType" in r.json.result), `legacy client sending header ${v} without _meta`);
+}
+// Odd bodies get a clean JSON-RPC error, not a crash.
+for (const b of [null, 5, "x", { jsonrpc: "2.0", id: 1, method: "tools/call", params: "x" }, { jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: "x" } }]) {
+  r = await post(b);
+  check(r.status < 500 && (r.json === null || r.json.error || r.json.result), `odd body ${JSON.stringify(b)}: ${r.status}`);
+}
 r = await legacy("no/such");
 check(r.status === 200 && r.json.error?.code === -32601, "legacy unknown method: 200 with -32601 (unchanged)");
 r = await legacy("server/discover");
@@ -80,7 +91,6 @@ check(r.status === 200 && r.json.result?.structuredContent?.coins?.length > 50, 
 const mismatch = async (label, p) => { const x = await p; check(x.status === 400 && x.json.error?.code === -32020, `${label}: expected 400/-32020, got ${x.status} ${JSON.stringify(x.json)}`); };
 await mismatch("no MCP-Protocol-Version header", post({ jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: meta() } }, { "mcp-method": "tools/list" }));
 await mismatch("header version differs from body", modern("tools/list", {}, { "mcp-protocol-version": "2025-11-25" }));
-await mismatch("header says 2026-07-28, body has no version", post({ jsonrpc: "2.0", id: 1, method: "tools/list" }, { "mcp-protocol-version": V, "mcp-method": "tools/list" }));
 await mismatch("Mcp-Method missing", post({ jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: meta() } }, { "mcp-protocol-version": V }));
 await mismatch("Mcp-Method differs", modern("tools/list", {}, { "mcp-method": "ping" }));
 await mismatch("Mcp-Name differs", modern("tools/call", { name: "list_coins", arguments: {} }, { "mcp-name": "get_live_price" }));

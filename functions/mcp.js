@@ -286,10 +286,11 @@ export async function onRequest({ request, env }) {
     body = JSON.parse(new TextDecoder().decode(bytes));
   } catch (e) { return json(rpcError(null, -32700, "Parse error"), 400); }
   if (Array.isArray(body)) return json(rpcError(null, -32600, "Batches are not supported"), 400);
-  // Modern when the body or the header names 2026-07-28, or the body names a version this server has never heard of
-  // (a newer client, which gets -32022 with the list to choose from). Anything else is a legacy request.
-  const said = body?.params?._meta?.[PV], header = request.headers.get("mcp-protocol-version");
-  const modern = body && typeof body === "object" && (MODERN.includes(said) || MODERN.includes(header) || (said !== undefined && !VERSIONS.includes(said)));
+  // Modern when the body's _meta names 2026-07-28, or a version this server has never heard of (a newer client, which
+  // gets -32022 with the list to choose from). Anything else is a legacy request, including a client that sends only
+  // the header: until 0.2.0, initialize could negotiate 2026-07-28, and those clients send no _meta.
+  const said = body?.params?._meta?.[PV];
+  const modern = said !== undefined && (MODERN.includes(said) || !VERSIONS.includes(said));
   if (modern) { const bad = checkModern(request, body); if (bad) return bad; }
   if (body?.method === "tools/call" && body.params?.name === "get_live_price" && (wait = overLimit(ip, "live"))) return tooMany(body.id, wait);
   const out = await handle(body, env, origin, modern ? said : null);
