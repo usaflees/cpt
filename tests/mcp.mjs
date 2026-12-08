@@ -1,0 +1,111 @@
+#!/usr/bin/env node
+// Checks functions/mcp.js against both MCP eras without a server or network (get_live_price is not called):
+// legacy clients (initialize first) and 2026-07-28 clients (version in every request, headers checked).
+// Also checks the discovery file that points at /mcp (.well-known/ai-catalog.json with the server card inline).
+// Prints "mcp test: N passed" or the first failure. Spec read 2026-12-08: modelcontextprotocol.io/specification/2026-07-28.
+import { readFileSync, existsSync, statSync } from "node:fs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const read = f => readFileSync(root + f, "utf8");
+let passed = 0;
+const check = (ok, msg) => { if (!ok) { console.error(`mcp test FAILED: ${msg}`); process.exit(1); } passed++; };
+
+const { onRequest } = await import(pathToFileURL(root + "functions/mcp.js").href);
+const ASSETS = { fetch: async u => { const f = root + new URL(u).pathname.slice(1); return existsSync(f) && statSync(f).isFile() ? new Response(readFileSync(f)) : new Response("Not found", { status: 404 }); } };
+let ipN = 0; // a fresh visitor per call keeps the per-visitor rate limit out of the way
+const post = async (body, headers = {}) => {
+  const r = await onRequest({ request: new Request("https://cryptopriceticker.com/mcp", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": `203.0.113.${++ipN % 250}`, ...headers }, body: JSON.stringify(body) }), env: { ASSETS } });
+  const text = await r.text();
+  return { status: r.status, headers: r.headers, json: text ? JSON.parse(text) : null };
+};
+const V = "2026-07-28", PV = "io.modelcontextprotocol/protocolVersion";
+const meta = (v = V) => ({ [PV]: v, "io.modelcontextprotocol/clientInfo": { name: "test", version: "1.0.0" }, "io.modelcontextprotocol/clientCapabilities": {} });
+const modern = (method, params = {}, extra = {}, v = V) => post({ jsonrpc: "2.0", id: 7, method, params: { ...params, _meta: meta(v) } },
+  { "mcp-protocol-version": v, "mcp-method": method, ...(params.name ? { "mcp-name": params.name } : {}), ...extra });
+const legacy = (method, params = {}) => post({ jsonrpc: "2.0", id: 3, method, params });
+const SITE = "https://cryptopriceticker.com";
+const registry = JSON.parse(read("scripts/mcp-registry/server.json"));
+
+// ---- Legacy era (initialize handshake) ----
+let r = await legacy("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "t", version: "1" } });
+check(r.status === 200 && r.json.result?.protocolVersion === "2025-11-25", `legacy initialize: ${JSON.stringify(r.json).slice(0, 160)}`);
+check(r.json.result.serverInfo?.version === registry.version, "serverInfo.version must match scripts/mcp-registry/server.json");
+check(!("resultType" in r.json.result), "legacy results keep their old shape (no resultType)");
+r = await legacy("initialize", { protocolVersion: V });
+check(r.json.result?.protocolVersion === "2025-11-25", "initialize must not negotiate 2026-07-28, which has no initialize");
+r = await legacy("tools/list");
+const tools = r.json.result?.tools || [];
+check(tools.length === 5, `expected 5 tools, got ${tools.length}`);
+for (const t of tools) {
+  const a = t.annotations || {};
+  check(typeof t.title === "string" && t.title.length > 0, `${t.name}: needs a title (Claude directory)`);
+  check(a.readOnlyHint === true && a.destructiveHint === false && typeof a.openWorldHint === "boolean",
+    `${t.name}: readOnlyHint, destructiveHint and openWorldHint must all be set explicitly (ChatGPT directory)`);
+}
+r = await legacy("tools/call", { name: "get_coin_stats", arguments: { symbol: "btc" } });
+let sc = r.json.result?.structuredContent;
+check(r.status === 200 && sc?.close_usd > 0, `legacy get_coin_stats BTC: ${JSON.stringify(r.json).slice(0, 160)}`);
+check(sc.cite?.url === `${SITE}/coin/btc/` && sc.cite.as_of === sc.as_of && sc.cite.publisher === "CryptoPriceTicker.com" && sc.cite.text.includes(sc.as_of),
+  `get_coin_stats cite: ${JSON.stringify(sc.cite)}`);
+r = await legacy("no/such");
+check(r.status === 200 && r.json.error?.code === -32601, "legacy unknown method: 200 with -32601 (unchanged)");
+r = await legacy("server/discover");
+check(r.json.result?.resultType === "complete" && r.json.result.supportedVersions?.includes(V), "server/discover also answers a request without version metadata");
+
+// ---- Modern era (2026-07-28) ----
+r = await modern("server/discover");
+let res = r.json.result || {};
+check(r.status === 200 && res.resultType === "complete", `server/discover: ${r.status} ${JSON.stringify(r.json).slice(0, 160)}`);
+check(res.supportedVersions?.[0] === V && res.capabilities?.tools && res._meta?.["io.modelcontextprotocol/serverInfo"]?.version === registry.version, "server/discover: versions, capabilities, serverInfo");
+check(Number.isInteger(res.ttlMs) && res.ttlMs >= 0 && res.cacheScope === "public" && /cite/.test(res.instructions), "server/discover: ttlMs, cacheScope, instructions");
+check(r.headers.get("mcp-protocol-version") === V, "modern responses echo the protocol version header");
+r = await modern("tools/list");
+res = r.json.result || {};
+check(res.resultType === "complete" && res.ttlMs >= 0 && res.cacheScope === "public" && res.tools?.map(t => t.name).join() === tools.map(t => t.name).join(), "modern tools/list: resultType, caching hints, same order");
+r = await modern("ping");
+check(r.json.result?.resultType === "complete", "modern ping");
+r = await modern("tools/call", { name: "get_sector_performance", arguments: { sector: "AI" } });
+sc = r.json.result?.structuredContent;
+check(r.json.result?.resultType === "complete" && sc?.coins > 0 && sc.cite?.url === `${SITE}/sector/ai/` && sc.cite.as_of === sc.as_of, `modern get_sector_performance: ${JSON.stringify(r.json).slice(0, 200)}`);
+r = await modern("tools/call", { name: "list_coins", arguments: { sector: "Meme" } });
+check(r.json.result?.structuredContent?.cite?.url === `${SITE}/sector/memecoins/`, "list_coins Meme cites the memecoins hub");
+r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["BTC", "ETH"] } });
+check(r.json.result?.structuredContent?.coins?.length === 2 && r.json.result.structuredContent.cite?.url === `${SITE}/compare/`, "compare_coins cite");
+// Mcp-Name in the Base64 sentinel form decodes before the comparison.
+r = await modern("tools/call", { name: "list_coins", arguments: {} }, { "mcp-name": `=?base64?${btoa("list_coins")}?=` });
+check(r.status === 200 && r.json.result?.structuredContent?.coins?.length > 50, "Base64 Mcp-Name is decoded");
+
+// Header checks: 400 with -32020 (HeaderMismatch).
+const mismatch = async (label, p) => { const x = await p; check(x.status === 400 && x.json.error?.code === -32020, `${label}: expected 400/-32020, got ${x.status} ${JSON.stringify(x.json)}`); };
+await mismatch("no MCP-Protocol-Version header", post({ jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: meta() } }, { "mcp-method": "tools/list" }));
+await mismatch("header version differs from body", modern("tools/list", {}, { "mcp-protocol-version": "2025-11-25" }));
+await mismatch("header says 2026-07-28, body has no version", post({ jsonrpc: "2.0", id: 1, method: "tools/list" }, { "mcp-protocol-version": V, "mcp-method": "tools/list" }));
+await mismatch("Mcp-Method missing", post({ jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: meta() } }, { "mcp-protocol-version": V }));
+await mismatch("Mcp-Method differs", modern("tools/list", {}, { "mcp-method": "ping" }));
+await mismatch("Mcp-Name differs", modern("tools/call", { name: "list_coins", arguments: {} }, { "mcp-name": "get_live_price" }));
+await mismatch("Mcp-Name missing", post({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_coins", _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "tools/call" }));
+// A version the server doesn't know: 400 with -32022 and the list to choose from.
+r = await modern("tools/list", {}, {}, "1900-01-01");
+check(r.status === 400 && r.json.error?.code === -32022 && r.json.error.data?.requested === "1900-01-01" && r.json.error.data.supported?.includes(V), `unknown version: ${r.status} ${JSON.stringify(r.json)}`);
+// Unknown method (initialize included, which 2026-07-28 removed): 404 with -32601.
+r = await modern("no/such");
+check(r.status === 404 && r.json.error?.code === -32601, `modern unknown method: ${r.status}`);
+r = await modern("initialize", { protocolVersion: V });
+check(r.status === 404 && r.json.error?.code === -32601, "modern initialize is an unknown method");
+// A notification is accepted with 202 and no body.
+r = await post({ jsonrpc: "2.0", method: "notifications/cancelled", params: { _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "notifications/cancelled" });
+check(r.status === 202 && r.json === null, "modern notification: 202");
+
+// ---- Discovery file that points at /mcp: the AI Catalog, with the MCP Server Card inline (SEP-2127) ----
+const catalog = JSON.parse(read(".well-known/ai-catalog.json"));
+check(catalog.specVersion === "1.0" && catalog.entries?.length === 1, "ai-catalog.json: specVersion 1.0 and one entry");
+const entry = catalog.entries[0], card = entry.data || {};
+check(entry.type === "application/mcp-server-card+json" && entry.identifier === "urn:air:cryptopriceticker.com:mcp:cryptopriceticker" && !entry.url, "ai-catalog.json: one inline MCP Server Card entry");
+check(card.$schema === "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json", "server card: the v1 $schema URL");
+check(card.name === registry.name && card.version === registry.version && card.description === registry.description, "server card: name, version and description match server.json");
+const versions = JSON.parse(/const VERSIONS = (\[[^\]]*\])/.exec(read("functions/mcp.js"))[1]);
+check(card.remotes?.length === 1 && card.remotes[0].type === "streamable-http" && card.remotes[0].url === `${SITE}/mcp` && card.remotes[0].supportedProtocolVersions?.join() === versions.join(),
+  "server card: one streamable-http remote at /mcp listing the versions functions/mcp.js serves");
+check(/^\/\.well-known\/ai-catalog\.json\n {2}Content-Type: application\/ai-catalog\+json\n {2}Access-Control-Allow-Origin: \*/m.test(read("_headers")), "_headers must serve ai-catalog.json as application/ai-catalog+json with CORS");
+console.log(`mcp test: ${passed} passed`);

@@ -35,6 +35,13 @@
   Content-Type: application/atom+xml; charset=utf-8
   Cache-Control: public, max-age=3600
 
+# AI Catalog (ai-catalog.io): lets an agent that only knows the domain find the /mcp server; the MCP Server Card
+# (SEP-2127) is inline. Media type and CORS as the MCP server-card discovery notes ask (read 2026-12-08).
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
 # The service worker must always be revalidated so updates reach visitors.
 /sw.js
   Cache-Control: no-cache

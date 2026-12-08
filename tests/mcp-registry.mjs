@@ -18,8 +18,8 @@ check(s.$schema === "https://static.modelcontextprotocol.io/schemas/2025-12-11/s
 check(/^io\.github\.usaflees\/[a-z0-9-]+$/.test(s.name), `server.json: name "${s.name}" is outside io.github.usaflees/, which the workflow's login can't publish`);
 check(typeof s.description === "string" && s.description.length >= 20 && s.description.length <= 100, `server.json: description must be 20-100 characters (${s.description?.length})`);
 check(/^\d+\.\d+\.\d+$/.test(s.version), `server.json: version "${s.version}" is not x.y.z`);
-const served = /serverInfo:\s*\{[^}]*version:\s*"([^"]+)"/.exec(read("functions/mcp.js"))?.[1];
-check(served === s.version, `server.json version ${s.version} differs from functions/mcp.js serverInfo.version ${served}`);
+const served = /SERVER_INFO = \{[^}]*version:\s*"([^"]+)"/.exec(read("functions/mcp.js"))?.[1];
+check(served === s.version, `server.json version ${s.version} differs from functions/mcp.js SERVER_INFO.version ${served}`);
 check(Array.isArray(s.remotes) && s.remotes.length === 1 && s.remotes[0].type === "streamable-http" && s.remotes[0].url === "https://cryptopriceticker.com/mcp",
   "server.json: needs exactly one streamable-http remote at https://cryptopriceticker.com/mcp");
 check(!s.packages, "server.json: remote-only listing; packages would need their own ownership checks");
