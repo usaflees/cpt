@@ -11,10 +11,11 @@ Pages that could not be read directly are marked, with where the wording came fr
 
 ## The answer in one paragraph
 
-Only the four US government sources (Federal Reserve, BLS, BEA, and their RSS feeds) allow every use, including
-selling derived figures. Every exchange the site streams from (Coinbase, Kraken, Binance, OKX, Bybit) and both
-aggregators (CoinLore, DefiLlama) reserve public display, server-side redistribution and commercial use for their
-own written consent or a paid licence. Coinbase's terms (updated 7 Aug 2026) go further than the 8 Nov note said:
+Only the five US government sources the Bell Brief reads (Federal Reserve, BLS, BEA, SEC, CFTC) allow every use,
+including selling derived figures. Every exchange the site uses (Coinbase, Kraken, Binance, OKX, Bybit) and both
+aggregators (CoinLore, DefiLlama) reserve server-side redistribution and commercial use for their own written
+consent or a paid licence; Coinbase, OKX, CoinLore and DefiLlama also bar plain public display without consent, and
+for Kraken, Binance and Bybit display alone is unclear. Coinbase's terms (updated 7 Aug 2026) go further than the 8 Nov note said:
 they now also forbid using its data "for any other purpose related to the ... operation of artificial
 intelligence technologies", which reads directly on `/mcp` serving Coinbase prices and Coinbase-derived statistics
 to AI agents. So no per-call paid tool, licence sale or AI-collective licence should carry exchange-derived numbers
@@ -25,22 +26,22 @@ data on "on a standalone basis", so it suits the pages but not a resale API.
 ## Verdict per source and use
 
 "Display" is today's browser-direct display on the site. "Server fetch" is the site's own server or build fetching
-the data and passing it on (as `/mcp` `get_live_price` does from Coinbase and Kraken, and the weekly build does for
-the stats `get_coin_stats` serves). "Sell per call" is charging for derived figures (x402, Pay Per Use). "AI licence"
+the data and passing it on (as `/mcp` `get_live_price` does from Coinbase and Kraken, the weekly build does for
+the stats `get_coin_stats` serves, and the Bell Brief Worker does for its bitcoin move). "Sell per call" is charging for derived figures (x402, Pay Per Use). "AI licence"
 is licensing pages that carry the data to an AI collective (ILC) or to a crawler for pay.
 
 | Source | Used for | Display | Server fetch | Sell per call | AI licence |
 |---|---|---|---|---|---|
-| Coinbase Exchange (`api.exchange`, `ws-feed`) | live prices, candles, order book, `/mcp` live price, weekly stats | No without consent | No without consent | No | No (AI clause) |
+| Coinbase Exchange (`api.exchange`, `ws-feed`) | live prices, candles, order book, `/mcp` live price, Bell Brief bitcoin move (1-minute candles), weekly stats fallback (0 coins on 10 Dec) | No without consent | No without consent | No | No (AI clause) |
 | Coinbase retail API (`api.coinbase.com/v2`) | fiat exchange rates | Unclear (likely same Market Data terms) | Unclear | No | Unclear |
-| Kraken (spot REST/WS, futures WS) | live prices, candles, liquidations, `/mcp` live price | Unclear (permission asked for commercial use) | Unclear, leans no | No without permission | Unclear |
-| Binance (`data-api` / `data-stream.binance.vision`, `fstream`) | live prices, candles, weekly stats, liquidations | Unclear (current terms unreadable; old terms: no if profiting) | Unclear, leans no | No | No (non-commercial share-alike if Vision terms apply) |
+| Kraken (spot REST/WS, futures WS) | live prices, candles, liquidations, `/mcp` live price, weekly stats (17 coins on 10 Dec) | Unclear (permission asked for commercial use) | Unclear, leans no | No without permission | Unclear |
+| Binance (`data-api` / `data-stream.binance.vision`, `fstream`) | live prices, candles, weekly stats (97 coins on 10 Dec), liquidations | Unclear (current terms unreadable; old terms: no if profiting) | Unclear, leans no | No | No (non-commercial share-alike if Vision terms apply) |
 | OKX (public instruments, WS) | liquidation tape | No without consent | No | No | No |
-| Bybit (public WS) | liquidation tape | Unclear, leans no | No | No | No |
+| Bybit (public WS) | liquidation tape | Unclear | No | No | No |
 | CoinLore (`api.coinlore.net`) | coin list, supply, market cap (weekly) | No without consent | No without consent | No | No |
 | DefiLlama free API | TVL, stablecoin supply (on-chain section) | No without permission | No without permission | No | No |
 | CoinMarketCap (not used on the site) | identity watch comparison only | Yes with Basic key and attribution | Yes inside the one product | No (no standalone redistribution) | No |
-| Federal Reserve, BLS, BEA | Bell Brief release times and headlines | Yes, cite the source | Yes | Yes | Yes |
+| Federal Reserve, BLS, BEA, SEC, CFTC | Bell Brief release times and headlines | Yes, cite the source | Yes | Yes | Yes |
 
 ## What each source says
 
@@ -59,8 +60,8 @@ operation of artificial intelligence technologies." Clause 3.3 also bars "generi
 section 13. Coinbase's documentation says that using the Exchange market data API binds the user to these terms
 (cited in the 8 Nov research).
 
-What this means: the site's live ticks, heatmap, correlations, weekly statistics built from Coinbase candles, and
-`/mcp` `get_live_price` (which fetches Coinbase on the server and hands the price to AI agents) are all inside the
+What this means: the site's live ticks, heatmap, correlations, the Bell Brief's bitcoin move (computed on the server
+from Coinbase 1-minute candles and published on the site and in its feed), and `/mcp` `get_live_price` (which fetches Coinbase on the server and hands the price to AI agents) are all inside the
 restriction. The AI clause is new since the 8 Nov reading and is the sharpest point for the AI resource plan.
 
 ### Coinbase retail API (`/v2/exchange-rates`): unclear
@@ -152,14 +153,21 @@ ask that you cite the Bureau of Labor Statistics as the source." [Federal Reserv
 "Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed
 without permission. Please cite to the Board as the source". [BEA citing guidelines](https://www.bea.gov/help/guidelines-for-citing-bea):
 "Citations are appreciated" and a reference "must not contain information that suggests an endorsement or
-recommendation by BEA". Logos and seals are restricted at all three. The Bell Brief already links each release; no
-change needed. This is the one family of data the site can sell derived products from.
+recommendation by BEA". [SEC privacy and security policy, Website Dissemination](https://www.sec.gov/privacy):
+"Information presented on sec.gov is considered public information and may be copied or further distributed by users
+of the web site without the SEC's permission. Please consider appropriate citation to the SEC as the source." (copy
+of 5 Nov 2026). [CFTC Web Policy, Copyright](https://www.cftc.gov/WebPolicy/index.htm): "Government information at
+the CFTC website is in the public domain. Public domain information may be freely distributed and copied, but it is
+requested that in any subsequent use the CFTC be given appropriate acknowledgement" (copy of 2 Dec 2026). Logos, seals
+and the SEC's trademarks are restricted. The Bell Brief already links each release, so its headlines and times need
+no change. This is the one family of data the site can sell derived products from; the bitcoin move the Bell Brief
+puts next to each release is Coinbase data and is not.
 
 ## Licensed alternatives and what they cost
 
 | Option | What it gives | Price found | Catch |
 |---|---|---|---|
-| CoinMarketCap Basic | aggregated prices, market cap, supply for the pages | free, commercial licence, attribution | 60-second-class freshness on the free key; key must sit in a Worker; no standalone redistribution |
+| CoinMarketCap Basic | aggregated prices, market cap, supply for the pages | free, commercial licence, attribution | 15,000 credits a month and 50 calls a minute; key must sit in a Worker; no standalone redistribution |
 | CoinMarketCap Startup and up | real-time updates, WebSocket | $79/mo and up | same redistribution limit |
 | Coinbase authorised redistribution partners | Coinbase Exchange data under licence: Amberdata, Architect, CCData, Coin Metrics, CoinRoutes, Digital Asset Research, Kaiko, Lukka, NinjaTrader, Polygon.io, Tardis.dev ([Coinbase market data page](https://www.coinbase.com/institutional/market-data)) | no prices published | enterprise sales; meant for institutions |
 | Bitstamp public API | exchange prices; its [API page](https://www.bitstamp.net/api/) says "Bitstamp allows the incorporation and redistribution of our exchange data for commercial purposes", including "ratios, calculations, new original works, statistics" | not stated | "Companies seeking to utilize Bitstamp's exchange data for their own commercial purposes" must sign a Data License Agreement; terms of that agreement not seen |
@@ -172,11 +180,13 @@ decision (CSP origin, coverage of the 114 coins not checked).
 ## What this changes in the AI resource plan
 
 - **Paid tools, per-call sales, ILC and Pay Per Crawl:** wait. None should carry exchange or aggregator numbers until
-  consent or a licence exists. Government release data and the site's own records (Bell Brief history, once item 5
-  stores it) are the only material that is clearly the site's to sell.
-- **Item 3 (Terms and Privacy pages):** can now name each source and say the site shows their data with attribution
-  and links, without claiming a licence it does not hold.
-- **Item 6 (release reaction table):** its "moves from Coinbase 1-minute candles" would be a Derived Work. Build it
+  consent or a licence exists. Government release data, and the site's own records of it (Bell Brief history without
+  its Coinbase bitcoin move, once item 5 stores it), are the only material that is clearly the site's to sell.
+- **Item 3 (Terms and Privacy pages):** can now name each source and say the site shows their data and names each one (adding links to
+  each source would match what CoinMarketCap and the agencies ask), without claiming a licence it does not hold.
+- **Bell Brief today (owner decision, not changed here):** its bitcoin move per release already comes from Coinbase
+  1-minute candles on the server, so it is a Derived Work shown publicly today. The Coinbase draft below asks about it.
+- **Item 6 (release reaction table):** its "moves from Coinbase 1-minute candles" would be a Derived Work too. Build it
   only after Coinbase consents, or from a source that allows it (Bitstamp after its agreement, CoinMarketCap
   historical on a paid plan); the release times part is public domain and fine.
 - **`/mcp` today (owner decision, not changed here):** `get_live_price` passes Coinbase and Kraken prices to AI agents
@@ -200,11 +210,11 @@ Hi,
 
 I run CryptoPriceTicker.com, a free crypto price site with no ads, no accounts and no trading. Visitors' browsers
 read Coinbase Exchange's public ticker and candle endpoints directly, and every price we show names Coinbase as its
-source with a link.
+source.
 
 Your Market Data Terms of Use (updated 7 August 2026) require written consent to display Market Data or Derived
 Works to third parties. I'd like that consent for three uses: showing live prices and charts on our pages, showing
-statistics we compute from daily candles (changes, highs and lows, volatility), and answering price questions from
+statistics we compute from candles (daily changes, highs and lows, and the bitcoin move around US economic releases), and answering price questions from
 AI assistants through our public tool endpoint, with attribution. We don't sell the data, build indexes or
 benchmarks from it, or train models on it.
 
@@ -222,7 +232,7 @@ Hi,
 
 I run CryptoPriceTicker.com, a free crypto price site with no ads, no accounts and no trading. Visitors' browsers
 read Kraken's public ticker, candle and futures liquidation streams directly, and every figure names Kraken as its
-source with a link.
+source.
 
 Your API documentation asks for permission before any non-personal commercial use of data from public endpoints. I'd
 like permission for three uses: showing live prices, charts and the liquidation feed on our pages, showing statistics
