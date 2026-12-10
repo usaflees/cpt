@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Checks functions/mcp.js against both MCP eras without a server or network (get_live_price is not called):
 // legacy clients (initialize first) and 2026-07-28 clients (version in every request, headers checked).
-// Also checks the discovery file that points at /mcp (.well-known/ai-catalog.json with the server card inline).
+// Also checks the discovery files that point at /mcp (.well-known/ai-catalog.json with the server card inline, and the
+// same card at /mcp/server-card and /.well-known/mcp/server-card.json).
 // Prints "mcp test: N passed" or the first failure. Spec read 2026-12-08: modelcontextprotocol.io/specification/2026-07-28.
 import { readFileSync, existsSync, statSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -82,7 +83,13 @@ check(r.json.result?.resultType === "complete" && sc?.coins > 0 && sc.cite?.url 
 r = await modern("tools/call", { name: "list_coins", arguments: { sector: "Meme" } });
 check(r.json.result?.structuredContent?.cite?.url === `${SITE}/sector/memecoins/`, "list_coins Meme cites the memecoins hub");
 r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["BTC", "ETH"] } });
-check(r.json.result?.structuredContent?.coins?.length === 2 && r.json.result.structuredContent.cite?.url === `${SITE}/compare/`, "compare_coins cite");
+check(r.json.result?.structuredContent?.coins?.length === 2 && r.json.result.structuredContent.cite?.url === `${SITE}/compare/btc-vs-eth/`, "compare_coins cites the pair page");
+r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["ETH", "BTC"] } });
+check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/btc-vs-eth/`, "compare_coins pair page in canonical order");
+r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["BTC", "ETH", "SOL"] } });
+check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/`, "compare_coins with 3 coins cites /compare/");
+r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["BTC", "BTC"] } });
+check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/`, "compare_coins with the same coin twice cites /compare/");
 // Mcp-Name in the Base64 sentinel form decodes before the comparison.
 r = await modern("tools/call", { name: "list_coins", arguments: {} }, { "mcp-name": `=?base64?${btoa("list_coins")}?=` });
 check(r.status === 200 && r.json.result?.structuredContent?.coins?.length > 50, "Base64 Mcp-Name is decoded");
@@ -118,4 +125,8 @@ const versions = JSON.parse(/const VERSIONS = (\[[^\]]*\])/.exec(read("functions
 check(card.remotes?.length === 1 && card.remotes[0].type === "streamable-http" && card.remotes[0].url === `${SITE}/mcp` && card.remotes[0].supportedProtocolVersions?.join() === versions.join(),
   "server card: one streamable-http remote at /mcp listing the versions functions/mcp.js serves");
 check(/^\/\.well-known\/ai-catalog\.json\n {2}Content-Type: application\/ai-catalog\+json\n {2}Access-Control-Allow-Origin: \*/m.test(read("_headers")), "_headers must serve ai-catalog.json as application/ai-catalog+json with CORS");
+for (const f of ["mcp/server-card", ".well-known/mcp/server-card.json"]) {
+  check(JSON.stringify(JSON.parse(read(f))) === JSON.stringify(card), `${f}: identical to the card inline in ai-catalog.json`);
+  check(new RegExp(`^/${f.replace(/[./]/g, m => "\\" + m)}\n {2}Content-Type: application/json; charset=utf-8\n {2}Access-Control-Allow-Origin: \\*`, "m").test(read("_headers")), `_headers must serve /${f} as JSON with CORS`);
+}
 console.log(`mcp test: ${passed} passed`);
