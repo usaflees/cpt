@@ -88,6 +88,8 @@ r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["
 check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/btc-vs-eth/`, "compare_coins pair page in canonical order");
 r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["BTC", "ETH", "SOL"] } });
 check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/`, "compare_coins with 3 coins cites /compare/");
+r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["BTC", "BTC"] } });
+check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/`, "compare_coins with the same coin twice cites /compare/");
 // Mcp-Name in the Base64 sentinel form decodes before the comparison.
 r = await modern("tools/call", { name: "list_coins", arguments: {} }, { "mcp-name": `=?base64?${btoa("list_coins")}?=` });
 check(r.status === 200 && r.json.result?.structuredContent?.coins?.length > 50, "Base64 Mcp-Name is decoded");

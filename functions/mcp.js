@@ -128,7 +128,7 @@ const TOOLS = [
       if (list.length < 2 || list.some(c => !c)) return { error: "Give 2 to 5 known symbols; call list_coins." };
       const coins = list.map(c => { const v = statsView(d, c); return { symbol: v.symbol, name: v.name, as_of: v.as_of || null, change_pct: v.change_pct || null, volatility_30d_pct: v.volatility_30d_pct ?? null, max_drawdown_1y_pct: v.max_drawdown_1y?.pct ?? null, high_52w_usd: v.high_52w?.usd ?? null, low_52w_usd: v.low_52w?.usd ?? null, page: v.page }; });
       // Two coins with their own compare page cite that page; otherwise cite /compare/ (each coin's page is listed above).
-      const pair = coins.length === 2 && (d.pairs || []).find(p => new Set(p).size === 2 && p.includes(coins[0].symbol) && p.includes(coins[1].symbol));
+      const pair = coins.length === 2 && coins[0].symbol !== coins[1].symbol && (d.pairs || []).find(p => new Set(p).size === 2 && p.includes(coins[0].symbol) && p.includes(coins[1].symbol));
       const url = pair ? `${SITE}/compare/${pair[0].toLowerCase()}-vs-${pair[1].toLowerCase()}/` : `${SITE}/compare/`;
       return { coins, cite: cite(url, d.updated, `Comparison of ${coins.map(c => c.symbol).join(", ")}`) };
     }

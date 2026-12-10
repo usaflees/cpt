@@ -7,11 +7,15 @@ chat "queue: …") instead of opening a new long chat: that is the cheapest way 
 Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item small enough for one run).
 
 ## AI resource plan (one item per daily run, draft pull request only)
-Order set 10 Dec 2026 from the plan "CryptoPriceTicker as an AI resource" (task thread of 8 Dec). A daily routine takes
-the **first unchecked item here**, builds only that on a new `claude/ai-<YYYY-MM-DD>` branch, runs the checks and opens
-a **draft** pull request. It never merges, never pushes to `main`, never submits to a directory, joins a program or
-changes a Cloudflare setting: each of those waits on the owner's yes. When the item's pull request is open, tick it here
-in that same pull request with its number. If the first unchecked item already has an open pull request, stop.
+Order set 10 Dec 2026 from the plan "CryptoPriceTicker as an AI resource" (task thread of 8 Dec). A daily routine
+works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull request a day, titled "AI <n>: <item>":
+- Take the first item that is unticked, has no open or merged pull request titled "AI <n>:", and whose "Needs" are met
+  on `main`. Stop without building when 3 "AI" draft pull requests are already open (the owner hasn't caught up).
+- Build only that item, touching only the files it names plus generated output, notes and this queue. Unlike the
+  daily build, these items may change `scripts/`, `functions/`, `tests/` and `_headers` when the item names them,
+  because nothing merges: the owner reviews every draft (CLAUDE.md's off-limits rule exists to stop unreviewed changes).
+- Never merge, push to `main`, submit to a directory, join a program, send anything or change a Cloudflare, GitHub or
+  account setting: each waits on the owner's yes. Tick the item here in its own pull request.
 
 - [ ] **1. Data-rights digest (gate for any paid tool or licensing).** What: start from what is already known
   (research/2026-11-08-competitor-gaps-and-news.md, fact `exchange-data-terms`: Coinbase's "Derived Works", OKX and
@@ -33,7 +37,7 @@ in that same pull request with its number. If the first unchecked item already h
   financial advice, data sources and their terms from item 1, acceptable use of /mcp, contact) and `/privacy/` (the
   About page's privacy section expanded: no accounts, what stays in the browser, Cloudflare and Google Tag Manager on
   consent), linked in every footer. Plain words, no legal boilerplate copied from other sites. The pull request says
-  the wording is the owner's to approve. Done when: both pages pass seo-lint and QA. Needs: item 1.
+  the wording, and adding these two URLs, are the owner's to approve. Done when: both pages pass seo-lint and QA. Needs: item 1.
 - [ ] **4. Fix the 20 supply gaps.** What: for each coin the identity watch lists as more than 25% apart from
   CoinMarketCap (fact `coin-supply-coinlore-vs-cmc`), find the correct circulating supply on the project's own page or
   explorer, and correct it in a way the weekly data refresh keeps (read how the refresh writes supply in
