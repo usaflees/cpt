@@ -83,6 +83,25 @@ try {
   if (r.status !== 200 || !(j.result?.structuredContent?.close_usd > 0)) problems.push(`/mcp tools/call get_coin_stats: HTTP ${r.status}, ${JSON.stringify(j).slice(0, 120)}`);
   else ok.push("/mcp tools/call");
 } catch (e) { problems.push(`/mcp tools/call: request failed (${e.message})`); }
+// The 2026-07-28 protocol era (no handshake, version in _meta and header) and its citation field; the discovery files.
+try {
+  const meta = { "io.modelcontextprotocol/protocolVersion": "2026-07-28" };
+  const call = async (method, params, extra = {}) => {
+    const r = await fetch(BASE + "/mcp", { method: "POST", headers: { "content-type": "application/json", "user-agent": "cryptopriceticker-check/1.0", "mcp-protocol-version": "2026-07-28", "mcp-method": method, ...extra }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: { ...params, _meta: meta } }) });
+    return { status: r.status, j: await r.json().catch(() => null) };
+  };
+  const disc = await call("server/discover", {});
+  if (disc.status !== 200 || !disc.j?.result?.supportedVersions?.includes("2026-07-28")) problems.push(`/mcp server/discover: HTTP ${disc.status}, ${JSON.stringify(disc.j).slice(0, 120)}`);
+  else ok.push("/mcp server/discover");
+  const stats = await call("tools/call", { name: "get_coin_stats", arguments: { symbol: "BTC" } }, { "mcp-name": "get_coin_stats" });
+  const c = stats.j?.result?.structuredContent?.cite;
+  if (stats.status !== 200 || !(c?.url === `https://cryptopriceticker.com/coin/btc/` && c.as_of)) problems.push(`/mcp 2026-07-28 tools/call cite: HTTP ${stats.status}, ${JSON.stringify(c || stats.j).slice(0, 120)}`);
+  else ok.push("/mcp 2026-07-28 tools/call with cite");
+} catch (e) { problems.push(`/mcp 2026-07-28: request failed (${e.message})`); }
+await check("/.well-known/ai-catalog.json", { headers: { "content-type": /^application\/ai-catalog\+json/, "access-control-allow-origin": /^\*$/ }, body: /"url": "https:\/\/cryptopriceticker\.com\/mcp"/ });
+for (const path of ["/mcp/server-card", "/.well-known/mcp/server-card.json"]) {
+  await check(path, { headers: { "content-type": /^application\/json/, "access-control-allow-origin": /^\*$/ }, body: /"name": "io\.github\.usaflees\/cryptopriceticker"/ });
+}
 // Bell Brief edition from the Cloudflare cron Worker (functions/bell.js reads KV): 204 until the Worker and the
 // BELL binding exist; once they do, JSON whose html is the home page section for the newest edition.
 try {

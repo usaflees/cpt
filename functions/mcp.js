@@ -42,7 +42,7 @@ let cache = null;
 async function loadData(env, origin) {
   if (cache && Date.now() - cache.at < 600e3) return cache;
   const get = async path => { const r = await env.ASSETS.fetch(new URL(path, origin)); if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.text(); };
-  const [statsText, coinsText] = await Promise.all([get("/content/coin-stats.json"), get("/assets/coins.js")]);
+  const [statsText, coinsText, pairsText] = await Promise.all([get("/content/coin-stats.json"), get("/assets/coins.js"), get("/content/compare-pairs.json").catch(() => "{}")]);
   const stats = JSON.parse(statsText);
   // coins.js is one object literal per line (generated format); Workers can't eval, so read the fields we need.
   const coins = [];
@@ -55,7 +55,10 @@ async function loadData(env, origin) {
     for (const [, ex, t] of (field(/tickers: \{([^}]*)\}/) || "").matchAll(/(CB|BN|KR): "([A-Z0-9]+)"/g)) tickers[ex] = t;
     coins.push({ sym: sym[1], name: field(/\bname: "([^"]+)"/), sectors: list(field(/sectors: \[([^\]]*)\]/)), feeds: list(field(/feeds: \[([^\]]*)\]/)), tickers });
   }
-  cache = { at: Date.now(), updated: stats.updated, stats: stats.coins || {}, coins, bySym: new Map(coins.map(c => [c.sym, c])) };
+  // Two-coin compare pages exist for these pairs only (canonical order: /compare/<a>-vs-<b>/).
+  let pairs = [];
+  try { pairs = (JSON.parse(pairsText).pairs || []).filter(p => Array.isArray(p) && p.length === 2); } catch { pairs = []; }
+  cache = { at: Date.now(), updated: stats.updated, stats: stats.coins || {}, coins, bySym: new Map(coins.map(c => [c.sym, c])), pairs };
   return cache;
 }
 
@@ -124,8 +127,10 @@ const TOOLS = [
       const list = (Array.isArray(symbols) ? symbols : []).slice(0, 5).map(s => d.bySym.get(String(s).toUpperCase()));
       if (list.length < 2 || list.some(c => !c)) return { error: "Give 2 to 5 known symbols; call list_coins." };
       const coins = list.map(c => { const v = statsView(d, c); return { symbol: v.symbol, name: v.name, as_of: v.as_of || null, change_pct: v.change_pct || null, volatility_30d_pct: v.volatility_30d_pct ?? null, max_drawdown_1y_pct: v.max_drawdown_1y?.pct ?? null, high_52w_usd: v.high_52w?.usd ?? null, low_52w_usd: v.low_52w?.usd ?? null, page: v.page }; });
-      // The site's compare pages pair two coins; for 2 to 5 cite each coin's page (listed above) and the stats date.
-      return { coins, cite: cite(`${SITE}/compare/`, d.updated, `Comparison of ${coins.map(c => c.symbol).join(", ")}`) };
+      // Two coins with their own compare page cite that page; otherwise cite /compare/ (each coin's page is listed above).
+      const pair = coins.length === 2 && (d.pairs || []).find(p => new Set(p).size === 2 && p.includes(coins[0].symbol) && p.includes(coins[1].symbol));
+      const url = pair ? `${SITE}/compare/${pair[0].toLowerCase()}-vs-${pair[1].toLowerCase()}/` : `${SITE}/compare/`;
+      return { coins, cite: cite(url, d.updated, `Comparison of ${coins.map(c => c.symbol).join(", ")}`) };
     }
   },
   {

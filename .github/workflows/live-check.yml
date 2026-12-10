@@ -1,0 +1,36 @@
+# Daily check of the live site, the /mcp server (both protocol eras, citations) and the AI discovery files.
+# Runs scripts/check-live.mjs against production from GitHub's runners, so it works even where a Claude session or
+# scheduled task can't reach cryptopriceticker.com. A failure fails the run, and GitHub emails the repository owner.
+# Read-only token, no secrets, no AI; same rules as site-checks.yml (seo-lint section 3c, docs/knowledge/ACCESS.md).
+name: Live check
+
+on:
+  schedule:
+    - cron: "41 13 * * *"   # 13:41 UTC daily (7:41 or 8:41 am US Central), clear of the top of the hour
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: live-check
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Check the live site (one retry, so a single network blip doesn't fail the run)
+        run: |
+          set -o pipefail
+          node scripts/check-live.mjs | tee -a "$GITHUB_STEP_SUMMARY" && exit 0
+          echo "Retrying once in 120 s" && sleep 120
+          node scripts/check-live.mjs | tee -a "$GITHUB_STEP_SUMMARY"
