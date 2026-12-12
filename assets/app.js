@@ -14,7 +14,7 @@
   "use strict";
 
   const SITE = "https://cryptopriceticker.com";
-  const THEMES = ["light", "kali", "parrot"];
+  const THEMES = ["light", "neon"];
   // Display currencies: USD, the three rate coins, and fiat via Coinbase's public USD exchange rates.
   const DISPLAY_FIATS = ["EUR", "GBP", "CAD", "AUD", "JPY", "INR", "BRL", "KRW"];
   const CURRENCIES = ["USD", "BTC", "ETH", "SOL", ...DISPLAY_FIATS];
@@ -96,7 +96,7 @@
   const state = {
     coins: new Map(),
     currency: "USD",
-    theme: "kali",
+    theme: "neon",
     compact: store.get("cpt_compact") === "1",
     sector: "ALL",
     search: "",
@@ -165,11 +165,11 @@
   // First visit follows the device's light/dark setting; widgets are dark unless their embed code says otherwise.
   const prefersLight = () => Boolean(window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches);
   // theme-init.js already chose the theme before first paint (and maps pre-Nov-28 names); read it back.
-  // ?theme=auto (widgets): light or Kali to match the visitor's device, and switch live when it changes.
+  // ?theme=auto (widgets): light or Neon to match the visitor's device, and switch live when it changes.
   const autoTheme = (params.get("theme") || "").toLowerCase() === "auto";
-  state.theme = pick(document.documentElement.getAttribute("data-theme"), THEMES, IS_EMBED || !prefersLight() ? "kali" : "light");
+  state.theme = pick(document.documentElement.getAttribute("data-theme"), THEMES, IS_EMBED || !prefersLight() ? "neon" : "light");
   if (autoTheme && window.matchMedia) matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
-    state.theme = prefersLight() ? "light" : "kali";
+    state.theme = prefersLight() ? "light" : "neon";
     document.documentElement.setAttribute("data-theme", state.theme);
   });
 
@@ -449,7 +449,7 @@
               <span class="${pnlClass(pnlOf(c))}" id="bagpnl-${s}">${pnlText(pnlOf(c))}</span>
             </div>
           </td>
-          <td class="col-center col-more">${state.sector === "WATCH" && state.sortBy === "rank" && state.sortAsc ? `<span class="ord-btns"><button type="button" class="ord-btn" data-action="move-fav" data-sym="${s}" data-dir="-1" aria-label="Move ${s} up">▲</button><button type="button" class="ord-btn" data-action="move-fav" data-sym="${s}" data-dir="1" aria-label="Move ${s} down">▼</button></span>` : ""}<button type="button" class="more-btn${hasAlert ? " has-alert" : ""}" data-action="open-coin" data-sym="${s}" aria-label="${s} details: alerts, holdings and exchange prices">⋯</button></td>
+          <td class="col-center col-more">${state.sector === "WATCH" && state.sortBy === "rank" && state.sortAsc ? `<span class="ord-btns"><button type="button" class="ord-btn" data-action="move-fav" data-sym="${s}" data-dir="-1" aria-label="Move ${s} up">▲</button><button type="button" class="ord-btn" data-action="move-fav" data-sym="${s}" data-dir="1" aria-label="Move ${s} down">▼</button></span>` : ""}<button type="button" class="more-btn${hasAlert ? " has-alert" : ""}" data-action="open-coin" data-sym="${s}" aria-label="${s} details${hasAlert ? " (alert set)" : ""}: alerts, holdings and exchange prices">⋯</button></td>
         </tr>`;
   }
 
@@ -1169,8 +1169,8 @@
               </select></div>
             <div class="form-group"><label for="wgTheme">2. Theme</label>
               <select id="wgTheme" class="form-select">
-                <option value="auto">Auto: light or dark, matching each visitor</option><option value="kali">Kali style (dark blue)</option>
-                <option value="parrot">Parrot style (dark teal)</option><option value="light">Light (brand)</option>
+                <option value="auto">Auto: light or dark, matching each visitor</option><option value="neon">Neon (dark)</option>
+                <option value="light">Light</option>
               </select></div>
             <div class="form-group"><label for="wgCoins">3. Coins (comma-separated tickers)</label>
               <input type="text" id="wgCoins" class="form-input" value="${DEFAULT_WIDGET_COINS}" />
@@ -1411,7 +1411,7 @@
     if (!coins.length) coins = ["BTC", "ETH", "SOL", "TAO"];
 
     const stage = $("wgPreviewStage");
-    stage.setAttribute("data-theme", theme === "auto" ? (prefersLight() ? "light" : "kali") : theme);
+    stage.setAttribute("data-theme", theme === "auto" ? (prefersLight() ? "light" : "neon") : theme);
     stage.innerHTML = buildWidgetMarkup({ layout, coins, curr });
 
     const height = { marquee: 54, grid: 225, single: 180 }[layout];
@@ -1423,7 +1423,7 @@
 <div class="cpt-widget-embed" style="width:100%;max-width:100%;overflow:hidden;border-radius:8px;font-family:sans-serif;">
   <iframe src="${embedUrl}" width="100%" height="${height}" style="border:0;display:block;width:100%;height:${height}px;" loading="lazy" title="${title} — CryptoPriceTicker.com"></iframe>
   <div style="text-align:right;font-size:11px;padding:3px 4px;opacity:0.85;">
-    <a ${hrefAttr(href)} target="_blank" rel="noopener" style="color:#7c3aed;text-decoration:none;font-weight:600;">${anchor}</a>
+    <a ${hrefAttr(href)} target="_blank" rel="noopener" style="color:#c2410c;text-decoration:none;font-weight:600;">${anchor}</a>
   </div>
 </div>
 <!-- End CryptoPriceTicker.com widget -->`;

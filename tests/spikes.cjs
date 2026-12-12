@@ -4,7 +4,7 @@
 // exchange, a quiet market catching up, and a jump under the threshold are not marked. Then in the browser, with the
 // exchanges' minute candles replayed: nothing is read before the box comes into view, the replayed one-exchange
 // spike is marked with Binance's and Kraken's prices, the market-wide move is listed as a real move, a higher
-// threshold redraws without a new request, and there is no sideways scroll at 375 px in each of the three themes.
+// threshold redraws without a new request, and there is no sideways scroll at 375 px in each of the two themes.
 // Usage: node tests/spikes.cjs [base-url]
 const fs = require('node:fs'); const vm = require('node:vm'); const path = require('node:path');
 const issues = []; const check = (ok, msg) => { if (!ok) issues.push(msg); };
@@ -104,7 +104,7 @@ function routes(page, R, hits) {
   await p.waitForFunction(n => document.querySelectorAll('#spikesOut tbody tr').length === 0 && /Checked/.test(document.getElementById('spikesOut').textContent), null, { timeout: 15000 }).catch(() => {});
   check(hits.length > before, 'Check again did not read the exchanges again');
 
-  for (const theme of ['light', 'kali', 'parrot']) {
+  for (const theme of ['light', 'neon']) {
     const m = await (await br.newContext({ viewport: { width: 375, height: 812 } })).newPage();
     m.on('pageerror', e => issues.push(`pageerror (${theme}, 375): ${e.message}`));
     await m.addInitScript(t => { try { localStorage.setItem('cpt_theme', t); } catch (_) {} }, theme);

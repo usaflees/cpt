@@ -31,28 +31,28 @@ const logoOf = c => {
   return c.logo && fs.existsSync(f) ? "data:image/svg+xml;base64," + fs.readFileSync(f).toString("base64") : null;
 };
 
-// Brand palette (see /brand/): cool neon frame, one warm gold accent.
+// Site palette (see /brand/, Dec 12): navy ground, bright orange primary, sky blue accent.
 const FRAME = `width:1200px;height:630px;box-sizing:border-box;padding:70px 76px;position:relative;overflow:hidden;
-  background:radial-gradient(760px 460px at 92% -8%,rgba(155,92,255,.42),transparent 62%),radial-gradient(620px 420px at -6% 112%,rgba(255,63,216,.22),transparent 60%),
-  linear-gradient(rgba(34,232,255,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(34,232,255,.06) 1px,transparent 1px) 0 0/48px 48px,#08051c;
-  font-family:'DejaVu Sans',Arial,sans-serif;color:#f4f0ff`;
+  background:radial-gradient(760px 460px at 92% -8%,rgba(255,122,26,.36),transparent 62%),radial-gradient(620px 420px at -6% 112%,rgba(14,165,233,.24),transparent 60%),
+  linear-gradient(rgba(92,200,255,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(92,200,255,.06) 1px,transparent 1px) 0 0/48px 48px,#060a13;
+  font-family:'DejaVu Sans',Arial,sans-serif;color:#f3f7fc`;
 const footer = right => `<div style="position:absolute;left:76px;right:76px;bottom:54px;display:flex;align-items:center;justify-content:space-between">
     <div style="display:flex;align-items:center;gap:16px">${logo}<span style="font-size:32px;font-weight:800">CryptoPriceTicker<span style="color:#ffc63a">.com</span></span></div>
-    <span style="font-size:24px;color:#b9a8e8;font-family:'DejaVu Sans Mono',monospace">${right}</span>
+    <span style="font-size:24px;color:#93a3ba;font-family:'DejaVu Sans Mono',monospace">${right}</span>
   </div>`;
 // The coin's logo in the neon ring, `d` pixels across.
 const ring = (c, d) => `<div style="width:${d}px;height:${d}px;border-radius:50%;padding:${Math.max(3, Math.round(d / 28))}px;box-sizing:border-box;flex-shrink:0;
-      background:linear-gradient(45deg,#ff3fd8,#9b5cff 50%,#22e8ff);box-shadow:0 0 ${Math.round(d / 4)}px rgba(155,92,255,.65)">
-      <div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2b1366,#120a2e 70%);display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(45deg,#ff7a1a,#ffb020 50%,#38b6ff);box-shadow:0 0 ${Math.round(d / 4)}px rgba(255,122,26,.55)">
+      <div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#142036,#0a1120 70%);display:flex;align-items:center;justify-content:center;
         font-family:'DejaVu Sans Mono',monospace;font-weight:800;font-size:${Math.round(d * (c.sym.length > 4 ? 0.22 : 0.29))}px;color:#ffc63a">${logoOf(c) ? `<img src="${logoOf(c)}" width="${Math.round(d * 0.61)}" height="${Math.round(d * 0.61)}" style="filter:drop-shadow(0 0 2px rgba(255,255,255,.5))">` : esc(c.sym.slice(0, 6))}</div>
     </div>`;
 const shortName = c => c.name.replace(/\s*\(formerly [^)]+\)/, "");
 
 // Sector hub: the sector's name, how many coins it lists, and the logos of its largest coins.
 const sectorCard = (x, members) => `<!DOCTYPE html><html><body style="margin:0"><div style="${FRAME}">
-  <div style="font-size:30px;color:#22e8ff;font-family:'DejaVu Sans Mono',monospace;letter-spacing:1px">SECTOR · ${members.length} COINS</div>
+  <div style="font-size:30px;color:#5cc8ff;font-family:'DejaVu Sans Mono',monospace;letter-spacing:1px">SECTOR · ${members.length} COINS</div>
   <div style="font-size:${x.h1.length > 34 ? 56 : 66}px;font-weight:800;letter-spacing:-1.5px;line-height:1.08;margin-top:18px;max-width:1040px">${esc(x.h1.replace(/: live prices$/, ""))}</div>
-  <div style="font-size:34px;font-weight:700;margin-top:22px;color:#d8ccff">Live prices, 24h moves and weekly performance</div>
+  <div style="font-size:34px;font-weight:700;margin-top:22px;color:#b9c6d8">Live prices, 24h moves and weekly performance</div>
   <div style="display:flex;gap:18px;margin-top:46px">${members.slice(0, 8).map(c => ring(c, 104)).join("")}</div>
   ${footer("Coinbase · Binance · Kraken")}
 </div></body></html>`;
@@ -63,31 +63,31 @@ const compareCard = (a, b) => `<!DOCTYPE html><html><body style="margin:0"><div 
     ${ring(a, 172)}<span style="font-size:60px;font-weight:800;color:#ffc63a;font-family:'DejaVu Sans Mono',monospace">vs</span>${ring(b, 172)}
   </div>
   <div style="text-align:center;font-size:${(shortName(a) + shortName(b)).length > 30 ? 48 : 60}px;font-weight:800;letter-spacing:-1.5px;margin-top:34px">${esc(shortName(a))} vs ${esc(shortName(b))}</div>
-  <div style="text-align:center;font-size:32px;font-weight:700;margin-top:16px;color:#d8ccff">${esc(a.sym)} and ${esc(b.sym)} side by side: returns, swings and range</div>
+  <div style="text-align:center;font-size:32px;font-weight:700;margin-top:16px;color:#b9c6d8">${esc(a.sym)} and ${esc(b.sym)} side by side: returns, swings and range</div>
   ${footer("Live from the exchanges")}
 </div></body></html>`;
 
 const card = c => `<!DOCTYPE html><html><body style="margin:0">
 <div style="width:1200px;height:630px;box-sizing:border-box;padding:70px 76px;position:relative;overflow:hidden;
-  background:radial-gradient(760px 460px at 92% -8%,rgba(155,92,255,.42),transparent 62%),radial-gradient(620px 420px at -6% 112%,rgba(255,63,216,.22),transparent 60%),
-  linear-gradient(rgba(34,232,255,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(34,232,255,.06) 1px,transparent 1px) 0 0/48px 48px,#08051c;
-  font-family:'DejaVu Sans',Arial,sans-serif;color:#f4f0ff">
+  background:radial-gradient(760px 460px at 92% -8%,rgba(255,122,26,.36),transparent 62%),radial-gradient(620px 420px at -6% 112%,rgba(14,165,233,.24),transparent 60%),
+  linear-gradient(rgba(92,200,255,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(92,200,255,.06) 1px,transparent 1px) 0 0/48px 48px,#060a13;
+  font-family:'DejaVu Sans',Arial,sans-serif;color:#f3f7fc">
   <div style="display:flex;align-items:center;gap:30px">
     <div style="width:138px;height:138px;border-radius:50%;padding:5px;box-sizing:border-box;flex-shrink:0;
-      background:linear-gradient(45deg,#ff3fd8,#9b5cff 50%,#22e8ff);box-shadow:0 0 34px rgba(155,92,255,.65)">
-      <div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2b1366,#120a2e 70%);display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(45deg,#ff7a1a,#ffb020 50%,#38b6ff);box-shadow:0 0 34px rgba(255,122,26,.55)">
+      <div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#142036,#0a1120 70%);display:flex;align-items:center;justify-content:center;
         font-family:'DejaVu Sans Mono',monospace;font-weight:800;font-size:${c.sym.length > 4 ? 30 : 40}px;color:#ffc63a;text-shadow:0 0 18px rgba(255,198,58,.55)">${logoOf(c) ? `<img src="${logoOf(c)}" width="84" height="84" style="filter:drop-shadow(0 0 2px rgba(255,255,255,.5))">` : esc(c.sym.slice(0, 6))}</div>
     </div>
     <div>
       <div style="font-size:${c.name.length > 26 ? 44 : 62}px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;max-width:880px">${esc(c.name.replace(/\s*\(formerly [^)]+\)/, ""))}</div>
-      <div style="font-size:34px;color:#b9a8e8;font-family:'DejaVu Sans Mono',monospace;margin-top:10px">${esc(c.sym)} · <span style="color:#22e8ff">live price</span></div>
+      <div style="font-size:34px;color:#93a3ba;font-family:'DejaVu Sans Mono',monospace;margin-top:10px">${esc(c.sym)} · <span style="color:#5cc8ff">live price</span></div>
     </div>
   </div>
   <div style="font-size:38px;font-weight:700;margin-top:64px;line-height:1.3">Live price, 7-day trend, 52-week range<br>and price history, straight from the exchanges.</div>
-  <div style="display:flex;gap:12px;margin-top:30px">${c.sectors.map(s => `<span style="font-size:24px;font-weight:700;padding:8px 18px;border-radius:999px;background:rgba(43,19,102,.65);border:2px solid rgba(155,92,255,.55);color:#e9ddff">${esc(SECTOR_NAMES[s] || s)}</span>`).join("")}</div>
+  <div style="display:flex;gap:12px;margin-top:30px">${c.sectors.map(s => `<span style="font-size:24px;font-weight:700;padding:8px 18px;border-radius:999px;background:rgba(20,32,54,.85);border:2px solid rgba(255,122,26,.6);color:#f3f7fc">${esc(SECTOR_NAMES[s] || s)}</span>`).join("")}</div>
   <div style="position:absolute;left:76px;right:76px;bottom:54px;display:flex;align-items:center;justify-content:space-between">
     <div style="display:flex;align-items:center;gap:16px">${logo}<span style="font-size:32px;font-weight:800">CryptoPriceTicker<span style="color:#ffc63a">.com</span></span></div>
-    <span style="font-size:24px;color:#b9a8e8;font-family:'DejaVu Sans Mono',monospace">Coinbase · Binance · Kraken</span>
+    <span style="font-size:24px;color:#93a3ba;font-family:'DejaVu Sans Mono',monospace">Coinbase · Binance · Kraken</span>
   </div>
 </div></body></html>`;
 
