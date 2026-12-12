@@ -43,8 +43,8 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
 - Scripts reject unknown flags; read a script's header comment for its usage instead of trying `--help`.
 
 ## Where the code misleads
-- `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, `sitemap.xml`, `_redirects`, the home table rows in `index.html` (`tableBody`) and the coin list in `index.html` (between the
-  `coin-index` markers) are generated. Edit `scripts/build-coin-pages.mjs` or `content/*.json`, then rebuild.
+- `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, `sitemap.xml`, `_redirects`, the home table rows in `index.html` (`tableBody`) and the coin and sector lists in `index.html` (between the
+  `coin-index` and `sector-index` markers) are generated. Edit `scripts/build-coin-pages.mjs` or `content/*.json`, then rebuild.
 - `assets/app.css` is layered: later sections override earlier ones. Add changes in the matching late section and check
   both dark and light themes and a 375 px viewport.
 - Strict CSP: no `on*` attributes and no inline scripts except the theme script the build inlines (allowed by its hash).
@@ -56,8 +56,8 @@ guide, research). How sessions work here (cloud/Duet threads, feature recipe): `
   element, and reserve space for anything JavaScript fills in (layout shift).
 - `scripts/`, `tests/`, `_headers`, `.github/`, `assets/app.*`, `CLAUDE.md` are off-limits to the automated daily build and the data-refresh workflow
   (enforced by `seo-lint --base` on `claude/seo-*` branches and by `classify-change`).
-- Workflows are linted (seo-lint section 3c): SHA-pinned `actions/*` only, no secrets (one exception: the public mirror's
-  deploy key in `publish-public.yml`), no `${{ }}` inside `run:` scripts
+- Workflows are linted (seo-lint section 3c): SHA-pinned `actions/*` only, no secrets (two exceptions: the public mirror's
+  deploy key in `publish-public.yml`, the Workers AI token in `data-refresh.yml` job `similar`), no `${{ }}` inside `run:` scripts
   (use `env`), and only `data-refresh.yml` job `publish` may hold a write token. Who can publish: `docs/knowledge/ACCESS.md`.
 
 ## Decisions (details in docs/knowledge/DECISIONS.md)

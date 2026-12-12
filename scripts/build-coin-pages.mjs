@@ -7,6 +7,7 @@
 //   heatmap/index.html      the live market heatmap page
 //   market/index.html       the weekly market report, and market/feed.xml (scripts/lib/market-report.mjs)
 //   index.html              the "Live price pages" link list between the coin-index markers
+//                           and the "Crypto lists by sector" links between the sector-index markers
 //   coin-icons/sprite.svg   every coin logo in one file (scripts/lib/sprite.mjs); its ?v= hash is
 //                           stamped into assets/app.js (LOGO_SPRITE) and the static coin badges
 //
@@ -23,6 +24,7 @@ import { buildSprite } from "./lib/sprite.mjs";
 import { esc, usd, pctText, pctClass } from "./lib/format.mjs";
 import { minifyCss } from "./lib/minify-css.mjs";
 import { bellSection } from "./lib/bell-html.mjs";
+import { historySections } from "./lib/history-sections.mjs";
 if (process.argv.length > 2) { console.error("Unknown argument(s): " + process.argv.slice(2).join(" ") + "\nUsage: node scripts/build-coin-pages.mjs   (no options; regenerates pages, sitemap, _redirects, hashes)"); process.exit(1); }
 
 const SITE = "https://cryptopriceticker.com";
@@ -238,6 +240,7 @@ function sectorRank(c) {
 }
 
 const corrWord = r => (r >= 0.8 ? "very closely tied" : r >= 0.6 ? "closely tied" : r >= 0.3 ? "loosely tied" : r > -0.3 ? "largely independent" : "tending to move the other way");
+const history = historySections({ byCap, stats, sectors, sectorOf, esc, usd, pctText, pctClass, longDate, shortName, nameSym, slug });
 
 // Best and worst complete calendar month (the month of the latest close is still running).
 function monthExtremes(st) {
@@ -374,13 +377,21 @@ function onchainSection(c, oc) {
     </section>`;
 }
 
+// "Similar projects": ranked neighbours from content/similar-coins.json (scripts/similar-coins.mjs, embeddings made
+// at build time). No file, or no entry for a coin, means no such list on that page; nothing is guessed in its place.
+const similarFile = existsSync(ROOT + "content/similar-coins.json") ? JSON.parse(readFileSync(ROOT + "content/similar-coins.json", "utf8")) : {};
+const similarOf = c => (Array.isArray(similarFile.coins?.[c.sym]) ? similarFile.coins[c.sym] : [])
+  .map(s => coins.find(o => o.sym === s)).filter(o => o && o !== c);
+
 function relatedCoins(c) {
   const primary = c.sectors[0];
   const same = byCap.filter(o => o.sym !== c.sym && o.sectors.includes(primary)).slice(0, 8);
+  // Up to 6, leaving out coins already linked in the sector list, so each list adds new links.
+  const similar = similarOf(c).filter(o => !same.includes(o)).slice(0, 6);
   const i = byCap.indexOf(c);
-  const nearby = byCap.slice(Math.max(0, i - 3), i + 4).filter(o => o !== c);
-  const top = byCap.filter(o => o.sym !== c.sym && !same.includes(o) && !nearby.includes(o)).slice(0, Math.max(4, 12 - same.length));
-  return { primary, same, nearby, top };
+  const nearby = byCap.slice(Math.max(0, i - 3), i + 4).filter(o => o !== c && !similar.includes(o));
+  const top = byCap.filter(o => o.sym !== c.sym && !same.includes(o) && !similar.includes(o) && !nearby.includes(o)).slice(0, Math.max(4, 12 - same.length));
+  return { primary, same, similar, nearby, top };
 }
 
 // Price at any moment, list mode (assets/pricelist.js): inside the Time Machine box, closed until opened. Only for
@@ -410,7 +421,7 @@ function coinPage(c) {
   const mcap = c.price * c.supply * 1e6;
   const exNames = c.feeds.map(f => EXCHANGES[f]);
   const pairs = c.feeds.map(f => `${EXCHANGES[f]} (${PAIR[f](c.tickers?.[f] || c.sym)})`);
-  const { primary, same, nearby, top } = relatedCoins(c);
+  const { primary, same, similar, nearby, top } = relatedCoins(c);
   const st = stats[c.sym];
   const o = overrides[c.sym] || {};
   const hub = sectorOf(c.sectors[0]);
@@ -559,7 +570,7 @@ function coinPage(c) {
       <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
     </section>
 
-    ${statsSection(c, st)}${onchainSection(c, onchainFile.coins[c.sym])}
+    ${statsSection(c, st)}${history.coinVsPeers(c)}${onchainSection(c, onchainFile.coins[c.sym])}
 
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">${esc(n)} price on ${list(exNames)}</h2>
@@ -643,7 +654,12 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
       <h2 id="rel-h">More ${esc(SECTOR_NAMES[primary] || primary)} prices</h2>
       <div class="related-list">
           ${relatedLinks(same)}
+      </div>${similar.length ? `
+      <h3>Similar projects</h3>
+      <div class="related-list">
+          ${relatedLinks(similar)}
       </div>
+      <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>` : ""}
       <h3>Similar market cap</h3>
       <div class="related-list">
           ${relatedLinks(nearby)}
@@ -833,6 +849,7 @@ function sectorPage(x) {
       </div>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) as of ${asOf ? longDate(asOf) : longDate(updated)}; updated weekly. Tap any coin for its live price.</p>
     </section>
+${history.sectorMonths(x)}
 
     ${coinLines ? `<section class="page-section prose" aria-labelledby="each-h">
       <h2 id="each-h">${x.slug === "stablecoins" ? "How each stablecoin's peg held over the year" : `${esc((x.listNoun || x.noun)[0].toUpperCase() + (x.listNoun || x.noun).slice(1))}: 1-year performance and rank`}</h2>
@@ -1058,6 +1075,7 @@ function heatmapPage() {
     <div class="hm-legend" aria-hidden="true"><span>−8%</span><span class="hm-scale"></span><span>+8%</span></div>
 
     ${weeklyMovesHtml("moves-h")}
+${history.sectorHeat()}
 
     <section class="page-section prose" aria-labelledby="read-h">
       <h2 id="read-h">How to read the crypto heat map</h2>
@@ -1095,7 +1113,7 @@ writeFileSync(ROOT + "heatmap/index.html", heatmapPage());
   const racePath = ROOT + "race/index.html", rh = readFileSync(racePath, "utf8");
   const a = rh.indexOf("<!-- weekly-moves:start"), b = rh.indexOf("<!-- weekly-moves:end -->");
   if (a < 0 || b < 0) throw new Error("weekly-moves markers not found in race/index.html");
-  writeFileSync(racePath, rh.slice(0, rh.indexOf("\n", a) + 1) + "    " + weeklyMovesHtml("moves-h") + "\n    " + rh.slice(b));
+  writeFileSync(racePath, rh.slice(0, rh.indexOf("\n", a) + 1) + "    " + weeklyMovesHtml("moves-h") + history.monthlyWinners() + "\n    " + rh.slice(b));
 }
 const STATIC_PAGES = { "/about/": "about/index.html", "/widgets/": "widgets/index.html", "/brand/": "brand/index.html", "/accessibility/": "accessibility/index.html", "/trust/": "trust/index.html", "/race/": "race/index.html" };
 const pageDatesPath = ROOT + "content/page-dates.json";
@@ -1197,6 +1215,17 @@ if (start < 0 || end < 0) throw new Error("coin-index markers not found in index
 const startLineEnd = html.indexOf("\n", start) + 1;
 const links = byCap.map(c => `          <a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a>`).join("\n");
 writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice(end));
+
+// 4b. Sector hub links on the home page: the home page is the page Google crawls most, and without this list the
+// nine hubs were linked only from the heatmap, the weekly report and coin pages (seo-audit: 13–41 inbound links).
+{
+  const h = readFileSync(indexPath, "utf8");
+  const a = h.indexOf("<!-- sector-index:start"), b = h.indexOf("<!-- sector-index:end -->");
+  if (a < 0 || b < 0) throw new Error("sector-index markers not found in index.html");
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const hubs = sectors.map(x => `          <a href="/sector/${x.slug}/">${esc(cap(x.listNoun))}</a>`).join("\n");
+  writeFileSync(indexPath, h.slice(0, h.indexOf("\n", a) + 1) + hubs + "\n" + h.slice(b));
+}
 
 // 5. Home table snapshot: the top 25 rows as the first HTML, so crawlers and AI answer engines that
 // don't run scripts see names, prices, market caps and links. The markup matches the first render of

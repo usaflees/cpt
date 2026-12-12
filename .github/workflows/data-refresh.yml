@@ -2,10 +2,15 @@
 # run the full QA suite (lint, links, browser tests, axe, whole-site crawl) and, only if the change is
 # data-only (scripts/classify-change.mjs) and not degraded (scripts/check-refresh.mjs), push to main,
 # which Cloudflare Pages deploys. Then it checks production and pings IndexNow.
-# Same gates as the weekly Claude task's auto-merge (DECISIONS 2026-10-30), with no secrets and no AI.
+# Same gates as the weekly Claude task's auto-merge (DECISIONS 2026-10-30), with no AI session. Its only secrets are
+# the Workers AI token and account ID that the similar job reads.
 # Run by hand: Actions → Weekly data refresh → Run workflow (untick "publish" for a dry run).
 #
-# Two jobs, on purpose (docs/knowledge/ACCESS.md):
+# Three jobs, on purpose (docs/knowledge/ACCESS.md):
+#   similar  read-only token, installs nothing, and the only job that reads a secret: a Cloudflare token that can
+#            run Workers AI models and nothing else (DECISIONS 2026-12-06). Recomputes content/similar-coins.json
+#            ("Similar projects" on coin pages) only when the coin texts changed; otherwise it calls nothing.
+#            Without the secrets it skips and the lists already in the repository stay. Output: that one file.
 #   refresh  read-only token. Calls outside APIs, installs the browser test tools from npm and runs QA.
 #            Its only output is a patch file.
 #   publish  the only job in this repository whose token can write. It installs nothing: it applies the
@@ -33,7 +38,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  similar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      # Uses the runner's own Node (no setup-node: this job installs nothing). Setup for the owner: docs/knowledge/ACCESS.md.
+      - name: Recompute similar projects if the coin texts changed
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/similar"
+          node scripts/similar-coins.mjs --out "$RUNNER_TEMP/similar/similar-coins.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: similar
+          path: ${{ runner.temp }}/similar
+          if-no-files-found: ignore
+          retention-days: 7
+
   refresh:
+    needs: similar
+    # Runs even when the similar job failed: the lists in the repository then stay as they are.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -51,6 +84,13 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+
+      # New similar-projects lists, when the similar job made any (no artifact means nothing changed).
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          name: similar
+          path: content
 
       - name: Refresh market data and rebuild
         id: refresh
@@ -98,7 +138,8 @@ jobs:
 
   publish:
     needs: refresh
-    if: needs.refresh.outputs.code == '0'
+    # !cancelled(): a failed similar job (two jobs up) must not stop the publish; refresh must still have passed.
+    if: ${{ !cancelled() && needs.refresh.result == 'success' && needs.refresh.outputs.code == '0' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

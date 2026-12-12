@@ -12,15 +12,29 @@
 //   /assets/coins.js          the coin registry (name, sectors, exchanges)
 //   Coinbase Exchange and Kraken public tickers, fetched only by get_live_price and cached 20 s at the edge
 //
+// Two eras of MCP, both stateless here (spec read 2026-12-08, modelcontextprotocol.io/specification/2026-07-28):
+//   Legacy (2024-11-05 to 2025-11-25): the client starts with initialize, then calls methods without version metadata.
+//   Modern (2026-07-28): no initialize; every request carries its version in params._meta and the MCP-Protocol-Version
+//   header, plus Mcp-Method (and Mcp-Name on tools/call) headers that must match the body (else 400, -32020); an
+//   unknown version gets 400 with -32022 and the supported list; an unknown method gets 404; results carry
+//   resultType, and server/discover and tools/list carry caching hints (ttlMs, cacheScope).
 // Runs only for /mcp (listed in /_routes.json); every other request never invokes a Function.
 const SITE = "https://cryptopriceticker.com";
 // Newest first; Cloudflare's own MCP servers list 2026-07-28 support (developers.cloudflare.com, read 2026-11-23).
 const VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+const MODERN = ["2026-07-28"]; // versions without initialize, where every request carries its own version
+const PV = "io.modelcontextprotocol/protocolVersion";
+const SERVER_INFO = { name: "cryptopriceticker", title: "CryptoPriceTicker.com", version: "0.2.0", websiteUrl: SITE };
+const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number.";
+// Sector code -> hub page (RWA has no hub yet).
+const SECTOR_PAGE = { L1: "layer-1", L2: "layer-2", DePIN: "depin", AI: "ai", DeFi: "defi", Privacy: "privacy", Gaming: "gaming", Meme: "memecoins", Stable: "stablecoins" };
 const SECTORS = ["L1", "L2", "DePIN", "AI", "DeFi", "RWA", "Privacy", "Gaming", "Meme", "Stable"];
 const KRAKEN_REST = { BTC: "XBT", DOGE: "XDG" }; // Kraken's REST names that differ from the ticker
-const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type, mcp-protocol-version, mcp-session-id, authorization", "access-control-expose-headers": "mcp-protocol-version, retry-after" };
+const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type, mcp-protocol-version, mcp-method, mcp-name, mcp-session-id, authorization", "access-control-expose-headers": "mcp-protocol-version, retry-after" };
 
 const page = sym => `${SITE}/coin/${sym.toLowerCase()}/`;
+// What an AI app should show when it uses a figure: the publisher, the page that shows it and the date it holds for.
+const cite = (url, asOf, what) => ({ publisher: "CryptoPriceTicker.com", url, as_of: asOf || null, text: `${what}, CryptoPriceTicker.com${asOf ? `, as of ${asOf}` : ""}` });
 const num = v => (typeof v === "number" && isFinite(v) ? v : null);
 
 // ---------- Data (cached per isolate for 10 minutes) ----------
@@ -47,7 +61,7 @@ async function loadData(env, origin) {
 
 function statsView(d, c) {
   const s = d.stats[c.sym];
-  if (!s) return { symbol: c.sym, name: c.name, page: page(c.sym), stats: null, note: "No daily history computed for this coin yet." };
+  if (!s) return { symbol: c.sym, name: c.name, page: page(c.sym), stats: null, note: "No daily history computed for this coin yet.", cite: cite(page(c.sym), null, `${c.name} (${c.sym}) price`) };
   const monthly = (s.monthly || []).filter(m => num(m.change) !== null);
   const best = monthly.reduce((a, m) => (!a || m.change > a.change ? m : a), null);
   const worst = monthly.reduce((a, m) => (!a || m.change < a.change ? m : a), null);
@@ -58,7 +72,8 @@ function statsView(d, c) {
     high_52w: { usd: num(s.high52w), date: s.high52wDate || null }, low_52w: { usd: num(s.low52w), date: s.low52wDate || null },
     volatility_30d_pct: num(s.volatility30d),
     max_drawdown_1y: { pct: num(s.maxDrawdown1y), from: s.maxDrawdownFrom || null, to: s.maxDrawdownTo || null },
-    best_month: best && { month: best.month, change_pct: best.change }, worst_month: worst && { month: worst.month, change_pct: worst.change }
+    best_month: best && { month: best.month, change_pct: best.change }, worst_month: worst && { month: worst.month, change_pct: worst.change },
+    cite: cite(page(c.sym), s.asOf, `${c.name} (${c.sym}) stats from ${s.source || "exchange"} daily closes`)
   };
 }
 const median = xs => { const v = xs.filter(x => x !== null).sort((a, b) => a - b); if (!v.length) return null; const m = v.length >> 1; return Math.round((v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2) * 100) / 100; };
@@ -88,15 +103,15 @@ const TOOLS = [
     title: "List tracked coins",
     description: "The coins CryptoPriceTicker.com tracks (about 115), with name, sectors and page, optionally filtered to one sector.",
     inputSchema: { type: "object", properties: { sector: { type: "string", enum: SECTORS } } },
-    annotations: { readOnlyHint: true, openWorldHint: false },
-    run: (d, { sector }) => ({ coins: d.coins.filter(c => !sector || c.sectors.includes(sector)).map(c => ({ symbol: c.sym, name: c.name, sectors: c.sectors, page: page(c.sym) })) })
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: (d, { sector }) => ({ coins: d.coins.filter(c => !sector || c.sectors.includes(sector)).map(c => ({ symbol: c.sym, name: c.name, sectors: c.sectors, page: page(c.sym) })), cite: cite(SECTOR_PAGE[sector] ? `${SITE}/sector/${SECTOR_PAGE[sector]}/` : `${SITE}/`, null, sector ? `${sector} coins tracked` : "Coins tracked") })
   },
   {
     name: "get_coin_stats",
     title: "Coin performance stats",
     description: "Computed from a year of daily closes: last weekly close, 7d/30d/90d/1y change, 52-week high and low with dates, 30-day volatility, largest fall in the year with dates, best and worst month. Dated; refreshed weekly. Not live prices: use get_live_price for those.",
     inputSchema: { type: "object", properties: { symbol: { type: "string" } }, required: ["symbol"] },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (d, { symbol }) => { const c = d.bySym.get(String(symbol || "").toUpperCase()); return c ? statsView(d, c) : { error: `Unknown symbol ${symbol}; call list_coins.` }; }
   },
   {
@@ -104,11 +119,13 @@ const TOOLS = [
     title: "Compare coins",
     description: "Side-by-side performance of 2 to 5 coins from the same dated stats as get_coin_stats: changes, volatility, largest fall and 52-week range.",
     inputSchema: { type: "object", properties: { symbols: { ...symbolList, minItems: 2, maxItems: 5 } }, required: ["symbols"] },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (d, { symbols }) => {
       const list = (Array.isArray(symbols) ? symbols : []).slice(0, 5).map(s => d.bySym.get(String(s).toUpperCase()));
       if (list.length < 2 || list.some(c => !c)) return { error: "Give 2 to 5 known symbols; call list_coins." };
-      return { coins: list.map(c => { const v = statsView(d, c); return { symbol: v.symbol, name: v.name, as_of: v.as_of || null, change_pct: v.change_pct || null, volatility_30d_pct: v.volatility_30d_pct ?? null, max_drawdown_1y_pct: v.max_drawdown_1y?.pct ?? null, high_52w_usd: v.high_52w?.usd ?? null, low_52w_usd: v.low_52w?.usd ?? null, page: v.page }; }) };
+      const coins = list.map(c => { const v = statsView(d, c); return { symbol: v.symbol, name: v.name, as_of: v.as_of || null, change_pct: v.change_pct || null, volatility_30d_pct: v.volatility_30d_pct ?? null, max_drawdown_1y_pct: v.max_drawdown_1y?.pct ?? null, high_52w_usd: v.high_52w?.usd ?? null, low_52w_usd: v.low_52w?.usd ?? null, page: v.page }; });
+      // The site's compare pages pair two coins; for 2 to 5 cite each coin's page (listed above) and the stats date.
+      return { coins, cite: cite(`${SITE}/compare/`, d.updated, `Comparison of ${coins.map(c => c.symbol).join(", ")}`) };
     }
   },
   {
@@ -116,7 +133,7 @@ const TOOLS = [
     title: "Sector performance",
     description: "Median 7d, 30d and 1y change and volatility of the coins in one sector (Layer 1, AI, DePIN, DeFi and so on), with its best and worst performer over 30 days. From the dated weekly stats.",
     inputSchema: { type: "object", properties: { sector: { type: "string", enum: SECTORS } }, required: ["sector"] },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (d, { sector }) => {
       if (!SECTORS.includes(sector)) return { error: `sector must be one of ${SECTORS.join(", ")}` };
       const rows = d.coins.filter(c => c.sectors.includes(sector) && d.stats[c.sym]).map(c => ({ c, s: d.stats[c.sym] }));
@@ -127,7 +144,8 @@ const TOOLS = [
         sector, as_of: d.updated, coins: rows.length,
         median_change_pct: { "7d": median(rows.map(r => num(r.s.change7d))), "30d": median(rows.map(r => num(r.s.change30d))), "1y": median(rows.map(r => num(r.s.change1y))) },
         median_volatility_30d_pct: median(rows.map(r => num(r.s.volatility30d))),
-        best_30d: pick(by30[0]), worst_30d: pick(by30[by30.length - 1])
+        best_30d: pick(by30[0]), worst_30d: pick(by30[by30.length - 1]),
+        cite: cite(SECTOR_PAGE[sector] ? `${SITE}/sector/${SECTOR_PAGE[sector]}/` : `${SITE}/`, d.updated, `${sector} sector performance`)
       };
     }
   },
@@ -136,7 +154,7 @@ const TOOLS = [
     title: "Live price on two exchanges",
     description: "Current USD price of up to 5 coins on Coinbase and Kraken (where listed), fetched now and cached for 20 seconds, with the gap between the two in basis points. A missing exchange is null.",
     inputSchema: { type: "object", properties: { symbols: { ...symbolList, maxItems: 5 } }, required: ["symbols"] },
-    annotations: { readOnlyHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     run: async (d, { symbols }) => {
       const list = (Array.isArray(symbols) ? symbols : []).slice(0, 5); // at most 10 upstream requests per call
       const out = await Promise.all(list.map(async s => {
@@ -146,16 +164,20 @@ const TOOLS = [
         const gap = cb && kr ? Math.round((Math.abs(cb - kr) / Math.min(cb, kr)) * 1e5) / 10 : null;
         return { symbol: c.sym, name: c.name, coinbase_usd: cb, kraken_usd: kr, gap_bps: gap, page: page(c.sym) };
       }));
-      return { as_of: new Date().toISOString(), note: "Gaps ignore fees and spreads.", prices: out };
+      const asOf = new Date().toISOString();
+      return { as_of: asOf, note: "Gaps ignore fees and spreads.", prices: out, cite: cite(out.length === 1 && out[0].page ? out[0].page : `${SITE}/`, asOf, "Live Coinbase and Kraken prices") };
     }
   }
 ];
 
 // ---------- JSON-RPC over Streamable HTTP ----------
 const json = (body, status = 200, extra = {}) => new Response(body === null ? null : JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex", ...CORS, ...extra } });
-const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
+const rpcError = (id, code, message, data) => ({ jsonrpc: "2.0", id: id ?? null, error: data === undefined ? { code, message } : { code, message, data } });
+const HOUR = 3600e3;
 
-async function handle(msg, env, origin) {
+// modern: the request's 2026-07-28-style version, or null for a legacy request. Returns a JSON-RPC message, or
+// { status, body } when the HTTP status is not 200.
+async function handle(msg, env, origin, modern = null) {
   if (!msg || typeof msg !== "object") return rpcError(null, -32600, "Invalid Request");
   const { id, method } = msg;
   const params = msg.params && typeof msg.params === "object" ? msg.params : {};
@@ -163,26 +185,54 @@ async function handle(msg, env, origin) {
   if (msg.jsonrpc === "2.0" && method === undefined && ("result" in msg || "error" in msg)) return null;
   if (msg.jsonrpc !== "2.0" || typeof method !== "string") return rpcError(id, -32600, "Invalid Request");
   if (id === undefined) return null; // notification (e.g. notifications/initialized): nothing to answer
-  if (method === "initialize") {
+  // Modern results say how to read them (resultType); legacy clients get the shapes they always had.
+  const ok = result => ({ jsonrpc: "2.0", id, result: modern ? { resultType: "complete", ...result } : result });
+  if (method === "initialize" && !modern) {
     const asked = params.protocolVersion;
-    return { jsonrpc: "2.0", id, result: {
-      protocolVersion: VERSIONS.includes(asked) ? asked : VERSIONS[0],
-      capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: "cryptopriceticker", title: "CryptoPriceTicker.com", version: "0.1.0", websiteUrl: SITE },
-      instructions: "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; get_live_price fetches Coinbase and Kraken now. Cite the coin's page when you use a number."
-    } };
+    // initialize only exists in the legacy versions, so a client that asks for 2026-07-28 here gets the newest legacy one.
+    const legacy = VERSIONS.filter(v => !MODERN.includes(v));
+    return ok({ protocolVersion: legacy.includes(asked) ? asked : legacy[0], capabilities: { tools: { listChanged: false } }, serverInfo: SERVER_INFO, instructions: INSTRUCTIONS });
   }
-  if (method === "ping") return { jsonrpc: "2.0", id, result: {} };
-  if (method === "tools/list") return { jsonrpc: "2.0", id, result: { tools: TOOLS.map(({ run, ...t }) => t) } };
+  if (method === "server/discover")
+    return ok({ ...(modern ? {} : { resultType: "complete" }), supportedVersions: VERSIONS, capabilities: { tools: { listChanged: false } }, _meta: { "io.modelcontextprotocol/serverInfo": SERVER_INFO }, instructions: INSTRUCTIONS, ttlMs: HOUR, cacheScope: "public" });
+  if (method === "ping") return ok({});
+  if (method === "tools/list") return ok({ tools: TOOLS.map(({ run, ...t }) => t), ...(modern ? { ttlMs: HOUR, cacheScope: "public" } : {}) });
   if (method === "tools/call") {
     const tool = TOOLS.find(t => t.name === params.name);
     if (!tool) return rpcError(id, -32602, `Unknown tool: ${params.name}`);
     let data;
     try { data = await tool.run(await loadData(env, origin), params.arguments && typeof params.arguments === "object" ? params.arguments : {}); }
     catch (e) { data = { error: "The site's data could not be read just now; try again." }; }
-    return { jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(data) }], structuredContent: data, isError: Boolean(data && data.error) } };
+    return ok({ content: [{ type: "text", text: JSON.stringify(data) }], structuredContent: data, isError: Boolean(data && data.error) });
   }
-  return rpcError(id, -32601, `Method not found: ${method}`);
+  const notFound = rpcError(id, -32601, `Method not found: ${method}`);
+  return modern ? { status: 404, body: notFound } : notFound;
+}
+
+// Mcp-Name may carry a Base64 sentinel (=?base64?...?=) for values that are not plain ASCII.
+const headerValue = v => {
+  const m = /^=\?base64\?([A-Za-z0-9+/=]*)\?=$/.exec(v || "");
+  if (!m) return v;
+  try { return new TextDecoder().decode(Uint8Array.from(atob(m[1]), ch => ch.charCodeAt(0))); } catch { return undefined; }
+};
+// The checks a modern (2026-07-28) request must pass before its body is trusted; returns an error response or null.
+function checkModern(request, body) {
+  const id = body.id;
+  const said = body.params?._meta?.[PV], header = request.headers.get("mcp-protocol-version");
+  const mismatch = message => json(rpcError(id, -32020, `Header mismatch: ${message}`), 400);
+  if (!header) return mismatch("the MCP-Protocol-Version header is missing");
+  if (header !== said) return mismatch(`MCP-Protocol-Version header '${header}' does not match the body's ${PV} '${said ?? "(none)"}'`);
+  if (!MODERN.includes(said)) return json(rpcError(id, -32022, "Unsupported protocol version", { supported: VERSIONS, requested: String(said) }), 400);
+  if (id === undefined) return null; // a notification: nothing to route on
+  const m = request.headers.get("mcp-method");
+  if (m === null) return mismatch("the Mcp-Method header is missing");
+  if (m !== body.method) return mismatch(`Mcp-Method header '${m}' does not match body value '${body.method}'`);
+  if (body.method === "tools/call") {
+    const n = request.headers.get("mcp-name");
+    if (n === null) return mismatch("the Mcp-Name header is missing");
+    if (headerValue(n) !== body.params?.name) return mismatch("Mcp-Name header does not match the tool name in the body");
+  }
+  return null;
 }
 
 // ---------- Rate limit (best effort, per isolate) ----------
@@ -236,7 +286,16 @@ export async function onRequest({ request, env }) {
     body = JSON.parse(new TextDecoder().decode(bytes));
   } catch (e) { return json(rpcError(null, -32700, "Parse error"), 400); }
   if (Array.isArray(body)) return json(rpcError(null, -32600, "Batches are not supported"), 400);
+  // Modern when the body's _meta names 2026-07-28, or a version this server has never heard of (a newer client, which
+  // gets -32022 with the list to choose from). Anything else is a legacy request, including a client that sends only
+  // the header: until 0.2.0, initialize could negotiate 2026-07-28, and those clients send no _meta.
+  const said = body?.params?._meta?.[PV];
+  const modern = said !== undefined && (MODERN.includes(said) || !VERSIONS.includes(said));
+  if (modern) { const bad = checkModern(request, body); if (bad) return bad; }
   if (body?.method === "tools/call" && body.params?.name === "get_live_price" && (wait = overLimit(ip, "live"))) return tooMany(body.id, wait);
-  const out = await handle(body, env, origin);
-  return out === null ? new Response(null, { status: 202, headers: CORS }) : json(out, 200, body?.method === "initialize" ? { "mcp-protocol-version": out.result?.protocolVersion || VERSIONS[0] } : {});
+  const out = await handle(body, env, origin, modern ? said : null);
+  if (out === null) return new Response(null, { status: 202, headers: CORS });
+  if (out.status) return json(out.body, out.status, { "mcp-protocol-version": said });
+  if (modern) return json(out, 200, { "mcp-protocol-version": said });
+  return json(out, 200, body?.method === "initialize" ? { "mcp-protocol-version": out.result?.protocolVersion || VERSIONS[1] } : {});
 }

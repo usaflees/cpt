@@ -13,7 +13,7 @@
   "use strict";
   const api = window.CPT;
   if (!api || api.MODE !== "home") return;
-  const { state, fmtPrice, esc, coinUrl, getRate, currSymbol } = api;
+  const { state, fmtPrice, esc, coinUrl, hrefAttr, getRate, currSymbol } = api;
   // Gap prices need enough digits to show the gap: 4 significant digits below one cent.
   const gapPrice = usd => { const r = getRate(); if (!r) return "—"; const v = usd / r; return v >= 0.01 ? fmtPrice(usd) : currSymbol() + v.toFixed(Math.min(14, 3 - Math.floor(Math.log10(v)))); };
   const $ = id => document.getElementById(id);
@@ -52,7 +52,7 @@
     if (!top.length) return; // keep the placeholders until two exchanges have reported
     const max = Math.max(top[0].pct, 0.05);
     gapList.innerHTML = top.map(r => `<li class="gap-row">
-        <a class="gap-sym" href="${coinUrl(r.c.sym)}">${esc(r.c.sym)}</a>
+        <a class="gap-sym" ${hrefAttr(coinUrl(r.c.sym))}>${esc(r.c.sym)}</a>
         <span class="gap-mid"><span class="gap-bar" style="width:${Math.max(2, (r.pct / max) * 100).toFixed(1)}%"></span>
           <span class="gap-where">cheapest ${EX[r.lo[0]]} ${gapPrice(r.lo[1])} · dearest ${EX[r.hi[0]]} ${gapPrice(r.hi[1])}</span></span>
         <span class="gap-pct">${r.pct.toFixed(2)}%</span>
@@ -79,7 +79,7 @@
   }
   function tile(c) {
     const s = esc(c.sym);
-    return `<a class="tv-tile" href="${coinUrl(c.sym)}"><span class="tv-sym">${s}<small>${esc(c.name)}</small></span>
+    return `<a class="tv-tile" ${hrefAttr(coinUrl(c.sym))}><span class="tv-sym">${s}<small>${esc(c.name)}</small></span>
       <span class="tv-price" id="tvp-${s}">${fmtPrice(c.price)}</span><span class="tv-chg" id="tvc-${s}"></span></a>`;
   }
   function drawTv() {
