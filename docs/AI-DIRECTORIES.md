@@ -140,13 +140,18 @@ change with the date and page to cite"), not the numbers.
 > figure is. Stats are dated and not live; prices from the live tool are cached for 20 seconds. Nothing here is
 > investment advice, and the server offers no trading, forecasts or account access.
 
-If `get_live_price` is dropped (blocker 1), remove its bullet and the "and live Coinbase/Kraken prices" part of the
-one-liner.
+If `get_live_price` is dropped (blocker 1), that code change goes in its own PR, merges before the registry
+republish, and bumps the version (then use the new version in the manifest). Also update here: its bullet above, the
+one-liner, "5 tools" in the Claude table, the `capabilities` list, the release notes and test case P5 (replace it
+with a second stats prompt, such as "What was Bitcoin's largest fall this year?", since OpenAI wants exactly five).
+
+"No ads" is true today; if ads ever go on the site (CLAUDE.md goal 4), edit both listings the same day.
 
 ## MCP Registry republish (0.1.0 → 0.2.0)
 
-The registry lists `io.github.usaflees/cryptopriceticker` at 0.1.0 (published 8 Dec). `main` already carries 0.2.0 in
-both `scripts/mcp-registry/server.json` and `SERVER_INFO` in `functions/mcp.js` (PR 76). To republish: GitHub >
+The registry lists `io.github.usaflees/cryptopriceticker` at 0.1.0 (published 8 Dec according to the project notes;
+not re-checked on the registry today). `main` already carries 0.2.0 in both `scripts/mcp-registry/server.json` and
+`SERVER_INFO` in `functions/mcp.js` (commit 7b40890, the /mcp fix put live on 10 Dec). To republish: GitHub >
 Actions > "MCP Registry listing" > Run workflow on `main`. The workflow runs only on that press and publishes only
 main's `server.json`. Its description still says "live Coinbase/Kraken prices"; change it first if blocker 1 drops
 that tool.
@@ -170,7 +175,8 @@ This is a Cloudflare setting, so it is the owner's to set.
 
 ## Order of steps for the owner
 
-1. Decide blocker 1 (data rights) and the company name and support contact.
+1. Decide blocker 1 (data rights) and the company name and support contact. If `get_live_price` goes, that PR
+   comes next (see the note under "Long description").
 2. Approve item 3 (Terms and Privacy pages, plus the `/about/` AI section) and put it live.
 3. Set the rate-limit rule.
 4. Republish the MCP Registry listing.
