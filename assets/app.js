@@ -449,7 +449,7 @@
               <span class="${pnlClass(pnlOf(c))}" id="bagpnl-${s}">${pnlText(pnlOf(c))}</span>
             </div>
           </td>
-          <td class="col-center col-more">${state.sector === "WATCH" && state.sortBy === "rank" && state.sortAsc ? `<span class="ord-btns"><button type="button" class="ord-btn" data-action="move-fav" data-sym="${s}" data-dir="-1" aria-label="Move ${s} up">▲</button><button type="button" class="ord-btn" data-action="move-fav" data-sym="${s}" data-dir="1" aria-label="Move ${s} down">▼</button></span>` : ""}<button type="button" class="more-btn${hasAlert ? " has-alert" : ""}" data-action="open-coin" data-sym="${s}" aria-label="${s} details: alerts, holdings and exchange prices">⋯</button></td>
+          <td class="col-center col-more">${state.sector === "WATCH" && state.sortBy === "rank" && state.sortAsc ? `<span class="ord-btns"><button type="button" class="ord-btn" data-action="move-fav" data-sym="${s}" data-dir="-1" aria-label="Move ${s} up">▲</button><button type="button" class="ord-btn" data-action="move-fav" data-sym="${s}" data-dir="1" aria-label="Move ${s} down">▼</button></span>` : ""}<button type="button" class="more-btn${hasAlert ? " has-alert" : ""}" data-action="open-coin" data-sym="${s}" aria-label="${s} details${hasAlert ? " (alert set)" : ""}: alerts, holdings and exchange prices">⋯</button></td>
         </tr>`;
   }
 

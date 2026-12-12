@@ -1928,6 +1928,10 @@ tbody tr:hover { background-color: var(--bg-hover); box-shadow: inset 3px 0 0 va
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 5px var(--accent-glow); }
 [data-theme="neon"] .chip.active { background: linear-gradient(135deg, #ffb347, #ff8a1f 50%, #ff6a00); border-color: transparent; color: #1a0a00; box-shadow: 0 0 22px -4px rgba(255, 122, 26, 0.65); }
 [data-theme="light"] .chip.active { background: linear-gradient(135deg, #ff9a3c, #ff7a1a 50%, #f25c05); border-color: transparent; color: #1a0a00; box-shadow: 0 8px 20px -10px rgba(242, 92, 5, 0.7); }
+.chip.active .count { opacity: 0.9; }
+/* Alert set: a dot as well as the colour, so it never reads as plain brand orange */
+.more-btn.has-alert { position: relative; }
+.more-btn.has-alert::after { content: ""; position: absolute; top: 3px; right: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 0 2px var(--bg-secondary); }
 
 /* Embeds keep their compact type: widgets sit in narrow iframes on other people's sites. */
 body.is-embed .hero-title, body.is-embed .page-section h2 { font-family: var(--font-sans); }
