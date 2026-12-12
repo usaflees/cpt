@@ -100,8 +100,8 @@ export function comparePages(pairs, h) {
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${canonical}" />
   <link rel="preload" href="/assets/app.css" as="style" />
-  <meta name="theme-color" content="#08051c" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#060a13" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f5f8fc" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

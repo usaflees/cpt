@@ -1423,7 +1423,7 @@
 <div class="cpt-widget-embed" style="width:100%;max-width:100%;overflow:hidden;border-radius:8px;font-family:sans-serif;">
   <iframe src="${embedUrl}" width="100%" height="${height}" style="border:0;display:block;width:100%;height:${height}px;" loading="lazy" title="${title} — CryptoPriceTicker.com"></iframe>
   <div style="text-align:right;font-size:11px;padding:3px 4px;opacity:0.85;">
-    <a ${hrefAttr(href)} target="_blank" rel="noopener" style="color:#7c3aed;text-decoration:none;font-weight:600;">${anchor}</a>
+    <a ${hrefAttr(href)} target="_blank" rel="noopener" style="color:#c2410c;text-decoration:none;font-weight:600;">${anchor}</a>
   </div>
 </div>
 <!-- End CryptoPriceTicker.com widget -->`;

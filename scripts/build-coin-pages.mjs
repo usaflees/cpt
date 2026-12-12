@@ -141,8 +141,8 @@ const avatarHtml = (c, eager = false) => c.logo
 
 // Two themes since Dec 6, both from the /brand/ kit (theme-init.js maps the old names). The build syncs these buttons into hand-written pages too.
 const THEMES = [["light", "Light"], ["neon", "Neon (dark)"]];
-// Browser toolbar colour on dark devices: the Neon background (brand Midnight), which those devices get by default.
-const DARK_BAR = "#08051c";
+// Browser toolbar colour on dark devices: the Neon background (deep navy), which those devices get by default.
+const DARK_BAR = "#060a13";
 const themeButtons = THEMES.map(([t, label]) => `<button type="button" class="theme-btn" data-action="theme" data-theme-val="${t}" title="${label}" aria-label="Theme: ${label}"><span class="swatch sw-${t}"></span></button>`).join("");
 const currencyButtons = [["USD", "$"], ["BTC", "₿"], ["ETH", "Ξ"], ["SOL", "◎"]]
   .map(([c, s]) => `<button type="button" class="btn-toggle" data-action="curr" data-curr="${c}" aria-label="Prices in ${c}">${s}</button>`).join("");
@@ -475,7 +475,7 @@ function coinPage(c) {
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${url(c.sym)}" />
   <meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#f5f8fc" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <meta name="cpt-agent" content="/assets/agent.js" />
   <meta name="cpt-ondevice" content="/assets/ondevice.js" />
@@ -802,7 +802,7 @@ function sectorPage(x) {
   <link rel="canonical" href="${sectorUrl(x)}" />
   <link rel="preload" href="/assets/app.css" as="style" />
   <meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#f5f8fc" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -922,7 +922,7 @@ function convertPage() {
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${pageUrl}" />
   <meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#f5f8fc" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -1021,7 +1021,7 @@ function heatmapPage() {
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${pageUrl}" />
   <meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#f5f8fc" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

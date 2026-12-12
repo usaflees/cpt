@@ -4,17 +4,17 @@
    (assets/theme-init.js, app.js). */
 :root, [data-theme="light"] {
   color-scheme: light;
-  --bg-primary: #f7f5ff;
+  --bg-primary: #f5f8fc;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #f0ecfc;
-  --bg-hover: rgba(109, 40, 217, 0.05);
-  --border: #e3dcf7;
-  --border-accent: #6d28d9;
-  --text-primary: #1a1238;
-  --text-secondary: #4b4370;
-  --text-muted: #5f5883;
-  --accent: #6d28d9;
-  --accent-glow: rgba(109, 40, 217, 0.10);
+  --bg-tertiary: #edf2f8;
+  --bg-hover: rgba(255, 122, 26, 0.07);
+  --border: #d9e2ee;
+  --border-accent: #e8610c;
+  --text-primary: #0e1a2c;
+  --text-secondary: #3a4a61;
+  --text-muted: #526177;
+  --accent: #0369a1;
+  --accent-glow: rgba(14, 165, 233, 0.14);
   --up: #036a4b;
   --up-bg: rgba(5, 150, 105, 0.12);
   --down: #be123c;
@@ -22,59 +22,59 @@
   --warn: #9a4508;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
-  --brand-line: linear-gradient(90deg, transparent, #ff3fd8 18%, #9b5cff 50%, #22b8e0 82%, transparent);
-  --brand-ring: linear-gradient(45deg, #ff3fd8, #9b5cff 50%, #22b8e0);
-  --eyebrow: linear-gradient(90deg, #c2410c, #be1fa0 55%, #6d28d9);
-  --cta-bg: #6d28d9;
-  --cta-border: #6d28d9;
-  --cta-text: #ffffff;
-  --cta-glow: 0 6px 18px -8px rgba(109, 40, 217, 0.55);
-  --card-glow: 0 0 0 1px rgba(109, 40, 217, 0.25), 0 12px 28px -16px rgba(109, 40, 217, 0.35);
+  --brand-line: linear-gradient(90deg, transparent, #ff7a1a 20%, #ffb020 50%, #0ea5e9 80%, transparent);
+  --brand-ring: linear-gradient(45deg, #ff7a1a, #ffb020 50%, #0ea5e9);
+  --eyebrow: linear-gradient(90deg, #c2410c, #a34a06 55%, #0369a1);
+  --cta-bg: linear-gradient(135deg, #ff9a3c, #ff7a1a 50%, #f25c05);
+  --cta-border: #f26b0f;
+  --cta-text: #1a0a00;
+  --cta-glow: 0 0 0 1px rgba(242, 92, 5, 0.25), 0 10px 26px -10px rgba(255, 122, 26, 0.7);
+  --card-glow: 0 0 0 1px rgba(255, 122, 26, 0.35), 0 12px 28px -16px rgba(14, 165, 233, 0.35);
   --card-edge: none;
-  --selection: rgba(155, 92, 255, 0.28);
+  --selection: rgba(255, 154, 60, 0.35);
   --page-bg:
-    radial-gradient(900px 420px at 88% -160px, rgba(155, 92, 255, 0.16), transparent 70%),
-    radial-gradient(700px 380px at -4% -80px, rgba(255, 63, 216, 0.08), transparent 70%),
+    radial-gradient(1000px 480px at 92% -200px, rgba(255, 122, 26, 0.16), transparent 70%),
+    radial-gradient(760px 400px at -6% -110px, rgba(14, 165, 233, 0.13), transparent 70%),
+    radial-gradient(900px 560px at 50% 112%, rgba(14, 165, 233, 0.08), transparent 70%),
     var(--bg-primary);
 }
 
-/* Neon (Dec 6): the dark theme, straight from the /brand/ kit. Midnight ground, Deep Indigo panels, the logo's
-   Magenta > Violet > Cyan ring for light and glow, Signal Gold as the one warm element (the call to action).
-   Text measured >= 7:1 (primary) and >= 4.5:1 (muted) on every panel colour. */
+/* Neon (Dec 12): the dark theme. Deep navy ground (no purple), bright orange as the primary colour (buttons, the
+   heading light bar, glows), sky blue as the accent (links, active states), Signal Gold between them. Orange and gold
+   come from the logo's arrow. Text measured >= 7:1 (primary) and >= 4.5:1 (muted) on every panel colour. */
 [data-theme="neon"] {
   color-scheme: dark;
-  --bg-primary: #08051c;
-  --bg-secondary: #100a29;
-  --bg-tertiary: #1a1140;
-  --bg-hover: rgba(155, 92, 255, 0.12);
-  --border: #2b1f5e;
-  --border-accent: #9b5cff;
-  --text-primary: #f5f1ff;
-  --text-secondary: #c9c0ec;
-  --text-muted: #a99ed6;
-  --accent: #5ee6ff;
-  --accent-glow: rgba(34, 232, 255, 0.16);
+  --bg-primary: #060a13;
+  --bg-secondary: #0c1322;
+  --bg-tertiary: #142036;
+  --bg-hover: rgba(92, 200, 255, 0.10);
+  --border: #223452;
+  --border-accent: #ff7a1a;
+  --text-primary: #f3f7fc;
+  --text-secondary: #b9c6d8;
+  --text-muted: #93a3ba;
+  --accent: #5cc8ff;
+  --accent-glow: rgba(92, 200, 255, 0.16);
   --up: #3ff0ad;
   --up-bg: rgba(63, 240, 173, 0.13);
-  --down: #ff6fa8;
-  --down-bg: rgba(255, 111, 168, 0.15);
+  --down: #ff6680;
+  --down-bg: rgba(255, 102, 128, 0.15);
   --warn: #ffc63a;
-  --brand-line: linear-gradient(90deg, transparent, #ff3fd8 18%, #9b5cff 50%, #22e8ff 82%, transparent);
-  --brand-ring: linear-gradient(45deg, #ff3fd8, #9b5cff 50%, #22e8ff);
-  --eyebrow: linear-gradient(90deg, #ffc63a, #ff3fd8 45%, #22e8ff);
-  --cta-bg: linear-gradient(135deg, #fff3b4, #ffc63a 40%, #ff9a2e);
-  --cta-border: #ffc63a;
-  --cta-text: #1c0d00;
-  --cta-glow: 0 0 0 1px rgba(255, 198, 58, 0.35), 0 10px 30px -10px rgba(255, 154, 46, 0.75);
-  --card-glow: 0 0 0 1px rgba(155, 92, 255, 0.7), 0 0 28px -6px rgba(255, 63, 216, 0.45), 0 18px 40px -20px rgba(34, 232, 255, 0.45);
+  --brand-line: linear-gradient(90deg, transparent, #ff7a1a 20%, #ffc63a 50%, #5cc8ff 80%, transparent);
+  --brand-ring: linear-gradient(45deg, #ff7a1a, #ffb020 50%, #5cc8ff);
+  --eyebrow: linear-gradient(90deg, #ffc63a, #ff8a1f 50%, #5cc8ff);
+  --cta-bg: linear-gradient(135deg, #ffb347, #ff8a1f 45%, #ff6a00);
+  --cta-border: #ff8a1f;
+  --cta-text: #1a0a00;
+  --cta-glow: 0 0 0 1px rgba(255, 138, 31, 0.4), 0 10px 30px -10px rgba(255, 106, 0, 0.8);
+  --card-glow: 0 0 0 1px rgba(255, 138, 31, 0.65), 0 0 28px -6px rgba(255, 122, 26, 0.45), 0 18px 40px -20px rgba(92, 200, 255, 0.45);
   --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --selection: rgba(255, 63, 216, 0.40);
-  --ring-conic: conic-gradient(#ff3fd8, #9b5cff, #22e8ff, #ff3fd8);
-  --shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(155, 92, 255, 0.18);
+  --selection: rgba(255, 122, 26, 0.42);
+  --ring-conic: conic-gradient(#ff7a1a, #ffc63a, #5cc8ff, #ff7a1a);
   --page-bg:
-    radial-gradient(1100px 520px at 92% -220px, rgba(155, 92, 255, 0.30), transparent 70%),
-    radial-gradient(800px 420px at -6% -120px, rgba(255, 63, 216, 0.18), transparent 70%),
-    radial-gradient(900px 600px at 50% 110%, rgba(34, 232, 255, 0.07), transparent 70%),
+    radial-gradient(1100px 520px at 92% -220px, rgba(255, 122, 26, 0.20), transparent 70%),
+    radial-gradient(800px 420px at -6% -120px, rgba(56, 182, 255, 0.16), transparent 70%),
+    radial-gradient(900px 600px at 50% 110%, rgba(56, 182, 255, 0.07), transparent 70%),
     var(--bg-primary);
 }
 
@@ -804,7 +804,7 @@ button.coin-cell { background: none; border: 0; color: inherit; text-align: left
 
 /* 2026 redesign: calmer, friendlier layer on top of the base styles */
 :root { --radius: 14px; --radius-sm: 10px; --shadow: 0 10px 30px rgba(0, 0, 0, 0.28); }
-[data-theme="light"] { --shadow: 0 10px 30px rgba(26, 18, 56, 0.10); }
+[data-theme="light"] { --shadow: 0 10px 30px rgba(14, 26, 44, 0.10); }
 html, body { font-size: 14px; }
 body {
   background: var(--page-bg);
@@ -834,8 +834,8 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 /* Live logo: glows gold on a BTC uptick, magenta on a downtick (driven by pulseLogo() in app.js). */
 @keyframes logoUp { 0% { filter: drop-shadow(0 0 0 rgba(255, 198, 58, 0)); } 25% { filter: drop-shadow(0 0 9px rgba(255, 198, 58, .85)); } 100% { filter: drop-shadow(0 0 0 rgba(255, 198, 58, 0)); } }
 @keyframes logoUp2 { 0% { filter: drop-shadow(0 0 0 rgba(255, 198, 58, 0)); } 25% { filter: drop-shadow(0 0 9px rgba(255, 198, 58, .85)); } 100% { filter: drop-shadow(0 0 0 rgba(255, 198, 58, 0)); } }
-@keyframes logoDown { 0% { filter: drop-shadow(0 0 0 rgba(255, 63, 216, 0)); } 25% { filter: drop-shadow(0 0 9px rgba(255, 63, 216, .75)); } 100% { filter: drop-shadow(0 0 0 rgba(255, 63, 216, 0)); } }
-@keyframes logoDown2 { 0% { filter: drop-shadow(0 0 0 rgba(255, 63, 216, 0)); } 25% { filter: drop-shadow(0 0 9px rgba(255, 63, 216, .75)); } 100% { filter: drop-shadow(0 0 0 rgba(255, 63, 216, 0)); } }
+@keyframes logoDown { 0% { filter: drop-shadow(0 0 0 rgba(255, 92, 122, 0)); } 25% { filter: drop-shadow(0 0 9px rgba(255, 92, 122, .75)); } 100% { filter: drop-shadow(0 0 0 rgba(255, 92, 122, 0)); } }
+@keyframes logoDown2 { 0% { filter: drop-shadow(0 0 0 rgba(255, 92, 122, 0)); } 25% { filter: drop-shadow(0 0 9px rgba(255, 92, 122, .75)); } 100% { filter: drop-shadow(0 0 0 rgba(255, 92, 122, 0)); } }
 img.brand-logo.pulse-up { animation: logoUp 1.2s ease-out; }
 img.brand-logo.pulse-up.alt { animation-name: logoUp2; }
 img.brand-logo.pulse-down { animation: logoDown 1.2s ease-out; }
@@ -874,8 +874,8 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .menu-list .theme-switcher { gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .menu-list .theme-btn { padding: 4px; border-radius: 50%; }
 .swatch { display: block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.15); }
-.sw-light { background: linear-gradient(135deg, #f7f5ff 50%, #6d28d9 50%); box-shadow: 0 0 0 2px #ff3fd8; }
-.sw-neon { background: linear-gradient(135deg, #08051c 50%, #ff3fd8 50%, #9b5cff 72%, #22e8ff); box-shadow: 0 0 0 2px #ffc63a; }
+.sw-light { background: linear-gradient(135deg, #f5f8fc 50%, #ff7a1a 50%); box-shadow: 0 0 0 2px #0ea5e9; }
+.sw-neon { background: linear-gradient(135deg, #060a13 50%, #ff7a1a 50%, #ffb020 72%, #5cc8ff); box-shadow: 0 0 0 2px #5cc8ff; }
 
 .ticker-tape-wrap { background: transparent; }
 
@@ -1228,7 +1228,7 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 }
 @media (hover: none) { .kbd-hint { display: none; } }
 /* Brand kit page */
-.brand-lockup { margin: 18px 0 6px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 18px 50px -18px rgba(155, 92, 255, .55); }
+.brand-lockup { margin: 18px 0 6px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 18px 50px -18px rgba(255, 122, 26, .5); }
 .brand-lockup img, .asset-card > img, .asset-card picture img { display: block; width: 100%; height: auto; }
 .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
 .brand-stack { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-top: 14px; }
@@ -1509,7 +1509,7 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
   }
   .coin-title .coin-avatar::before {
     content: ""; position: absolute; inset: -1px; border-radius: 50%; pointer-events: none;
-    background: var(--ring-conic, conic-gradient(#ff3fd8, #9b5cff, #22e8ff, #ff3fd8));
+    background: var(--ring-conic, conic-gradient(#ff7a1a, #ffb020, #0ea5e9, #ff7a1a));
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
     mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
     animation: ring-spin 6s linear infinite;
@@ -1824,8 +1824,8 @@ p code, li code { overflow-wrap: anywhere; }
   font-family: "CPT Display"; src: url("/assets/fonts/unbounded-600-900.1e3d3638.woff2") format("woff2");
   font-weight: 600 900; font-style: normal; font-display: optional;
 }
-:root { --font-display: "CPT Display", var(--font-sans); --radius: 16px; --sec: #9b5cff; --sec-2: #22e8ff; }
-[data-theme="neon"] { --shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(155, 92, 255, 0.18); }
+:root { --font-display: "CPT Display", var(--font-sans); --radius: 16px; --sec: #ff7a1a; --sec-2: #38b6ff; }
+[data-theme="neon"] { --shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(92, 200, 255, 0.14); }
 
 /* Type scale (ratio ~1.25 from a 15 px body): display headings carry the brand, body text gets room to read. */
 .hero-title, .coin-hero h1, .coin-title h1, .page-section h2, .section-head h2, .flash-box h2, .bell-box h2,
@@ -1851,22 +1851,22 @@ p code, li code { overflow-wrap: anywhere; }
 
 /* Neon: headings glow like the logo ring; Light: deep ink with a coloured underglow. */
 [data-theme="neon"] .hero-title, [data-theme="neon"] .coin-hero h1 {
-  color: #fff; text-shadow: 0 0 22px rgba(255, 63, 216, 0.38), 0 0 56px rgba(155, 92, 255, 0.32);
+  color: #fff; text-shadow: 0 0 22px rgba(255, 122, 26, 0.45), 0 0 56px rgba(255, 176, 32, 0.22);
 }
-[data-theme="light"] .hero-title, [data-theme="light"] .coin-hero h1 { color: #1a0f45; text-shadow: 0 10px 30px rgba(155, 92, 255, 0.22); }
+[data-theme="light"] .hero-title, [data-theme="light"] .coin-hero h1 { color: #0e1a2c; text-shadow: 0 10px 30px rgba(255, 122, 26, 0.24); }
 
 /* The hero's signature: a light bar in the ring colours under the main heading, drawn once on load. */
 .hero-title::after {
   content: ""; display: block; width: min(240px, 46%); height: 5px; margin-top: 16px; border-radius: 5px;
-  background: var(--brand-ring); box-shadow: 0 0 18px rgba(255, 63, 216, 0.55), 0 0 36px rgba(34, 232, 255, 0.25);
+  background: var(--brand-ring); box-shadow: 0 0 18px rgba(255, 122, 26, 0.6), 0 0 36px rgba(56, 182, 255, 0.25);
   transform-origin: left;
 }
 
 /* Lit sections: each panel takes the next hue of the logo ring (magenta, violet, cyan) for a glow in its top
    corner, a lit top edge and its heading marker. The hue only decorates; no meaning is carried by colour. */
-main > :nth-child(3n+1) { --sec: #ff3fd8; --sec-2: #9b5cff; }
-main > :nth-child(3n+2) { --sec: #9b5cff; --sec-2: #22e8ff; }
-main > :nth-child(3n) { --sec: #22e8ff; --sec-2: #ff3fd8; }
+main > :nth-child(3n+1) { --sec: #ff7a1a; --sec-2: #38b6ff; }
+main > :nth-child(3n+2) { --sec: #38b6ff; --sec-2: #ffb020; }
+main > :nth-child(3n) { --sec: #ffb020; --sec-2: #ff7a1a; }
 body:not(.is-embed) :is(.page-section, .flash-box, .bell-box, .coin-hero, .table-wrap) {
   border: 1px solid transparent;
   background:
@@ -1891,7 +1891,7 @@ body:not(.is-embed) .table-wrap { background-attachment: local, local, local, sc
 }
 
 /* Hero stats and link chips: brighter edges, the value in the section hue on hover. */
-.stat { border-radius: 14px; background: linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box, linear-gradient(140deg, color-mix(in oklab, #9b5cff 55%, var(--border)), var(--border) 55%, color-mix(in oklab, #22e8ff 40%, var(--border))) border-box; border: 1px solid transparent; }
+.stat { border-radius: 14px; background: linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box, linear-gradient(140deg, color-mix(in oklab, #ff7a1a 55%, var(--border)), var(--border) 55%, color-mix(in oklab, #38b6ff 40%, var(--border))) border-box; border: 1px solid transparent; }
 .hero-links a, .hero-links button { transition: color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
 .hero-links a:hover, .hero-links button:hover { box-shadow: 0 0 0 1px var(--accent), 0 6px 22px -8px var(--accent); transform: translateY(-1px); }
 
@@ -1900,21 +1900,11 @@ th { background: color-mix(in oklab, var(--bg-tertiary) 88%, var(--sec)); letter
 thead tr { box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--sec) 50%, var(--border)); }
 tbody tr:hover { background-color: var(--bg-hover); box-shadow: inset 3px 0 0 var(--accent); }
 
-/* Calls to action: gold on Neon (the brand's one warm accent), violet on Light; both glow. */
+/* Calls to action: bright orange in both themes (the logo arrow's colour), with dark text; both glow. */
 .action-btn.btn-accent { border-radius: 12px; letter-spacing: 0.01em; }
-[data-theme="light"] { --cta-bg: linear-gradient(135deg, #7c3aed, #6d28d9 55%, #a21caf); --cta-glow: 0 0 0 1px rgba(124, 58, 237, 0.25), 0 10px 26px -10px rgba(162, 28, 175, 0.6); }
-
-/* Light theme: more colour in the page, still calm behind text. */
-[data-theme="light"] {
-  --page-bg:
-    radial-gradient(1000px 480px at 92% -200px, rgba(155, 92, 255, 0.24), transparent 70%),
-    radial-gradient(760px 400px at -6% -110px, rgba(255, 63, 216, 0.14), transparent 70%),
-    radial-gradient(900px 560px at 50% 112%, rgba(34, 184, 224, 0.10), transparent 70%),
-    var(--bg-primary);
-}
 
 /* Header: brighter hairline, the wordmark in the display face. */
-.topbar::after { height: 2px; opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 63, 216, 0.55)); }
+.topbar::after { height: 2px; opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 122, 26, 0.55)); }
 .site-footer::before { height: 2px; opacity: .9; }
 
 /* One orchestrated load moment (home and hub heroes): the light bar draws, then the chips and stats step in.
@@ -1936,8 +1926,8 @@ tbody tr:hover { background-color: var(--bg-hover); box-shadow: inset 3px 0 0 va
 }
 :is(.action-btn, .chip, .seg-btn, .hero-links a, .hero-links button):active { transform: scale(0.97); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 5px var(--accent-glow); }
-[data-theme="neon"] .chip.active { background: linear-gradient(135deg, #5ee6ff, #b48cff); border-color: transparent; color: #08051c; box-shadow: 0 0 22px -4px rgba(94, 230, 255, 0.6); }
-[data-theme="light"] .chip.active { background: linear-gradient(135deg, #6d28d9, #a21caf); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px rgba(162, 28, 175, 0.7); }
+[data-theme="neon"] .chip.active { background: linear-gradient(135deg, #ffb347, #ff8a1f 50%, #ff6a00); border-color: transparent; color: #1a0a00; box-shadow: 0 0 22px -4px rgba(255, 122, 26, 0.65); }
+[data-theme="light"] .chip.active { background: linear-gradient(135deg, #ff9a3c, #ff7a1a 50%, #f25c05); border-color: transparent; color: #1a0a00; box-shadow: 0 8px 20px -10px rgba(242, 92, 5, 0.7); }
 
 /* Embeds keep their compact type: widgets sit in narrow iframes on other people's sites. */
 body.is-embed .hero-title, body.is-embed .page-section h2 { font-family: var(--font-sans); }
