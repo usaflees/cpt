@@ -77,8 +77,8 @@ for (const c of coins) {
   if (o) {
     if (!(o.supply > 0) || !(c.supply > 0) || Math.abs(c.supply / o.supply - 1) > 0.001) {
       findings.push({ sym: c.sym, kind: "override", note: `registry supply ${fmt(c.supply)}M is not the override's ${fmt(o.supply)}M: run scripts/refresh-coins.mjs` });
-    } else if (!(ageDays(o.checked) <= OVERRIDE_DAYS)) {
-      findings.push({ sym: c.sym, kind: "override due", note: `supply override checked ${o.checked}, over ${OVERRIDE_DAYS} days ago: re-check ${o.sources?.[0] || "its source"}` });
+    } else if (!(ageDays(o.asOf || o.checked) <= OVERRIDE_DAYS)) {
+      findings.push({ sym: c.sym, kind: "override due", note: `supply override reads as of ${o.asOf || o.checked}, over ${OVERRIDE_DAYS} days ago: re-check ${o.sources?.[0] || "its source"}` });
     } else overrideOk = true;
   }
   const m = map[c.sym];

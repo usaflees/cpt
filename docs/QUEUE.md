@@ -38,7 +38,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   About page's privacy section expanded: no accounts, what stays in the browser, Cloudflare and Google Tag Manager on
   consent), linked in every footer. Plain words, no legal boilerplate copied from other sites. The pull request says
   the wording, and adding these two URLs, are the owner's to approve. Done when: both pages pass seo-lint and QA. Needs: item 1.
-- [x] **4. Fix the 20 supply gaps.** What: for each coin the identity watch lists as more than 25% apart from
+- [ ] **4. Fix the 20 supply gaps.** What: for each coin the identity watch lists as more than 25% apart from
   CoinMarketCap (fact `coin-supply-coinlore-vs-cmc`), find the correct circulating supply on the project's own page or
   explorer, and correct it in a way the weekly data refresh keeps (read how the refresh writes supply in
   `assets/coins.js` first; an override with source and date per coin). Done when: the identity watch shows 0
@@ -46,6 +46,8 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   2026-12-13 (draft PR, branch `claude/ai-2026-12-13-supply`): 21 gaps that day; 10 corrected from the project's
   own figures in `content/supply-overrides.json`, which the refresh applies and the watch counts as explained. 11 left
   listed (ARKM, ASTER, ENA, HYPE, METIS, MORPHO, ONDO, PYTH, SEI, STRK, ZK): no figure on a primary source we could read.
+  Left unticked until those 11 are corrected or explained. The weekly refresh notes now flag overrides whose figure is
+  over 90 days old (by `asOf`) and ones CoinLore agrees with again.
 - [ ] **5. Bell Brief edition archive.** What: `scripts/bell-worker/index.mjs` also writes each edition under a dated
   KV key and `functions/bell.js` serves the last 60 as `/bell?history=1` (no new page). The site's own record of what it
   said and when, the base for a paid release-history tool. Done when: tests cover the key format and the cap, QA passes.
