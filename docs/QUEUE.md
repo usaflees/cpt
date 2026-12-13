@@ -43,7 +43,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   explorer, and correct it in a way the weekly data refresh keeps (read how the refresh writes supply in
   `assets/coins.js` first; an override with source and date per coin). Done when: the identity watch shows 0
   unexplained gaps, QA passes. Needs: nothing.
-- [ ] **5. Bell Brief edition archive.** What: `scripts/bell-worker/index.mjs` also writes each edition under a dated
+- [x] **5. Bell Brief edition archive.** Built 13 Dec as a draft pull request; the Worker redeploy waits on the owner. What: `scripts/bell-worker/index.mjs` also writes each edition under a dated
   KV key and `functions/bell.js` serves the last 60 as `/bell?history=1` (no new page). The site's own record of what it
   said and when, the base for a paid release-history tool. Done when: tests cover the key format and the cap, QA passes.
   Needs: the owner's yes to redeploy the Worker after merge.
