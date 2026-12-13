@@ -33,7 +33,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   Registry 0.2.0 republish step (workflow `mcp-registry.yml`), and the recommended /mcp rate-limit rule before listing.
   Read each directory's current submission page first; mark fields not confirmed. Done when: every field has a value or
   "owner to decide", test prompts are checked against `tests/mcp.mjs`. Needs: nothing.
-- [ ] **3. Terms of use and Privacy pages (draft wording for the owner).** What: `/terms/` (no warranty, not
+- [x] **3. Terms of use and Privacy pages (draft wording for the owner).** Built 13 Dec as a draft pull request. What: `/terms/` (no warranty, not
   financial advice, data sources and their terms from item 1, acceptable use of /mcp, contact) and `/privacy/` (the
   About page's privacy section expanded: no accounts, what stays in the browser, Cloudflare and Google Tag Manager on
   consent), linked in every footer. Plain words, no legal boilerplate copied from other sites. The pull request says
@@ -135,7 +135,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   When AdSense shows "Ready": build ad slots per `docs/NEWS-AND-MONETIZATION.md` §6 (never in the price table,
   heatmap, converter result or widgets; reserved space; loaded after the page), switch consent to Google's
   certified message for EEA/UK/CH, add the ad origins to the CSP and `seo-lint`, and rewrite every "no ads"
-  statement (home, footers, FAQ, About, Trust, widgets page, `llms.txt`, brand kit, launch kit).
+  statement (home, footers, FAQ, About, Trust, Terms, Privacy, widgets page, `llms.txt`, brand kit, launch kit).
 - **PR #16 (quant SEO engine, `dist/` build, comparison and category pages).** Needs four owner decisions listed in
   the PR, and `docs/INDEXING-PLAN.md` §E recommends holding new URL families until Google has indexed the current
   pages.
