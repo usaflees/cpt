@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="kali">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy | CryptoPriceTicker.com</title>
+  <meta name="description" content="Privacy at CryptoPriceTicker.com: no accounts, your watchlist and alerts stay in your browser, and analytics cookies only after you accept." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cryptopriceticker.com/privacy/" />
+  <link rel="preload" href="/assets/app.min.css?v=682be9cfc5" as="style" />
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CryptoPriceTicker.com" />
+  <meta property="og:title" content="Privacy — CryptoPriceTicker.com" />
+  <meta property="og:description" content="No accounts, data kept in your browser, analytics cookies only after you accept, and what the exchanges and Cloudflare see." />
+  <meta property="og:url" content="https://cryptopriceticker.com/privacy/" />
+  <meta property="og:image" content="https://cryptopriceticker.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cryptopriceticker.com/privacy/",
+        "url": "https://cryptopriceticker.com/privacy/",
+        "name": "Privacy",
+        "isPartOf": { "@id": "https://cryptopriceticker.com/#website" },
+        "about": { "@id": "https://cryptopriceticker.com/#org" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Live crypto prices", "item": "https://cryptopriceticker.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://cryptopriceticker.com/privacy/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>/*theme*/(function () {
+var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
+var q = new URLSearchParams(location.search);
+var device = function () { return window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "kali"; };
+var t = (q.get("theme") || "").toLowerCase();
+if (t === "auto") t = device();
+t = old[t] || t;
+var embed = /^\/embed\//.test(location.pathname) || q.get("embed") === "1";
+if (themes.indexOf(t) < 0 && !embed) {
+try { t = localStorage.getItem("cpt_theme"); } catch (e) { t = null; }
+t = old[t] || t;
+}
+if (themes.indexOf(t) < 0) t = embed ? "kali" : device();
+document.documentElement.setAttribute("data-theme", t);
+if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
+addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
+})();</script>
+  <script src="/assets/consent.min.js?v=aa7e81ad43" defer></script>
+  <script src="/assets/coins.min.js?v=412dd7f0f5" defer></script>
+  <script src="/assets/app.min.js?v=230558db78" defer></script>
+  <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
+</head>
+<body data-page="privacy">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
+    <a class="topbar-link" href="/">← All prices</a>
+    <div class="search-box quick-search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="quickSearch" placeholder="Search coins…" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
+    </div>
+    <div class="topbar-actions">
+      <details class="pop menu-pop">
+        <summary aria-label="Menu">☰</summary>
+        <div class="pop-panel menu-list">
+          <p class="pop-title">Theme</p>
+          <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
+          <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
+          <a class="menu-item" href="/race/">🏁 Coin Race</a>
+          <a class="menu-item" href="/convert/">🔁 Crypto converter</a>
+          <a class="menu-item" href="/widgets/">🧩 Free website widget</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Privacy</span></nav>
+    <section class="hero" aria-labelledby="privacy-h">
+      <h1 id="privacy-h" class="hero-title">Privacy</h1>
+      <p class="hero-sub">CryptoPriceTicker.com is built to know as little about you as possible: no accounts, no ads, and nothing you enter leaves your browser. This page lists exactly what is stored and who sees what. Last updated 13 December 2026.</p>
+    </section>
+    <section class="page-section prose" aria-labelledby="short-h">
+      <h2 id="short-h">The short version</h2>
+      <p>There are no accounts. Your watchlist, portfolio, alerts and settings stay in your own browser. Analytics cookies are set only if you click <em>Accept</em>. We don't sell or share data for advertising, and the site shows no ads.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="browser-h">
+      <h2 id="browser-h">What stays in your browser</h2>
+      <p>These are stored in your browser's local storage and never sent to us:</p>
+      <ul class="brand-rules">
+        <li>Your watchlist, pinned coins and the order of the price table.</li>
+        <li>Portfolio quantities and the cost you entered.</li>
+        <li>Price alerts and their history.</li>
+        <li>Display settings: theme, currency, columns and layout.</li>
+        <li>Your cookie choice.</li>
+        <li>Short-lived copies of public market data (exchange rates, recent moves, the Coinbase product list), so pages load faster.</li>
+      </ul>
+      <p>Clearing this site's data in your browser removes all of it. A different browser or device starts empty, because nothing is kept on a server.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="who-h">
+      <h2 id="who-h">Who else sees your visit</h2>
+      <ul class="brand-rules">
+        <li><strong>The exchanges.</strong> Live prices load straight from Coinbase, Kraken and Binance, and the liquidation feed also connects to OKX and Bybit, so they see your IP address and browser, as with any website that loads their public data.</li>
+        <li><strong>Cloudflare</strong> hosts the site and handles every request, including your IP address, to deliver and protect it. Cloudflare Web Analytics counts page views and measures page speed without cookies or cross-site tracking.</li>
+        <li><strong>Google Analytics</strong> (via Google Tag Manager) shows which pages people use. Its cookies are set only after you click <em>Accept</em>. Until then, and if you decline, Google receives only cookieless signals that it uses for aggregate, modelled statistics. Advertising features are always off.</li>
+      </ul>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="mcp-h">
+      <h2 id="mcp-h">The /mcp tool server</h2>
+      <p>AI assistants that call <code>/mcp</code> need no account and get no cookies. To enforce the rate limit, the server keeps a count per IP address (per /64 network for IPv6) in memory for one minute, then drops it. It does not log or store the questions it is asked.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="widget-h">
+      <h2 id="widget-h">Widgets on other websites</h2>
+      <p>The <a href="/widgets/">embeddable widgets</a> never load Google Analytics. The exchanges still see the visitor's IP address when the widget loads live prices.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="choice-h">
+      <h2 id="choice-h">Your choices</h2>
+      <p>Change your analytics choice any time with <em>Cookie settings</em> at the bottom of every page. Delete everything stored by clearing this site's data in your browser settings. There is nothing for us to delete, because we hold no data about you.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>Questions about privacy: <a href="https://github.com/usaflees/cpt/issues">open an issue on GitHub</a>, without personal details. The rules for using the site are on the <a href="/terms/">Terms of use</a> page.</p>
+    </section>
+  </main>
+
+  <footer class="container site-footer" style="padding-top:0">
+    <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a> — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
+  </footer>
+</body>
+</html>

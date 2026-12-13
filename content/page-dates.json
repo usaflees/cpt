@@ -1,7 +1,7 @@
 {
   "/about/": {
-    "hash": "badd693f87e747b7",
-    "date": "2026-12-06"
+    "hash": "0eedba2736b0267a",
+    "date": "2026-12-13"
   },
   "/widgets/": {
     "hash": "81b2a943776eb3ce",
@@ -22,5 +22,13 @@
   "/race/": {
     "hash": "c831297837c5c8dd",
     "date": "2026-12-07"
+  },
+  "/terms/": {
+    "hash": "6783373c328d791a",
+    "date": "2026-12-13"
+  },
+  "/privacy/": {
+    "hash": "bfdf10329fd39ecf",
+    "date": "2026-12-13"
   }
 }

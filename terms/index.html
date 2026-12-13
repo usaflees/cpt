@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="kali">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use | CryptoPriceTicker.com</title>
+  <meta name="description" content="Terms of use for CryptoPriceTicker.com: not financial advice, no guarantee on data, where the data comes from, and fair use of the widgets and /mcp." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://cryptopriceticker.com/terms/" />
+  <link rel="preload" href="/assets/app.min.css?v=682be9cfc5" as="style" />
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CryptoPriceTicker.com" />
+  <meta property="og:title" content="Terms of use — CryptoPriceTicker.com" />
+  <meta property="og:description" content="What CryptoPriceTicker.com promises and asks: not financial advice, no guarantee on data, and fair use of the free widgets and /mcp tools." />
+  <meta property="og:url" content="https://cryptopriceticker.com/terms/" />
+  <meta property="og:image" content="https://cryptopriceticker.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://cryptopriceticker.com/terms/",
+        "url": "https://cryptopriceticker.com/terms/",
+        "name": "Terms of use",
+        "isPartOf": { "@id": "https://cryptopriceticker.com/#website" },
+        "about": { "@id": "https://cryptopriceticker.com/#org" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Live crypto prices", "item": "https://cryptopriceticker.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Terms of use", "item": "https://cryptopriceticker.com/terms/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>/*theme*/(function () {
+var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
+var q = new URLSearchParams(location.search);
+var device = function () { return window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "kali"; };
+var t = (q.get("theme") || "").toLowerCase();
+if (t === "auto") t = device();
+t = old[t] || t;
+var embed = /^\/embed\//.test(location.pathname) || q.get("embed") === "1";
+if (themes.indexOf(t) < 0 && !embed) {
+try { t = localStorage.getItem("cpt_theme"); } catch (e) { t = null; }
+t = old[t] || t;
+}
+if (themes.indexOf(t) < 0) t = embed ? "kali" : device();
+document.documentElement.setAttribute("data-theme", t);
+if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
+addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
+})();</script>
+  <script src="/assets/consent.min.js?v=aa7e81ad43" defer></script>
+  <script src="/assets/coins.min.js?v=412dd7f0f5" defer></script>
+  <script src="/assets/app.min.js?v=230558db78" defer></script>
+  <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
+</head>
+<body data-page="terms">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
+    <a class="topbar-link" href="/">← All prices</a>
+    <div class="search-box quick-search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="quickSearch" placeholder="Search coins…" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
+    </div>
+    <div class="topbar-actions">
+      <details class="pop menu-pop">
+        <summary aria-label="Menu">☰</summary>
+        <div class="pop-panel menu-list">
+          <p class="pop-title">Theme</p>
+          <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
+          <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
+          <a class="menu-item" href="/race/">🏁 Coin Race</a>
+          <a class="menu-item" href="/convert/">🔁 Crypto converter</a>
+          <a class="menu-item" href="/widgets/">🧩 Free website widget</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Terms of use</span></nav>
+    <section class="hero" aria-labelledby="terms-h">
+      <h1 id="terms-h" class="hero-title">Terms of use</h1>
+      <p class="hero-sub">These terms cover your use of CryptoPriceTicker.com, its widgets and its /mcp tool server. They are short on purpose: the site is free, needs no account and sells nothing. By using it you agree to them. Last updated 13 December 2026.</p>
+    </section>
+    <section class="page-section prose" aria-labelledby="advice-h">
+      <h2 id="advice-h">Not financial advice</h2>
+      <p>Everything on this site is information, not advice. Nothing here tells you to buy, sell or hold any crypto asset, and nothing here is a forecast. Crypto prices can move fast and you can lose money. Check prices with your exchange before you trade.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="warranty-h">
+      <h2 id="warranty-h">No guarantee that the data is right</h2>
+      <p>Prices and statistics come from outside sources, arrive over the internet and can be late, incomplete or wrong, for example when an exchange has an outage or lists a coin under another name. We show a dash instead of a number when we have no real figure, and every weekly figure carries the date it was calculated. Even so, the site is offered as it is, without any promise that it is accurate, complete or always available, and we are not responsible for losses that come from relying on it.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="sources-h">
+      <h2 id="sources-h">Where the data comes from</h2>
+      <p>Live prices load in your browser straight from the public data of Coinbase, Kraken and Binance; the liquidation feed also uses OKX and Bybit. Weekly statistics are calculated from those exchanges' daily candles. Coin supply and market cap come from CoinLore, on-chain totals from DefiLlama, and the Bell Brief's release headlines from the Federal Reserve, BLS, BEA, SEC and CFTC. Each source's own terms apply to its data. <a href="/about/">About &amp; methodology</a> explains how every figure is calculated.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="use-h">
+      <h2 id="use-h">Using the site, the widgets and /mcp</h2>
+      <p>The site, the <a href="/widgets/">website widgets</a> and the <code>/mcp</code> tool server for AI assistants (add <code>https://cryptopriceticker.com/mcp</code> as a remote MCP connector) are free and need no account or key. In return, please:</p>
+      <ul class="brand-rules">
+        <li>Keep the link or citation that comes with a widget or a /mcp answer when you show its figures to other people.</li>
+        <li>Don't resell the figures, or republish them as your own data feed. They come from the sources above, whose terms we don't control.</li>
+        <li>Stay within the /mcp limits: 60 requests a minute from one address (one /64 network for IPv6), 20 of them live prices. Don't try to get around them, and don't load the site in a way that slows it down for others.</li>
+        <li>Don't use the CryptoPriceTicker name to contact people or ask for money. We never message anyone; see <a href="/trust/">Trust &amp; safety</a>.</li>
+      </ul>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="code-h">
+      <h2 id="code-h">Source code</h2>
+      <p>The site's source code is public on <a href="https://github.com/usaflees/cpt">GitHub</a>. Reading it is welcome. Reusing it needs the owner's permission unless a licence in the repository says otherwise.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="change-h">
+      <h2 id="change-h">Changes to these terms</h2>
+      <p>If these terms change, this page shows the new date at the top. The site keeps no list of visitors, so it can't tell you directly; the dated version on this page is the one that applies.</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p>Questions or problems: <a href="https://github.com/usaflees/cpt/issues">open an issue on GitHub</a>. Security reports: see <a href="/.well-known/security.txt">security.txt</a>. How we handle data is on the <a href="/privacy/">Privacy</a> page.</p>
+    </section>
+  </main>
+
+  <footer class="container site-footer" style="padding-top:0">
+    <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a> — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
+  </footer>
+</body>
+</html>
