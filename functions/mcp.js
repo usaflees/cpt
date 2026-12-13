@@ -165,9 +165,10 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     run: async (d, { symbols }) => {
       const list = (Array.isArray(symbols) ? symbols : []).slice(0, 5); // at most 10 upstream requests per call
+      if (!list.some(s => d.bySym.has(String(s).toUpperCase()))) return fail("Give 1 to 5 known symbols; call list_coins.", COINS_LIST, "All coins on CryptoPriceTicker.com");
       const out = await Promise.all(list.map(async s => {
         const c = d.bySym.get(String(s).toUpperCase());
-        if (!c) return { symbol: String(s), error: "unknown symbol" };
+        if (!c) return { symbol: String(s), error: "unknown symbol; call list_coins", cite: cite(COINS_LIST, null, "All coins on CryptoPriceTicker.com") };
         const [cb, kr] = await Promise.all(["CB", "KR"].map(ex => (c.feeds.includes(ex) ? quote(c, ex).catch(() => null) : null)));
         const gap = cb && kr ? Math.round((Math.abs(cb - kr) / Math.min(cb, kr)) * 1e5) / 10 : null;
         return { symbol: c.sym, name: c.name, coinbase_usd: cb, kraken_usd: kr, gap_bps: gap, page: page(c.sym) };
@@ -231,9 +232,10 @@ function checkModern(request, body) {
   if (!header) return mismatch("the MCP-Protocol-Version header is missing");
   if (header !== said) return mismatch(`MCP-Protocol-Version header '${header}' does not match the body's ${PV} '${said ?? "(none)"}'`);
   if (!MODERN.includes(said)) return json(rpcError(id, -32022, "Unsupported protocol version", { supported: VERSIONS, requested: String(said) }), 400);
-  // Requests and notifications alike carry Mcp-Method; only tools/call requests also carry Mcp-Name.
+  // Requests must carry Mcp-Method. The 2026-07-28 transport defines no header rules for notifications, so a
+  // notification may leave it out, but one that sends it must match the body. Only tools/call also needs Mcp-Name.
   const m = request.headers.get("mcp-method");
-  if (m === null) return mismatch("the Mcp-Method header is missing");
+  if (m === null) return id === undefined ? null : mismatch("the Mcp-Method header is missing");
   if (m !== body.method) return mismatch(`Mcp-Method header '${m}' does not match body value '${body.method}'`);
   if (id === undefined) return null; // a notification: nothing more to check
   if (body.method === "tools/call") {
