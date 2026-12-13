@@ -16,7 +16,11 @@
 //
 // The map from our tickers to CoinMarketCap ids is content/coin-identity.json. A coin missing from it is reported
 // as unmapped: look its id up (search_cryptos on the connector, checking name and rank) and add a line.
-import { readFileSync } from "node:fs";
+//
+// Coins in content/supply-overrides.json carry a supply checked on the project's own page (refresh-coins.mjs keeps
+// it). A gap over 25% on such a coin is counted as explained, not listed, while the entry is under 90 days old. An
+// older entry is listed as "override due" (re-check it), and one the registry no longer matches as "override".
+import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, loadRegistry } from "./lib/registry.mjs";
 
@@ -25,10 +29,12 @@ import { ROOT, loadRegistry } from "./lib/registry.mjs";
 // counted, not listed.
 const SUPPLY_TOLERANCE = 0.25, SUPPLY_DRIFT = 0.05;
 const PRICE_SCALE = 3;           // a price this many times higher or lower than ours is not market movement
+const OVERRIDE_DAYS = 90;        // re-check an override after this long: unlocks keep changing supply
 
 const args = process.argv.slice(2);
 const usage = () => { console.error("Usage: see the header of scripts/coin-identity-watch.mjs"); process.exit(2); };
-let from = null, json = false, printIds = false, mapPath = join(ROOT, "content/coin-identity.json"), registryPath = null;
+let from = null, json = false, printIds = false, mapPath = join(ROOT, "content/coin-identity.json"), registryPath = null,
+  overridePath = join(ROOT, "content/supply-overrides.json");
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--from" && args[i + 1]) from = args[++i];
   else if (args[i] === "--json") json = true;
@@ -36,11 +42,13 @@ for (let i = 0; i < args.length; i++) {
   // Test hooks: a different id map or coin registry (a JSON array of { sym, name, supply, price }).
   else if (args[i] === "--map" && args[i + 1]) mapPath = args[++i];
   else if (args[i] === "--registry" && args[i + 1]) registryPath = args[++i];
+  else if (args[i] === "--overrides" && args[i + 1]) overridePath = args[++i];
   else { console.error(`Unknown argument: ${args[i]}`); usage(); }
 }
 
 const map = JSON.parse(readFileSync(mapPath, "utf8")).coins;
 const coins = registryPath ? JSON.parse(readFileSync(registryPath, "utf8")) : loadRegistry().coins;
+const overrides = existsSync(overridePath) ? JSON.parse(readFileSync(overridePath, "utf8")).coins : {};
 
 if (printIds) {
   console.log(coins.map(c => map[c.sym]?.cmc).filter(Boolean).join(","));
@@ -60,9 +68,19 @@ const num = v => (v === null || v === undefined || v === "" || !Number.isFinite(
 const fmt = n => (n >= 1 ? n.toLocaleString("en-US", { maximumFractionDigits: 2 }) : n.toPrecision(3));
 const pct = r => `${r > 0 ? "+" : ""}${(r * 100).toFixed(1)}%`;
 
-const findings = [];
+const findings = [], explained = [];
 let checked = 0, drift = 0, noSupply = 0;
+const ageDays = d => (Date.now() - Date.parse(d)) / 864e5;
 for (const c of coins) {
+  const o = overrides[c.sym];
+  let overrideOk = false;
+  if (o) {
+    if (!(o.supply > 0) || !(c.supply > 0) || Math.abs(c.supply / o.supply - 1) > 0.001) {
+      findings.push({ sym: c.sym, kind: "override", note: `registry supply ${fmt(c.supply)}M is not the override's ${fmt(o.supply)}M: run scripts/refresh-coins.mjs` });
+    } else if (!(ageDays(o.checked) <= OVERRIDE_DAYS)) {
+      findings.push({ sym: c.sym, kind: "override due", note: `supply override checked ${o.checked}, over ${OVERRIDE_DAYS} days ago: re-check ${o.sources?.[0] || "its source"}` });
+    } else overrideOk = true;
+  }
   const m = map[c.sym];
   if (!m) { findings.push({ sym: c.sym, kind: "unmapped", note: `no CoinMarketCap id in content/coin-identity.json` }); continue; }
   const q = quotes.get(String(m.cmc));
@@ -85,21 +103,23 @@ for (const c of coins) {
   if (supply && c.supply > 0) {
     const theirs = supply / 1e6, diff = theirs / c.supply - 1;
     if (Math.abs(diff) > SUPPLY_DRIFT && Math.abs(diff) <= SUPPLY_TOLERANCE) drift++;
-    if (Math.abs(diff) > SUPPLY_TOLERANCE) {
+    if (Math.abs(diff) > SUPPLY_TOLERANCE && overrideOk) explained.push(c.sym);
+    else if (Math.abs(diff) > SUPPLY_TOLERANCE) {
       findings.push({ sym: c.sym, kind: "supply", diff: Number(diff.toFixed(4)),
         note: `circulating supply ours ${fmt(c.supply)}M, CoinMarketCap ${fmt(theirs)}M (${pct(diff)}): if CoinMarketCap is right, our market cap is off by that much` });
     }
   }
 }
 
-const order = ["ticker", "price scale", "inactive", "supply", "unmapped", "no quote"];
+const order = ["ticker", "price scale", "inactive", "supply", "override", "override due", "unmapped", "no quote"];
 findings.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind) || a.sym.localeCompare(b.sym));
 if (json) {
-  console.log(JSON.stringify({ coins: coins.length, checked, supplyDrift5to25: drift, noSupply, findings }, null, 2));
+  console.log(JSON.stringify({ coins: coins.length, checked, supplyDrift5to25: drift, noSupply, explained, findings }, null, 2));
 } else {
   console.log(`identity: ${checked} of ${coins.length} coins checked against CoinMarketCap, ${findings.length} to look at`);
   for (const f of findings) console.log(`  ${f.sym.padEnd(8)} ${f.kind.padEnd(12)} ${f.note}`);
   if (!findings.length) console.log("  Every coin matches: same ticker, price on the same scale, supply within 25%.");
   if (noSupply) console.log(`  (${noSupply} quote${noSupply === 1 ? "" : "s"} had no circulating supply, so supply was not checked for them)`);
+  if (explained.length) console.log(`  (${explained.join(", ")}: over 25% apart, but our supply was checked on the project's own page: content/supply-overrides.json)`);
   if (drift) console.log(`  (${drift} more coin${drift === 1 ? "" : "s"} with supply 5-25% apart: normal between sources, not listed)`);
 }
