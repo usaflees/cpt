@@ -18,7 +18,11 @@ export async function onRequest({ request, env, waitUntil }) {
   if (hit) return hit;
   let body = await env.BELL.get(history ? "bell:history" : "bell");
   if (!body) return NONE();
-  if (history) body = JSON.stringify({ editions: JSON.parse(body) });
+  if (history) {
+    // A stored value that isn't a readable list is served as an empty archive, never a 500.
+    let list; try { list = JSON.parse(body); } catch { list = null; }
+    body = JSON.stringify({ editions: Array.isArray(list) ? list.filter(e => e && typeof e.id === "string" && typeof e.cutoff === "string") : [] });
+  }
   const res = new Response(body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${history ? 300 : 30}`, "x-robots-tag": "noindex", "x-content-type-options": "nosniff" } });
   if (cache) waitUntil(cache.put(key, res.clone()));
   return request.method === "HEAD" ? new Response(null, res) : res;

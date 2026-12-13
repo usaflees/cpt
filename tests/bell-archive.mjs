@@ -5,7 +5,7 @@
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const { editionKey, addToHistory, HISTORY_CAP } = await import(pathToFileURL(root + "scripts/bell-worker/index.mjs").href);
+const { editionKey, addToHistory, cleanHistory, HISTORY_CAP } = await import(pathToFileURL(root + "scripts/bell-worker/index.mjs").href);
 const { onRequest } = await import(pathToFileURL(root + "functions/bell.js").href);
 let passed = 0;
 const check = (ok, msg) => { if (!ok) { console.error(`bell archive test FAILED: ${msg}`); process.exit(1); } passed++; };
@@ -29,6 +29,9 @@ for (let d = 0; d < 40; d++) for (const e of ["open", "close"]) big = addToHisto
 check(big.length === HISTORY_CAP, `capped at ${HISTORY_CAP}, got ${big.length}`);
 check(big.every((e, i) => i === 0 || big[i - 1].cutoff >= e.cutoff), "history stays newest first");
 check(addToHistory("junk", ed("2026-12-11", "open")).length === 1, "a corrupt stored list starts over");
+check(addToHistory("{not json", ed("2026-12-11", "open")).length === 1, "unreadable stored text starts over");
+check(addToHistory([{ id: "x" }, null, 5, ed("2026-12-10", "close")], ed("2026-12-11", "open")).length === 2, "entries without id and cutoff are dropped");
+check(cleanHistory(JSON.stringify({ a: 1 })).length === 0 && cleanHistory(null).length === 0, "non-list values read as empty");
 
 // /bell?history=1 serves the list; /bell still serves the live edition; no binding or no archive answers 204.
 const kv = store => ({ get: async k => (k in store ? store[k] : null) });
@@ -43,4 +46,9 @@ r = await get("/bell?history=1", { BELL: kv({}) });
 check(r.status === 204, "no archive yet: 204");
 r = await get("/bell?history=1", {});
 check(r.status === 204, "no binding: 204");
+// A corrupt archive never turns the endpoint into a 500: it serves an empty or cleaned list.
+for (const bad of ["{not json", JSON.stringify({ a: 1 }), JSON.stringify([{ id: "x" }, ed("2026-12-10", "open")])]) {
+  r = await get("/bell?history=1", { BELL: kv({ "bell:history": bad }) }); j = await r.json();
+  check(r.status === 200 && Array.isArray(j.editions) && j.editions.every(e => e.id && e.cutoff), `corrupt archive ${bad.slice(0, 20)}: ${r.status} ${JSON.stringify(j)}`);
+}
 console.log(`bell archive test: ${passed} passed`);

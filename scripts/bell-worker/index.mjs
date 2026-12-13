@@ -27,9 +27,17 @@ export function editionKey(id) {
   return `bell:edition:${id}`;
 }
 // The archive list with `edition` added: newest first by cutoff, one entry per id, at most HISTORY_CAP entries.
+// Entries without a string id and cutoff are dropped, so one bad entry can't stop the archive.
 export function addToHistory(history, edition, cap = HISTORY_CAP) {
-  const list = Array.isArray(history) ? history.filter(e => e && e.id !== edition.id) : [];
+  const list = cleanHistory(history).filter(e => e.id !== edition.id);
   return [edition, ...list].sort((a, b) => b.cutoff.localeCompare(a.cutoff)).slice(0, cap);
+}
+
+// The stored archive as a list of usable entries, from KV text; unreadable or non-list values give [].
+export function cleanHistory(value) {
+  let list = value;
+  if (typeof value === "string") { try { list = JSON.parse(value); } catch { list = null; } }
+  return Array.isArray(list) ? list.filter(e => e && typeof e.id === "string" && typeof e.cutoff === "string") : [];
 }
 
 export async function run(env, at) {
@@ -45,7 +53,7 @@ export async function run(env, at) {
   await env.BELL.put(KEY, JSON.stringify({ ...out, html: bellSection(out) }));
   // The archive is written after the live edition, so a failure here never holds back the home page.
   await env.BELL.put(editionKey(edition.id), JSON.stringify(edition));
-  await env.BELL.put(HISTORY_KEY, JSON.stringify(addToHistory(await env.BELL.get(HISTORY_KEY, "json"), edition)));
+  await env.BELL.put(HISTORY_KEY, JSON.stringify(addToHistory(await env.BELL.get(HISTORY_KEY), edition)));
   console.log(`bell: published ${edition.id} with ${edition.items.length} item(s)${edition.sourcesFailed.length ? `; unreachable: ${edition.sourcesFailed.join(", ")}` : ""}`);
 }
 
