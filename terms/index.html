@@ -61,7 +61,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
+  <script src="/assets/consent.min.js?v=aa7e81ad43" defer></script>
   <script src="/assets/coins.min.js?v=412dd7f0f5" defer></script>
   <script src="/assets/app.min.js?v=230558db78" defer></script>
   <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
@@ -119,7 +119,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <ul class="brand-rules">
         <li>Keep the link or citation that comes with a widget or a /mcp answer when you show its figures to other people.</li>
         <li>Don't resell the figures, or republish them as your own data feed. They come from the sources above, whose terms we don't control.</li>
-        <li>Stay within the /mcp limits: 60 requests a minute from one address, 20 of them live prices. Don't try to get around them, and don't load the site in a way that slows it down for others.</li>
+        <li>Stay within the /mcp limits: 60 requests a minute from one address (one /64 network for IPv6), 20 of them live prices. Don't try to get around them, and don't load the site in a way that slows it down for others.</li>
         <li>Don't use the CryptoPriceTicker name to contact people or ask for money. We never message anyone; see <a href="/trust/">Trust &amp; safety</a>.</li>
       </ul>
     </section>

@@ -61,7 +61,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
+  <script src="/assets/consent.min.js?v=aa7e81ad43" defer></script>
   <script src="/assets/coins.min.js?v=412dd7f0f5" defer></script>
   <script src="/assets/app.min.js?v=230558db78" defer></script>
   <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
@@ -112,6 +112,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <li>Price alerts and their history.</li>
         <li>Display settings: theme, currency, columns and layout.</li>
         <li>Your cookie choice.</li>
+        <li>Short-lived copies of public market data (exchange rates, recent moves, the Coinbase product list), so pages load faster.</li>
       </ul>
       <p>Clearing this site's data in your browser removes all of it. A different browser or device starts empty, because nothing is kept on a server.</p>
     </section>
@@ -119,7 +120,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section prose" aria-labelledby="who-h">
       <h2 id="who-h">Who else sees your visit</h2>
       <ul class="brand-rules">
-        <li><strong>The exchanges.</strong> Live prices load straight from Coinbase, Kraken, Binance, OKX and Bybit, so they see your IP address and browser, as with any website that loads their public data.</li>
+        <li><strong>The exchanges.</strong> Live prices load straight from Coinbase, Kraken and Binance, and the liquidation feed also connects to OKX and Bybit, so they see your IP address and browser, as with any website that loads their public data.</li>
         <li><strong>Cloudflare</strong> hosts the site and handles every request, including your IP address, to deliver and protect it. Cloudflare Web Analytics counts page views and measures page speed without cookies or cross-site tracking.</li>
         <li><strong>Google Analytics</strong> (via Google Tag Manager) shows which pages people use. Its cookies are set only after you click <em>Accept</em>. Until then, and if you decline, Google receives only cookieless signals that it uses for aggregate, modelled statistics. Advertising features are always off.</li>
       </ul>
@@ -127,7 +128,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section prose" aria-labelledby="mcp-h">
       <h2 id="mcp-h">The /mcp tool server</h2>
-      <p>AI assistants that call <code>/mcp</code> need no account and get no cookies. To enforce the rate limit, the server keeps a count per IP address in memory for one minute, then drops it. It does not log or store the questions it is asked.</p>
+      <p>AI assistants that call <code>/mcp</code> need no account and get no cookies. To enforce the rate limit, the server keeps a count per IP address (per /64 network for IPv6) in memory for one minute, then drops it. It does not log or store the questions it is asked.</p>
     </section>
 
     <section class="page-section prose" aria-labelledby="widget-h">
