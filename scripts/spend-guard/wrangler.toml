@@ -1,0 +1,35 @@
+# Spend guard cron Worker (scripts/spend-guard/index.mjs): hourly, reads this billing cycle's usage from Cloudflare
+# analytics and writes a verdict to KV key "spend-guard" in the cpt-bell namespace (bound as BELL here and in the
+# Pages project, so Pages Functions can read it too). No public route.
+#
+# One-time setup, by the owner (nothing here is done by CI):
+#   1. Create an API token: My Profile → API Tokens → Create Custom Token, permission Account → Account Analytics →
+#      Read, for this account only. It can read usage figures and nothing else.
+#   2. From the repository root:
+#        npx wrangler secret put CF_ANALYTICS_TOKEN --config scripts/spend-guard/wrangler.toml
+#        npx wrangler secret put CF_ACCOUNT_ID --config scripts/spend-guard/wrangler.toml
+#        npx wrangler deploy --config scripts/spend-guard/wrangler.toml
+#   3. Check CYCLE_DAY below against Billing → Subscriptions (the day the Workers Paid cycle renews).
+# Secrets live only in Cloudflare; never in this file or in a GitHub workflow.
+name = "cpt-spend-guard"
+main = "index.mjs"
+compatibility_date = "2026-12-06"
+workers_dev = false
+preview_urls = false
+
+[vars]
+# Workers Paid was bought on Dec 2, 2026; assumed to renew on the 2nd. Unconfirmed: check in Billing.
+CYCLE_DAY = "2"
+
+[triggers]
+crons = ["41 * * * *"]
+
+[[kv_namespaces]]
+binding = "BELL"
+id = "aa6885d59e5346568fe8b03db55a1440"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true

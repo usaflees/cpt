@@ -10,6 +10,9 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { ROOT } from "./registry.mjs";
 
 const KEEP = 12;
+// Google's public WebSub hub. The feed names it, and scripts/indexnow.mjs pings it after a deploy that changed the
+// feed, so feed readers that use the hub (Inoreader, Feedly) and Google's feed fetcher hear of a new report at once.
+export const WEBSUB_HUB = "https://pubsubhubbub.appspot.com/";
 const HISTORY = ROOT + "content/market-reports.json";
 const median = xs => {
   const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
@@ -328,6 +331,7 @@ ${archive ? `
   <id>${feedUrl}</id>
   <link rel="self" type="application/atom+xml" href="${feedUrl}" />
   <link rel="alternate" type="text/html" href="${pageUrl}" />
+  <link rel="hub" href="${WEBSUB_HUB}" />
   <updated>${stamp(w)}</updated>
   <author><name>CryptoPriceTicker.com</name><uri>${SITE}/</uri></author>
   <icon>${SITE}/favicon.svg</icon>

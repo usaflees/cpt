@@ -34,6 +34,6 @@ Every coin has a page at `https://cryptopriceticker.com/coin/<ticker>/` (lowerca
 ## Notes
 - Prices on the pages update live in the browser; the static HTML contains weekly snapshots with their dates.
 - Each coin page states its performance figures (7-day to 1-year change, 52-week range, volatility, monthly closes) with the exchange and date of the latest daily close.
-- AI apps can also read this data through a public MCP server: add `https://cryptopriceticker.com/mcp` as a remote MCP connector (Streamable HTTP, read-only tools for coin stats, sectors and live prices).
+- AI apps can also read this data through a public MCP server: add `https://cryptopriceticker.com/mcp` as a remote MCP connector (Streamable HTTP, MCP 2026-07-28 and earlier, read-only tools for coin stats, sectors and live prices). Each answer has a `cite` field with the page and date to cite. Agents can find it from the domain at `/.well-known/ai-catalog.json`.
 - Citing a figure: please link the coin page and give the "as of" date shown on it.
 - Not financial advice.

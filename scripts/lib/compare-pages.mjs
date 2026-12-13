@@ -264,6 +264,13 @@ ${months.length ? `
     const title = "Crypto Comparisons: Coin vs Coin Performance Side by Side";
     const description = `${pairs.length} crypto comparisons, from ${pairs.some(p => p.slug === "usdt-vs-usdc") ? "Bitcoin vs Ethereum to USDT vs USDC" : "Bitcoin vs Ethereum and more"}: 1-year performance, volatility, market cap and monthly closes from daily exchange data.`;
     const asOf = Object.values(stats).map(s => s.asOf).filter(Boolean).sort().pop() || updated;
+    // Complete months in which each coin of the pair rose more than the other (as on the pair page).
+    const betterMonths = p => {
+      const sa = stats[p.a.sym], sb = stats[p.b.sym];
+      if (isStable(p.a) && isStable(p.b)) return "—";
+      const ms = commonMonths(sa, sb).filter(m => m.ca != null && m.cb != null && m.month < asOfOf(sa, sb).slice(0, 7));
+      return ms.length >= 3 ? `${esc(p.a.sym)} ${ms.filter(m => m.ca > m.cb).length} · ${esc(p.b.sym)} ${ms.filter(m => m.cb > m.ca).length}` : "—";
+    };
     const rows = pairs.map(p => {
       const sa = stats[p.a.sym], sb = stats[p.b.sym];
       return `<tr>
@@ -271,6 +278,7 @@ ${months.length ? `
             <td>${esc(p.a.sym)} <span class="chg-pill ${pctClass(sa?.change1y)}">${pctText(sa?.change1y)}</span></td>
             <td>${esc(p.b.sym)} <span class="chg-pill ${pctClass(sb?.change1y)}">${pctText(sb?.change1y)}</span></td>
             <td class="hide-mobile">${times(Math.max(mcap(p.a), mcap(p.b)) / Math.min(mcap(p.a), mcap(p.b)))}×</td>
+            <td class="hide-mobile">${betterMonths(p)}</td>
           </tr>`;
     }).join("\n          ");
     // Widest and narrowest 1-year gap between the two coins of a pair (stablecoin pairs excluded).
@@ -302,8 +310,8 @@ ${months.length ? `
       ${hubSummary}
       <div class="table-wrap">
         <table class="history-table pairs-table">
-          <caption class="sr-only">Coin comparisons with each coin's 1-year change and how many times larger the bigger market cap is</caption>
-          <thead><tr><th scope="col" class="col-left">Comparison</th><th scope="col" colspan="2">1-year change</th><th scope="col" class="hide-mobile">Market-cap multiple</th></tr></thead>
+          <caption class="sr-only">Coin comparisons with each coin's 1-year change, how many times larger the bigger market cap is, and in how many complete months each coin did better</caption>
+          <thead><tr><th scope="col" class="col-left">Comparison</th><th scope="col" colspan="2">1-year change</th><th scope="col" class="hide-mobile">Market-cap multiple</th><th scope="col" class="hide-mobile">Better months</th></tr></thead>
           <tbody>
           ${rows}
           </tbody>

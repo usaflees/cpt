@@ -3,6 +3,19 @@
 Written from the owner's first Search Console exports (Page indexing and Crawl stats, to 9 Nov). The figures
 themselves stay out of this public repo; this file records what they mean and what to do.
 
+## Update 6 Dec: robots.txt, sitemaps and crawler logs checked
+- **robots.txt and all four sitemaps are correct** (live copies match the repo; 154 URLs, exactly the indexable
+  pages; canonical, `index, follow`; lastmod from content hashes). Repo folders return 404 through the middleware,
+  and the guessed sitemap names (`/sitemap_index.xml`, `.gz`, `/sitemaps.xml`, `/sitemap.txt`) now 301 (PR #68).
+- **Fixed since 24 Nov:** `www`, `mail.`, `secure.` and `app.` now 301 instead of failing DNS (A6), and HTML pages
+  answer conditional requests with 304 (the ETag fact in `facts.jsonl`).
+- **Still the same picture:** Googlebot's week (zone analytics, 30 Nov–6 Dec) reached the home page, `/coin/btc/`
+  and the widget, nothing else; Bingbot read most coin pages. So the lever is still crawl demand, not the files.
+- **Built:** the home page (the page Google re-reads) now links all nine sector hubs ("Crypto lists by sector");
+  before, no hub was linked from it.
+- **Owner steps that still matter most:** A3 (remove the old `http://` sitemap and submit the four current ones),
+  B (Request indexing, starting with the sector hubs), A4 (Bing Webmaster Tools import), and first links (A7).
+
 ## Update 24 Nov: new exports (crawl stats to 17 Nov, Sitemaps, Bing Site Explorer, referring domains)
 - **Crawling is still flat:** 4–11 Googlebot requests a day since 4 Nov, 99% "Refresh" and under 1% "Discovery";
   only ~7% of requests are HTML pages. About a fifth still fail: DNS errors on the old `mail.` and `secure.` hosts

@@ -47,7 +47,7 @@
   const api = window.CPT;
   const box = document.getElementById("liqBox");
   if (!api || api.MODE !== "home" || !box || !("WebSocket" in window)) return;
-  const { state, esc, coinUrl } = api;
+  const { state, esc, coinUrl, hrefAttr } = api;
   const $ = id => document.getElementById(id);
   const reg = window.CPT_COINS || [];
   // Exchange tickers that differ from the site's symbol (GRAM trades as TON) map back to the site's coin.
@@ -146,7 +146,7 @@
     dirty = false;
     const rows = list.filter(e => e.usd >= MIN_TAPE).slice(-TAPE).reverse();
     $("liqTape").innerHTML = rows.length ? rows.map(e => {
-      const name = state.coins.has(e.sym) ? `<a class="liq-sym" href="${esc(coinUrl(e.sym))}">${esc(e.sym)}</a>` : `<span class="liq-sym">${esc(e.sym)}</span>`;
+      const name = state.coins.has(e.sym) ? `<a class="liq-sym" ${hrefAttr(esc(coinUrl(e.sym)))}>${esc(e.sym)}</a>` : `<span class="liq-sym">${esc(e.sym)}</span>`;
       const size = e.usd >= 1e6 ? " liq-huge" : e.usd >= 1e5 ? " liq-big" : "";
       return `<li class="liq-row ${e.long ? "liq-l" : "liq-s"}${size}">${name}<span class="liq-what">${e.long ? "Long closed" : "Short closed"} <span class="muted">on ${NAME[e.ex]}</span></span><span class="liq-usd">${usd(e.usd)}</span><time class="liq-t" datetime="${new Date(e.t).toISOString()}">${esc(clock(e.t))}</time></li>`;
     }).join("") : `<li class="liq-row liq-wait">${Object.values(status).some(s => s === "live") ? "Watching. No forced close of $1K or more yet." : "Connecting to the exchanges…"}</li>`;

@@ -7,6 +7,7 @@
 //   heatmap/index.html      the live market heatmap page
 //   market/index.html       the weekly market report, and market/feed.xml (scripts/lib/market-report.mjs)
 //   index.html              the "Live price pages" link list between the coin-index markers
+//                           and the "Crypto lists by sector" links between the sector-index markers
 //   coin-icons/sprite.svg   every coin logo in one file (scripts/lib/sprite.mjs); its ?v= hash is
 //                           stamped into assets/app.js (LOGO_SPRITE) and the static coin badges
 //
@@ -24,6 +25,7 @@ import { esc, usd, pctText, pctClass } from "./lib/format.mjs";
 import { minifyCss } from "./lib/minify-css.mjs";
 import { minifyJs } from "./lib/minify-js.mjs";
 import { bellSection } from "./lib/bell-html.mjs";
+import { historySections } from "./lib/history-sections.mjs";
 if (process.argv.length > 2) { console.error("Unknown argument(s): " + process.argv.slice(2).join(" ") + "\nUsage: node scripts/build-coin-pages.mjs   (no options; regenerates pages, sitemap, _redirects, hashes)"); process.exit(1); }
 
 const SITE = "https://cryptopriceticker.com";
@@ -239,6 +241,7 @@ function sectorRank(c) {
 }
 
 const corrWord = r => (r >= 0.8 ? "very closely tied" : r >= 0.6 ? "closely tied" : r >= 0.3 ? "loosely tied" : r > -0.3 ? "largely independent" : "tending to move the other way");
+const history = historySections({ byCap, stats, sectors, sectorOf, esc, usd, pctText, pctClass, longDate, shortName, nameSym, slug });
 
 // Best and worst complete calendar month (the month of the latest close is still running).
 function monthExtremes(st) {
@@ -375,13 +378,42 @@ function onchainSection(c, oc) {
     </section>`;
 }
 
+// "Similar projects": ranked neighbours from content/similar-coins.json (scripts/similar-coins.mjs, embeddings made
+// at build time). No file, or no entry for a coin, means no such list on that page; nothing is guessed in its place.
+const similarFile = existsSync(ROOT + "content/similar-coins.json") ? JSON.parse(readFileSync(ROOT + "content/similar-coins.json", "utf8")) : {};
+const similarOf = c => (Array.isArray(similarFile.coins?.[c.sym]) ? similarFile.coins[c.sym] : [])
+  .map(s => coins.find(o => o.sym === s)).filter(o => o && o !== c);
+
 function relatedCoins(c) {
   const primary = c.sectors[0];
   const same = byCap.filter(o => o.sym !== c.sym && o.sectors.includes(primary)).slice(0, 8);
+  // Up to 6, leaving out coins already linked in the sector list, so each list adds new links.
+  const similar = similarOf(c).filter(o => !same.includes(o)).slice(0, 6);
   const i = byCap.indexOf(c);
-  const nearby = byCap.slice(Math.max(0, i - 3), i + 4).filter(o => o !== c);
-  const top = byCap.filter(o => o.sym !== c.sym && !same.includes(o) && !nearby.includes(o)).slice(0, Math.max(4, 12 - same.length));
-  return { primary, same, nearby, top };
+  const nearby = byCap.slice(Math.max(0, i - 3), i + 4).filter(o => o !== c && !similar.includes(o));
+  const top = byCap.filter(o => o.sym !== c.sym && !same.includes(o) && !similar.includes(o) && !nearby.includes(o)).slice(0, Math.max(4, 12 - same.length));
+  return { primary, same, similar, nearby, top };
+}
+
+// Price at any moment, list mode (assets/pricelist.js): inside the Time Machine box, closed until opened. Only for
+// coins with a Coinbase, Binance or Kraken feed; Coinbase first, as it prices in US dollars.
+function priceList(c) {
+  const ex = ["CB", "BN", "KR"].filter(f => c.feeds.includes(f));
+  if (!ex.length) return "";
+  const s = c.sym;
+  return `
+      <details class="plist" id="plist">
+        <summary>Prices for a list of dates and times (CSV for your records)</summary>
+        <form class="tm-form" id="plistForm" data-lazy-skip>
+          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional ${s} amount
+            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
+          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
+          <label for="plistEx">Exchange<select id="plistEx">${ex.map(f => `<option value="${f}">${EXCHANGES[f]}${f === "BN" ? " (USDT)" : ""}</option>`).join("")}</select></label>
+          <button type="submit" class="action-btn btn-accent">Look up</button>
+        </form>
+        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute ${s} price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">⬇ Download CSV</button></p>
+      </details>`;
 }
 
 function coinPage(c) {
@@ -390,7 +422,7 @@ function coinPage(c) {
   const mcap = c.price * c.supply * 1e6;
   const exNames = c.feeds.map(f => EXCHANGES[f]);
   const pairs = c.feeds.map(f => `${EXCHANGES[f]} (${PAIR[f](c.tickers?.[f] || c.sym)})`);
-  const { primary, same, nearby, top } = relatedCoins(c);
+  const { primary, same, similar, nearby, top } = relatedCoins(c);
   const st = stats[c.sym];
   const o = overrides[c.sym] || {};
   const hub = sectorOf(c.sectors[0]);
@@ -474,6 +506,7 @@ function coinPage(c) {
   <script src="/assets/chart.js" defer></script>
   <script src="/assets/flash.js" defer></script>
   <script src="/assets/lazy.js" defer></script>
+  <script src="/assets/pricelist.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body data-page="coin" data-sym="${s}">
@@ -531,7 +564,7 @@ function coinPage(c) {
       <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
     </section>
 
-    ${statsSection(c, st)}${onchainSection(c, onchainFile.coins[c.sym])}
+    ${statsSection(c, st)}${history.coinVsPeers(c)}${onchainSection(c, onchainFile.coins[c.sym])}
 
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">${esc(n)} price on ${list(exNames)}</h2>
@@ -592,7 +625,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
         <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
         <button type="submit" class="action-btn btn-accent">Calculate</button>
       </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date. The box fetches ${s}'s daily closes and shows what it would be worth at today's live price, and its low and high points along the way.</p></div>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date. The box fetches ${s}'s daily closes and shows what it would be worth at today's live price, and its low and high points along the way.</p></div>${priceList(c)}
     </section>
 
     <section class="page-section prose" aria-labelledby="about-h">
@@ -615,7 +648,12 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
       <h2 id="rel-h">More ${esc(SECTOR_NAMES[primary] || primary)} prices</h2>
       <div class="related-list">
           ${relatedLinks(same)}
+      </div>${similar.length ? `
+      <h3>Similar projects</h3>
+      <div class="related-list">
+          ${relatedLinks(similar)}
       </div>
+      <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>` : ""}
       <h3>Similar market cap</h3>
       <div class="related-list">
           ${relatedLinks(nearby)}
@@ -804,6 +842,7 @@ function sectorPage(x) {
       </div>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) as of ${asOf ? longDate(asOf) : longDate(updated)}; updated weekly. Tap any coin for its live price.</p>
     </section>
+${history.sectorMonths(x)}
 
     ${coinLines ? `<section class="page-section prose" aria-labelledby="each-h">
       <h2 id="each-h">${x.slug === "stablecoins" ? "How each stablecoin's peg held over the year" : `${esc((x.listNoun || x.noun)[0].toUpperCase() + (x.listNoun || x.noun).slice(1))}: 1-year performance and rank`}</h2>
@@ -1027,6 +1066,7 @@ function heatmapPage() {
     <div class="hm-legend" aria-hidden="true"><span>−8%</span><span class="hm-scale"></span><span>+8%</span></div>
 
     ${weeklyMovesHtml("moves-h")}
+${history.sectorHeat()}
 
     <section class="page-section prose" aria-labelledby="read-h">
       <h2 id="read-h">How to read the crypto heat map</h2>
@@ -1064,7 +1104,7 @@ writeFileSync(ROOT + "heatmap/index.html", heatmapPage());
   const racePath = ROOT + "race/index.html", rh = readFileSync(racePath, "utf8");
   const a = rh.indexOf("<!-- weekly-moves:start"), b = rh.indexOf("<!-- weekly-moves:end -->");
   if (a < 0 || b < 0) throw new Error("weekly-moves markers not found in race/index.html");
-  writeFileSync(racePath, rh.slice(0, rh.indexOf("\n", a) + 1) + "    " + weeklyMovesHtml("moves-h") + "\n    " + rh.slice(b));
+  writeFileSync(racePath, rh.slice(0, rh.indexOf("\n", a) + 1) + "    " + weeklyMovesHtml("moves-h") + history.monthlyWinners() + "\n    " + rh.slice(b));
 }
 const STATIC_PAGES = { "/about/": "about/index.html", "/widgets/": "widgets/index.html", "/brand/": "brand/index.html", "/accessibility/": "accessibility/index.html", "/trust/": "trust/index.html", "/race/": "race/index.html" };
 const pageDatesPath = ROOT + "content/page-dates.json";
@@ -1137,6 +1177,8 @@ redirects.push("/en / 301", "/en/ / 301", "/ru / 301", "/ru/ / 301", "/rss /mark
 redirects.push("/market-movers /market/ 301", "/market-movers/ /market/ 301",
   "/en/crypto-news /market/ 301", "/en/crypto-news/ /market/ 301", "/en/crypto-news/* /market/ 301",
   "/icos / 301", "/icos/ / 301");
+// Sitemap names crawlers guess when they lose track of the real one (Bingbot asks for these weekly; crawl-watch).
+redirects.push(...["/sitemap_index.xml", "/sitemap.xml.gz", "/sitemaps.xml", "/sitemap.txt"].map(p => `${p} /sitemap.xml 301`));
 redirects.push(...compare.redirects());
 writeFileSync(ROOT + "_redirects", `# Generated by scripts/build-coin-pages.mjs — renamed tickers keep their old links working.
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
@@ -1164,6 +1206,17 @@ if (start < 0 || end < 0) throw new Error("coin-index markers not found in index
 const startLineEnd = html.indexOf("\n", start) + 1;
 const links = byCap.map(c => `          <a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a>`).join("\n");
 writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice(end));
+
+// 4b. Sector hub links on the home page: the home page is the page Google crawls most, and without this list the
+// nine hubs were linked only from the heatmap, the weekly report and coin pages (seo-audit: 13–41 inbound links).
+{
+  const h = readFileSync(indexPath, "utf8");
+  const a = h.indexOf("<!-- sector-index:start"), b = h.indexOf("<!-- sector-index:end -->");
+  if (a < 0 || b < 0) throw new Error("sector-index markers not found in index.html");
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const hubs = sectors.map(x => `          <a href="/sector/${x.slug}/">${esc(cap(x.listNoun))}</a>`).join("\n");
+  writeFileSync(indexPath, h.slice(0, h.indexOf("\n", a) + 1) + hubs + "\n" + h.slice(b));
+}
 
 // 5. Home table snapshot: the top 25 rows as the first HTML, so crawlers and AI answer engines that
 // don't run scripts see names, prices, market caps and links. The markup matches the first render of
@@ -1196,7 +1249,7 @@ const MIN_CSS = { "app.css": "app.min.css", "bell.css": "bell.min.css", "race.cs
 // Scripts likewise (Dec 6): assets/<name>.min.js is generated from assets/<name>.js (the file to edit) by
 // scripts/lib/minify-js.mjs, and pages, meta tags, data-lazy-script and sw.js point at the .min.js. theme-init.js
 // is not listed: the build inlines it (below).
-const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "spikes", "screener", "depth", "flow", "moves", "walls", "liq", "lazy"];
+const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "pricelist", "spikes", "screener", "depth", "flow", "moves", "walls", "liq", "lazy"];
 const MIN = { ...MIN_CSS, ...Object.fromEntries(JS.map(n => [n + ".js", n + ".min.js"])) };
 for (const [src, min] of Object.entries(MIN)) {
   const text = readFileSync(ROOT + "assets/" + src, "utf8");

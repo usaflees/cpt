@@ -40,7 +40,8 @@
 
   boxes.forEach(box => {
     // A submit before the script is in: hold it, load, then submit again for the box's own handler.
-    box.querySelectorAll("form").forEach(form => form.addEventListener("submit", e => {
+    // A form whose own script loads up front (data-lazy-skip, like the price list inside the Time Machine box) is left alone.
+    box.querySelectorAll("form:not([data-lazy-skip])").forEach(form => form.addEventListener("submit", e => {
       if (ran.has(box)) return;
       e.preventDefault();
       load(box).then(() => form.requestSubmit()).catch(() => {});

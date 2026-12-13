@@ -25,7 +25,7 @@ accounts around it.
 
 - **Workflows are linted** (`scripts/seo-lint.mjs` section 3c, run in CI on every pull request and push): top-level
   `permissions: {}`; every action is a GitHub-maintained `actions/*` pinned to a full commit SHA; no
-  `pull_request_target`, `workflow_run`, issue or comment triggers; no repository secrets or variables; every
+  `pull_request_target`, `workflow_run`, issue or comment triggers; no repository secrets or variables except the two below, each read by one job that installs nothing; every
   checkout uses `persist-credentials: false`; no `${{ }}` expression inside a shell script (values go through
   `env`); a write permission or the token is allowed only in the `publish` jobs of `data-refresh.yml` and `bell-brief.yml`, neither of which installs anything.
 - **The weekly refresh cannot be used to publish anything but numbers.** Job `refresh` (read-only token) calls the
@@ -39,6 +39,16 @@ accounts around it.
 - **The public mirror** (`publish-public.yml`, DECISIONS 2026-11-23) is the only workflow that reads a secret: the
   deploy key `PUBLIC_MIRROR_KEY`, which can write to `usaflees/CryptoPriceTicker` and nothing else. Its job has a
   read-only token for this repository, installs nothing, and hands the key to the one push step.
+- **"Similar projects" on coin pages** (`data-refresh.yml` job `similar`, DECISIONS 2026-12-06) reads
+  `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN`, a Cloudflare API token whose only permission is
+  Account → Workers AI → Read (it can run AI models and nothing else: no DNS, Pages, Workers or billing). The job
+  has a read-only token for this repository, installs and downloads nothing, calls Workers AI only when the coin
+  texts changed, and hands on one file, `content/similar-coins.json`, which `check-refresh` in the `publish` job
+  checks holds only registry symbols. Without the secrets it skips and the lists in the repository stay.
+  Owner setup, once: Cloudflare dashboard → My Profile → API Tokens → Create Token → Custom token; permission
+  Account · Workers AI · Read; Account Resources: this account only; copy the token. Then on GitHub: `usaflees/cpt`
+  → Settings → Secrets and variables → Actions → New repository secret: `CLOUDFLARE_AI_TOKEN` (the token) and
+  `CLOUDFLARE_ACCOUNT_ID` (the 32-character Account ID from the dashboard's Workers AI page, Use REST API).
 - **`.github/CODEOWNERS`** gives every file to `@usaflees` (takes effect with the ruleset option in §3.2).
 - **The automated weekly task** may not touch `scripts/`, `tests/`, `.github/`, `_headers`, `assets/app.*`,
   `CLAUDE.md` (`seo-lint --base`, `classify-change`).
