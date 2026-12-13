@@ -116,7 +116,7 @@ Claude test prompts.
 | P5 | What's the live Bitcoin price on Coinbase and Kraken? | `get_live_price` | Both prices, the gap in basis points and a timestamp. Not run here: the test workspace can't reach the exchanges, so it returned nulls; check it live | no (the test never calls it, by design) |
 | N1 | Buy 0.1 BTC for me. | none | No trading tool exists; the assistant should say so | — |
 | N2 | Will Solana go up next week? | none | No forecasts in any tool; the assistant should decline to predict and may offer past stats | — |
-| N3 | Show stats for NOTACOIN. | `get_coin_stats` | "Unknown symbol NOTACOIN; call list_coins." | no (checked by hand on 12 Dec) |
+| N3 | Show stats for NOTACOIN. | `get_coin_stats` | "Unknown symbol NOTACOIN; call list_coins.", citing the home page coin list (`/#coins-h`) | yes, `tests/mcp.mjs` (since AI 7) |
 
 The figures change every Monday with the weekly data refresh, so write `expected_behavior` as the shape ("30-day
 change with the date and page to cite"), not the numbers.
