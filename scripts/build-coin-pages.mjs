@@ -1176,7 +1176,10 @@ redirects.push("/en / 301", "/en/ / 301", "/ru / 301", "/ru/ / 301", "/rss /mark
 // market report; the old ICO page goes home. Cloudflare folds the "//en/..." form those links use into "/en/...".
 redirects.push("/market-movers /market/ 301", "/market-movers/ /market/ 301",
   "/en/crypto-news /market/ 301", "/en/crypto-news/ /market/ 301", "/en/crypto-news/* /market/ 301",
-  "/icos / 301", "/icos/ / 301");
+  "/icos / 301", "/icos/ / 301",
+  // The same old articles without the /en/ prefix or under another language (crawlers fetch both, Cloudflare logs Dec 2026).
+  "/crypto-news /market/ 301", "/crypto-news/ /market/ 301", "/crypto-news/* /market/ 301",
+  ...["de", "es", "et", "fr", "it", "ja", "ko", "pt", "ru", "tr", "zh"].map(l => `/${l}/crypto-news/* /market/ 301`));
 // Sitemap names crawlers guess when they lose track of the real one (Bingbot asks for these weekly; crawl-watch).
 redirects.push(...["/sitemap_index.xml", "/sitemap.xml.gz", "/sitemaps.xml", "/sitemap.txt"].map(p => `${p} /sitemap.xml 301`));
 redirects.push(...compare.redirects());
