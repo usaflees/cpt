@@ -44,6 +44,8 @@ await check("/this-page-does-not-exist", { status: 404 });
 await check("/coin/ton/", { status: 301, headers: { location: /\/coin\/gram\/$/ } });
 // Old addresses that external sites still link to (docs/BACKLINKS.md).
 await check("/en/crypto-news/57007/2-million-eth-stolen-opensea-users-latest-phishing-attack", { status: 301, headers: { location: /\/market\/$/ } });
+await check("/crypto-news/54316/bitcoin-price-may-plunge-to-38-000-what-lies-in-store-for-btc-in-coming-week", { status: 301, headers: { location: /\/market\/$/ } });
+await check("/ru/crypto-news/58759/bitfury-sets-bitcoin-mining-facility-canada", { status: 301, headers: { location: /\/market\/$/ } });
 await check("/market-movers", { status: 301, headers: { location: /\/market\/$/ } });
 // Sitemap names Bingbot guesses (crawler report, 7 Dec 2026).
 for (const p of ["/sitemap_index.xml", "/sitemap.xml.gz", "/sitemaps.xml", "/sitemap.txt"]) await check(p, { status: 301, headers: { location: /\/sitemap\.xml$/ } });
