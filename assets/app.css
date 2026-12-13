@@ -1850,3 +1850,21 @@ p code, li code { overflow-wrap: anywhere; }
 .plist-out { min-height: 64px; }
 .plist-table td.col-left { white-space: normal; overflow-wrap: anywhere; min-width: 9ch; }
 .plist-save { margin: 8px 0 0; }
+
+/* Claim Check (coin pages and home, Dec 13): every answer row is in the HTML from the start with "—", and the two
+   lines that change length keep room for three lines at phone width, so an answer fills the box without moving
+   anything below it. Colours come from the theme variables (light, kali, parrot). */
+.claim-form label { flex: 1 1 260px; min-width: 0; }
+.claim-form input { width: 100%; font-family: var(--font-sans); font-weight: 500; }
+.claim-out { display: grid; gap: 6px; align-content: start; }
+.claim-out p { margin: 0; }
+.claim-verdict { font-size: 18px; font-weight: 700; line-height: 1.4; min-height: 1.4em; color: var(--text-primary); }
+.claim-verdict.is-true { color: var(--up); }
+.claim-verdict.is-false { color: var(--down); }
+.claim-verdict.is-depends { color: var(--warn); }
+.claim-verdict.is-cant { color: var(--text-secondary); }
+.claim-read, .claim-range { min-height: calc(3 * 1.55em); overflow-wrap: anywhere; }
+.claim-table { width: 100%; max-width: 560px; }
+.claim-table th { text-align: left; font-weight: 600; color: var(--text-secondary); white-space: nowrap; width: 1%; }
+.claim-table td { text-align: left; font-family: var(--font-mono); overflow-wrap: anywhere; }
+@media (max-width: 420px) { .claim-read, .claim-range { min-height: calc(4 * 1.55em); } }

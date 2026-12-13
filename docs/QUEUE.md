@@ -55,7 +55,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   notifications check `Mcp-Method` like requests; a short "Using the /mcp tools" section in `llms.txt` with three
   example calls. Done when: `tests/mcp.mjs` covers each, QA passes. Needs: nothing.
 - [ ] **8. Skill over MCP and Claim Check.** The two items of that name under Ready, in that order, as draft pull
-  requests.
+  requests. Halves: [ ] Skill over MCP (8a). [x] Claim Check (8b): draft pull request "AI 8b", 13 Dec.
 
 ## Ready
 - [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** What: every alert that fires leaves a receipt
@@ -88,7 +88,9 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
 - [ ] **Bitcoin vs Ethereum vs Solana vs XRP table on /compare/ (keyword research, 1 Dec).** What: one dated table of
   1-year performance, volatility and largest fall for the four, from stored closes, on the existing index page (no new
   URL). Done when: table renders on phones without sideways scroll, QA passes.
-- [ ] **Claim Check (research/2026-12-06-claude-ideas.md #1).** What: a box on coin pages (and the home page) where a
+- [x] **Claim Check (research/2026-12-06-claude-ideas.md #1).** Built 13 Dec in draft pull request "AI 8b"; its
+  stored daily closes (`content/daily-closes.json`) arrive with `node scripts/fetch-coin-stats.mjs --closes-only` or
+  the first weekly data refresh after it merges. What: a box on coin pages (and the home page) where a
   visitor pastes a claim about past performance ("SOL is up 300% this year", "BTC never fell 50% after a halving"); a
   deterministic parser reads coin, change, period and direction, and the answer uses stored daily closes: True / False /
   Depends on the start date, with the exact closes, dates and exchange, plus the range of results for start dates within

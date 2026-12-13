@@ -32,7 +32,7 @@ those pages; where a page did not say, the field is marked **not confirmed**.
 3. **Terms of service URL.** OpenAI requires `termsOfServiceURL`. Item 3 writes `/terms/`.
 4. **Documentation URL.** Claude requires one "by your publish date" ("A blog post or help-center article is
    sufficient"). No page explains `/mcp` to a person today; only `llms.txt` line 37 mentions it. Suggested: an "Use it
-   in AI apps" section on `/about/` (no new URL), with the server URL, the five tools and the cite field. **Owner to
+   in AI apps" section on `/about/` (no new URL), with the server URL, the six tools and the cite field. **Owner to
    decide** whether that goes into item 3's PR.
 5. **OpenAI identity verification.** "Publishing under an unverified individual or business name will result in
    rejection." The owner completes individual or business verification in the OpenAI Platform dashboard first.
@@ -46,7 +46,7 @@ submit. After submission Anthropic scans it automatically and "by default, lists
 | Step | Field | Value |
 |---|---|---|
 | 1 Connection | Server URL | `https://cryptopriceticker.com/mcp` (one URL for everyone) |
-| 2 Tools | (synced from the server) | 5 tools, all with `title` and `readOnlyHint: true`, `destructiveHint: false` (checked in `functions/mcp.js`); nothing to type |
+| 2 Tools | (synced from the server) | 6 tools (`check_price_claim` added Dec 13, PR "AI 8b"), all with `title` and `readOnlyHint: true`, `destructiveHint: false` (checked in `functions/mcp.js`); nothing to type |
 | 3 Listing | Server name (≤100) | CryptoPriceTicker |
 | | One-liner (≤200) | Dated, cited crypto stats for about 115 coins: weekly performance, sector medians, side-by-side comparisons and live Coinbase/Kraken prices. Free, read-only, no account. |
 | | Description (≤2,000) | see "Long description" below |

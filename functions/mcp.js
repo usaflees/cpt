@@ -19,13 +19,19 @@
 //   unknown version gets 400 with -32022 and the supported list; an unknown method gets 404; results carry
 //   resultType, and server/discover and tools/list carry caching hints (ttlMs, cacheScope).
 // Runs only for /mcp (listed in /_routes.json); every other request never invokes a Function.
+//
+// check_price_claim and the Claim Check box on coin pages and the home page share one parser and evaluator,
+// assets/claim.js (a plain script that sets globalThis.CPTClaim), so they can't disagree. The box sends the claim
+// here; its stored daily closes (/content/daily-closes.json) never leave the server except the closes an answer cites.
+import "../assets/claim.js";
+const Claim = globalThis.CPTClaim;
 const SITE = "https://cryptopriceticker.com";
 // Newest first; Cloudflare's own MCP servers list 2026-07-28 support (developers.cloudflare.com, read 2026-11-23).
 const VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MODERN = ["2026-07-28"]; // versions without initialize, where every request carries its own version
 const PV = "io.modelcontextprotocol/protocolVersion";
 const SERVER_INFO = { name: "cryptopriceticker", title: "CryptoPriceTicker.com", version: "0.2.0", websiteUrl: SITE };
-const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number.";
+const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; check_price_claim checks a claim about a past price change against stored daily closes; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number.";
 // Sector code -> hub page (RWA has no hub yet).
 const SECTOR_PAGE = { L1: "layer-1", L2: "layer-2", DePIN: "depin", AI: "ai", DeFi: "defi", Privacy: "privacy", Gaming: "gaming", Meme: "memecoins", Stable: "stablecoins" };
 const SECTORS = ["L1", "L2", "DePIN", "AI", "DeFi", "RWA", "Privacy", "Gaming", "Meme", "Stable"];
@@ -80,6 +86,18 @@ function statsView(d, c) {
   };
 }
 const median = xs => { const v = xs.filter(x => x !== null).sort((a, b) => a - b); if (!v.length) return null; const m = v.length >> 1; return Math.round((v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2) * 100) / 100; };
+
+// Stored daily closes for the Claim Check, read only by check_price_claim (cached like the stats). A missing file
+// (before the first refresh that writes it) is an empty set: every claim then answers cant_check.
+let closesCache = null;
+async function loadCloses(env, origin) {
+  if (closesCache && Date.now() - closesCache.at < 600e3) return closesCache;
+  const r = await env.ASSETS.fetch(new URL("/content/daily-closes.json", origin));
+  let file = { updated: null, coins: {} };
+  if (r.ok) { try { file = JSON.parse(await r.text()); } catch { /* treated as empty */ } }
+  closesCache = { at: Date.now(), updated: file.updated || null, coins: file.coins && typeof file.coins === "object" ? file.coins : {} };
+  return closesCache;
+}
 
 async function quote(c, ex) {
   const t = c.tickers[ex] || c.sym;
@@ -155,6 +173,23 @@ const TOOLS = [
     }
   },
   {
+    name: "check_price_claim",
+    title: "Check a price claim",
+    description: "Checks one claim about a coin's past price change, such as \"SOL is up 300% this year\", \"BTC fell 20% in the last 30 days\" or \"ETH never fell 30% since 1 Mar 2026\", against stored daily closes (UTC) from one exchange. verdict is true, false, depends (the result changes with the start date: start_dates gives the range for start dates up to 15 days either side) or cant_check (reason says why: events such as halvings, two coins, price levels, other currencies, too little history). basis gives the exact closes, dates and exchange. A fixed parser reads the claim, no model; past data only, never a forecast.",
+    inputSchema: { type: "object", properties: { claim: { type: "string", maxLength: 300, description: "The claim, in plain English" }, symbol: { type: "string", description: "Coin to assume when the claim names none, e.g. \"BTC\"" } }, required: ["claim"] },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: async (d, { claim, symbol }, ctx) => {
+      if (typeof claim !== "string" || !claim.trim()) return { error: "Give the claim as text, e.g. \"SOL is up 300% this year\"." };
+      const sym = typeof symbol === "string" && d.bySym.has(symbol.toUpperCase()) ? symbol.toUpperCase() : null;
+      const closes = await ctx.closes();
+      const coins = d.coins.map(c => ({ sym: c.sym, name: c.name }));
+      const res = Claim.checkClaim(claim.slice(0, 600), coins, sym, s => closes.coins[s] || null);
+      const c = res.understood.coin && d.bySym.get(res.understood.coin);
+      const url = c ? page(c.sym) : `${SITE}/`;
+      return { ...res, page: c ? url : null, cite: cite(url, res.basis ? res.basis.end.date : closes.updated, c ? `${c.name} (${c.sym}) daily closes` : "Daily closes") };
+    }
+  },
+  {
     name: "get_live_price",
     title: "Live price on two exchanges",
     description: "Current USD price of up to 5 coins on Coinbase and Kraken (where listed), fetched now and cached for 20 seconds, with the gap between the two in basis points. A missing exchange is null.",
@@ -206,7 +241,7 @@ async function handle(msg, env, origin, modern = null) {
     const tool = TOOLS.find(t => t.name === params.name);
     if (!tool) return rpcError(id, -32602, `Unknown tool: ${params.name}`);
     let data;
-    try { data = await tool.run(await loadData(env, origin), params.arguments && typeof params.arguments === "object" ? params.arguments : {}); }
+    try { data = await tool.run(await loadData(env, origin), params.arguments && typeof params.arguments === "object" ? params.arguments : {}, { closes: () => loadCloses(env, origin) }); }
     catch (e) { data = { error: "The site's data could not be read just now; try again." }; }
     return ok({ content: [{ type: "text", text: JSON.stringify(data) }], structuredContent: data, isError: Boolean(data && data.error) });
   }
