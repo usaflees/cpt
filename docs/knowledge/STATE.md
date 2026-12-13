@@ -35,6 +35,10 @@
   from Cloudflare request rows; rows stay in /tmp), `scripts/outreach-scan.mjs` (public questions a page answers, and site mentions, from
   Hacker News, Stack Exchange and GitHub; reads only) and `.github/workflows/outreach-watch.yml` (Mondays, run summary only, no token).
   Four guessed sitemap names (`/sitemap_index.xml`, `/sitemap.xml.gz`, `/sitemaps.xml`, `/sitemap.txt`) 301 to `/sitemap.xml`.
+- **AI access (Dec 10, PR #76, owner said "Put it live"):** `/mcp` serves MCP 2026-07-28 (stateless: server/discover,
+  header checks, caching hints) and the older handshake versions; every tool answer carries a `cite` (page URL, as-of
+  date); tools carry directory hints; the AI Catalog (`/.well-known/ai-catalog.json`) lists the server card. MCP Registry
+  listing still at 0.1.0 until the owner's yes to republish. Next steps: "AI resource plan" in `docs/QUEUE.md`.
 - **Tools:** live heatmap (balanced or true market-cap sizing, by sector), converter (114 coins × 20 currencies),
   embeddable widget in three layouts and six themes plus "Auto" (follows the visitor's light/dark setting), quick coin search on every sub-page.
 

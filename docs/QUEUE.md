@@ -6,6 +6,57 @@ chat "queue: …") instead of opening a new long chat: that is the cheapest way 
 
 Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item small enough for one run).
 
+## AI resource plan (one item per daily run, draft pull request only)
+Order set 10 Dec 2026 from the plan "CryptoPriceTicker as an AI resource" (task thread of 8 Dec). A daily routine
+works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull request a day, titled "AI <n>: <item>":
+- Take the first item that is unticked, has no open or merged pull request titled "AI <n>:", and whose "Needs" are met
+  on `main`. Stop without building when 3 "AI" draft pull requests are already open (the owner hasn't caught up).
+- Build only that item, touching only the files it names plus generated output, notes and this queue. Unlike the
+  daily build, these items may change `scripts/`, `functions/`, `tests/` and `_headers` when the item names them,
+  because nothing merges: the owner reviews every draft (CLAUDE.md's off-limits rule exists to stop unreviewed changes).
+- Never merge, push to `main`, submit to a directory, join a program, send anything or change a Cloudflare, GitHub or
+  account setting: each waits on the owner's yes. Tick the item here in its own pull request.
+
+- [ ] **1. Data-rights digest (gate for any paid tool or licensing).** What: start from what is already known
+  (research/2026-11-08-competitor-gaps-and-news.md, fact `exchange-data-terms`: Coinbase's "Derived Works", OKX and
+  Binance restrict even free public display; Kraken has no market-data licence). Re-read each source's current terms
+  (Coinbase Exchange, Kraken, Binance, CoinLore, DefiLlama, CoinMarketCap, the federal release agencies) and record per
+  source, with a dated quote and link: free display, server-side fetching (as `/mcp` get_live_price does), selling
+  derived figures per call, and licensing pages to AI collectives. List the licensed alternatives with any published
+  price (CoinMarketCap tiers, Coinbase's authorised redistributors) and draft, for the owner to send, a short consent
+  request to Coinbase and Kraken. File: `docs/knowledge/research/<date>-data-rights.md`; update fact
+  `exchange-data-terms`. Mark anything not confirmed on the source's own page. Done when: every source has a verdict
+  per use, `kb.mjs --check` passes. Needs: nothing (reads only; sending the request is the owner's).
+- [ ] **2. Directory submission packet.** What: `docs/AI-DIRECTORIES.md` with the exact values the owner pastes into the
+  Claude Connectors Directory and the ChatGPT apps directory (name, short and long description, server URL, auth: none,
+  tool list with hints, 5 test prompts with the answers /mcp gives today, privacy and terms URLs, logo file), the MCP
+  Registry 0.2.0 republish step (workflow `mcp-registry.yml`), and the recommended /mcp rate-limit rule before listing.
+  Read each directory's current submission page first; mark fields not confirmed. Done when: every field has a value or
+  "owner to decide", test prompts are checked against `tests/mcp.mjs`. Needs: nothing.
+- [ ] **3. Terms of use and Privacy pages (draft wording for the owner).** What: `/terms/` (no warranty, not
+  financial advice, data sources and their terms from item 1, acceptable use of /mcp, contact) and `/privacy/` (the
+  About page's privacy section expanded: no accounts, what stays in the browser, Cloudflare and Google Tag Manager on
+  consent), linked in every footer. Plain words, no legal boilerplate copied from other sites. The pull request says
+  the wording, and adding these two URLs, are the owner's to approve. Done when: both pages pass seo-lint and QA. Needs: item 1.
+- [ ] **4. Fix the 20 supply gaps.** What: for each coin the identity watch lists as more than 25% apart from
+  CoinMarketCap (fact `coin-supply-coinlore-vs-cmc`), find the correct circulating supply on the project's own page or
+  explorer, and correct it in a way the weekly data refresh keeps (read how the refresh writes supply in
+  `assets/coins.js` first; an override with source and date per coin). Done when: the identity watch shows 0
+  unexplained gaps, QA passes. Needs: nothing.
+- [ ] **5. Bell Brief edition archive.** What: `scripts/bell-worker/index.mjs` also writes each edition under a dated
+  KV key and `functions/bell.js` serves the last 60 as `/bell?history=1` (no new page). The site's own record of what it
+  said and when, the base for a paid release-history tool. Done when: tests cover the key format and the cap, QA passes.
+  Needs: the owner's yes to redeploy the Worker after merge.
+- [ ] **6. Release reaction table (was "idea #5, data part").** What: BTC's change 5, 15 and 60 minutes after each CPI,
+  jobs report and FOMC statement of the last 12 months, release times from the agencies' published calendars and moves
+  from Coinbase 1-minute candles, committed as `content/release-reactions.json` and shown in the home Bell Brief
+  section. Done when: every row recomputes from the candles in a test, QA passes. Needs: item 1 verdict for Coinbase.
+- [ ] **7. /mcp polish from the 8 Dec review.** What: error answers carry a cite to the page that lists valid input;
+  notifications check `Mcp-Method` like requests; a short "Using the /mcp tools" section in `llms.txt` with three
+  example calls. Done when: `tests/mcp.mjs` covers each, QA passes. Needs: nothing.
+- [ ] **8. Skill over MCP and Claim Check.** The two items of that name under Ready, in that order, as draft pull
+  requests.
+
 ## Ready
 - [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** What: every alert that fires leaves a receipt
   (when the price crossed, when the alert was shown, which feed, the delay between them) in the alert history, and a
@@ -54,8 +105,9 @@ Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item 
   out); the weekly refresh reads the GitHub Releases API (unauthenticated, cached) and the coin page draws ticks with
   tag, date and link; security releases marked from release labels or "security" in the title. Done when: markers show
   on at least 20 coin pages, dates match GitHub, no layout shift, QA passes.
-- [ ] **Release reaction table for the Bell Brief (idea #5, data part).** What: from `content/bell.json` history and
-  Coinbase 1-minute candles, a dated table per recurring release (CPI, jobs report, FOMC statement) of BTC's change over
+- [ ] **Release reaction table for the Bell Brief (idea #5, data part).** Moved to "AI resource plan" item 6 below
+  (10 Dec): `content/bell.json` keeps no history (the Worker overwrites one KV key), so the table needs the release
+  dates from the agencies' calendars instead. Old wording: from `content/bell.json` history and Coinbase 1-minute candles, a dated table per recurring release (CPI, jobs report, FOMC statement) of BTC's change over
   the 5, 15 and 60 minutes after each release time, on the existing home Bell Brief section (no new page). The released
   figure itself (needs extraction) is a later step. Done when: every row's numbers recompute from the candles, QA passes.
 
