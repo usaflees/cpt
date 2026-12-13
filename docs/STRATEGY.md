@@ -289,7 +289,7 @@ Order rationale:
 | Price-prediction pages | Highest YMYL risk; contradicts "no advice"; spam-adjacent at scale |
 | Mass programmatic pages (every pair, every fiat) | Thin-content risk; the self-improving rules forbid new URL families without review |
 | FAQ schema for rich results | Rich result retired May 2026; keep FAQ text for readers only |
-| Minify/bundle build step | 2–3 KB after Brotli; costs the "what's in the repo is what's deployed" property |
+| Minify/bundle build step | 2–3 KB after Brotli; costs the "what's in the repo is what's deployed" property (reversed Dec 6 for minifying only, no bundling: see DECISIONS) |
 | JS framework / SPA | MPA + prerender + view transitions already give instant navigations; SPA adds INP risk and soft-nav measurement gaps |
 | Third-party chart/analytics libraries | Each adds JS, CSP origins and privacy surface; current charts are tiny SVG |
 | Chasing `llms.txt` variants | Little evidence crawlers use it; keep the one file current |

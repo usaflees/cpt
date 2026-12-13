@@ -55,7 +55,7 @@ const rows = p => p.$$eval('#tableBody tr[data-sym]', l => l.map(r => r.dataset.
   await p.goto(B + '/');
   // Wait for live prices so the filter checks real numbers.
   await p.waitForFunction(() => window.CPT && Array.from(window.CPT.state.coins.values()).filter(c => c.live).length > 20, null, { timeout: 30000 }).catch(() => issues.push('fewer than 20 live coins after 30 s'));
-  check(!urls.some(u => u.includes('/assets/screener.js')), 'screener.js loaded before the search box got focus');
+  check(!urls.some(u => /\/assets\/screener(\.min)?\.js/.test(u)), 'screener.js loaded before the search box got focus');
   await p.focus('#searchInput');
   await p.waitForFunction(() => window.CPT_SCREEN_UI, null, { timeout: 8000 }).catch(() => issues.push('screener.js never loaded on focus'));
   check(await p.isVisible('.screen-eg'), 'no examples under an empty, focused search box');

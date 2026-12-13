@@ -19,7 +19,7 @@ const fake = () => {
     const p = await ctx0.newPage(); const urls = [];
     p.on('request', r => urls.push(r.url()));
     await p.goto(B + '/coin/sol/'); await p.waitForTimeout(1200);
-    check(!urls.some(u => u.includes('/assets/ondevice.js')), 'ondevice.js was requested in a browser without built-in AI');
+    check(!urls.some(u => /\/assets\/ondevice(\.min)?\.js/.test(u)), 'ondevice.js was requested in a browser without built-in AI');
     check(!(await p.$('section.ondevice')), 'on-device section shown without built-in AI');
     await ctx0.close();
   }
