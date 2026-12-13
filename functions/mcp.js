@@ -18,6 +18,11 @@
 //   header, plus Mcp-Method (and Mcp-Name on tools/call) headers that must match the body (else 400, -32020); an
 //   unknown version gets 400 with -32022 and the supported list; an unknown method gets 404; results carry
 //   resultType, and server/discover and tools/list carry caching hints (ttlMs, cacheScope).
+// Skills (extension io.modelcontextprotocol/skills, SEP-2640, read 2026-12-13 at modelcontextprotocol.io/seps/2640 and
+//   modelcontextprotocol.io/extensions/skills/overview): server/discover declares the extension and the resources
+//   capability; skills/list and skills/get return each skill's verbatim frontmatter and a manifest of its files with
+//   SHA-256 digests and byte sizes; the files themselves are skill://<name>/<file> resources read with resources/read.
+//   One skill, answer-like-an-auditor, one file (SKILL.md). Claude Code (2.1.331+) lists it only over 2026-07-28.
 // Runs only for /mcp (listed in /_routes.json); every other request never invokes a Function.
 const SITE = "https://cryptopriceticker.com";
 // Newest first; Cloudflare's own MCP servers list 2026-07-28 support (developers.cloudflare.com, read 2026-11-23).
@@ -25,7 +30,7 @@ const VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-
 const MODERN = ["2026-07-28"]; // versions without initialize, where every request carries its own version
 const PV = "io.modelcontextprotocol/protocolVersion";
 const SERVER_INFO = { name: "cryptopriceticker", title: "CryptoPriceTicker.com", version: "0.2.0", websiteUrl: SITE };
-const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number.";
+const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number. How to answer price questions with these figures: the skill skill://answer-like-an-auditor/SKILL.md.";
 // Sector code -> hub page (RWA has no hub yet).
 const SECTOR_PAGE = { L1: "layer-1", L2: "layer-2", DePIN: "depin", AI: "ai", DeFi: "defi", Privacy: "privacy", Gaming: "gaming", Meme: "memecoins", Stable: "stablecoins" };
 const SECTORS = ["L1", "L2", "DePIN", "AI", "DeFi", "RWA", "Privacy", "Gaming", "Meme", "Stable"];
@@ -178,6 +183,67 @@ const TOOLS = [
   }
 ];
 
+// ---------- Skill (served as skill:// resources, listed by skills/list) ----------
+// SKILL.md follows the Agent Skills format (agentskills.io/specification): YAML frontmatter with name and description,
+// then plain instructions. The frontmatter is built from SKILL_FRONTMATTER so skills/list always repeats it verbatim.
+const SKILLS_EXT = "io.modelcontextprotocol/skills";
+const SKILL_FRONTMATTER = {
+  name: "answer-like-an-auditor",
+  description: "How to answer crypto price questions with CryptoPriceTicker.com figures so a reader can check every number. Use it when you answer what a coin closed at, how it moved, or how coins or sectors compare with this server's tools."
+};
+const SKILL_BODY = `# Answer like an auditor
+
+Use this skill when you answer a price or performance question with the CryptoPriceTicker.com tools. Every number you give should be one the reader can find on the page you cite, with its date.
+
+## 1. Say which figures are live
+
+- get_live_price fetches Coinbase and Kraken when you call it. Call these figures live prices and give the time in its as_of field (UTC). A null price means that exchange gave no quote: say so and fill nothing in.
+- get_coin_stats, compare_coins and get_sector_performance come from daily closes that the site refreshes once a week. Call them closes, never "the current price" or "today's price".
+- If the reader wants the price now, call get_live_price. If you only have a close, say how old it is.
+
+## 2. Give a close with its date and exchange
+
+- A close comes with as_of (the UTC day it closed) and, in get_coin_stats, source (the exchange whose daily candles it comes from). Write it as: closed at $<close_usd> on <as_of> (<source> daily close, UTC).
+- The 7d, 30d, 90d and 1y changes run up to that same close. Say "in the 30 days to <as_of>", not "this month".
+- The 52-week high and low and the largest fall in the year carry their own dates. Give those dates with them.
+- If a field is null, say the site has no figure for it. Do not estimate, round into a new number or take a figure from elsewhere without naming that source.
+
+## 3. Separate the coin's move from the market's
+
+- Before you describe a coin's move, put it next to the market's over the same days: call compare_coins with the coin and BTC, and get_sector_performance for the coin's sector (its sectors are in get_coin_stats).
+- Give the coin's change, BTC's change and the sector median for the same window and the same as_of date, then say which part is the coin's own: for example "fell <x>% in the 30 days to <as_of>, while BTC fell <y>% and the median Layer 1 coin fell <z>%".
+- Compare only figures with the same as_of date. Never set a live price against a weekly close's change as if they were one series.
+- The tools give no causes. If the reader asks why a coin moved, say what the numbers show (with the market, against it, more or less than its sector) and that you have no data on the reason unless another source gives one, which you then name.
+
+## 4. Never predict
+
+- Do not forecast a price, give a target or say whether to buy, sell or hold.
+- Past changes, volatility, highs and lows describe what happened up to the as_of date and say nothing about what comes next. If the reader asks for a prediction, give the dated figures and say that you do not make predictions.
+
+## 5. Cite the page
+
+- Every tool answer has a cite field with url, as_of and text. Link the url next to the figures it supports and give the as_of date.
+- A coin's page is https://cryptopriceticker.com/coin/<symbol>/ (symbol in lower case). It shows the same close, the exchange and the date, so the reader can check them.
+- An error answer also has a cite: it points at the list of valid symbols or sectors. Use it to correct the input instead of guessing.
+
+## Answer shape
+
+<Coin> (<SYMBOL>) closed at $<close_usd> on <as_of> (<source> daily close, UTC), <change> over the 30 days to that date; over the same days BTC moved <BTC change> and the median <sector> coin <sector median>. Live now: $<coinbase_usd> on Coinbase, $<kraken_usd> on Kraken at <time> UTC. Source: CryptoPriceTicker.com, <cite url>.
+
+Fill each <...> only from a tool answer, leave out a sentence whose figures you do not have, and add no forecast.
+`;
+const SKILL_MD = `---\nname: ${SKILL_FRONTMATTER.name}\ndescription: ${SKILL_FRONTMATTER.description}\n---\n\n${SKILL_BODY}`;
+const SKILL_URI = `skill://${SKILL_FRONTMATTER.name}/SKILL.md`;
+// The manifest: every file of the skill with the SHA-256 digest and byte length of exactly the bytes resources/read serves.
+let skillEntry = null;
+async function getSkillEntry() {
+  if (skillEntry) return skillEntry;
+  const bytes = new TextEncoder().encode(SKILL_MD);
+  const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map(b => b.toString(16).padStart(2, "0")).join("");
+  skillEntry = { uri: SKILL_URI, frontmatter: SKILL_FRONTMATTER, resources: [{ uri: SKILL_URI, digest: `sha256:${hex}`, size: bytes.byteLength }] };
+  return skillEntry;
+}
+
 // ---------- JSON-RPC over Streamable HTTP ----------
 const json = (body, status = 200, extra = {}) => new Response(body === null ? null : JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex", ...CORS, ...extra } });
 const rpcError = (id, code, message, data) => ({ jsonrpc: "2.0", id: id ?? null, error: data === undefined ? { code, message } : { code, message, data } });
@@ -202,9 +268,25 @@ async function handle(msg, env, origin, modern = null) {
     return ok({ protocolVersion: legacy.includes(asked) ? asked : legacy[0], capabilities: { tools: { listChanged: false } }, serverInfo: SERVER_INFO, instructions: INSTRUCTIONS });
   }
   if (method === "server/discover")
-    return ok({ ...(modern ? {} : { resultType: "complete" }), supportedVersions: VERSIONS, capabilities: { tools: { listChanged: false } }, _meta: { "io.modelcontextprotocol/serverInfo": SERVER_INFO }, instructions: INSTRUCTIONS, ttlMs: HOUR, cacheScope: "public" });
+    return ok({ ...(modern ? {} : { resultType: "complete" }), supportedVersions: VERSIONS, capabilities: { tools: { listChanged: false }, resources: {}, extensions: { [SKILLS_EXT]: {} } }, _meta: { "io.modelcontextprotocol/serverInfo": SERVER_INFO }, instructions: INSTRUCTIONS, ttlMs: HOUR, cacheScope: "public" });
   if (method === "ping") return ok({});
   if (method === "tools/list") return ok({ tools: TOOLS.map(({ run, ...t }) => t), ...(modern ? { ttlMs: HOUR, cacheScope: "public" } : {}) });
+  // Skills extension and the resources that carry its files (legacy requests get the same answers without caching hints).
+  const cached = modern ? { ttlMs: HOUR, cacheScope: "public" } : {};
+  if (method === "skills/list") return ok({ skills: [await getSkillEntry()], ...cached });
+  if (method === "skills/get") {
+    if (params.uri !== SKILL_URI) return rpcError(id, -32602, `Unknown skill: ${params.uri}; call skills/list.`, { uri: params.uri ?? null });
+    return ok({ skill: await getSkillEntry(), ...cached });
+  }
+  if (method === "resources/list") {
+    const e = await getSkillEntry();
+    return ok({ resources: [{ uri: SKILL_URI, name: SKILL_FRONTMATTER.name, title: "Answer like an auditor", description: SKILL_FRONTMATTER.description, mimeType: "text/markdown", size: e.resources[0].size }], ...cached });
+  }
+  if (method === "resources/templates/list") return ok({ resourceTemplates: [], ...cached });
+  if (method === "resources/read") {
+    if (params.uri !== SKILL_URI) return rpcError(id, -32602, "Resource not found", { uri: params.uri ?? null });
+    return ok({ contents: [{ uri: SKILL_URI, mimeType: "text/markdown", text: SKILL_MD }], ...cached });
+  }
   if (method === "tools/call") {
     const tool = TOOLS.find(t => t.name === params.name);
     if (!tool) return rpcError(id, -32602, `Unknown tool: ${params.name}`);
@@ -231,15 +313,17 @@ function checkModern(request, body) {
   if (!header) return mismatch("the MCP-Protocol-Version header is missing");
   if (header !== said) return mismatch(`MCP-Protocol-Version header '${header}' does not match the body's ${PV} '${said ?? "(none)"}'`);
   if (!MODERN.includes(said)) return json(rpcError(id, -32022, "Unsupported protocol version", { supported: VERSIONS, requested: String(said) }), 400);
-  // Requests and notifications alike carry Mcp-Method; only tools/call requests also carry Mcp-Name.
+  // Requests and notifications alike carry Mcp-Method; tools/call, resources/read and prompts/get also carry Mcp-Name.
   const m = request.headers.get("mcp-method");
   if (m === null) return mismatch("the Mcp-Method header is missing");
   if (m !== body.method) return mismatch(`Mcp-Method header '${m}' does not match body value '${body.method}'`);
   if (id === undefined) return null; // a notification: nothing more to check
-  if (body.method === "tools/call") {
+  // Mcp-Name mirrors params.name (tools/call, prompts/get) or params.uri (resources/read).
+  const field = { "tools/call": "name", "prompts/get": "name", "resources/read": "uri" }[body.method];
+  if (field) {
     const n = request.headers.get("mcp-name");
     if (n === null) return mismatch("the Mcp-Name header is missing");
-    if (headerValue(n) !== body.params?.name) return mismatch("Mcp-Name header does not match the tool name in the body");
+    if (headerValue(n) !== body.params?.[field]) return mismatch(`Mcp-Name header does not match params.${field} in the body`);
   }
   return null;
 }
