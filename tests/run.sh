@@ -27,7 +27,9 @@ if [ -z "$BASE" ]; then
   step "coin identity watch (fixtures)"; run node tests/identity.mjs
   step "spend guard Worker (fake usage)"; run node tests/spend-guard.mjs
   step "MCP Registry listing and feed hub"; run node tests/mcp-registry.mjs
+  step "Claim Check parser and verdicts (fixtures)"; run node tests/claims.mjs
   step "MCP server, both protocol eras";  run node tests/mcp.mjs
+  step "Bell Brief archive (keys, cap, /bell?history=1)"; run node tests/bell-archive.mjs
   BASE=http://localhost:8788
   if ! curl -s -o /dev/null "$BASE/"; then node tests/serve.mjs >/tmp/cpt-serve.log 2>&1 & SERVER=$!; sleep 1; fi
 fi

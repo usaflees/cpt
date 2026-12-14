@@ -280,6 +280,29 @@ function sectorRank(c) {
 }
 
 const corrWord = r => (r >= 0.8 ? "very closely tied" : r >= 0.6 ? "closely tied" : r >= 0.3 ? "loosely tied" : r > -0.3 ? "largely independent" : "tending to move the other way");
+// Claim Check box (assets/claim-box.js, assets/claim.js; answers come from /mcp check_price_claim and the stored
+// daily closes). The same markup is hand-copied into index.html (home, no data-sym): keep the two alike.
+// Every answer row is in the HTML with "—" from the start, so an answer never moves the page.
+const claimBox = (ex1, ex2, sym) => `    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.js" data-core="/assets/claim.js"${sym ? ` data-sym="${sym}"` : ""}>
+      <h2 id="claim-h">Fact-check a ${sym ? esc(sym) + " " : "crypto "}price claim</h2>
+      <form class="tm-form claim-form" id="claimForm">
+        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="${esc(ex1)}" required /></label>
+        <button type="submit" class="action-btn btn-accent">Check</button>
+      </form>
+      <div class="claim-out" id="claimOut" aria-live="polite">
+        <p class="claim-verdict" id="claimVerdict">—</p>
+        <p class="tm-line claim-read" id="claimRead">Try “${esc(ex1)}” or “${esc(ex2)}”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
+        <table class="history-table claim-table"><caption class="sr-only">Closes the answer uses</caption><tbody>
+          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
+          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
+          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
+          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
+        </tbody></table>
+        <p class="tm-line claim-range" id="claimRange">Cherry-pick check: the same claim from every start date up to 15 days either side.</p>
+      </div>
+      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
+    </section>`;
+
 const history = historySections({ byCap, stats, sectors, sectorOf, esc, usd, pctText, pctClass, longDate, shortName, nameSym, slug });
 
 // Best and worst complete calendar month (the month of the latest close is still running).
@@ -666,6 +689,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
       </form>
       <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date. The box fetches ${s}'s daily closes and shows what it would be worth at today's live price, and its low and high points along the way.</p></div>${priceList(c)}
     </section>
+${claimBox(`${s} is up 50% this year`, `${s} never fell 30% in the last 90 days`, c.sym)}
 
     <section class="page-section prose" aria-labelledby="about-h">
       <h2 id="about-h">About ${name}</h2>
@@ -1258,6 +1282,14 @@ const startLineEnd = html.indexOf("\n", start) + 1;
 const links = byCap.map(c => `          <a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a>`).join("\n");
 writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice(end));
 
+// 4a. Claim Check box on the home page, from the same markup as coin pages (no page coin: the claim names it).
+{
+  const h = readFileSync(indexPath, "utf8");
+  const a = h.indexOf("<!-- claim-check:start"), b = h.indexOf("<!-- claim-check:end -->");
+  if (a < 0 || b < 0) throw new Error("claim-check markers not found in index.html");
+  writeFileSync(indexPath, h.slice(0, h.indexOf("\n", a) + 1) + claimBox("SOL is up 300% this year", "BTC never fell 30% in the last 90 days", null) + "\n      " + h.slice(b));
+}
+
 // 4b. Sector hub links on the home page: the home page is the page Google crawls most, and without this list the
 // nine hubs were linked only from the heatmap, the weekly report and coin pages (seo-audit: 13–41 inbound links).
 {
@@ -1300,7 +1332,7 @@ const MIN_CSS = { "app.css": "app.min.css", "bell.css": "bell.min.css", "race.cs
 // Scripts likewise (Dec 6): assets/<name>.min.js is generated from assets/<name>.js (the file to edit) by
 // scripts/lib/minify-js.mjs, and pages, meta tags, data-lazy-script and sw.js point at the .min.js. theme-init.js
 // is not listed: the build inlines it (below).
-const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "pricelist", "spikes", "screener", "depth", "flow", "moves", "walls", "liq", "lazy"];
+const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "pricelist", "spikes", "screener", "depth", "flow", "moves", "walls", "liq", "lazy", "claim", "claim-box"];
 const MIN = { ...MIN_CSS, ...Object.fromEntries(JS.map(n => [n + ".js", n + ".min.js"])) };
 for (const [src, min] of Object.entries(MIN)) {
   const text = readFileSync(ROOT + "assets/" + src, "utf8");

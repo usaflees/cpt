@@ -32,8 +32,9 @@ const privateRes = existsSync(routesFile) ? JSON.parse(readFileSync(routesFile, 
 
 // Pages Functions with their own route (listed in _routes.json "include" but not private).
 const FUNCTIONS = { "/mcp": "functions/mcp.js", "/bell": "functions/bell.js" };
-// /bell reads Workers KV; locally CPT_BELL_JSON=<file> stands in for it (unset: /bell answers 204 as without the binding).
-const BELL = process.env.CPT_BELL_JSON ? { get: async (k, type) => { const t = readFileSync(process.env.CPT_BELL_JSON, "utf8"); return type === "json" ? JSON.parse(t) : t; } } : undefined;
+// /bell reads Workers KV; locally CPT_BELL_JSON=<file> stands in for key "bell" (unset: /bell answers 204 as without the
+// binding; the archive key bell:history is always empty here, so /bell?history=1 answers 204).
+const BELL = process.env.CPT_BELL_JSON ? { get: async (k, type) => { if (k !== "bell") return null; const t = readFileSync(process.env.CPT_BELL_JSON, "utf8"); return type === "json" ? JSON.parse(t) : t; } } : undefined;
 const ASSETS = { fetch: async u => {
   const f = join(ROOT, decodeURIComponent(new URL(u).pathname));
   return existsSync(f) && statSync(f).isFile() ? new Response(readFileSync(f), { headers: { "content-type": TYPES[extname(f)] || "application/octet-stream" } }) : new Response("Not found", { status: 404 });

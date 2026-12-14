@@ -48,7 +48,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   listed (ARKM, ASTER, ENA, HYPE, METIS, MORPHO, ONDO, PYTH, SEI, STRK, ZK): no figure on a primary source we could read.
   Left unticked until those 11 are corrected or explained. The weekly refresh notes now flag overrides whose figure is
   over 90 days old (by `asOf`) and ones CoinLore agrees with again.
-- [ ] **5. Bell Brief edition archive.** What: `scripts/bell-worker/index.mjs` also writes each edition under a dated
+- [x] **5. Bell Brief edition archive.** Built 13 Dec as a draft pull request; the Worker redeploy waits on the owner. What: `scripts/bell-worker/index.mjs` also writes each edition under a dated
   KV key and `functions/bell.js` serves the last 60 as `/bell?history=1` (no new page). The site's own record of what it
   said and when, the base for a paid release-history tool. Done when: tests cover the key format and the cap, QA passes.
   Needs: the owner's yes to redeploy the Worker after merge.
@@ -59,8 +59,8 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
 - [x] **7. /mcp polish from the 8 Dec review.** Built 13 Dec as a draft pull request. What: error answers carry a cite to the page that lists valid input;
   notifications check `Mcp-Method` like requests; a short "Using the /mcp tools" section in `llms.txt` with three
   example calls. Done when: `tests/mcp.mjs` covers each, QA passes. Needs: nothing.
-- [ ] **8. Skill over MCP and Claim Check.** The two items of that name under Ready, in that order, as draft pull
-  requests. Skill over MCP half built 13 Dec as a draft pull request (AI 8a); Claim Check is next.
+- [x] **8. Skill over MCP and Claim Check.** The two items of that name under Ready, in that order, as draft pull
+  requests. Halves: [x] Skill over MCP (8a), live 14 Dec (#86). [x] Claim Check (8b), live 14 Dec (#87).
 
 ## Ready
 - [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** What: every alert that fires leaves a receipt
@@ -93,7 +93,9 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
 - [ ] **Bitcoin vs Ethereum vs Solana vs XRP table on /compare/ (keyword research, 1 Dec).** What: one dated table of
   1-year performance, volatility and largest fall for the four, from stored closes, on the existing index page (no new
   URL). Done when: table renders on phones without sideways scroll, QA passes.
-- [ ] **Claim Check (research/2026-12-06-claude-ideas.md #1).** What: a box on coin pages (and the home page) where a
+- [x] **Claim Check (research/2026-12-06-claude-ideas.md #1).** Built 13 Dec in draft pull request "AI 8b"; its
+  stored daily closes (`content/daily-closes.json`) arrive with `node scripts/fetch-coin-stats.mjs --closes-only` or
+  the first weekly data refresh after it merges. What: a box on coin pages (and the home page) where a
   visitor pastes a claim about past performance ("SOL is up 300% this year", "BTC never fell 50% after a halving"); a
   deterministic parser reads coin, change, period and direction, and the answer uses stored daily closes: True / False /
   Depends on the start date, with the exact closes, dates and exchange, plus the range of results for start dates within

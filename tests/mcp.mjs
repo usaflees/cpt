@@ -13,7 +13,9 @@ let passed = 0;
 const check = (ok, msg) => { if (!ok) { console.error(`mcp test FAILED: ${msg}`); process.exit(1); } passed++; };
 
 const { onRequest } = await import(pathToFileURL(root + "functions/mcp.js").href);
-const ASSETS = { fetch: async u => { const f = root + new URL(u).pathname.slice(1); return existsSync(f) && statSync(f).isFile() ? new Response(readFileSync(f)) : new Response("Not found", { status: 404 }); } };
+// /content/daily-closes.json is served from the synthetic test series (tests/fixtures/claim-closes.json), so the
+// check_price_claim answers below are fixed whatever the real file holds.
+const ASSETS = { fetch: async u => { const p = new URL(u).pathname, f = root + (p === "/content/daily-closes.json" ? "tests/fixtures/claim-closes.json" : p.slice(1)); return existsSync(f) && statSync(f).isFile() ? new Response(readFileSync(f)) : new Response("Not found", { status: 404 }); } };
 let ipN = 0; // a fresh visitor per call keeps the per-visitor rate limit out of the way
 const post = async (body, headers = {}) => {
   const r = await onRequest({ request: new Request("https://cryptopriceticker.com/mcp", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": `203.0.113.${++ipN % 250}`, ...headers }, body: JSON.stringify(body) }), env: { ASSETS } });
@@ -38,7 +40,7 @@ r = await legacy("initialize", { protocolVersion: V });
 check(r.json.result?.protocolVersion === "2025-11-25", "initialize must not negotiate 2026-07-28, which has no initialize");
 r = await legacy("tools/list");
 const tools = r.json.result?.tools || [];
-check(tools.length === 5, `expected 5 tools, got ${tools.length}`);
+check(tools.length === 6, `expected 6 tools, got ${tools.length}`);
 for (const t of tools) {
   const a = t.annotations || {};
   check(typeof t.title === "string" && t.title.length > 0, `${t.name}: needs a title (Claude directory)`);
@@ -54,7 +56,7 @@ check(sc.cite?.url === `${SITE}/coin/btc/` && sc.cite.as_of === sc.as_of && sc.c
 // 0.2.0 and send it with no _meta, stay legacy.
 for (const v of ["2025-11-25", V]) {
   r = await post({ jsonrpc: "2.0", id: 4, method: "tools/list" }, { "mcp-protocol-version": v });
-  check(r.status === 200 && r.json.result?.tools?.length === 5 && !("resultType" in r.json.result), `legacy client sending header ${v} without _meta`);
+  check(r.status === 200 && r.json.result?.tools?.length === 6 && !("resultType" in r.json.result), `legacy client sending header ${v} without _meta`);
 }
 // Odd bodies get a clean JSON-RPC error, not a crash.
 for (const b of [null, 5, "x", { jsonrpc: "2.0", id: 1, method: "tools/call", params: "x" }, { jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: "x" } }]) {
@@ -91,6 +93,24 @@ r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["
 check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/`, "compare_coins with 3 coins cites /compare/");
 r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["BTC", "BTC"] } });
 check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/`, "compare_coins with the same coin twice cites /compare/");
+// check_price_claim: the shared Claim Check module (assets/claim.js) on the synthetic closes.
+const claim = async (args, era = modern) => (await era("tools/call", { name: "check_price_claim", arguments: args })).json.result;
+res = await claim({ claim: "Bitcoin doubled in 2025" });
+sc = res?.structuredContent;
+check(sc?.verdict === "true" && sc.basis?.start?.date === "2024-12-31" && sc.basis.start.close === 50 && sc.basis.end?.date === "2025-12-31" && sc.basis.end.close === 100 && sc.basis.exchange === "Binance",
+  `check_price_claim BTC 2025: ${JSON.stringify(sc).slice(0, 300)}`);
+check(sc.cite?.url === `${SITE}/coin/btc/` && sc.cite.as_of === "2025-12-31" && sc.start_dates?.days_either_side === 15 && sc.page === `${SITE}/coin/btc/`, "check_price_claim cites the coin page and the end date");
+res = await claim({ claim: "SOL is up 300% this year" }, legacy);
+check(res?.structuredContent?.verdict === "depends" && res.structuredContent.start_dates?.holds < res.structuredContent.start_dates?.count && !res.isError, "check_price_claim: the cherry-pick case answers depends");
+res = await claim({ claim: "up 50% this year", symbol: "btc" });
+check(res?.structuredContent?.understood?.coin === "BTC" && res.structuredContent.understood.coin_from === "page" && res.structuredContent.verdict === "true", "check_price_claim: symbol is the coin when the claim names none");
+for (const [c, why] of [["BTC never fell 50% after a halving", "event"], ["XRP is up 10% this year", "no daily closes"], ["ETH outperformed BTC this year", "more than one coin"]]) {
+  sc = (await claim({ claim: c }))?.structuredContent;
+  check(sc?.verdict === "cant_check" && sc.reason.includes(why) && sc.basis === null, `check_price_claim "${c}": ${JSON.stringify(sc).slice(0, 200)}`);
+}
+res = await claim({});
+check(res?.isError === true && /claim/.test(res.structuredContent?.error), "check_price_claim without a claim is an error");
+
 // Mcp-Name in the Base64 sentinel form decodes before the comparison.
 r = await modern("tools/call", { name: "list_coins", arguments: {} }, { "mcp-name": `=?base64?${btoa("list_coins")}?=` });
 check(r.status === 200 && r.json.result?.structuredContent?.coins?.length > 50, "Base64 Mcp-Name is decoded");
@@ -181,7 +201,7 @@ for (const v of versions0.filter(x => x !== V)) {
   check(r.json.result?.protocolVersion === v && JSON.stringify(r.json.result.capabilities) === JSON.stringify({ tools: { listChanged: false } }), `legacy initialize ${v}: capabilities unchanged: ${JSON.stringify(r.json.result?.capabilities)}`);
 }
 r = await legacy("tools/list");
-check(r.json.result?.tools?.length === 5 && !("resultType" in r.json.result), "legacy tools/list unchanged after skills");
+check(r.json.result?.tools?.length === 6 && !("resultType" in r.json.result), "legacy tools/list unchanged after skills");
 r = await legacy("skills/list");
 check(r.json.result?.skills?.[0]?.uri === SKILL && !("resultType" in r.json.result) && !("ttlMs" in r.json.result), "legacy skills/list answers in the legacy shape (no resultType or caching hints)");
 r = await legacy("resources/read", { uri: SKILL });
