@@ -1,137 +1,229 @@
 {
- "updated": "2026-12-07T14:26:02.307Z",
+ "updated": "2026-12-14T21:06:37.490Z",
  "next": [
   {
-   "edition": "close",
-   "date": "2026-12-07",
-   "at": "2026-12-07T21:05:00.000Z",
-   "early": false
-  },
-  {
    "edition": "open",
-   "date": "2026-12-08",
-   "at": "2026-12-08T14:25:00.000Z",
+   "date": "2026-12-15",
+   "at": "2026-12-15T14:25:00.000Z",
    "early": false
   },
   {
    "edition": "close",
-   "date": "2026-12-08",
-   "at": "2026-12-08T21:05:00.000Z",
+   "date": "2026-12-15",
+   "at": "2026-12-15T21:05:00.000Z",
    "early": false
   },
   {
    "edition": "open",
-   "date": "2026-12-09",
-   "at": "2026-12-09T14:25:00.000Z",
+   "date": "2026-12-16",
+   "at": "2026-12-16T14:25:00.000Z",
    "early": false
   },
   {
    "edition": "close",
-   "date": "2026-12-09",
-   "at": "2026-12-09T21:05:00.000Z",
+   "date": "2026-12-16",
+   "at": "2026-12-16T21:05:00.000Z",
    "early": false
   },
   {
    "edition": "open",
-   "date": "2026-12-10",
-   "at": "2026-12-10T14:25:00.000Z",
+   "date": "2026-12-17",
+   "at": "2026-12-17T14:25:00.000Z",
+   "early": false
+  },
+  {
+   "edition": "close",
+   "date": "2026-12-17",
+   "at": "2026-12-17T21:05:00.000Z",
    "early": false
   }
  ],
  "editions": [
   {
-   "id": "2026-12-07-open",
-   "edition": "open",
-   "date": "2026-12-07",
-   "cutoff": "2026-12-07T14:25:00.000Z",
-   "generated": "2026-12-07T14:26:02.307Z",
-   "windowStart": "2026-12-04T21:05:00.000Z",
+   "id": "2026-12-14-close",
+   "edition": "close",
+   "date": "2026-12-14",
+   "cutoff": "2026-12-14T21:05:00.000Z",
+   "generated": "2026-12-14T21:06:37.490Z",
+   "windowStart": "2026-12-14T14:25:00.000Z",
    "earlyClose": false,
-   "btcAtCutoff": 46599.23,
+   "btcAtCutoff": 46259.5,
+   "items": [],
+   "sourcesFailed": []
+  },
+  {
+   "id": "2026-12-14-open",
+   "edition": "open",
+   "date": "2026-12-14",
+   "cutoff": "2026-12-14T14:25:00.000Z",
+   "generated": "2026-12-14T14:26:02.148Z",
+   "windowStart": "2026-12-11T21:05:00.000Z",
+   "earlyClose": false,
+   "btcAtCutoff": 46832.77,
    "items": [
     {
-     "feed": "bls-jobs",
-     "source": "Bureau of Labor Statistics",
-     "topic": "Jobs report",
-     "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
-     "link": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
-     "published": "2026-12-04T12:57:35.779Z",
-     "score": 5.9,
-     "btcChange": null
-    },
-    {
-     "feed": "cftc",
-     "source": "CFTC",
-     "topic": "",
-     "title": "CFTC Approves Final Rule Concerning Event Contracts Involving Enumerated Activities",
-     "link": "https://www.cftc.gov/PressRoom/PressReleases/9334-26",
-     "published": "2026-12-04T15:07:03.000Z",
-     "score": 3,
-     "btcChange": null
+     "feed": "fed",
+     "source": "Federal Reserve",
+     "topic": "Banking and Consumer Regulatory Policy",
+     "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+     "published": "2026-12-10T16:45:00.000Z",
+     "score": 0.1,
+     "btcChange": -1.47
     }
    ],
    "sourcesFailed": []
   },
   {
-   "id": "2026-12-04-close",
+   "id": "2026-12-11-close",
    "edition": "close",
-   "date": "2026-12-04",
-   "cutoff": "2026-12-04T21:05:00.000Z",
-   "generated": "2026-12-04T21:06:37.524Z",
-   "windowStart": "2026-12-04T14:25:00.000Z",
+   "date": "2026-12-11",
+   "cutoff": "2026-12-11T21:05:00.000Z",
+   "generated": "2026-12-11T21:06:37.750Z",
+   "windowStart": "2026-12-11T14:25:00.000Z",
    "earlyClose": false,
-   "btcAtCutoff": 48504.5,
+   "btcAtCutoff": 46557.84,
    "items": [
     {
-     "feed": "cftc",
-     "source": "CFTC",
-     "topic": "",
-     "title": "CFTC Approves Final Rule Concerning Event Contracts Involving Enumerated Activities",
-     "link": "https://www.cftc.gov/PressRoom/PressReleases/9334-26",
-     "published": "2026-12-04T15:07:03.000Z",
-     "score": 8.8,
-     "btcChange": -5.28
+     "feed": "fed",
+     "source": "Federal Reserve",
+     "topic": "Monetary Policy",
+     "title": "Federal Reserve issues FOMC statement",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "published": "2026-12-09T19:00:00.000Z",
+     "score": 7.9,
+     "btcChange": -8.55
     },
     {
-     "feed": "bls-jobs",
-     "source": "Bureau of Labor Statistics",
-     "topic": "Jobs report",
-     "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
-     "link": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
-     "published": "2026-12-04T12:57:35.779Z",
-     "score": 8.7,
-     "btcChange": null
+     "feed": "fed",
+     "source": "Federal Reserve",
+     "topic": "Monetary Policy",
+     "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+     "published": "2026-12-09T19:00:00.000Z",
+     "score": 7.9,
+     "btcChange": -8.55
     },
     {
      "feed": "bea",
      "source": "Bureau of Economic Analysis",
      "topic": "",
-     "title": "GDP by County and Personal Income by County, 2025",
-     "link": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-     "published": "2026-12-02T13:30:00.000Z",
-     "score": 5.7,
-     "btcChange": -18.94
+     "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+     "link": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
+     "published": "2026-12-10T13:30:00.000Z",
+     "score": 6.7,
+     "btcChange": -3.95
+    }
+   ],
+   "sourcesFailed": [
+    "Bureau of Labor Statistics",
+    "Bureau of Labor Statistics",
+    "Bureau of Labor Statistics"
+   ]
+  },
+  {
+   "id": "2026-12-11-open",
+   "edition": "open",
+   "date": "2026-12-11",
+   "cutoff": "2026-12-11T14:25:00.000Z",
+   "generated": "2026-12-11T14:26:02.098Z",
+   "windowStart": "2026-12-10T21:05:00.000Z",
+   "earlyClose": false,
+   "btcAtCutoff": 46643,
+   "items": [
+    {
+     "feed": "fed",
+     "source": "Federal Reserve",
+     "topic": "Monetary Policy",
+     "title": "Federal Reserve issues FOMC statement",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "published": "2026-12-09T19:00:00.000Z",
+     "score": 8.2,
+     "btcChange": null
+    },
+    {
+     "feed": "fed",
+     "source": "Federal Reserve",
+     "topic": "Monetary Policy",
+     "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+     "published": "2026-12-09T19:00:00.000Z",
+     "score": 8.2,
+     "btcChange": -8.39
+    },
+    {
+     "feed": "bls-cpi",
+     "source": "Bureau of Labor Statistics",
+     "topic": "Consumer prices (CPI)",
+     "title": "CPI for all items decreases 0.1% in November; gasoline falls",
+     "link": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+     "published": "2026-12-10T13:00:44.161Z",
+     "score": 7.9,
+     "btcChange": null
     }
    ],
    "sourcesFailed": []
   },
   {
-   "id": "2026-12-04-open",
-   "edition": "open",
-   "date": "2026-12-04",
-   "cutoff": "2026-12-04T14:25:00.000Z",
-   "generated": "2026-12-04T14:26:02.110Z",
-   "windowStart": "2026-12-03T21:05:00.000Z",
+   "id": "2026-12-10-close",
+   "edition": "close",
+   "date": "2026-12-10",
+   "cutoff": "2026-12-10T21:05:00.000Z",
+   "generated": "2026-12-10T21:06:37.474Z",
+   "windowStart": "2026-12-10T14:25:00.000Z",
    "earlyClose": false,
-   "btcAtCutoff": null,
+   "btcAtCutoff": 47290.81,
    "items": [
     {
-     "feed": "bls-jobs",
+     "feed": "fed",
+     "source": "Federal Reserve",
+     "topic": "Monetary Policy",
+     "title": "Federal Reserve issues FOMC statement",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "published": "2026-12-09T19:00:00.000Z",
+     "score": 8.9,
+     "btcChange": -7.11
+    },
+    {
+     "feed": "fed",
+     "source": "Federal Reserve",
+     "topic": "Monetary Policy",
+     "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+     "published": "2026-12-09T19:00:00.000Z",
+     "score": 8.9,
+     "btcChange": -7.11
+    },
+    {
+     "feed": "bls-cpi",
      "source": "Bureau of Labor Statistics",
-     "topic": "Jobs report",
-     "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
-     "link": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
-     "published": "2026-12-04T12:57:35.779Z",
+     "topic": "Consumer prices (CPI)",
+     "title": "CPI for all items decreases 0.1% in November; gasoline falls",
+     "link": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+     "published": "2026-12-10T13:00:44.161Z",
+     "score": 8.7,
+     "btcChange": null
+    }
+   ],
+   "sourcesFailed": []
+  },
+  {
+   "id": "2026-12-10-open",
+   "edition": "open",
+   "date": "2026-12-10",
+   "cutoff": "2026-12-10T14:25:00.000Z",
+   "generated": "2026-12-10T14:26:02.653Z",
+   "windowStart": "2026-12-09T21:05:00.000Z",
+   "earlyClose": false,
+   "btcAtCutoff": 48336.86,
+   "items": [
+    {
+     "feed": "bls-cpi",
+     "source": "Bureau of Labor Statistics",
+     "topic": "Consumer prices (CPI)",
+     "title": "CPI for all items decreases 0.1% in November; gasoline falls",
+     "link": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+     "published": "2026-12-10T13:00:44.161Z",
      "score": 11.9,
      "btcChange": null
     },
@@ -139,120 +231,21 @@
      "feed": "bea",
      "source": "Bureau of Economic Analysis",
      "topic": "",
-     "title": "GDP by County and Personal Income by County, 2025",
-     "link": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-     "published": "2026-12-02T13:30:00.000Z",
-     "score": 6,
+     "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
+     "link": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
+     "published": "2026-12-10T13:30:00.000Z",
+     "score": 11,
      "btcChange": null
     },
     {
-     "feed": "cftc",
-     "source": "CFTC",
-     "topic": "",
-     "title": "CFTC Announces 24/7 Trading Roundtable Participants",
-     "link": "https://www.cftc.gov/PressRoom/PressReleases/9332-26",
-     "published": "2026-12-01T15:32:00.000Z",
-     "score": 3,
+     "feed": "fed",
+     "source": "Federal Reserve",
+     "topic": "Monetary Policy",
+     "title": "Federal Reserve issues FOMC statement",
+     "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+     "published": "2026-12-09T19:00:00.000Z",
+     "score": 9.2,
      "btcChange": null
-    }
-   ],
-   "sourcesFailed": []
-  },
-  {
-   "id": "2026-12-03-close",
-   "edition": "close",
-   "date": "2026-12-03",
-   "cutoff": "2026-12-03T21:05:00.000Z",
-   "generated": "2026-12-03T21:06:37.309Z",
-   "windowStart": "2026-12-03T14:25:00.000Z",
-   "earlyClose": false,
-   "btcAtCutoff": null,
-   "items": [
-    {
-     "feed": "bea",
-     "source": "Bureau of Economic Analysis",
-     "topic": "",
-     "title": "GDP by County and Personal Income by County, 2025",
-     "link": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-     "published": "2026-12-02T13:30:00.000Z",
-     "score": 6.7,
-     "btcChange": null
-    },
-    {
-     "feed": "cftc",
-     "source": "CFTC",
-     "topic": "",
-     "title": "CFTC Announces 24/7 Trading Roundtable Participants",
-     "link": "https://www.cftc.gov/PressRoom/PressReleases/9332-26",
-     "published": "2026-12-01T15:32:00.000Z",
-     "score": 3.8,
-     "btcChange": null
-    }
-   ],
-   "sourcesFailed": []
-  },
-  {
-   "id": "2026-12-03-open",
-   "edition": "open",
-   "date": "2026-12-03",
-   "cutoff": "2026-12-03T14:25:00.000Z",
-   "generated": "2026-12-03T14:26:02.106Z",
-   "windowStart": "2026-12-02T21:05:00.000Z",
-   "earlyClose": false,
-   "btcAtCutoff": 52753.57,
-   "items": [
-    {
-     "feed": "bea",
-     "source": "Bureau of Economic Analysis",
-     "topic": "",
-     "title": "GDP by County and Personal Income by County, 2025",
-     "link": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-     "published": "2026-12-02T13:30:00.000Z",
-     "score": 7,
-     "btcChange": null
-    },
-    {
-     "feed": "cftc",
-     "source": "CFTC",
-     "topic": "",
-     "title": "CFTC Announces 24/7 Trading Roundtable Participants",
-     "link": "https://www.cftc.gov/PressRoom/PressReleases/9332-26",
-     "published": "2026-12-01T15:32:00.000Z",
-     "score": 4,
-     "btcChange": null
-    }
-   ],
-   "sourcesFailed": []
-  },
-  {
-   "id": "2026-12-02-close",
-   "edition": "close",
-   "date": "2026-12-02",
-   "cutoff": "2026-12-02T21:05:00.000Z",
-   "generated": "2026-12-02T21:06:37.454Z",
-   "windowStart": "2026-12-02T14:25:00.000Z",
-   "earlyClose": false,
-   "btcAtCutoff": 59455.03,
-   "items": [
-    {
-     "feed": "bea",
-     "source": "Bureau of Economic Analysis",
-     "topic": "",
-     "title": "GDP by County and Personal Income by County, 2025",
-     "link": "https://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
-     "published": "2026-12-02T13:30:00.000Z",
-     "score": 7.7,
-     "btcChange": -0.64
-    },
-    {
-     "feed": "cftc",
-     "source": "CFTC",
-     "topic": "",
-     "title": "CFTC Announces 24/7 Trading Roundtable Participants",
-     "link": "https://www.cftc.gov/PressRoom/PressReleases/9332-26",
-     "published": "2026-12-01T15:32:00.000Z",
-     "score": 4.8,
-     "btcChange": -2.34
     }
    ],
    "sourcesFailed": []

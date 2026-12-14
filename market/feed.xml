@@ -6,9 +6,17 @@
   <link rel="self" type="application/atom+xml" href="https://cryptopriceticker.com/market/feed.xml" />
   <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/market/" />
   <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
-  <updated>2026-12-06T23:59:59Z</updated>
+  <updated>2026-12-13T23:59:59Z</updated>
   <author><name>CryptoPriceTicker.com</name><uri>https://cryptopriceticker.com/</uri></author>
   <icon>https://cryptopriceticker.com/favicon.svg</icon>
+  <entry>
+    <title>Crypto market report: week to December 13, 2026</title>
+    <id>tag:cryptopriceticker.com,2026:market/2026-12-13</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/market/#week-2026-12-13" />
+    <published>2026-12-13T23:59:59Z</published>
+    <updated>2026-12-13T23:59:59Z</updated>
+    <summary type="text">In the seven days to December 13, 2026, Bitcoin rose 2.5% and Ethereum rose 2.6%. Of the 110 coins tracked here (stablecoins excluded), 34 rose and 74 fell; the median coin fell 2.4%. The best performer was IoTeX, which rose 69.1%, and the worst was Starknet, which fell 34.2%. By sector median, DeFi &amp; real-world assets did best (-1.92%) and Layer 2 did worst (-7.80%). Among coins with a full year of data, none closed at a new 52-week high and 14 coins at a new 52-week low.</summary>
+  </entry>
   <entry>
     <title>Crypto market report: week to December 6, 2026</title>
     <id>tag:cryptopriceticker.com,2026:market/2026-12-06</id>
