@@ -47,6 +47,7 @@ submit. After submission Anthropic scans it automatically and "by default, lists
 |---|---|---|
 | 1 Connection | Server URL | `https://cryptopriceticker.com/mcp` (one URL for everyone) |
 | 2 Tools | (synced from the server) | 5 tools, all with `title` and `readOnlyHint: true`, `destructiveHint: false` (checked in `functions/mcp.js`); nothing to type |
+| | Skill (synced, beta) | One skill over the MCP Skills extension (SEP-2640), `skill://answer-like-an-auditor/SKILL.md`: plain answering rules, no scripts, no tool permissions; editing its text changes its digest, so hosts ask users to approve it again (AI 8a) |
 | 3 Listing | Server name (≤100) | CryptoPriceTicker |
 | | One-liner (≤200) | Dated, cited crypto stats for about 115 coins: weekly performance, sector medians, side-by-side comparisons and live Coinbase/Kraken prices. Free, read-only, no account. |
 | | Description (≤2,000) | see "Long description" below |

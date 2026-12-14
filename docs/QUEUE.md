@@ -55,7 +55,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   notifications check `Mcp-Method` like requests; a short "Using the /mcp tools" section in `llms.txt` with three
   example calls. Done when: `tests/mcp.mjs` covers each, QA passes. Needs: nothing.
 - [ ] **8. Skill over MCP and Claim Check.** The two items of that name under Ready, in that order, as draft pull
-  requests.
+  requests. Skill over MCP half built 13 Dec as a draft pull request (AI 8a); Claim Check is next.
 
 ## Ready
 - [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** What: every alert that fires leaves a receipt
@@ -96,7 +96,8 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   `functions/mcp.js`. Test fixtures: a few hundred claim phrasings (may be generated once with Claude Haiku 5.5 in a
   session; commit the fixtures, never call a model from the page). No new URL. Done when: the fixtures pass, wrong or
   unsupported claims never return True, QA passes on the preview.
-- [ ] **Skill over MCP: "answer like an auditor" (idea #3).** What: first read the skills-over-MCP spec (beta, 24 Nov),
+- [x] **Skill over MCP: "answer like an auditor" (idea #3).** Built 13 Dec as a draft pull request (AI 8a, spec SEP-2640
+  read that day); the Claude Code check below needs the owner after deploy. What: first read the skills-over-MCP spec (beta, 24 Nov),
   then have `/mcp` deliver one skill: give closes with date and exchange, say which figures are live, separate the
   coin's move from the market's, never predict, cite the coin page. Done when: Claude Code 2.1.331+ lists the skill
   after adding the connector, and `check-live` still passes.
