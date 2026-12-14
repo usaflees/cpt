@@ -132,9 +132,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section prose" aria-labelledby="params-h">
       <h2 id="params-h">Widget link settings</h2>
       <p>Every widget is one link to <code>https://cryptopriceticker.com/embed/</code>. The builder writes it for you, but you can also change the settings in the link by hand, for example to swap coins without opening the builder again.</p>
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="params-h">
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="params-cap">
         <table class="history-table">
-          <caption>Settings the widget link accepts, their values and what each one does</caption>
+          <caption id="params-cap">Settings the widget link accepts, their values and what each one does</caption>
           <thead><tr><th scope="col" class="col-left">Setting</th><th scope="col" class="col-left">Values</th><th scope="col" class="col-left">What it does</th></tr></thead>
           <tbody>
             <tr><td class="col-left"><code>layout</code></td><td class="col-left"><code>marquee</code>, <code>grid</code>, <code>single</code></td><td class="col-left">Scrolling ticker bar (54 px tall), coin cards (225 px) or one coin in detail (180 px). Default: <code>marquee</code>.</td></tr>

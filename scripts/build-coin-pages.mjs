@@ -57,9 +57,9 @@ function issuerTable(x, members) {
   return `
     <section class="page-section" aria-labelledby="issuer-h">
       <h2 id="issuer-h">Who issues each stablecoin</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="issuer-h">
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="issuer-cap">
         <table class="history-table">
-          <caption>Issuer, launch date and supply rule of each stablecoin on this page</caption>
+          <caption id="issuer-cap">Issuer, launch date and supply rule of each stablecoin on this page</caption>
           <thead><tr><th scope="col" class="col-left">Coin</th><th scope="col" class="col-left">Issuer</th><th scope="col" class="col-left">Launched</th><th scope="col" class="col-left">Supply</th></tr></thead>
           <tbody>
             ${rows.map(c => { const p = profiles.coins[c.sym]; return `<tr><td class="col-left"><a href="/coin/${slug(c.sym)}/">${esc(shortName(c))}</a></td><td class="col-left">${esc(p.by)}</td><td class="col-left">${esc(p.launched)}</td><td class="col-left">${esc(p.supply || "—")}</td></tr>`; }).join("\n            ")}
