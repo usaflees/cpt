@@ -31,6 +31,16 @@ Status: live and maintained. The original CryptoPriceTicker.com went offline in 
 ## Coin pages
 Every coin has a page at `https://cryptopriceticker.com/coin/<ticker>/` (lowercase), for example [Bitcoin](https://cryptopriceticker.com/coin/btc/) and [Ethereum](https://cryptopriceticker.com/coin/eth/). The full list is in the [sitemap](https://cryptopriceticker.com/sitemap.xml).
 
+## Using the /mcp tools
+The MCP server at `https://cryptopriceticker.com/mcp` takes JSON-RPC 2.0 over HTTP POST, needs no key and is read-only. An MCP client finds the five tools by itself; these plain calls show what they return. Every answer has a `cite` with the page and "as of" date to link, and an error answer cites the page that lists valid input. Limit: 60 requests a minute per visitor, 20 of them `get_live_price`.
+The server also delivers one skill through the MCP Skills extension, `skill://answer-like-an-auditor/SKILL.md`: how to answer price questions with these figures (closes with their date and exchange, which figures are live, the coin's move next to the market's, no predictions, the coin page as the source). Claude Code lists it in `/skills` after you add the connector.
+
+```
+curl -s https://cryptopriceticker.com/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_coin_stats","arguments":{"symbol":"SOL"}}}'
+curl -s https://cryptopriceticker.com/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"compare_coins","arguments":{"symbols":["BTC","ETH"]}}}'
+curl -s https://cryptopriceticker.com/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_sector_performance","arguments":{"sector":"AI"}}}'
+```
+
 ## Notes
 - Prices on the pages update live in the browser; the static HTML contains weekly snapshots with their dates.
 - Each coin page states its performance figures (7-day to 1-year change, 52-week range, volatility, monthly closes) with the exchange and date of the latest daily close.

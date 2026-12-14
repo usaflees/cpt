@@ -51,7 +51,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=d4033be07a" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=412dd7f0f5" defer></script>
+  <script src="/assets/coins.min.js?v=8500923639" defer></script>
   <script src="/assets/app.min.js?v=230558db78" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -109,7 +109,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <p class="hero-price is-stale" id="cpPrice">$0.0638</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
-          <span class="tag-badge">#79</span>
+          <span class="tag-badge">#73</span>
           <span class="tag-badge">L2</span>
           <span id="cpSource">Snapshot from December 7, 2026 — connecting to live feeds…</span>
         </div>
@@ -124,7 +124,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">OP/USD</span></div>
       </div>
-      <p class="hero-facts">As of <time datetime="2026-12-06">December 6, 2026</time> (Binance daily close): Optimism closed at $0.0658, down 79.1% over one year, 82.1% below its 52-week high of $0.3669, ranked #79 by market cap of the 114 coins tracked here.</p>
+      <p class="hero-facts">As of <time datetime="2026-12-06">December 6, 2026</time> (Binance daily close): Optimism closed at $0.0658, down 79.1% over one year, 82.1% below its 52-week high of $0.3669, ranked #73 by market cap of the 114 coins tracked here.</p>
       <div class="hero-actions">
         <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="OP" aria-pressed="false">♡ Add to watchlist</button>
         <button type="button" class="action-btn" data-action="open-widget" data-sym="OP">🧩 Embed OP widget</button>
@@ -134,9 +134,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$113.48M</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$146.15M</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
-      <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">1.78B OP</div></div>
+      <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">2.29B OP</div></div>
       <div class="metric-box">
         <div class="metric-label">24h low / high</div>
         <div class="metric-val" style="font-size:11.5px"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
@@ -319,7 +319,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <h2 id="about-h">About Optimism</h2>
       <p>Optimism is an Ethereum layer-2 rollup and the foundation of the OP Stack 'Superchain' used by many other networks. OP is the governance token of the Optimism Collective.</p>
       <h3>Where this OP price comes from</h3>
-      <p>The price above updates live in your browser from Coinbase (OP-USD), Binance (OP/USDT) and Kraken (OP/USD), and the badge shows which exchange reported the latest trade. Market cap is the live price × a circulating supply of about 1.78B OP (supply last updated December 7, 2026). Prices on different exchanges can differ slightly; the table above shows each one and the spread between them.</p>
+      <p>The price above updates live in your browser from Coinbase (OP-USD), Binance (OP/USDT) and Kraken (OP/USD), and the badge shows which exchange reported the latest trade. Market cap is the live price × a circulating supply of about 2.29B OP (supply last updated December 7, 2026). Prices on different exchanges can differ slightly; the table above shows each one and the spread between them.</p>
       
       <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
     </section>
@@ -377,11 +377,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <h2 id="rel-h">More Layer 2 prices</h2>
       <div class="related-list">
           <a href="/coin/mnt/">MNT <span>Mantle</span></a>
-          <a href="/coin/pol/">POL <span>Polygon</span></a>
           <a href="/coin/arb/">ARB <span>Arbitrum</span></a>
+          <a href="/coin/pol/">POL <span>Polygon</span></a>
           <a href="/coin/stx/">STX <span>Stacks</span></a>
-          <a href="/coin/strk/">STRK <span>Starknet</span></a>
           <a href="/coin/tia/">TIA <span>Celestia</span></a>
+          <a href="/coin/strk/">STRK <span>Starknet</span></a>
           <a href="/coin/imx/">IMX <span>Immutable</span></a>
           <a href="/coin/zk/">ZK <span>ZKsync</span></a>
       </div>
@@ -397,12 +397,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>
       <h3>Similar market cap</h3>
       <div class="related-list">
-          <a href="/coin/wif/">WIF <span>dogwifhat</span></a>
-          <a href="/coin/ar/">AR <span>Arweave</span></a>
-          <a href="/coin/theta/">THETA <span>Theta Network</span></a>
-          <a href="/coin/akt/">AKT <span>Akash Network</span></a>
-          <a href="/coin/comp/">COMP <span>Compound</span></a>
-          <a href="/coin/mana/">MANA <span>Decentraland</span></a>
+          <a href="/coin/grt/">GRT <span>The Graph</span></a>
+          <a href="/coin/rune/">RUNE <span>THORChain</span></a>
+          <a href="/coin/bonk/">BONK <span>Bonk</span></a>
+          <a href="/coin/imx/">IMX <span>Immutable</span></a>
+          <a href="/coin/floki/">FLOKI <span>FLOKI</span></a>
+          <a href="/coin/jasmy/">JASMY <span>JasmyCoin</span></a>
       </div>
       <h3>More top coins</h3>
       <div class="related-list">

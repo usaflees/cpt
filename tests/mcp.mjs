@@ -25,10 +25,11 @@ const post = async (body, headers = {}) => {
 const V = "2026-07-28", PV = "io.modelcontextprotocol/protocolVersion";
 const meta = (v = V) => ({ [PV]: v, "io.modelcontextprotocol/clientInfo": { name: "test", version: "1.0.0" }, "io.modelcontextprotocol/clientCapabilities": {} });
 const modern = (method, params = {}, extra = {}, v = V) => post({ jsonrpc: "2.0", id: 7, method, params: { ...params, _meta: meta(v) } },
-  { "mcp-protocol-version": v, "mcp-method": method, ...(params.name ? { "mcp-name": params.name } : {}), ...extra });
+  { "mcp-protocol-version": v, "mcp-method": method, ...(params.name ? { "mcp-name": params.name } : method === "resources/read" && params.uri ? { "mcp-name": params.uri } : {}), ...extra });
 const legacy = (method, params = {}) => post({ jsonrpc: "2.0", id: 3, method, params });
 const SITE = "https://cryptopriceticker.com";
 const registry = JSON.parse(read("scripts/mcp-registry/server.json"));
+const versions0 = JSON.parse(/const VERSIONS = (\[[^\]]*\])/.exec(read("functions/mcp.js"))[1]);
 
 // ---- Legacy era (initialize handshake) ----
 let r = await legacy("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "t", version: "1" } });
@@ -133,6 +134,87 @@ check(r.status === 404 && r.json.error?.code === -32601, "modern initialize is a
 // A notification is accepted with 202 and no body.
 r = await post({ jsonrpc: "2.0", method: "notifications/cancelled", params: { _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "notifications/cancelled" });
 check(r.status === 202 && r.json === null, "modern notification: 202");
+// A notification's Mcp-Method, when sent, must match (8 Dec review); the 2026-07-28 transport sets no header rule
+// for notifications, so leaving it out is accepted.
+r = await post({ jsonrpc: "2.0", method: "notifications/cancelled", params: { _meta: meta() } }, { "mcp-protocol-version": V });
+check(r.status === 202, `modern notification without Mcp-Method is accepted: ${r.status}`);
+r = await post({ jsonrpc: "2.0", method: "notifications/cancelled", params: { _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "tools/list" });
+check(r.status === 400 && r.json?.error?.code === -32020, `modern notification with a different Mcp-Method: ${r.status}`);
+// ---- Skills extension (io.modelcontextprotocol/skills, SEP-2640) ----
+const SKILL = "skill://answer-like-an-auditor/SKILL.md", EXT = "io.modelcontextprotocol/skills";
+r = await modern("server/discover");
+res = r.json.result || {};
+check(res.capabilities?.resources && typeof res.capabilities.resources === "object" && res.capabilities.extensions?.[EXT] && typeof res.capabilities.extensions[EXT] === "object" && !res.capabilities.extensions[EXT].directoryRead,
+  `server/discover declares resources and the skills extension (no directoryRead): ${JSON.stringify(res.capabilities)}`);
+check(res.instructions.includes(SKILL), "server/discover instructions point at the skill URI");
+r = await modern("skills/list");
+res = r.json.result || {};
+check(r.status === 200 && res.resultType === "complete" && res.ttlMs >= 0 && res.cacheScope === "public" && res.skills?.length === 1, `skills/list: ${JSON.stringify(r.json).slice(0, 200)}`);
+const entry0 = res.skills[0];
+check(entry0.uri === SKILL && entry0.frontmatter?.name === "answer-like-an-auditor" && entry0.uri.split("/").slice(-2)[0] === entry0.frontmatter.name, "skills/list: URI's last skill-path segment is the frontmatter name");
+check(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(entry0.frontmatter.name) && entry0.frontmatter.name.length <= 64, "skill name follows the Agent Skills naming rules");
+check(typeof entry0.frontmatter.description === "string" && entry0.frontmatter.description.length > 0 && entry0.frontmatter.description.length <= 1024, "skill description is 1 to 1024 characters");
+check(Array.isArray(entry0.resources) && entry0.resources.length === 1 && entry0.resources[0].uri === SKILL && /^sha256:[0-9a-f]{64}$/.test(entry0.resources[0].digest) && Number.isInteger(entry0.resources[0].size),
+  `skills/list: complete manifest with digest and size: ${JSON.stringify(entry0.resources)}`);
+r = await modern("resources/read", { uri: SKILL });
+res = r.json.result || {};
+const md = res.contents?.[0];
+check(r.status === 200 && res.resultType === "complete" && res.ttlMs >= 0 && res.cacheScope && md?.uri === SKILL && md.mimeType === "text/markdown" && typeof md.text === "string", `resources/read SKILL.md: ${JSON.stringify(r.json).slice(0, 200)}`);
+const mdBytes = new TextEncoder().encode(md.text);
+const { createHash } = await import("node:crypto");
+check(mdBytes.byteLength === entry0.resources[0].size, "manifest size is the byte length of what resources/read serves");
+check(`sha256:${createHash("sha256").update(mdBytes).digest("hex")}` === entry0.resources[0].digest, "manifest digest is the SHA-256 of what resources/read serves");
+// The frontmatter of the served SKILL.md matches the entry field by field (hosts reject the skill otherwise).
+const fm = /^---\n([\s\S]*?)\n---\n/.exec(md.text);
+check(fm, "SKILL.md begins with YAML frontmatter");
+const fmFields = Object.fromEntries(fm[1].split("\n").map(l => { const i = l.indexOf(": "); return [l.slice(0, i), l.slice(i + 2)]; }));
+check(JSON.stringify(fmFields) === JSON.stringify(entry0.frontmatter), `SKILL.md frontmatter equals the listed frontmatter: ${JSON.stringify(fmFields)}`);
+check(!/[:#]\s|^[\s'"&*!|>%@`{[]/.test(entry0.frontmatter.description), "description is a plain YAML scalar (no quoting needed)");
+// What the skill must teach (the queue item), and no figures of its own.
+const body = md.text.slice(fm[0].length);
+for (const [label, re] of [["live vs closes", /get_live_price[\s\S]*closes/], ["close with date and exchange", /source[\s\S]*daily close/], ["coin vs market", /BTC[\s\S]*sector median/], ["never predict", /Never predict/], ["cite the coin page", /https:\/\/cryptopriceticker\.com\/coin\/<symbol>\//]])
+  check(re.test(body), `SKILL.md teaches: ${label}`);
+check(!/\$\d|\d%/.test(body), "SKILL.md holds no prices or percentages of its own (placeholders only)");
+r = await modern("skills/get", { uri: SKILL });
+check(r.status === 200 && r.json.result?.resultType === "complete" && r.json.result.ttlMs >= 0 && r.json.result.cacheScope && JSON.stringify(r.json.result.skill) === JSON.stringify(entry0), "skills/get returns the same entry as skills/list");
+for (const params of [{ uri: "skill://no-such-skill/SKILL.md" }, { uri: "skill://answer-like-an-auditor" }, {}]) {
+  r = await modern("skills/get", params);
+  check(r.json.error?.code === -32602, `skills/get unknown ${JSON.stringify(params)}: -32602, got ${JSON.stringify(r.json)}`);
+}
+r = await modern("resources/read", { uri: "skill://no-such-skill/SKILL.md" });
+check(r.json.error?.code === -32602 && r.json.error.data?.uri === "skill://no-such-skill/SKILL.md", `resources/read unknown URI: -32602, got ${JSON.stringify(r.json)}`);
+r = await modern("resources/list");
+res = r.json.result || {};
+check(res.resultType === "complete" && res.ttlMs >= 0 && res.resources?.length === 1 && res.resources[0].uri === SKILL && res.resources[0].mimeType === "text/markdown" && res.resources[0].name === "answer-like-an-auditor" && res.resources[0].size === entry0.resources[0].size, "resources/list: the SKILL.md resource with name, mimeType and size");
+r = await modern("resources/templates/list");
+check(r.json.result?.resultType === "complete" && Array.isArray(r.json.result.resourceTemplates), "resources/templates/list answers (empty)");
+r = await modern("resources/directory/read", { uri: "skill://answer-like-an-auditor" });
+check(r.status === 404 && r.json.error?.code === -32601, "resources/directory/read is not offered (directoryRead not declared)");
+// resources/read carries Mcp-Name with the URI (2026-07-28 Streamable HTTP).
+await mismatch("resources/read without Mcp-Name", post({ jsonrpc: "2.0", id: 1, method: "resources/read", params: { uri: SKILL, _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "resources/read" }));
+await mismatch("resources/read Mcp-Name differs", modern("resources/read", { uri: SKILL }, { "mcp-name": "skill://other/SKILL.md" }));
+r = await modern("resources/read", { uri: SKILL }, { "mcp-name": `=?base64?${btoa(SKILL)}?=` });
+check(r.status === 200 && r.json.result?.contents?.[0]?.text === md.text, "resources/read with a Base64 Mcp-Name");
+// Old protocol versions unaffected: initialize still declares only tools, and every legacy version keeps its tools.
+for (const v of versions0.filter(x => x !== V)) {
+  r = await legacy("initialize", { protocolVersion: v, capabilities: {}, clientInfo: { name: "t", version: "1" } });
+  check(r.json.result?.protocolVersion === v && JSON.stringify(r.json.result.capabilities) === JSON.stringify({ tools: { listChanged: false } }), `legacy initialize ${v}: capabilities unchanged: ${JSON.stringify(r.json.result?.capabilities)}`);
+}
+r = await legacy("tools/list");
+check(r.json.result?.tools?.length === 6 && !("resultType" in r.json.result), "legacy tools/list unchanged after skills");
+r = await legacy("skills/list");
+check(r.json.result?.skills?.[0]?.uri === SKILL && !("resultType" in r.json.result) && !("ttlMs" in r.json.result), "legacy skills/list answers in the legacy shape (no resultType or caching hints)");
+r = await legacy("resources/read", { uri: SKILL });
+check(r.json.result?.contents?.[0]?.text === md.text, "legacy resources/read serves the same bytes");
+
+// Error answers cite the page that lists valid input.
+for (const [name, args, url] of [["get_coin_stats", { symbol: "NOTACOIN" }, `${SITE}/#coins-h`], ["compare_coins", { symbols: ["BTC"] }, `${SITE}/#coins-h`], ["get_sector_performance", { sector: "Nope" }, `${SITE}/#sectors-h`], ["get_live_price", { symbols: ["NOTACOIN"] }, `${SITE}/#coins-h`]]) {
+  r = await modern("tools/call", { name, arguments: args });
+  sc = r.json.result?.structuredContent;
+  check(r.json.result?.isError === true && sc?.error && sc.cite?.url === url, `${name} error cites ${url}: ${JSON.stringify(sc)}`);
+}
+// The cited anchors must exist on the home page, so renaming a heading id can't break them silently.
+for (const id of ["coins-h", "sectors-h"]) check(read("index.html").includes(`id="${id}"`), `index.html keeps id="${id}" that /mcp error cites point to`);
 
 // ---- Discovery file that points at /mcp: the AI Catalog, with the MCP Server Card inline (SEP-2127) ----
 const catalog = JSON.parse(read(".well-known/ai-catalog.json"));
