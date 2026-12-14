@@ -63,7 +63,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=8500923639" defer></script>
-  <script src="/assets/app.min.js?v=230558db78" defer></script>
+  <script src="/assets/app.min.js?v=1da82ccf8b" defer></script>
 </head>
 <body data-page="widgets">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -127,6 +127,25 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </ul>
         </li>
       </ol>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="params-h">
+      <h2 id="params-h">Widget link settings</h2>
+      <p>Every widget is one link to <code>https://cryptopriceticker.com/embed/</code>. The builder writes it for you, but you can also change the settings in the link by hand, for example to swap coins without opening the builder again.</p>
+      <div class="table-wrap">
+        <table class="history-table">
+          <caption>Settings the widget link accepts, their values and what each one does</caption>
+          <thead><tr><th scope="col" class="col-left">Setting</th><th scope="col" class="col-left">Values</th><th scope="col" class="col-left">What it does</th></tr></thead>
+          <tbody>
+            <tr><td class="col-left"><code>layout</code></td><td class="col-left"><code>marquee</code>, <code>grid</code>, <code>single</code></td><td class="col-left">Scrolling ticker bar (54 px tall), coin cards (225 px) or one coin in detail (180 px). Default: <code>marquee</code>.</td></tr>
+            <tr><td class="col-left"><code>coins</code></td><td class="col-left">Tickers separated by commas, up to 24</td><td class="col-left">Which coins to show, in that order. <code>single</code> shows the first one. Old tickers of renamed coins still work.</td></tr>
+            <tr><td class="col-left"><code>theme</code></td><td class="col-left"><code>light</code>, <code>kali</code>, <code>parrot</code>, <code>auto</code></td><td class="col-left">Colours. <code>auto</code> follows each visitor's light or dark setting. Default: <code>kali</code> (dark).</td></tr>
+            <tr><td class="col-left"><code>curr</code></td><td class="col-left"><code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>CAD</code>, <code>AUD</code>, <code>JPY</code>, <code>INR</code>, <code>BRL</code>, <code>KRW</code>, or <code>BTC</code>, <code>ETH</code>, <code>SOL</code></td><td class="col-left">Currency the prices are shown in. Default: <code>USD</code>.</td></tr>
+            <tr><td class="col-left"><code>overlay</code></td><td class="col-left"><code>1</code></td><td class="col-left">Transparent background and larger type for streams (see below).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Example, three coin cards in euros that match each visitor's theme: <code class="code-inline">https://cryptopriceticker.com/embed/?layout=grid&amp;coins=BTC,ETH,SOL&amp;theme=auto&amp;curr=EUR</code></p>
     </section>
 
     <section class="page-section prose" aria-labelledby="obs-h">

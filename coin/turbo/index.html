@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=8500923639" defer></script>
-  <script src="/assets/app.min.js?v=230558db78" defer></script>
+  <script src="/assets/app.min.js?v=1da82ccf8b" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
@@ -294,17 +294,18 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section" id="convert" aria-labelledby="conv-h">
       <h2 id="conv-h">Convert TURBO to USD</h2>
-      <div class="converter is-stale" id="converter">
+      <template id="cvOpts"><optgroup label="Cryptocurrencies"><option value="TURBO">TURBO · Turbo</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></template>
+        <div class="converter is-stale" id="converter">
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
           <div class="conv-field"><input id="cvA" type="number" inputmode="decimal" step="any" min="0" value="1" />
-          <select id="cvFrom" aria-label="Convert from"><optgroup label="Cryptocurrencies"><option value="TURBO" selected>TURBO · Turbo</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></select></div>
+          <select id="cvFrom" aria-label="Convert from"><option value="TURBO" selected>TURBO · Turbo</option></select></div>
         </div>
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
           <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.000501" />
-          <select id="cvTo" aria-label="Convert to"><optgroup label="Cryptocurrencies"><option value="TURBO">TURBO · Turbo</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD" selected>USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></select></div>
+          <select id="cvTo" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 TURBO = $0.000501</strong> <span id="cvInverse"></span></p>
       </div>

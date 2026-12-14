@@ -3,6 +3,19 @@
 Written from the owner's first Search Console exports (Page indexing and Crawl stats, to 9 Nov). The figures
 themselves stay out of this public repo; this file records what they mean and what to do.
 
+## Update 14 Dec: fresh sweep
+- **Still no technical block.** seo-lint 0 errors on 154 pages; every page `index, follow` with a self canonical; the
+  only `noindex` is the widget (and `?embed=1` copies). Cloudflare zone: Bot Fight Mode, AI-bot blocking and crawler
+  protection off, security level low, no custom WAF rules. Googlebot gets 200s.
+- **What Googlebot did (11-14 Dec):** robots.txt, the home page, `/coin/btc/`, the scripts those pages load, and old
+  coin pages from the previous site under other languages (`/zh/currencies/unus-sed-leo`, `/ko/…`, `/tr/…`), which
+  were 404. Only `/en/currencies/*` redirected. **Fixed:** every `/<lang>/currencies/*` and `/currencies/*` now
+  301s to the `/en/` form and on to our coin page, so the URLs Google already wants lead it to current pages.
+- **Template-heavy coin pages fixed:** 34 coin pages were under 35% own wording (seo-audit), now none. The
+  converter's 58 currency options (the same on every coin page) moved out of the page text into a template the
+  script fills, and 71 coins got a "How it works" section with dated key facts (`content/coin-profiles.json`).
+- **Owner steps are still the lever:** A3 (sitemap swap), B (Request indexing), A4 (Bing import), C (first links).
+
 ## Update 6 Dec: robots.txt, sitemaps and crawler logs checked
 - **robots.txt and all four sitemaps are correct** (live copies match the repo; 154 URLs, exactly the indexable
   pages; canonical, `index, follow`; lastmod from content hashes). Repo folders return 404 through the middleware,

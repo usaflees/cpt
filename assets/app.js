@@ -1620,7 +1620,8 @@
 
   function initConverter() {
     if (!$("converter")) return;
-    const a = $("cvA"), b = $("cvB");
+    const a = $("cvA"), b = $("cvB"), opts = $("cvOpts");
+    if (opts) ["cvFrom", "cvTo"].forEach(id => $(id).replaceChildren(opts.content.cloneNode(true))); // coin pages ship one option each
     $("cvFrom").value = conv.from;
     $("cvTo").value = conv.to;
     a.value = inputValue(conv.amount);
