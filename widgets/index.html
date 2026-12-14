@@ -132,7 +132,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section prose" aria-labelledby="params-h">
       <h2 id="params-h">Widget link settings</h2>
       <p>Every widget is one link to <code>https://cryptopriceticker.com/embed/</code>. The builder writes it for you, but you can also change the settings in the link by hand, for example to swap coins without opening the builder again.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="params-h">
         <table class="history-table">
           <caption>Settings the widget link accepts, their values and what each one does</caption>
           <thead><tr><th scope="col" class="col-left">Setting</th><th scope="col" class="col-left">Values</th><th scope="col" class="col-left">What it does</th></tr></thead>
