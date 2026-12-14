@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=682be9cfc5" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=240ad16873" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -49,7 +49,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=240ad16873" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=8500923639" defer></script>
   <script src="/assets/app.min.js?v=1da82ccf8b" defer></script>
@@ -300,7 +300,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <h2 id="about-h">About Injective</h2>
       <p>Injective is a layer-1 blockchain built for finance applications such as on-chain order books, derivatives and tokenized assets. INJ is used for staking, governance and fee burns.</p>
       <h3>How Injective works</h3>
-      <p>Injective has an order book built into the chain itself, so exchanges and derivatives apps can share one pool of orders. Part of the fees from apps on it go into weekly auctions where the winning bid in INJ is burned. INJ is staked to secure the chain and used for governance.</p>
+      <p>Injective has an order book built into the chain itself, so exchanges and derivatives apps can share one pool of orders. Part of the fees from apps on it are used to buy INJ and burn it. INJ is staked to secure the chain and used for governance.</p>
       <ul class="key-facts">
         <li><strong>Launched:</strong> Mainnet November 2021</li>
         <li><strong>Built by:</strong> Eric Chen and Albert Chon (Injective Labs), backed by Binance Labs</li>
@@ -321,13 +321,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
           <div class="conv-field"><input id="cvA" type="number" inputmode="decimal" step="any" min="0" value="1" />
-          <select id="cvFrom" aria-label="Convert from"><option value="INJ" selected>INJ · Injective</option></select></div>
+          <select id="cvFrom" class="cv-fixed" aria-label="Convert from"><option value="INJ" selected>INJ · Injective</option></select></div>
         </div>
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
           <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="5.246" />
-          <select id="cvTo" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
+          <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 INJ = $5.246</strong> <span id="cvInverse"></span></p>
       </div>

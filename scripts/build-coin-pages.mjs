@@ -59,7 +59,7 @@ function issuerTable(x, members) {
       <h2 id="issuer-h">Who issues each stablecoin</h2>
       <div class="table-wrap">
         <table class="history-table">
-          <caption>Issuer, launch date, main networks and supply rule of each stablecoin on this page</caption>
+          <caption>Issuer, launch date and supply rule of each stablecoin on this page</caption>
           <thead><tr><th scope="col" class="col-left">Coin</th><th scope="col" class="col-left">Issuer</th><th scope="col" class="col-left">Launched</th><th scope="col" class="col-left">Supply</th></tr></thead>
           <tbody>
             ${rows.map(c => { const p = profiles.coins[c.sym]; return `<tr><td class="col-left"><a href="/coin/${slug(c.sym)}/">${esc(shortName(c))}</a></td><td class="col-left">${esc(p.by)}</td><td class="col-left">${esc(p.launched)}</td><td class="col-left">${esc(p.supply || "—")}</td></tr>`; }).join("\n            ")}
@@ -136,13 +136,13 @@ function converterHtml(coinList, from, to, seedOut, lean = false) {
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
           <div class="conv-field"><input id="cvA" type="number" inputmode="decimal" step="any" min="0" value="1" />
-          <select id="cvFrom" aria-label="Convert from">${options(from)}</select></div>
+          <select id="cvFrom"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert from">${options(from)}</select></div>
         </div>
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
           <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="${seedOut}" />
-          <select id="cvTo" aria-label="Convert to">${options(to)}</select></div>
+          <select id="cvTo"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert to">${options(to)}</select></div>
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 ${esc(from)} = ${seedOut ? usd(seedOut) : "…"}</strong> <span id="cvInverse"></span></p>
       </div>`;

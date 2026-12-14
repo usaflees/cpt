@@ -184,7 +184,7 @@
    "text": "Cardano was built in phases, each one first described in peer-reviewed research papers: smart contracts (Plutus) arrived in 2021 and on-chain governance in 2024. Holders delegate ADA to stake pools without locking it up or handing it over. Its smart contracts are written in languages based on Haskell."
   },
   "AIOZ": {
-   "launched": "2022 mainnet",
+   "launched": "",
    "by": "AIOZ, a team based in Singapore and Vietnam",
    "network": "AIOZ chain, built with the Cosmos SDK and EVM-compatible",
    "text": "AIOZ runs on ordinary computers whose owners install its node software and share spare bandwidth, storage and processing power. The network uses them to deliver video, store files and run AI tasks, and the operators are paid in AIOZ. Apps pay for those services in the same token."
@@ -254,7 +254,7 @@
    "by": "Eric Chen and Albert Chon (Injective Labs), backed by Binance Labs",
    "network": "Injective, built with the Cosmos SDK",
    "supply": "Initial supply of 100 million INJ",
-   "text": "Injective has an order book built into the chain itself, so exchanges and derivatives apps can share one pool of orders. Part of the fees from apps on it go into weekly auctions where the winning bid in INJ is burned. INJ is staked to secure the chain and used for governance."
+   "text": "Injective has an order book built into the chain itself, so exchanges and derivatives apps can share one pool of orders. Part of the fees from apps on it are used to buy INJ and burn it. INJ is staked to secure the chain and used for governance."
   },
   "KAS": {
    "launched": "November 2021, fair launch with no premine",
@@ -462,7 +462,7 @@
    "text": "Optimism's open-source OP Stack is used by many other layer-2s, including Coinbase's Base, which together form the Superchain. Governance is split between token holders and a Citizens' House that hands out funding for public goods. OP is used to vote in the Token House."
   },
   "RUNE": {
-   "launched": "2018, multichain mainnet 2021",
+   "launched": "2018; multichain network live in 2021, mainnet declared 2022",
    "by": "A largely pseudonymous team",
    "network": "THORChain, built with the Cosmos SDK",
    "supply": "Maximum supply of 500 million RUNE",

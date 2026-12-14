@@ -17,7 +17,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=682be9cfc5" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=240ad16873" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -49,7 +49,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=682be9cfc5" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=240ad16873" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=8500923639" defer></script>
   <script src="/assets/app.min.js?v=1da82ccf8b" defer></script>
@@ -299,13 +299,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
           <div class="conv-field"><input id="cvA" type="number" inputmode="decimal" step="any" min="0" value="1" />
-          <select id="cvFrom" aria-label="Convert from"><option value="PHA" selected>PHA · Phala Network</option></select></div>
+          <select id="cvFrom" class="cv-fixed" aria-label="Convert from"><option value="PHA" selected>PHA · Phala Network</option></select></div>
         </div>
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
           <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.0249" />
-          <select id="cvTo" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
+          <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 PHA = $0.0249</strong> <span id="cvInverse"></span></p>
       </div>
