@@ -15,7 +15,7 @@ const changed = execSync(`git diff --name-only ${fork}`, { cwd: ROOT, encoding: 
 const untracked = execSync("git ls-files --others --exclude-standard", { cwd: ROOT, encoding: "utf8" }).trim().split("\n").filter(Boolean);
 const reasons = [];
 
-const DATA_FILES = [/^assets\/coins\.js$/, /^content\/coin-stats\.json$/, /^content\/onchain\.json$/, /^content\/bell\.json$/, /^content\/similar-coins\.json$/, /^coin\/[a-z0-9]+\/index\.html$/, /^sector\/[a-z0-9-]+\/index\.html$/, /^compare\/([a-z0-9-]+\/)?index\.html$/, /^convert\/index\.html$/, /^heatmap\/index\.html$/, /^market\/(index\.html|feed\.xml)$/, /^content\/market-reports\.json$/, /^sitemap(-coins|-sectors|-pages)?\.xml$/, /^index\.html$/];
+const DATA_FILES = [/^assets\/coins\.js$/, /^content\/coin-stats\.json$/, /^content\/daily-closes\.json$/, /^content\/onchain\.json$/, /^content\/bell\.json$/, /^content\/similar-coins\.json$/, /^coin\/[a-z0-9]+\/index\.html$/, /^sector\/[a-z0-9-]+\/index\.html$/, /^compare\/([a-z0-9-]+\/)?index\.html$/, /^convert\/index\.html$/, /^heatmap\/index\.html$/, /^market\/(index\.html|feed\.xml)$/, /^content\/market-reports\.json$/, /^sitemap(-coins|-sectors|-pages)?\.xml$/, /^index\.html$/];
 // A refresh changes assets/coins.js, and build-coin-pages.mjs then re-stamps its content hash
 // (/assets/coins.js?v=…) in every page and in sw.js. A file whose only difference is those hashes
 // is part of the data refresh, not a code change.
@@ -64,6 +64,20 @@ if (changed.includes("content/bell.json")) {
     try { before = JSON.parse(show("content/bell.json")); } catch (_) {}
     if (newestCutoff(before) && newestCutoff(after) < newestCutoff(before)) reasons.push("content/bell.json is older than before");
   } catch (e) { reasons.push(`content/bell.json: ${e.message}`); }
+}
+
+// Stored daily closes (scripts/fetch-coin-stats.mjs, read by the Claim Check through /mcp): data only in exactly this
+// shape, so text from an exchange can't ride along into an answer.
+if (changed.includes("content/daily-closes.json") || untracked.includes("content/daily-closes.json")) {
+  try {
+    const f = JSON.parse(read("content/daily-closes.json"));
+    const syms = new Set(loadRegistry().coins.map(c => c.sym));
+    const isDate = d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d));
+    const bad = Object.keys(f).some(k => !["updated", "coins"].includes(k)) || !isDate(f.updated) || !f.coins || typeof f.coins !== "object" ||
+      Object.entries(f.coins).some(([sym, r]) => !syms.has(sym) || !r || Object.keys(r).join() !== "source,first,closes" || !["Binance", "Kraken", "Coinbase"].includes(r.source) || !isDate(r.first) ||
+        !Array.isArray(r.closes) || !r.closes.length || r.closes.length > 1000 || r.closes.some(v => v !== null && !(typeof v === "number" && isFinite(v) && v > 0)));
+    if (bad) reasons.push("content/daily-closes.json is not in the checked shape");
+  } catch (e) { reasons.push(`content/daily-closes.json: ${e.message}`); }
 }
 
 // Registry: only supply/price numbers may change — not the coin list, names, sectors, feeds or tickers.

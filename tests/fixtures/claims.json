@@ -1,0 +1,841 @@
+[{ "claim": "Since 2025, Chainlink is lower by roughly 80%", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 80, "comparator": "about", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "NEAR climbed nearly 10% in the past 3 weeks!", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 10, "comparator": "about", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "Cardano slid around 25% since 2026-01-15", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "about", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "SOL rose around 60% over the last 90 days", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 60, "comparator": "about", "period": { "type": "days", "n": 90 } }
+ },
+ { "claim": "Toncoin fell at least 80% over the last 90 days!", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "down", "change_pct": 80, "comparator": "at_least", "period": { "type": "days", "n": 90 } }
+ },
+ { "claim": "Last month, Toncoin crashed roughly 60%", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "down", "change_pct": 60, "comparator": "about", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "Chainlink has gained at least 30% last year!", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 30, "comparator": "at_least", "period": { "type": "year", "rel": -1 } }
+ },
+ { "claim": "Toncoin has gained more than 5% YTD", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "Dogecoin pumped roughly 20% since 2025!", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "about", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "In June 2026, ether crashed more than 30%", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "at_least", "period": { "type": "month", "month": 6, "year": 2026 } }
+ },
+ { "claim": "This year, LINK has risen over 200%", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "$BTC has gained around 80% since 2026-01-15", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 80, "comparator": "about", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "From Jan 5 to Mar 5, Toncoin rallied no more than 90%", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "up", "change_pct": 90, "comparator": "at_most", "period": { "type": "range", "from": { "date": [     null, 1, 5 ], "year": null }, "to": { "date": [     null, 3, 5 ], "year": null } } }
+ },
+ { "claim": "Shiba Inu gained almost 12.5 per cent over the past year!", "expect": { "ok": true, "coin": "SHIB", "kind": "change", "direction": "up", "change_pct": 12.5, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Ripple gained about 20 per cent in March", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "about", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "BCH surged over 150% since the start of the year", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "up", "change_pct": 150, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "NEAR Protocol pumped roughly 10% since 2025!", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 10, "comparator": "about", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "BCH lost nearly 10% last year", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "about", "period": { "type": "year", "rel": -1 } }
+ },
+ { "claim": "NEAR has risen over 25% during 2025", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "at_least", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "$BTC plunged around 40% over the past year", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "solana went up under 300% since the start of the year!", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "1y, Bitcoin climbed around 30%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 30, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "$BTC is up about 12.5% since 2026-01-15!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 12.5, "comparator": "about", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "YTD, Avalanche pumped about 20%", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "$sol increased by almost 20% since Mar 12!", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "about", "period": { "type": "since", "date": [    null, 3, 12 ], "year": null } }
+ },
+ { "claim": "Since the start of the year, Cardano is up around 300%", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Since the start of the year, Toncoin is lower by at least 60%", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "down", "change_pct": 60, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "Last year, BTC has fallen almost 75%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "about", "period": { "type": "year", "rel": -1 } }
+ },
+ { "claim": "ETH rallied roughly 20% during 2025!", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "about", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "Over 60 days, Ethereum declined nearly 10%", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "about", "period": { "type": "days", "n": 60 } }
+ },
+ { "claim": "ETH slid nearly 50% last year!", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "year", "rel": -1 } }
+ },
+ { "claim": "Ethereum dropped less than 40% in the past 6 months", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "at_most", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "BTC climbed more than 20% in the past month", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "at_least", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "ETH gained no more than 60 per cent YTD!", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 60, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "NEAR soared nearly 75% from Jan 5 to Mar 5", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 75, "comparator": "about", "period": { "type": "range", "from": { "date": [     null, 1, 5 ], "year": null }, "to": { "date": [     null, 3, 5 ], "year": null } } }
+ },
+ { "claim": "Last month, BTC pumped nearly 10%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 10, "comparator": "about", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "Shiba Inu slid nearly 5% over the past 2 years", "expect": { "ok": true, "coin": "SHIB", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "about", "period": { "type": "months", "n": 24 } }
+ },
+ { "claim": "Since 12 March 2026, SOL dumped about 25%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "about", "period": { "type": "since", "date": [ 2026, 3, 12 ], "year": 2026 } }
+ },
+ { "claim": "In the past 30 days, Toncoin is up 50%", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "up", "change_pct": 50, "comparator": "about", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "Year to date, solana is up almost 60%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 60, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Solana dumped almost 10% in the past quarter", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "about", "period": { "type": "months", "n": 3 } }
+ },
+ { "claim": "Ripple dropped about 5% in 24 hours!", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "about", "period": { "type": "days", "n": 1 } }
+ },
+ { "claim": "Ethereum lost roughly 25% over the last 90 days!", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "about", "period": { "type": "days", "n": 90 } }
+ },
+ { "claim": "BTC dumped less than 25% since Oct 1st, 2026!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "at_most", "period": { "type": "since", "date": [ 2026, 10, 1 ], "year": 2026 } }
+ },
+ { "claim": "NEAR has fallen about 30% during 2025!", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "about", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "doge increased by at least 30% 1y!", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "up", "change_pct": 30, "comparator": "at_least", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "In 24 hours, Ethereum Classic tanked over 30%", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "at_least", "period": { "type": "days", "n": 1 } }
+ },
+ { "claim": "BTC has gained at least 20% in 24 hours", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "at_least", "period": { "type": "days", "n": 1 } }
+ },
+ { "claim": "Over the last 90 days, $BTC is higher by around 75%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 75, "comparator": "about", "period": { "type": "days", "n": 90 } }
+ },
+ { "claim": "Since March, NEAR Protocol has gained 90%", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 90, "comparator": "about", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "bitcoin climbed no more than 200% in 2025", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "at_most", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "This year, Solana has gained no more than 200%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "btc rose nearly 5% in the past 3 weeks", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "about", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "NEAR Protocol fell no more than 12.5% year to date!", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 12.5, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "1y, SOL dropped no more than 60%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 60, "comparator": "at_most", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "In the past 30 days, Avalanche went up nearly 80%", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "up", "change_pct": 80, "comparator": "about", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "Ethereum fell over 50% this week!", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "at_least", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "solana climbed more than 10% during 2025", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 10, "comparator": "at_least", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "In March, Ethereum is lower by around 30%", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "about", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "Year to date, NEAR Protocol dropped at least 40%", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "doge fell less than 5% in 2025", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "at_most", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "solana pumped over 12.5% between 1 Feb 2026 and 1 Apr 2026", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 12.5, "comparator": "at_least", "period": { "type": "range", "from": { "date": [ 2026, 2, 1 ], "year": 2026 }, "to": { "date": [ 2026, 4, 1 ], "year": 2026 } } }
+ },
+ { "claim": "LINK is up over 300% year to date!", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "SOL climbed less than 100% in the past month", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 100, "comparator": "at_most", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "Since the start of the year, Chainlink climbed about 5%", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Since 2026-01-15, Toncoin is higher by more than 80%", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "up", "change_pct": 80, "comparator": "at_least", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "BCH gained nearly 300 per cent since Mar 12!", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "since", "date": [    null, 3, 12 ], "year": null } }
+ },
+ { "claim": "Toncoin increased by about 80% so far this year!", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "up", "change_pct": 80, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "ETH rallied around 50% over the last year", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 50, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "ETH rose around 12.5% since 2025!", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 12.5, "comparator": "about", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "BTC has risen almost 500% since 12 March 2026!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 500, "comparator": "about", "period": { "type": "since", "date": [ 2026, 3, 12 ], "year": 2026 } }
+ },
+ { "claim": "btc pumped less than 200% in 24 hours!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "at_most", "period": { "type": "days", "n": 1 } }
+ },
+ { "claim": "Polkadot soared more than 300% since Mar 12", "expect": { "ok": true, "coin": "DOT", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "at_least", "period": { "type": "since", "date": [    null, 3, 12 ], "year": null } }
+ },
+ { "claim": "Solana crashed about 60% over the past 2 years", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 60, "comparator": "about", "period": { "type": "months", "n": 24 } }
+ },
+ { "claim": "Solana has risen under 5% in the past 3 weeks!", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "at_most", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "Polkadot has fallen almost 12.5% over the last 90 days", "expect": { "ok": true, "coin": "DOT", "kind": "change", "direction": "down", "change_pct": 12.5, "comparator": "about", "period": { "type": "days", "n": 90 } }
+ },
+ { "claim": "btc dumped around 75% over the past year!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "solana plunged no more than 90% in March", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 90, "comparator": "at_most", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "In the last 7 days, Chainlink plunged nearly 40%", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Bitcoin went up about 30% so far this year!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 30, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Chainlink has risen at least 60% so far this year!", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 60, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "Ripple plunged almost 5% this month!", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "about", "period": { "type": "mtd" } }
+ },
+ { "claim": "solana dumped at least 90% this week", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 90, "comparator": "at_least", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "NEAR Protocol went up less than 20% this week!", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "at_most", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "SOL dropped less than 20% in the past month!", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "at_most", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "Since Mar 12, Chainlink fell almost 40%", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "about", "period": { "type": "since", "date": [    null, 3, 12 ], "year": null } }
+ },
+ { "claim": "Bitcoin declined almost 25% year to date!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Year to date, Ethereum Classic rose almost 1000%", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "up", "change_pct": 1000, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "This month, BTC dumped less than 12.5%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 12.5, "comparator": "at_most", "period": { "type": "mtd" } }
+ },
+ { "claim": "In the past month, Chainlink is up over 150%", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 150, "comparator": "at_least", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "XRP dumped 40% in the last 12 months", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "In the past 6 months, Ethereum increased by around 12.5%", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 12.5, "comparator": "about", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "Toncoin has risen over 75% in the past 30 days", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "up", "change_pct": 75, "comparator": "at_least", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "Ripple slid nearly 20% in the past 3 weeks", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "about", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "Cardano soared over 30% in 2025!", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "up", "change_pct": 30, "comparator": "at_least", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "Ethereum Classic is lower by nearly 25% over the last year", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "In the past month, Polkadot has risen nearly 200%", "expect": { "ok": true, "coin": "DOT", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "SOL has risen around 300% in the past 6 months", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "Over the past 2 years, Avalanche crashed about 20%", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "about", "period": { "type": "months", "n": 24 } }
+ },
+ { "claim": "This week, ETH increased by almost 30%", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 30, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "solana slid over 30% YTD", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "$BTC plunged less than 10% in the past 3 weeks!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "at_most", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "Shiba Inu is lower by under 75% in the past month", "expect": { "ok": true, "coin": "SHIB", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "at_most", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "Ethereum has gained no more than 80% in the past quarter", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 80, "comparator": "at_most", "period": { "type": "months", "n": 3 } }
+ },
+ { "claim": "Since the start of the year, XRP lost over 20%", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "XRP plunged more than 20% since March", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "at_least", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "Dogecoin gained 40 per cent so far this year!", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "up", "change_pct": 40, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "BCH gained more than 80 per cent in 2025", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "up", "change_pct": 80, "comparator": "at_least", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "$sol rose nearly 40% since 2026-01-15!", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 40, "comparator": "about", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "LINK fell 25% since 2026-01-15", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "about", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "Shiba Inu pumped over 300% year to date", "expect": { "ok": true, "coin": "SHIB", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "Last month, bitcoin pumped no more than 60%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 60, "comparator": "at_most", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "SOL gained no more than 10 per cent this week", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 10, "comparator": "at_most", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Since Mar 12, Bitcoin crashed under 5%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "at_most", "period": { "type": "since", "date": [    null, 3, 12 ], "year": null } }
+ },
+ { "claim": "Since 2026-01-15, BCH surged almost 100%", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "up", "change_pct": 100, "comparator": "about", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "doge is down about 40% in the past quarter!", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "about", "period": { "type": "months", "n": 3 } }
+ },
+ { "claim": "Toncoin crashed about 40% in March", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "about", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "Chainlink has gained 25% since the start of the year", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Since 12 March 2026, SOL lost more than 25%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "at_least", "period": { "type": "since", "date": [ 2026, 3, 12 ], "year": 2026 } }
+ },
+ { "claim": "1y, BCH increased by 5%", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Chainlink crashed no more than 40% this month", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "at_most", "period": { "type": "mtd" } }
+ },
+ { "claim": "doge declined more than 75% over the last 90 days", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "at_least", "period": { "type": "days", "n": 90 } }
+ },
+ { "claim": "Polkadot pumped more than 60% year to date", "expect": { "ok": true, "coin": "DOT", "kind": "change", "direction": "up", "change_pct": 60, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "In the past 6 months, Solana is down roughly 75%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "about", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "LINK rallied more than 12.5% so far this year!", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 12.5, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "Ethereum Classic is down about 40% YTD", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "In the past 30 days, doge is lower by roughly 5%", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "about", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "This week, bitcoin gained almost 25 per cent", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "This month, Toncoin is down almost 30%", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "about", "period": { "type": "mtd" } }
+ },
+ { "claim": "Between 1 Feb 2026 and 1 Apr 2026, Ripple has fallen almost 50%", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "range", "from": { "date": [ 2026, 2, 1 ], "year": 2026 }, "to": { "date": [ 2026, 4, 1 ], "year": 2026 } } }
+ },
+ { "claim": "bitcoin rose around 50% in the last 7 days!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 50, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Since the start of the year, btc increased by nearly 10%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 10, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "ETH rallied under 500% since 2025!", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 500, "comparator": "at_most", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "YTD, Ripple surged 300%", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "doge has risen 500% in the past 3 weeks!", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "up", "change_pct": 500, "comparator": "about", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "Ethereum Classic gained under 150 per cent over the last 90 days!", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "up", "change_pct": 150, "comparator": "at_most", "period": { "type": "days", "n": 90 } }
+ },
+ { "claim": "Cardano dumped at least 25% from Jan 5 to Mar 5", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "at_least", "period": { "type": "range", "from": { "date": [     null, 1, 5 ], "year": null }, "to": { "date": [     null, 3, 5 ], "year": null } } }
+ },
+ { "claim": "btc climbed less than 90% between 1 Feb 2026 and 1 Apr 2026!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 90, "comparator": "at_most", "period": { "type": "range", "from": { "date": [ 2026, 2, 1 ], "year": 2026 }, "to": { "date": [ 2026, 4, 1 ], "year": 2026 } } }
+ },
+ { "claim": "Over the past 2 years, Avalanche has gained around 40%", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "up", "change_pct": 40, "comparator": "about", "period": { "type": "months", "n": 24 } }
+ },
+ { "claim": "XRP rose roughly 500% in the last 7 days!", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 500, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "btc gained roughly 25 per cent YTD", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "In March, Polkadot declined about 5%", "expect": { "ok": true, "coin": "DOT", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "about", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "Toncoin crashed around 75% in March!", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "about", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "LINK plunged less than 50% year to date!", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "$BTC gained almost 50 per cent in the past 6 months", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 50, "comparator": "about", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "This month, Solana plunged no more than 60%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 60, "comparator": "at_most", "period": { "type": "mtd" } }
+ },
+ { "claim": "Shiba Inu increased by about 5% in the past quarter", "expect": { "ok": true, "coin": "SHIB", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "about", "period": { "type": "months", "n": 3 } }
+ },
+ { "claim": "Last year, Cardano slid almost 20%", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "about", "period": { "type": "year", "rel": -1 } }
+ },
+ { "claim": "This month, Bitcoin Cash is down nearly 20%", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "about", "period": { "type": "mtd" } }
+ },
+ { "claim": "ether rose almost 80% over the last 90 days!", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 80, "comparator": "about", "period": { "type": "days", "n": 90 } }
+ },
+ { "claim": "$sol increased by less than 50% in March", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 50, "comparator": "at_most", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "In the past 30 days, ETH is higher by no more than 1000%", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 1000, "comparator": "at_most", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "NEAR Protocol has gained nearly 30% since 2026-01-15", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 30, "comparator": "about", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "XRP pumped under 25% last month!", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "at_most", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "Bitcoin surged over 25% since March!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "at_least", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "Ripple plunged no more than 50% this year!", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "In March, LINK has gained over 50%", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 50, "comparator": "at_least", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "Since the start of the year, Avalanche increased by around 50%", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "up", "change_pct": 50, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "bitcoin pumped nearly 500% in the past 3 weeks", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 500, "comparator": "about", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "Ethereum Classic soared more than 1000% over the last year!", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "up", "change_pct": 1000, "comparator": "at_least", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "SOL increased by around 5% in the past 3 weeks", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "about", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "$BTC crashed no more than 50% between 1 Feb 2026 and 1 Apr 2026!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "at_most", "period": { "type": "range", "from": { "date": [ 2026, 2, 1 ], "year": 2026 }, "to": { "date": [ 2026, 4, 1 ], "year": 2026 } } }
+ },
+ { "claim": "XRP slid 25% this week!", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Over the past year, NEAR fell at least 60%", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 60, "comparator": "at_least", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "BCH is down around 5% since March", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "about", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "Ethereum Classic has fallen roughly 20% over the last year!", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "bitcoin is higher by at least 500% over the past year", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 500, "comparator": "at_least", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Dogecoin is up about 150% since Mar 12", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "up", "change_pct": 150, "comparator": "about", "period": { "type": "since", "date": [    null, 3, 12 ], "year": null } }
+ },
+ { "claim": "btc gained no more than 90 per cent last month", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 90, "comparator": "at_most", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "Polkadot climbed about 25% since March!", "expect": { "ok": true, "coin": "DOT", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "about", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "BTC is down less than 90% over 60 days", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 90, "comparator": "at_most", "period": { "type": "days", "n": 60 } }
+ },
+ { "claim": "Bitcoin Cash declined around 75% in the last 12 months!", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "In the past 6 months, Ethereum Classic pumped over 150%", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "up", "change_pct": 150, "comparator": "at_least", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "Ripple soared almost 300% in March", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "In 24 hours, $sol has risen about 90%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 90, "comparator": "about", "period": { "type": "days", "n": 1 } }
+ },
+ { "claim": "solana fell almost 12.5% since 2026-01-15", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 12.5, "comparator": "about", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "Bitcoin has risen at least 300% in the past 30 days!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "at_least", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "$sol has gained less than 1000% last month!", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 1000, "comparator": "at_most", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "Ethereum Classic dumped less than 10% year to date!", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "This week, SOL is lower by at least 5%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "at_least", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "$BTC is lower by under 20% this year!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "In the past quarter, Shiba Inu has gained at least 60%", "expect": { "ok": true, "coin": "SHIB", "kind": "change", "direction": "up", "change_pct": 60, "comparator": "at_least", "period": { "type": "months", "n": 3 } }
+ },
+ { "claim": "Since March 2026, Bitcoin Cash lost more than 5%", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "at_least", "period": { "type": "sinceMonth", "month": 3, "year": 2026 } }
+ },
+ { "claim": "Last month, BCH is higher by less than 90%", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "up", "change_pct": 90, "comparator": "at_most", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "doge dumped no more than 30% from Jan 5 to Mar 5!", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "at_most", "period": { "type": "range", "from": { "date": [     null, 1, 5 ], "year": null }, "to": { "date": [     null, 3, 5 ], "year": null } } }
+ },
+ { "claim": "LINK slid under 30% over the past year!", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "at_most", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "BTC has fallen under 75% in 24 hours!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "at_most", "period": { "type": "days", "n": 1 } }
+ },
+ { "claim": "Solana has risen almost 300% in the past month!", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "ETH slid at least 10% in the past month", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "at_least", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "ETH is up roughly 75% this year", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 75, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "This week, XRP gained nearly 300 per cent", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Year to date, XRP lost roughly 12.5%", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 12.5, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Avalanche fell less than 80% this month", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "down", "change_pct": 80, "comparator": "at_most", "period": { "type": "mtd" } }
+ },
+ { "claim": "This year, Bitcoin is down more than 80%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 80, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "$sol soared over 5% since the start of the year!", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "Since 2025, BCH plunged at least 80%", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "down", "change_pct": 80, "comparator": "at_least", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "$BTC is lower by less than 10% since 2026-01-15", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "at_most", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "Over the past 2 years, $BTC plunged nearly 10%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "about", "period": { "type": "months", "n": 24 } }
+ },
+ { "claim": "Avalanche slid around 20% in March!", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "about", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "bitcoin slid at least 75% in June 2026!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "at_least", "period": { "type": "month", "month": 6, "year": 2026 } }
+ },
+ { "claim": "Cardano rallied less than 300% over 60 days!", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "at_most", "period": { "type": "days", "n": 60 } }
+ },
+ { "claim": "Avalanche rallied at least 25% YTD!", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "1y, ether tanked roughly 40%", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "XRP tanked about 90% over the last year", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 90, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "XRP dumped roughly 60% in June 2026!", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "down", "change_pct": 60, "comparator": "about", "period": { "type": "month", "month": 6, "year": 2026 } }
+ },
+ { "claim": "BTC increased by around 10% last year!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 10, "comparator": "about", "period": { "type": "year", "rel": -1 } }
+ },
+ { "claim": "This year, Ethereum dropped about 75%", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "In the past 6 months, Chainlink is lower by 20%", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "about", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "In the past quarter, doge fell under 40%", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "at_most", "period": { "type": "months", "n": 3 } }
+ },
+ { "claim": "Cardano increased by no more than 12.5% in the last 7 days!", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "up", "change_pct": 12.5, "comparator": "at_most", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Since 12 March 2026, SOL rose almost 20%", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "about", "period": { "type": "since", "date": [ 2026, 3, 12 ], "year": 2026 } }
+ },
+ { "claim": "NEAR has fallen more than 50% 1y", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "at_least", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Bitcoin climbed almost 75% in 2025!", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 75, "comparator": "about", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "LINK is down under 25% since Oct 1st, 2026!", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 25, "comparator": "at_most", "period": { "type": "since", "date": [ 2026, 10, 1 ], "year": 2026 } }
+ },
+ { "claim": "$sol tanked over 60% in the last 7 days!", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "down", "change_pct": 60, "comparator": "at_least", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "XRP is up 10% in the last 12 months", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 10, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Last year, ETH lost almost 40%", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 40, "comparator": "about", "period": { "type": "year", "rel": -1 } }
+ },
+ { "claim": "BCH is higher by under 60% in the past 3 weeks!", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "up", "change_pct": 60, "comparator": "at_most", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "solana climbed less than 40% since the start of the year", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 40, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "NEAR Protocol went up over 25% this month!", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "at_least", "period": { "type": "mtd" } }
+ },
+ { "claim": "Toncoin quadrupled in the last 7 days", "expect": { "ok": true, "coin": "GRAM", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "BTC is a 3x between 1 Feb 2026 and 1 Apr 2026", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "range", "from": { "date": [ 2026, 2, 1 ], "year": 2026 }, "to": { "date": [ 2026, 4, 1 ], "year": 2026 } } }
+ },
+ { "claim": "Avalanche did a 5x over the past year", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "up", "change_pct": 400, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Ripple is a 3x this year", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "NEAR 10x'd over the last year", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 900, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Bitcoin is a 3x over 60 days", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "days", "n": 60 } }
+ },
+ { "claim": "Ethereum tripled since March", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "Chainlink did a 5x so far this year", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 400, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Shiba Inu is a 3x since the start of the year", "expect": { "ok": true, "coin": "SHIB", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "ether did a 5x this month", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 400, "comparator": "about", "period": { "type": "mtd" } }
+ },
+ { "claim": "Cardano did a 5x 1y", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "up", "change_pct": 400, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "doge doubled in the last 12 months", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "up", "change_pct": 100, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Ethereum Classic went 2x since Oct 1st, 2026", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "up", "change_pct": 100, "comparator": "about", "period": { "type": "since", "date": [ 2026, 10, 1 ], "year": 2026 } }
+ },
+ { "claim": "$BTC tripled over the past year", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "$sol doubled 1y", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 100, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "solana quadrupled between 1 Feb 2026 and 1 Apr 2026", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "range", "from": { "date": [ 2026, 2, 1 ], "year": 2026 }, "to": { "date": [ 2026, 4, 1 ], "year": 2026 } } }
+ },
+ { "claim": "solana 10x'd YTD", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 900, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "btc doubled since 2025", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 100, "comparator": "about", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "XRP quadrupled since Oct 1st, 2026", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "since", "date": [ 2026, 10, 1 ], "year": 2026 } }
+ },
+ { "claim": "LINK did a 5x since 2025", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 400, "comparator": "about", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "Avalanche tripled over the last year", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Bitcoin Cash is a 3x over the last year", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Avalanche doubled in the past 6 months", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "up", "change_pct": 100, "comparator": "about", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "$sol tripled in March", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "Cardano did a 5x so far this year", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "up", "change_pct": 400, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "NEAR tripled in the past month", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "BCH 10x'd over the past 2 years", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "up", "change_pct": 900, "comparator": "about", "period": { "type": "months", "n": 24 } }
+ },
+ { "claim": "Avalanche is a 3x since March", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "NEAR Protocol quadrupled since March", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "about", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "ETH 10x'd this month", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 900, "comparator": "about", "period": { "type": "mtd" } }
+ },
+ { "claim": "NEAR Protocol -12.5% this month", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 12.5, "comparator": "about", "period": { "type": "mtd" } }
+ },
+ { "claim": "NEAR -30% this month", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "about", "period": { "type": "mtd" } }
+ },
+ { "claim": "$sol +60% since the start of the year", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 60, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Solana +30% 1y", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 30, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Ethereum Classic +5% since the start of the year", "expect": { "ok": true, "coin": "ETC", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Solana +75% in the past 3 weeks", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 75, "comparator": "about", "period": { "type": "days", "n": 21 } }
+ },
+ { "claim": "ether -5% this month", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 5, "comparator": "about", "period": { "type": "mtd" } }
+ },
+ { "claim": "solana +90% between 1 Feb 2026 and 1 Apr 2026", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 90, "comparator": "about", "period": { "type": "range", "from": { "date": [ 2026, 2, 1 ], "year": 2026 }, "to": { "date": [ 2026, 4, 1 ], "year": 2026 } } }
+ },
+ { "claim": "LINK +20% in the past 6 months", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "about", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "XRP +90% this week", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 90, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "ether +75% over 60 days", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 75, "comparator": "about", "period": { "type": "days", "n": 60 } }
+ },
+ { "claim": "LINK +20% in the last 12 months", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Bitcoin Cash -30% in March", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "about", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "bitcoin -60% since 2026-01-15", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 60, "comparator": "about", "period": { "type": "since", "date": [ 2026, 1, 15 ], "year": 2026 } }
+ },
+ { "claim": "NEAR -75% since Mar 12", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 75, "comparator": "about", "period": { "type": "since", "date": [    null, 3, 12 ], "year": null } }
+ },
+ { "claim": "btc -50% in the past 6 months", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "Cardano -30% in the past 30 days", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "down", "change_pct": 30, "comparator": "about", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "NEAR Protocol -90% since March 2026", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 90, "comparator": "about", "period": { "type": "sinceMonth", "month": 3, "year": 2026 } }
+ },
+ { "claim": "NEAR Protocol -50% over the last year", "expect": { "ok": true, "coin": "NEAR", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "ether -10% last month", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "about", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "Shiba Inu halved in the last 7 days", "expect": { "ok": true, "coin": "SHIB", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "LINK halved last month", "expect": { "ok": true, "coin": "LINK", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "BCH halved in the past quarter", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "months", "n": 3 } }
+ },
+ { "claim": "ETH halved since March 2026", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "sinceMonth", "month": 3, "year": 2026 } }
+ },
+ { "claim": "BCH halved last year", "expect": { "ok": true, "coin": "BCH", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "year", "rel": -1 } }
+ },
+ { "claim": "Shiba Inu halved this week", "expect": { "ok": true, "coin": "SHIB", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Ethereum Classic never dropped 30% this month", "expect": { "ok": true, "coin": "ETC", "kind": "never_fell", "direction": "down", "change_pct": 30, "comparator": "below", "period": { "type": "mtd" } }
+ },
+ { "claim": "BTC has not fallen 10% in the last 7 days", "expect": { "ok": true, "coin": "BTC", "kind": "never_fell", "direction": "down", "change_pct": 10, "comparator": "below", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Avalanche did not fall 60% in the last 12 months", "expect": { "ok": true, "coin": "AVAX", "kind": "never_fell", "direction": "down", "change_pct": 60, "comparator": "below", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Bitcoin has not fallen 10% in the last 7 days", "expect": { "ok": true, "coin": "BTC", "kind": "never_fell", "direction": "down", "change_pct": 10, "comparator": "below", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Cardano never dropped 60% last year", "expect": { "ok": true, "coin": "ADA", "kind": "never_fell", "direction": "down", "change_pct": 60, "comparator": "below", "period": { "type": "year", "rel": -1 } }
+ },
+ { "claim": "XRP has not fallen 40% between 1 Feb 2026 and 1 Apr 2026", "expect": { "ok": true, "coin": "XRP", "kind": "never_fell", "direction": "down", "change_pct": 40, "comparator": "below", "period": { "type": "range", "from": { "date": [ 2026, 2, 1 ], "year": 2026 }, "to": { "date": [ 2026, 4, 1 ], "year": 2026 } } }
+ },
+ { "claim": "Shiba Inu never lost more than 10% over the past 2 years", "expect": { "ok": true, "coin": "SHIB", "kind": "never_fell", "direction": "down", "change_pct": 10, "comparator": "at_most", "period": { "type": "months", "n": 24 } }
+ },
+ { "claim": "Bitcoin never fell 50% over the last 90 days", "expect": { "ok": true, "coin": "BTC", "kind": "never_fell", "direction": "down", "change_pct": 50, "comparator": "below", "period": { "type": "days", "n": 90 } }
+ },
+ { "claim": "Toncoin never had a 30% drop in March", "expect": { "ok": true, "coin": "GRAM", "kind": "never_fell", "direction": "down", "change_pct": 30, "comparator": "below", "period": { "type": "month", "month": 3, "year": null } }
+ },
+ { "claim": "bitcoin never lost more than 20% this year", "expect": { "ok": true, "coin": "BTC", "kind": "never_fell", "direction": "down", "change_pct": 20, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "Ethereum Classic never had a 50% drop year to date", "expect": { "ok": true, "coin": "ETC", "kind": "never_fell", "direction": "down", "change_pct": 50, "comparator": "below", "period": { "type": "ytd" } }
+ },
+ { "claim": "bitcoin never fell 20% this week", "expect": { "ok": true, "coin": "BTC", "kind": "never_fell", "direction": "down", "change_pct": 20, "comparator": "below", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Bitcoin hasn't dropped more than 30% in the last 7 days", "expect": { "ok": true, "coin": "BTC", "kind": "never_fell", "direction": "down", "change_pct": 30, "comparator": "at_most", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "NEAR never dropped 30% since March", "expect": { "ok": true, "coin": "NEAR", "kind": "never_fell", "direction": "down", "change_pct": 30, "comparator": "below", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "Bitcoin Cash never lost more than 40% so far this year", "expect": { "ok": true, "coin": "BCH", "kind": "never_fell", "direction": "down", "change_pct": 40, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "ether never had a 50% drop since Mar 12", "expect": { "ok": true, "coin": "ETH", "kind": "never_fell", "direction": "down", "change_pct": 50, "comparator": "below", "period": { "type": "since", "date": [    null, 3, 12 ], "year": null } }
+ },
+ { "claim": "btc hasn't dropped more than 30% between 1 Feb 2026 and 1 Apr 2026", "expect": { "ok": true, "coin": "BTC", "kind": "never_fell", "direction": "down", "change_pct": 30, "comparator": "at_most", "period": { "type": "range", "from": { "date": [ 2026, 2, 1 ], "year": 2026 }, "to": { "date": [ 2026, 4, 1 ], "year": 2026 } } }
+ },
+ { "claim": "Dogecoin hasn't dropped more than 10% YTD", "expect": { "ok": true, "coin": "DOGE", "kind": "never_fell", "direction": "down", "change_pct": 10, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "Ethereum did not fall 20% since the start of the year", "expect": { "ok": true, "coin": "ETH", "kind": "never_fell", "direction": "down", "change_pct": 20, "comparator": "below", "period": { "type": "ytd" } }
+ },
+ { "claim": "bitcoin never dropped 40% this week", "expect": { "ok": true, "coin": "BTC", "kind": "never_fell", "direction": "down", "change_pct": 40, "comparator": "below", "period": { "type": "days", "n": 7 } }
+ },
+ { "claim": "Avalanche has not fallen 30% in the past month", "expect": { "ok": true, "coin": "AVAX", "kind": "never_fell", "direction": "down", "change_pct": 30, "comparator": "below", "period": { "type": "months", "n": 1 } }
+ },
+ { "claim": "$sol never lost more than 50% over the last year", "expect": { "ok": true, "coin": "SOL", "kind": "never_fell", "direction": "down", "change_pct": 50, "comparator": "at_most", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "Solana never fell 60% since March", "expect": { "ok": true, "coin": "SOL", "kind": "never_fell", "direction": "down", "change_pct": 60, "comparator": "below", "period": { "type": "sinceMonth", "month": 3, "year": null } }
+ },
+ { "claim": "Ethereum never lost more than 30% this year", "expect": { "ok": true, "coin": "ETH", "kind": "never_fell", "direction": "down", "change_pct": 30, "comparator": "at_most", "period": { "type": "ytd" } }
+ },
+ { "claim": "NEAR never lost more than 60% in the past 30 days", "expect": { "ok": true, "coin": "NEAR", "kind": "never_fell", "direction": "down", "change_pct": 60, "comparator": "at_most", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "ether hasn't dropped more than 60% in 24 hours", "expect": { "ok": true, "coin": "ETH", "kind": "never_fell", "direction": "down", "change_pct": 60, "comparator": "at_most", "period": { "type": "days", "n": 1 } }
+ },
+ { "claim": "LINK never dropped 40% YTD", "expect": { "ok": true, "coin": "LINK", "kind": "never_fell", "direction": "down", "change_pct": 40, "comparator": "below", "period": { "type": "ytd" } }
+ },
+ { "claim": "Solana never lost more than 60% in the past 6 months", "expect": { "ok": true, "coin": "SOL", "kind": "never_fell", "direction": "down", "change_pct": 60, "comparator": "at_most", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "Avalanche never lost more than 30% over the past year", "expect": { "ok": true, "coin": "AVAX", "kind": "never_fell", "direction": "down", "change_pct": 30, "comparator": "at_most", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "solana did not fall 50% in 2025", "expect": { "ok": true, "coin": "SOL", "kind": "never_fell", "direction": "down", "change_pct": 50, "comparator": "below", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "up 50% this year", "page": "SOL", "expect": { "ok": true, "coin": "SOL", "coin_from": "page", "kind": "change", "direction": "up", "change_pct": 50, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "It fell 20% in the last 30 days", "page": "SOL", "expect": { "ok": true, "coin": "SOL", "coin_from": "page", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "about", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "Price doubled since 2025", "page": "SOL", "expect": { "ok": true, "coin": "SOL", "coin_from": "page", "kind": "change", "direction": "up", "change_pct": 100, "comparator": "about", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "down more than 10% this month", "page": "SOL", "expect": { "ok": true, "coin": "SOL", "coin_from": "page", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "at_least", "period": { "type": "mtd" } }
+ },
+ { "claim": "gained over 300% YTD", "page": "SOL", "expect": { "ok": true, "coin": "SOL", "coin_from": "page", "kind": "change", "direction": "up", "change_pct": 300, "comparator": "at_least", "period": { "type": "ytd" } }
+ },
+ { "claim": "$S is up 20% this year", "expect": { "ok": true, "coin": "S", "kind": "change", "direction": "up", "change_pct": 20, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "BTC up 10% in 2mo", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 10, "comparator": "about", "period": { "type": "months", "n": 2 } }
+ },
+ { "claim": "ETH: +15% over the past 2 weeks", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "up", "change_pct": 15, "comparator": "about", "period": { "type": "days", "n": 14 } }
+ },
+ { "claim": "Solana has more than tripled since 2025", "expect": { "ok": true, "coin": "SOL", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "at_least", "period": { "type": "sinceYear", "year": 2025 } }
+ },
+ { "claim": "BTC dropped by just under 20% last month", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 20, "comparator": "about", "period": { "type": "month", "rel": -1 } }
+ },
+ { "claim": "XRP gained 1,000% in 2024", "expect": { "ok": true, "coin": "XRP", "kind": "change", "direction": "up", "change_pct": 1000, "comparator": "about", "period": { "type": "year", "year": 2024 } }
+ },
+ { "claim": "The price of Bitcoin went up by 12.5% in the past 30 days", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "up", "change_pct": 12.5, "comparator": "about", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "ETH lost half its value in 2025", "expect": { "ok": true, "coin": "ETH", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "about", "period": { "type": "year", "year": 2025 } }
+ },
+ { "claim": "BTC 30d: -8%", "expect": { "ok": true, "coin": "BTC", "kind": "change", "direction": "down", "change_pct": 8, "comparator": "about", "period": { "type": "days", "n": 30 } }
+ },
+ { "claim": "Since Jan 1st, Dogecoin is down about 10%", "expect": { "ok": true, "coin": "DOGE", "kind": "change", "direction": "down", "change_pct": 10, "comparator": "about", "period": { "type": "ytd" } }
+ },
+ { "claim": "Is it true that Cardano rose 40% in the last 6 months?", "expect": { "ok": true, "coin": "ADA", "kind": "change", "direction": "up", "change_pct": 40, "comparator": "about", "period": { "type": "months", "n": 6 } }
+ },
+ { "claim": "Litecoin is up ~25% since 1 Sep 2026", "expect": { "ok": true, "coin": "LTC", "kind": "change", "direction": "up", "change_pct": 25, "comparator": "about", "period": { "type": "since", "date": [ 2026, 9, 1 ], "year": 2026 } }
+ },
+ { "claim": "AVAX fell more than 50% from Jan 1, 2026 to Jun 30, 2026", "expect": { "ok": true, "coin": "AVAX", "kind": "change", "direction": "down", "change_pct": 50, "comparator": "at_least", "period": { "type": "range", "from": { "date": [ 2026, 1, 1 ], "year": 2026 }, "to": { "date": [ 2026, 6, 30 ], "year": 2026 } } }
+ },
+ { "claim": "Polkadot has gained no less than 5% this month", "expect": { "ok": true, "coin": "DOT", "kind": "change", "direction": "up", "change_pct": 5, "comparator": "at_least", "period": { "type": "mtd" } }
+ },
+ { "claim": "Monero went up 3x over the past year", "expect": { "ok": true, "coin": "XMR", "kind": "change", "direction": "up", "change_pct": 200, "comparator": "about", "period": { "type": "months", "n": 12 } }
+ },
+ { "claim": "BTC never fell 50% after a halving", "expect": { "ok": false, "reason": "event" }
+ },
+ { "claim": "Bitcoin is up 80% since the halving", "expect": { "ok": false, "reason": "event" }
+ },
+ { "claim": "ETH is down 40% from its all-time high", "expect": { "ok": false, "reason": "event" }
+ },
+ { "claim": "SOL rose 1000% since launch", "expect": { "ok": false, "reason": "event" }
+ },
+ { "claim": "BTC is up 30% since the ETF approval", "expect": { "ok": false, "reason": "event" }
+ },
+ { "claim": "ETH fell 60% from the top", "expect": { "ok": false, "reason": "event" }
+ },
+ { "claim": "DOGE is up 50% since the election", "expect": { "ok": false, "reason": "event" }
+ },
+ { "claim": "BTC rose 200% this cycle", "expect": { "ok": false, "reason": "event" }
+ },
+ { "claim": "ETH outperformed BTC this year", "expect": { "ok": false, "reason": "more than one coin" }
+ },
+ { "claim": "SOL beat ETH by 50% this year", "expect": { "ok": false, "reason": "more than one coin" }
+ },
+ { "claim": "ETH is down 30% against BTC this year", "expect": { "ok": false, "reason": "more than one coin" }
+ },
+ { "claim": "BTC and ETH both rose 20% this month", "expect": { "ok": false, "reason": "more than one coin" }
+ },
+ { "claim": "Bitcoin is up 20% in euros this year", "expect": { "ok": false, "reason": "other than the US dollar" }
+ },
+ { "claim": "ETH fell 10% vs the dollar index", "expect": { "ok": false, "reason": "other than the US dollar" }
+ },
+ { "claim": "SOL is up 40% in GBP since March", "expect": { "ok": false, "reason": "other than the US dollar" }
+ },
+ { "claim": "BTC hit $100k this year", "expect": { "ok": false, "reason": "price level" }
+ },
+ { "claim": "ETH is above $5,000", "expect": { "ok": false, "reason": "price level" }
+ },
+ { "claim": "SOL dropped below 100 dollars in June", "expect": { "ok": false, "reason": "price level" }
+ },
+ { "claim": "BTC is not up 50% this year", "expect": { "ok": false, "reason": "negative claim" }
+ },
+ { "claim": "SOL didn't rise 20% last month", "expect": { "ok": false, "reason": "negative claim" }
+ },
+ { "claim": "ETH isn't down 10% this week", "expect": { "ok": false, "reason": "negative claim" }
+ },
+ { "claim": "BTC is up 20% today", "expect": { "ok": false, "reason": "shorter than a day" }
+ },
+ { "claim": "ETH fell 5% in the last hour", "expect": { "ok": false, "reason": "shorter than a day" }
+ },
+ { "claim": "SOL rose 3% yesterday", "expect": { "ok": false, "reason": "shorter than a day" }
+ },
+ { "claim": "BTC is up 50%", "expect": { "ok": false, "reason": "no period" }
+ },
+ { "claim": "Solana crashed 40%", "expect": { "ok": false, "reason": "no period" }
+ },
+ { "claim": "ETH rallied 25 percent", "expect": { "ok": false, "reason": "no period" }
+ },
+ { "claim": "BTC is up this year", "expect": { "ok": false, "reason": "no size" }
+ },
+ { "claim": "Ethereum fell a lot in March", "expect": { "ok": false, "reason": "no size" }
+ },
+ { "claim": "SOL mooned since 2025", "expect": { "ok": false, "reason": "no size" }
+ },
+ { "claim": "BTC 50% this year", "expect": { "ok": false, "reason": "up or down" }
+ },
+ { "claim": "ETH 30% since March 2026", "expect": { "ok": false, "reason": "up or down" }
+ },
+ { "claim": "up 50% this year", "expect": { "ok": false, "reason": "doesn't name a coin" }
+ },
+ { "claim": "the price doubled in 2025", "expect": { "ok": false, "reason": "doesn't name a coin" }
+ },
+ { "claim": "Cardona is up 20% this year", "expect": { "ok": false, "reason": "doesn't name a coin" }
+ },
+ { "claim": "BTC rose 20% this year after falling 10% last year", "expect": { "ok": false, "reason": "more than one change" }
+ },
+ { "claim": "ETH fell 30% then rose 40% in 2025", "expect": { "ok": false, "reason": "more than one change" }
+ },
+ { "claim": "SOL is up 50% since 03/04/2026", "expect": { "ok": false, "reason": "day-first or month-first" }
+ },
+ { "claim": "BTC rose 10% since 31 February 2026", "expect": { "ok": false, "reason": "isn't a real date" }
+ },
+ { "claim": "ETH is up 20% in 2031", "expect": { "ok": false, "reason": "hasn't happened yet" }
+ },
+ { "claim": "BTC fell 120% this year", "expect": { "ok": false, "reason": "can't fall 100%" }
+ },
+ { "claim": "SOL is up 5 percentage points this year", "expect": { "ok": false, "reason": "percentage points" }
+ },
+ { "claim": "ETH did a 0.5x this year", "expect": { "ok": false, "reason": "multiple of 1 or less" }
+ },
+ { "claim": "BTC fell 3x this year", "expect": { "ok": false, "reason": "multiple" }
+ },
+ { "claim": "ETH is up 20% since the dip", "expect": { "ok": false, "reason": "since" }
+ },
+ { "claim": "BTC rose 15% since forever", "expect": { "ok": false, "reason": "since" }
+ },
+ { "claim": "BTC rose 3% in 5m", "expect": { "ok": false, "reason": "no period" }
+ },
+ { "claim": "S is up 20% this year", "expect": { "ok": false, "reason": "doesn't name a coin" }
+ },
+ { "claim": "Uniswap is up 10% this year vs Ethereum", "expect": { "ok": false, "reason": "more than one coin" }
+ },
+ { "claim": "BTC/ETH fell 10% this year", "expect": { "ok": false, "reason": "more than one coin" }
+ },
+ { "claim": "BTC down +50% this year", "expect": { "ok": false, "reason": "opposite ways" }
+ },
+ { "claim": "BTC fell +50% this year", "expect": { "ok": false, "reason": "opposite ways" }
+ },
+ { "claim": "SOL rose 45-50% from 2025-06-01 to 2025-12-29", "expect": { "ok": false, "reason": "range like" }
+ },
+ { "claim": "BTC is 50% higher than at the start of March 2026", "expect": { "ok": false, "reason": "month and year" }
+ },
+ { "claim": "BTC is up 50% from March 2026", "expect": { "ok": false, "reason": "month and year" }
+ },
+ { "claim": "BTC went up 50% after March 2026", "expect": { "ok": false, "reason": "month and year" }
+ },
+ { "claim": "ETH didn't fall less than 50% in 2026", "expect": { "ok": false, "reason": "at least it" }
+ },
+ { "claim": "SOL is up 40% in sats this year", "expect": { "ok": false, "reason": "other than the US dollar" }
+ },
+ { "claim": "", "expect": { "ok": false, "reason": "empty" }
+ },
+ { "claim": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "expect": { "ok": false, "reason": "longer than" }
+ },
+ { "claim": "BTC is up 50% this year", "verdict": "true", "expect": null
+ },
+ { "claim": "Bitcoin rose about 50% YTD", "verdict": "true", "expect": null
+ },
+ { "claim": "BTC is up 300% this year", "verdict": "false", "expect": null
+ },
+ { "claim": "BTC is down 10% this year", "verdict": "false", "expect": null
+ },
+ { "claim": "Bitcoin doubled in 2025", "verdict": "true", "expect": null
+ },
+ { "claim": "BTC tripled in 2025", "verdict": "false", "expect": null
+ },
+ { "claim": "BTC is up more than 49% this year", "verdict": "depends", "expect": null
+ },
+ { "claim": "BTC is up less than 40% this year", "verdict": "false", "expect": null
+ },
+ { "claim": "BTC never fell 10% this year", "verdict": "true", "expect": null
+ },
+ { "claim": "BTC is up between 45% and 55% this year", "verdict": "true", "expect": null
+ },
+ { "claim": "BTC rose 5% in 2030", "verdict": "cant_check", "expect": null
+ },
+ { "claim": "BTC is up 200% since 2024", "verdict": "cant_check", "expect": null
+ },
+ { "claim": "SOL is up 300% this year", "verdict": "depends", "expect": null
+ },
+ { "claim": "Solana is up 100% this year", "verdict": "depends", "expect": null
+ },
+ { "claim": "SOL is up 1000% this year", "verdict": "false", "expect": null
+ },
+ { "claim": "SOL fell 20% this year", "verdict": "false", "expect": null
+ },
+ { "claim": "ETH never fell 50% this year", "verdict": "true", "expect": null
+ },
+ { "claim": "ETH never fell 30% this year", "verdict": "false", "expect": null
+ },
+ { "claim": "Ethereum never dropped more than 45% this year", "verdict": "true", "expect": null
+ },
+ { "claim": "ETH has not fallen 41% this year", "verdict": "true", "expect": null
+ },
+ { "claim": "ETH fell 40% in March 2026", "verdict": "depends", "expect": null
+ },
+ { "claim": "SOL went up 50% from 2025-06-01 to 2025-12-29 then fell", "verdict": "false", "expect": null
+ },
+ { "claim": "ETH fell about 40% from Mar 1 to Apr 1", "verdict": "depends", "expect": null
+ },
+ { "claim": "BTC rose more than 5% between 1 Feb 2026 and 1 Apr 2026", "verdict": "true", "expect": null
+ },
+ { "claim": "ETH is up 0% this year", "verdict": "true", "expect": null
+ },
+ { "claim": "ETH rose 60% in the past 6 months", "verdict": "false", "expect": null
+ },
+ { "claim": "ETH rose 66.7% from 1 Apr 2026 to 1 Jun 2026", "verdict": "depends", "expect": null
+ },
+ { "claim": "DOGE is up 10% this year", "verdict": "false", "expect": null
+ },
+ { "claim": "DOGE rose 5% since 1 Nov 2026", "verdict": "cant_check", "expect": null
+ },
+ { "claim": "DOGE is down 50% this month", "verdict": "false", "expect": null
+ },
+ { "claim": "PEPE is up 20% this year", "verdict": "cant_check", "expect": null
+ },
+ { "claim": "PEPE rose more than 10% since 2026-10-01", "verdict": "true", "expect": null
+ },
+ { "claim": "PEPE rose 20% since 2026-10-01", "verdict": "depends", "expect": null
+ },
+ { "claim": "XRP is up 10% this year", "verdict": "cant_check", "expect": null
+ }
+]
