@@ -34,6 +34,9 @@ const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods
 
 const page = sym => `${SITE}/coin/${sym.toLowerCase()}/`;
 // What an AI app should show when it uses a figure: the publisher, the page that shows it and the date it holds for.
+// Error answers cite the page that lists the valid input, so a client can recover without guessing.
+const COINS_LIST = `${SITE}/#coins-h`, SECTORS_LIST = `${SITE}/#sectors-h`;
+const fail = (error, url, what) => ({ error, cite: cite(url, null, what) });
 const cite = (url, asOf, what) => ({ publisher: "CryptoPriceTicker.com", url, as_of: asOf || null, text: `${what}, CryptoPriceTicker.com${asOf ? `, as of ${asOf}` : ""}` });
 const num = v => (typeof v === "number" && isFinite(v) ? v : null);
 
@@ -115,7 +118,7 @@ const TOOLS = [
     description: "Computed from a year of daily closes: last weekly close, 7d/30d/90d/1y change, 52-week high and low with dates, 30-day volatility, largest fall in the year with dates, best and worst month. Dated; refreshed weekly. Not live prices: use get_live_price for those.",
     inputSchema: { type: "object", properties: { symbol: { type: "string" } }, required: ["symbol"] },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-    run: (d, { symbol }) => { const c = d.bySym.get(String(symbol || "").toUpperCase()); return c ? statsView(d, c) : { error: `Unknown symbol ${symbol}; call list_coins.` }; }
+    run: (d, { symbol }) => { const c = d.bySym.get(String(symbol || "").toUpperCase()); return c ? statsView(d, c) : fail(`Unknown symbol ${symbol}; call list_coins.`, COINS_LIST, "All coins on CryptoPriceTicker.com"); }
   },
   {
     name: "compare_coins",
@@ -125,7 +128,7 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (d, { symbols }) => {
       const list = (Array.isArray(symbols) ? symbols : []).slice(0, 5).map(s => d.bySym.get(String(s).toUpperCase()));
-      if (list.length < 2 || list.some(c => !c)) return { error: "Give 2 to 5 known symbols; call list_coins." };
+      if (list.length < 2 || list.some(c => !c)) return fail("Give 2 to 5 known symbols; call list_coins.", COINS_LIST, "All coins on CryptoPriceTicker.com");
       const coins = list.map(c => { const v = statsView(d, c); return { symbol: v.symbol, name: v.name, as_of: v.as_of || null, change_pct: v.change_pct || null, volatility_30d_pct: v.volatility_30d_pct ?? null, max_drawdown_1y_pct: v.max_drawdown_1y?.pct ?? null, high_52w_usd: v.high_52w?.usd ?? null, low_52w_usd: v.low_52w?.usd ?? null, page: v.page }; });
       // Two coins with their own compare page cite that page; otherwise cite /compare/ (each coin's page is listed above).
       const pair = coins.length === 2 && coins[0].symbol !== coins[1].symbol && (d.pairs || []).find(p => new Set(p).size === 2 && p.includes(coins[0].symbol) && p.includes(coins[1].symbol));
@@ -140,9 +143,9 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { sector: { type: "string", enum: SECTORS } }, required: ["sector"] },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (d, { sector }) => {
-      if (!SECTORS.includes(sector)) return { error: `sector must be one of ${SECTORS.join(", ")}` };
+      if (!SECTORS.includes(sector)) return fail(`sector must be one of ${SECTORS.join(", ")}`, SECTORS_LIST, "Crypto lists by sector");
       const rows = d.coins.filter(c => c.sectors.includes(sector) && d.stats[c.sym]).map(c => ({ c, s: d.stats[c.sym] }));
-      if (!rows.length) return { error: "No stats for this sector yet." };
+      if (!rows.length) return fail("No stats for this sector yet.", SECTORS_LIST, "Crypto lists by sector");
       const by30 = rows.filter(r => num(r.s.change30d) !== null).sort((a, b) => b.s.change30d - a.s.change30d);
       const pick = r => r && { symbol: r.c.sym, name: r.c.name, change_30d_pct: r.s.change30d };
       return {
@@ -162,9 +165,10 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     run: async (d, { symbols }) => {
       const list = (Array.isArray(symbols) ? symbols : []).slice(0, 5); // at most 10 upstream requests per call
+      if (!list.some(s => d.bySym.has(String(s).toUpperCase()))) return fail("Give 1 to 5 known symbols; call list_coins.", COINS_LIST, "All coins on CryptoPriceTicker.com");
       const out = await Promise.all(list.map(async s => {
         const c = d.bySym.get(String(s).toUpperCase());
-        if (!c) return { symbol: String(s), error: "unknown symbol" };
+        if (!c) return { symbol: String(s), error: "unknown symbol; call list_coins", cite: cite(COINS_LIST, null, "All coins on CryptoPriceTicker.com") };
         const [cb, kr] = await Promise.all(["CB", "KR"].map(ex => (c.feeds.includes(ex) ? quote(c, ex).catch(() => null) : null)));
         const gap = cb && kr ? Math.round((Math.abs(cb - kr) / Math.min(cb, kr)) * 1e5) / 10 : null;
         return { symbol: c.sym, name: c.name, coinbase_usd: cb, kraken_usd: kr, gap_bps: gap, page: page(c.sym) };
@@ -228,10 +232,12 @@ function checkModern(request, body) {
   if (!header) return mismatch("the MCP-Protocol-Version header is missing");
   if (header !== said) return mismatch(`MCP-Protocol-Version header '${header}' does not match the body's ${PV} '${said ?? "(none)"}'`);
   if (!MODERN.includes(said)) return json(rpcError(id, -32022, "Unsupported protocol version", { supported: VERSIONS, requested: String(said) }), 400);
-  if (id === undefined) return null; // a notification: nothing to route on
+  // Requests must carry Mcp-Method. The 2026-07-28 transport defines no header rules for notifications, so a
+  // notification may leave it out, but one that sends it must match the body. Only tools/call also needs Mcp-Name.
   const m = request.headers.get("mcp-method");
-  if (m === null) return mismatch("the Mcp-Method header is missing");
+  if (m === null) return id === undefined ? null : mismatch("the Mcp-Method header is missing");
   if (m !== body.method) return mismatch(`Mcp-Method header '${m}' does not match body value '${body.method}'`);
+  if (id === undefined) return null; // a notification: nothing more to check
   if (body.method === "tools/call") {
     const n = request.headers.get("mcp-name");
     if (n === null) return mismatch("the Mcp-Name header is missing");

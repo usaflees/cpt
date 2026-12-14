@@ -113,6 +113,20 @@ check(r.status === 404 && r.json.error?.code === -32601, "modern initialize is a
 // A notification is accepted with 202 and no body.
 r = await post({ jsonrpc: "2.0", method: "notifications/cancelled", params: { _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "notifications/cancelled" });
 check(r.status === 202 && r.json === null, "modern notification: 202");
+// A notification's Mcp-Method, when sent, must match (8 Dec review); the 2026-07-28 transport sets no header rule
+// for notifications, so leaving it out is accepted.
+r = await post({ jsonrpc: "2.0", method: "notifications/cancelled", params: { _meta: meta() } }, { "mcp-protocol-version": V });
+check(r.status === 202, `modern notification without Mcp-Method is accepted: ${r.status}`);
+r = await post({ jsonrpc: "2.0", method: "notifications/cancelled", params: { _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "tools/list" });
+check(r.status === 400 && r.json?.error?.code === -32020, `modern notification with a different Mcp-Method: ${r.status}`);
+// Error answers cite the page that lists valid input.
+for (const [name, args, url] of [["get_coin_stats", { symbol: "NOTACOIN" }, `${SITE}/#coins-h`], ["compare_coins", { symbols: ["BTC"] }, `${SITE}/#coins-h`], ["get_sector_performance", { sector: "Nope" }, `${SITE}/#sectors-h`], ["get_live_price", { symbols: ["NOTACOIN"] }, `${SITE}/#coins-h`]]) {
+  r = await modern("tools/call", { name, arguments: args });
+  sc = r.json.result?.structuredContent;
+  check(r.json.result?.isError === true && sc?.error && sc.cite?.url === url, `${name} error cites ${url}: ${JSON.stringify(sc)}`);
+}
+// The cited anchors must exist on the home page, so renaming a heading id can't break them silently.
+for (const id of ["coins-h", "sectors-h"]) check(read("index.html").includes(`id="${id}"`), `index.html keeps id="${id}" that /mcp error cites point to`);
 
 // ---- Discovery file that points at /mcp: the AI Catalog, with the MCP Server Card inline (SEP-2127) ----
 const catalog = JSON.parse(read(".well-known/ai-catalog.json"));
