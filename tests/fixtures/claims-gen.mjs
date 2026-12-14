@@ -144,7 +144,11 @@ const REFUSE = [
   ["BTC fell 120% this year", "can't fall 100%"], ["SOL is up 5 percentage points this year", "percentage points"], ["ETH did a 0.5x this year", "multiple of 1 or less"],
   ["BTC fell 3x this year", "multiple"], ["ETH is up 20% since the dip", "since"], ["BTC rose 15% since forever", "since"],
   ["BTC rose 3% in 5m", "no period"], ["S is up 20% this year", "doesn't name a coin"], ["Uniswap is up 10% this year vs Ethereum", "more than one coin"],
-  ["BTC/ETH fell 10% this year", "more than one coin"], ["SOL is up 40% in sats this year", "other than the US dollar"], ["", "empty"], ["x".repeat(301), "longer than"]
+  ["BTC/ETH fell 10% this year", "more than one coin"],
+  // Review 14 Dec: each of these used to read wrongly and could return True.
+  ["BTC down +50% this year", "opposite ways"], ["BTC fell +50% this year", "opposite ways"], ["SOL rose 45-50% from 2025-06-01 to 2025-12-29", "range like"],
+  ["BTC is 50% higher than at the start of March 2026", "month and year"], ["BTC is up 50% from March 2026", "month and year"], ["BTC went up 50% after March 2026", "month and year"],
+  ["ETH didn't fall less than 50% in 2026", "at least it"], ["SOL is up 40% in sats this year", "other than the US dollar"], ["", "empty"], ["x".repeat(301), "longer than"]
 ];
 for (const [claim, reason] of REFUSE) add(claim, { ok: false, reason });
 
@@ -157,7 +161,7 @@ const V = [
   // SOL: Dec 31 2025 close is 10 (five low days), end 40: +300% from that close, about +100% from other starts.
   ["SOL is up 300% this year", "depends"], ["Solana is up 100% this year", "depends"], ["SOL is up 1000% this year", "false"], ["SOL fell 20% this year", "false"],
   // ETH: 100 flat, 40% fall to 60 on 1 Apr 2026, back to 100 by 1 Jun 2026, flat since.
-  ["ETH never fell 50% this year", "true"], ["ETH never fell 30% this year", "false"], ["Ethereum never dropped more than 45% this year", "true"], ["ETH has not fallen 41% this year", "true"], ["ETH fell 40% in March 2026", "depends"],
+  ["ETH never fell 50% this year", "true"], ["ETH never fell 30% this year", "false"], ["Ethereum never dropped more than 45% this year", "true"], ["ETH has not fallen 41% this year", "true"], ["ETH fell 40% in March 2026", "depends"], ["SOL went up 50% from 2025-06-01 to 2025-12-29 then fell", "false"],
   ["ETH fell about 40% from Mar 1 to Apr 1", "depends"], ["BTC rose more than 5% between 1 Feb 2026 and 1 Apr 2026", "true"], ["ETH is up 0% this year", "true"], ["ETH rose 60% in the past 6 months", "false"], ["ETH rose 66.7% from 1 Apr 2026 to 1 Jun 2026", "depends"],
   // DOGE: flat 0.2, no close stored for 1 Nov 2026.
   ["DOGE is up 10% this year", "false"], ["DOGE rose 5% since 1 Nov 2026", "cant_check"], ["DOGE is down 50% this month", "false"],

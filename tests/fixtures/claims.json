@@ -750,6 +750,20 @@
  },
  { "claim": "BTC/ETH fell 10% this year", "expect": { "ok": false, "reason": "more than one coin" }
  },
+ { "claim": "BTC down +50% this year", "expect": { "ok": false, "reason": "opposite ways" }
+ },
+ { "claim": "BTC fell +50% this year", "expect": { "ok": false, "reason": "opposite ways" }
+ },
+ { "claim": "SOL rose 45-50% from 2025-06-01 to 2025-12-29", "expect": { "ok": false, "reason": "range like" }
+ },
+ { "claim": "BTC is 50% higher than at the start of March 2026", "expect": { "ok": false, "reason": "month and year" }
+ },
+ { "claim": "BTC is up 50% from March 2026", "expect": { "ok": false, "reason": "month and year" }
+ },
+ { "claim": "BTC went up 50% after March 2026", "expect": { "ok": false, "reason": "month and year" }
+ },
+ { "claim": "ETH didn't fall less than 50% in 2026", "expect": { "ok": false, "reason": "at least it" }
+ },
  { "claim": "SOL is up 40% in sats this year", "expect": { "ok": false, "reason": "other than the US dollar" }
  },
  { "claim": "", "expect": { "ok": false, "reason": "empty" }
@@ -797,6 +811,8 @@
  { "claim": "ETH has not fallen 41% this year", "verdict": "true", "expect": null
  },
  { "claim": "ETH fell 40% in March 2026", "verdict": "depends", "expect": null
+ },
+ { "claim": "SOL went up 50% from 2025-06-01 to 2025-12-29 then fell", "verdict": "false", "expect": null
  },
  { "claim": "ETH fell about 40% from Mar 1 to Apr 1", "verdict": "depends", "expect": null
  },

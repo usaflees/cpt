@@ -131,6 +131,7 @@
     if ((m = new RegExp(`\\bsince\\s+(?:the\\s+start\\s+of\\s+|early\\s+)?${MONTH_RE}\\.?(?:\\s+(\\d{4}))?\\b`).exec(t))) return { spec: { type: "sinceMonth", month: monthNum(m[1]), year: m[2] ? +m[2] : null } };
     if ((m = /\bsince\s+(?:the\s+start\s+of\s+|early\s+)?(20\d\d|19\d\d)\b/.exec(t))) return { spec: { type: "sinceYear", year: +m[1] } };
     if ((m = new RegExp(`\\b(?:in|during|for|over|throughout)\\s+(?:the\\s+month\\s+of\\s+)?${MONTH_RE}\\.?(?:\\s+(\\d{4}))?\\b`).exec(t))) return { spec: { type: "month", month: monthNum(m[1]), year: m[2] ? +m[2] : null } };
+    if (new RegExp(`${MONTH_RE}\\.?,?\\s+(?:of\\s+)?(20\\d\\d|19\\d\\d)\\b`).test(t)) return { reason: "a start given as a month and year (\"March 2026\") isn't read here; write it like \"since 1 Mar 2026\"" };
     if ((m = /\b(?:in|during|for|over|throughout)\s+(?:the\s+(?:whole\s+)?(?:year\s+(?:of\s+)?)?)?(20\d\d|19\d\d)\b/.exec(t)) || (m = /^\s*(20\d\d|19\d\d)\b/.exec(t)) || (m = /\b(20\d\d|19\d\d)\s*$/.exec(t))) return { spec: { type: "year", year: +m[1] } };
     if (/\bsince\b/.test(t)) return { reason: "the start after \"since\" isn't a date this check reads; write it like \"since 12 Mar 2026\"" };
     return {};
@@ -178,6 +179,8 @@
     }
     if (pcts.length) {
       const p = pcts[0];
+      // "45-50%" is a range, not minus 50%.
+      if (p[1] === "-" && /\d\s*$/.test(t.slice(0, p.index))) return { reason: "it gives a range like \"45-50%\"; write \"between 45% and 50%\"" };
       if (/point/.test(p[3])) return { reason: "it is about percentage points, which aren't a price change" };
       return { change: parseFloat(p[2].replace(/,/g, "")), sign: p[1].replace("−", "-"), at: p.index, end: p.index + p[0].length };
     }
@@ -224,16 +227,27 @@
     const neg = NEG.exec(t.replace(/\b(?:no|not) (?:more|less|fewer) than\b/g, m => " ".repeat(m.length)));
     const down = DOWN.exec(t), up = UP.exec(t);
     // Direction: the sign, then the verb nearest before the number, then any verb.
+    // The verb nearest before the number counts; with none before it, the nearest after it.
+    let verbDir = null;
+    if (up || down) {
+      const verbs = [...t.matchAll(new RegExp(UP.source, "g"))].map(v => ({ d: "up", i: v.index }))
+        .concat([...t.matchAll(new RegExp(DOWN.source, "g"))].map(v => ({ d: "down", i: v.index }))).sort((a, b) => a.i - b.i);
+      const at = ch.at ?? 0, end = ch.end ?? 0;
+      const pre = verbs.filter(v => v.i < at), post = verbs.filter(v => v.i >= end);
+      verbDir = pre.length ? pre[pre.length - 1].d : post.length ? post[0].d : verbs[0].d;
+    }
     let dir = null;
     if (ch.sign === "-" && !ch.mult) dir = "down";
     else if (ch.sign === "+" && !ch.word && !ch.mult) dir = "up";
     else if (ch.word && /halved|half/.test(ch.word)) dir = "down";
     else if (ch.mult) dir = down && !up ? "down" : "up";
-    if (!dir && (up || down)) dir = up && down ? (up.index > down.index ? "up" : "down") : up ? "up" : "down";
+    if (dir && ch.sign && !ch.mult && !ch.word && verbDir && verbDir !== dir) return fail("its sign and its wording point opposite ways (\"down +50%\")");
+    if (!dir && verbDir) dir = verbDir;
     if (ch.mult && dir === "down") return fail("a fall can't be a multiple; give a percentage");
     // Drawdown claims: "never fell 50%", "hasn't dropped more than 30%", "no 20% drop". "isn't down 10%" is not one
     // (it denies the net change), so "down" alone doesn't count here.
     const neverFell = neg && /\b(fell|fallen|falls?|drop(?:ped|s)?|lost|lose|loses|declined?|drawdown|dip(?:ped)?|correction|crash(?:ed)?|tank(?:ed)?|plung(?:ed|e)|sank|sunk|slid)\b/.test(t.slice(neg.index)) && !up;
+    if (neg && /\b(?:less than|fewer than|under|below)\b/.test(t.slice(neg.index))) return fail("it denies a fall of less than an amount, which means a fall of at least it; write what you think happened instead");
     if (neg && !neverFell) return fail("it is a negative claim (\"not up\", \"didn't rise\"); write what you think happened instead");
     understood.kind = neverFell ? "never_fell" : "change";
     understood.direction = neverFell ? "down" : dir;
