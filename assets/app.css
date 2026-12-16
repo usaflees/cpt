@@ -1866,3 +1866,6 @@ code, pre, kbd, samp { font-family: var(--font-code); }
    turns sideways; the user's setting still applies. Long words and numbers wrap instead of pushing the page wide. */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 h1, h2, h3, .hero-sub, .prose p, .page-section > p { overflow-wrap: anywhere; }
+/* With large text the two badge previews stack, and the long domain name wraps instead of pushing past the screen. */
+.badge-swatches { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.badge-swatch { min-width: 0; overflow-wrap: anywhere; }
