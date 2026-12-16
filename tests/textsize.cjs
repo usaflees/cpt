@@ -24,7 +24,7 @@ const issues = []; const seen = [];
         const r = await p.evaluate(() => {
           const body = parseFloat(getComputedStyle(document.body).fontSize);
           const W = document.documentElement.clientWidth; const out = [];
-          const scrolls = el => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const ox = getComputedStyle(a).overflowX; if (ox !== 'visible') return true; } return false; };
+          const scrolls = el => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const ox = getComputedStyle(a).overflowX; if (ox === 'auto' || ox === 'scroll') return true; } return false; };
           for (const el of document.querySelectorAll('body *')) {
             if (!el.offsetParent && getComputedStyle(el).position !== 'fixed') continue;
             const b = el.getBoundingClientRect(); if (!b.width || !b.height || b.right <= W + 1) continue;

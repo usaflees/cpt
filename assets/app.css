@@ -1862,10 +1862,11 @@ code, pre, kbd, samp { font-family: var(--font-code); }
 :focus-visible { outline: 3px solid var(--border-accent); outline-offset: 2px; }
 
 /* Text size (Dec 16). Pages opt in to the phone's own text size (<meta name="text-scale">, Chrome 146+), and
-   every font size is in rem, so text grows with it. Stop iOS from enlarging text on its own when the phone
-   turns sideways; the user's setting still applies. Long words and numbers wrap instead of pushing the page wide. */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-h1, h2, h3, .hero-sub, .prose p, .page-section > p { overflow-wrap: anywhere; }
+   every font size is in rem, so text grows with it. No text-size-adjust rule: it could turn off text scaling
+   in older Android browsers. Long words and numbers wrap instead of pushing the page wide. */
+h1, h2, h3, .hero-sub, .prose p, .page-section > p { overflow-wrap: break-word; }
 /* With large text the two badge previews stack, and the long domain name wraps instead of pushing past the screen. */
-.badge-swatches { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.badge-swatches { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
 .badge-swatch { min-width: 0; overflow-wrap: anywhere; }
+/* Widgets run in fixed-size frames, so their text keeps the old 16px root whatever the visitor's text size. */
+html:has(body.is-embed) { font-size: 16px; }
