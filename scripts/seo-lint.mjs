@@ -86,6 +86,21 @@ const sections = ["coins", "sectors", "pages"].flatMap(x => [...read(`sitemap-${
 if (sections.length !== sitemap.length || sections.some(u => !sitemap.includes(u))) err("sitemap-*.xml: the section sitemaps don't list exactly the URLs in sitemap.xml");
 if (!/Sitemap: https:\/\/cryptopriceticker\.com\/sitemap\.xml/.test(read("robots.txt"))) err("robots.txt: no Sitemap line");
 if (/^Disallow:\s*\/\s*$/m.test(read("robots.txt"))) err("robots.txt: blocks the whole site");
+// updates.xml: the Atom change feed search engines read as a sitemap (built by build-coin-pages.mjs). Every entry
+// must be a sitemap page with the sitemap's date, the feed must name the WebSub hub and itself, and robots.txt lists it.
+{
+  const feed = existsSync(join(ROOT, "updates.xml")) ? read("updates.xml") : "";
+  if (!feed) err("updates.xml: missing (run node scripts/build-coin-pages.mjs)");
+  else {
+    if (!feed.includes('<link rel="self" type="application/atom+xml" href="https://cryptopriceticker.com/updates.xml" />') || !/<link rel="hub" href="https:\/\/[^"]+" \/>/.test(feed)) err("updates.xml: must name itself (rel=self) and the WebSub hub");
+    const dates = new Map([...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
+    const entries = [...feed.matchAll(/<entry>[\s\S]*?<link rel="alternate" type="text\/html" href="([^"]+)" \/>\s*<updated>(\d{4}-\d\d-\d\d)T[^<]*<\/updated>[\s\S]*?<\/entry>/g)];
+    if (entries.length !== (feed.match(/<entry>/g) || []).length) err("updates.xml: an entry lacks its link or updated date");
+    if (!entries.length) err("updates.xml: no entries");
+    for (const [, u, d] of entries) if (!dates.has(u)) err(`updates.xml: ${u} isn't in sitemap.xml`); else if (dates.get(u) !== d) err(`updates.xml: ${u} dated ${d}, sitemap.xml says ${dates.get(u)} (rebuild)`);
+  }
+  if (!/^Sitemap: https:\/\/cryptopriceticker\.com\/updates\.xml$/m.test(read("robots.txt"))) err("robots.txt: no Sitemap line for updates.xml");
+}
 // Only RFC 9309 directives plus Sitemap: Lighthouse and other validators flag anything else (e.g. Content-Signal).
 for (const line of read("robots.txt").split("\n")) {
   const t = line.trim();

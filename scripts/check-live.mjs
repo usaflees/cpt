@@ -50,6 +50,8 @@ await check("/market-movers", { status: 301, headers: { location: /\/market\/$/ 
 // Sitemap names Bingbot guesses (crawler report, 7 Dec 2026).
 for (const p of ["/sitemap_index.xml", "/sitemap.xml.gz", "/sitemaps.xml", "/sitemap.txt"]) await check(p, { status: 301, headers: { location: /\/sitemap\.xml$/ } });
 await check("/robots.txt", { body: /Sitemap:/ });
+// The change feed that search engines read as a sitemap (robots.txt lists it): served as Atom.
+await check("/updates.xml", { headers: { "content-type": /^application\/atom\+xml/ }, body: /<feed xmlns="http:\/\/www\.w3\.org\/2005\/Atom">/ });
 // AdSense site verification and seller declaration (no ad code is loaded until the site is approved).
 await check("/ads.txt", { body: /^google\.com, pub-3149203932367096, DIRECT, f08c47fec0942fa0\s*$/ });
 await check("/", { body: /<meta name="google-adsense-account" content="ca-pub-3149203932367096"/ });

@@ -66,7 +66,7 @@ jobs:
           node scripts/kb.mjs --check
           changed=$(git status --porcelain | awk '{print $2}')
           echo "$changed"
-          bad=$(echo "$changed" | grep -vxE 'content/bell\.json|index\.html|sitemap(-pages)?\.xml' || true)
+          bad=$(echo "$changed" | grep -vxE 'content/bell\.json|index\.html|sitemap(-pages)?\.xml|updates\.xml' || true)
           if [ -n "$bad" ]; then echo "Unexpected changes: $bad"; exit 1; fi
 
       - name: Publish to main
@@ -79,7 +79,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           echo "old=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           id=$(node -e "console.log(require('./content/bell.json').editions[0].id)")
-          git add content/bell.json index.html sitemap.xml sitemap-pages.xml
+          git add content/bell.json index.html sitemap.xml sitemap-pages.xml updates.xml
           git commit -q -m "Bell Brief ${id} (automated)"
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for i in 1 2 3; do git push "$remote" HEAD:main && exit 0; git pull -q --rebase "$remote" main; done
