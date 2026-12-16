@@ -32,6 +32,7 @@ if [ -z "$BASE" ]; then
   step "Bell Brief archive (keys, cap, /bell?history=1)"; run node tests/bell-archive.mjs
   BASE=http://localhost:8788
   if ! curl -s -o /dev/null "$BASE/"; then node tests/serve.mjs >/tmp/cpt-serve.log 2>&1 & SERVER=$!; sleep 1; fi
+  step "deploy waiter sees this build"; run bash tests/wait-deploy.sh "$BASE" 60
 fi
 step "check-live $BASE";              run node scripts/check-live.mjs "$BASE"
 step "smoke (home, coin, sector, widgets, embed, 404, mobile)"; run node tests/smoke.cjs "$BASE"
