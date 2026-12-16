@@ -30,6 +30,7 @@ const issues = []; const seen = [];
             const b = el.getBoundingClientRect(); if (!b.width || !b.height || b.right <= W + 1) continue;
             const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || cs.clip === 'rect(0px, 0px, 0px, 0px)' || cs.clipPath !== 'none') continue;
             if (scrolls(el)) continue;
+            if (el.closest('.ticker-tape-wrap')) continue; // the price tape is a moving strip meant to run off the screen
             out.push((el.id ? '#' + el.id : el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '')) + ' +' + Math.round(b.right - W));
           }
           return { body, over: document.documentElement.scrollWidth - innerWidth, out: [...new Set(out)].slice(0, 6) };
