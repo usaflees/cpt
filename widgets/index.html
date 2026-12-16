@@ -7,7 +7,7 @@
   <meta name="description" content="Free live crypto price widget for any website: an HTML ticker bar, coin cards or one coin. Works in WordPress, Notion and as an OBS stream overlay. No ads." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/widgets/" />
-  <link rel="preload" href="/assets/app.min.css?v=d4033be07a" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=1f52807d19" as="style" />
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -60,10 +60,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=d4033be07a" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=1f52807d19" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=512bb4638e" defer></script>
-  <script src="/assets/app.min.js?v=230558db78" defer></script>
+  <script src="/assets/app.min.js?v=1da82ccf8b" defer></script>
 </head>
 <body data-page="widgets">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -127,6 +127,25 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </ul>
         </li>
       </ol>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="params-h">
+      <h2 id="params-h">Widget link settings</h2>
+      <p>Every widget is one link to <code>https://cryptopriceticker.com/embed/</code>. The builder writes it for you, but you can also change the settings in the link by hand, for example to swap coins without opening the builder again.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="params-cap">
+        <table class="history-table">
+          <caption id="params-cap">Settings the widget link accepts, their values and what each one does</caption>
+          <thead><tr><th scope="col" class="col-left">Setting</th><th scope="col" class="col-left">Values</th><th scope="col" class="col-left">What it does</th></tr></thead>
+          <tbody>
+            <tr><td class="col-left"><code>layout</code></td><td class="col-left"><code>marquee</code>, <code>grid</code>, <code>single</code></td><td class="col-left">Scrolling ticker bar (54 px tall), coin cards (225 px) or one coin in detail (180 px). Default: <code>marquee</code>.</td></tr>
+            <tr><td class="col-left"><code>coins</code></td><td class="col-left">Tickers separated by commas, up to 24</td><td class="col-left">Which coins to show, in that order. <code>grid</code> shows the first eight and <code>single</code> the first one. Old tickers of renamed coins still work.</td></tr>
+            <tr><td class="col-left"><code>theme</code></td><td class="col-left"><code>light</code>, <code>kali</code>, <code>parrot</code>, <code>auto</code></td><td class="col-left">Colours. <code>auto</code> follows each visitor's light or dark setting. Default: <code>kali</code> (dark).</td></tr>
+            <tr><td class="col-left"><code>curr</code></td><td class="col-left"><code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>CAD</code>, <code>AUD</code>, <code>JPY</code>, <code>INR</code>, <code>BRL</code>, <code>KRW</code>, or <code>BTC</code>, <code>ETH</code>, <code>SOL</code></td><td class="col-left">Currency the prices are shown in. Default: <code>USD</code>.</td></tr>
+            <tr><td class="col-left"><code>overlay</code></td><td class="col-left"><code>1</code></td><td class="col-left">Transparent background and larger type for streams (see below).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Example, three coin cards in euros that match each visitor's theme: <code class="code-inline">https://cryptopriceticker.com/embed/?layout=grid&amp;coins=BTC,ETH,SOL&amp;theme=auto&amp;curr=EUR</code></p>
     </section>
 
     <section class="page-section prose" aria-labelledby="obs-h">

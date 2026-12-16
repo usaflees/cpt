@@ -47,6 +47,40 @@ const SPRITE = buildSprite(ROOT, coins);
   if (next !== appJs) writeFileSync(ROOT + "assets/app.js", next);
 }
 const about = JSON.parse(readFileSync(ROOT + "content/coin-about.json", "utf8"));
+// Longer background for coins whose pages were mostly template text (content/coin-profiles.json, see its _note).
+const profiles = JSON.parse(readFileSync(ROOT + "content/coin-profiles.json", "utf8"));
+// Stablecoin hub: who issues each one, since when, and how supply is set (the peg tables above only show prices).
+function issuerTable(x, members) {
+  if (x.slug !== "stablecoins") return "";
+  const rows = members.filter(c => profiles.coins[c.sym]);
+  if (rows.length < 2) return "";
+  return `
+    <section class="page-section" aria-labelledby="issuer-h">
+      <h2 id="issuer-h">Who issues each stablecoin</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="issuer-cap">
+        <table class="history-table">
+          <caption id="issuer-cap">Issuer, launch date and supply rule of each stablecoin on this page</caption>
+          <thead><tr><th scope="col" class="col-left">Coin</th><th scope="col" class="col-left">Issuer</th><th scope="col" class="col-left">Launched</th><th scope="col" class="col-left">Supply</th></tr></thead>
+          <tbody>
+            ${rows.map(c => { const p = profiles.coins[c.sym]; return `<tr><td class="col-left"><a href="/coin/${slug(c.sym)}/">${esc(shortName(c))}</a></td><td class="col-left">${esc(p.by)}</td><td class="col-left">${esc(p.launched)}</td><td class="col-left">${esc(p.supply || "—")}</td></tr>`; }).join("\n            ")}
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer">Each coin page explains how its reserves or collateral work. Background checked ${longDate(profiles.checked)}.</p>
+    </section>`;
+}
+function profileHtml(c, name) {
+  const p = profiles.coins[c.sym];
+  if (!p) return "";
+  const facts = [["Launched", p.launched], ["Built by", p.by], ["Network", p.network], ["Supply", p.supply]].filter(f => f[1]);
+  return `
+      <h3>How ${name} works</h3>
+      <p>${esc(p.text)}</p>
+      <ul class="key-facts">
+        ${facts.map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`).join("\n        ")}
+      </ul>
+      <p class="disclaimer">Background checked ${longDate(profiles.checked)}; it changes only when the project does.</p>`;
+}
 // Verified entity links (Wikidata + English Wikipedia) for the JSON-LD "about" of coin pages; see the file's _note.
 // "XRP (XRP)" reads as a typo: when a coin is named exactly like its ticker, show the name once.
 const nameSym = (name, sym) => name === sym ? name : `${name} (${sym})`;
@@ -90,20 +124,25 @@ function coinAmount(v, sym) {
   const digits = v >= 100000 ? 0 : v >= 1000 ? 2 : v >= 1 ? 6 : Math.min(10, 5 - Math.floor(Math.log10(v)));
   return v.toLocaleString("en-US", { maximumFractionDigits: digits }) + " " + sym;
 }
-function converterHtml(coinList, from, to, seedOut) {
-  const options = selected => `<optgroup label="Cryptocurrencies">${coinList.map(c => `<option value="${esc(c.sym)}"${c.sym === selected ? " selected" : ""}>${esc(c.sym)} · ${esc(shortName(c))}</option>`).join("")}</optgroup>` +
+// lean (coin pages): each select ships with only its selected option, and the full list sits once in a <template>
+// that app.js copies in. The same 58 options repeated on 114 coin pages were their largest block of shared text.
+function converterHtml(coinList, from, to, seedOut, lean = false) {
+  const all = selected => `<optgroup label="Cryptocurrencies">${coinList.map(c => `<option value="${esc(c.sym)}"${c.sym === selected ? " selected" : ""}>${esc(c.sym)} · ${esc(shortName(c))}</option>`).join("")}</optgroup>` +
     `<optgroup label="Currencies">${FIATS.map(([f, n]) => `<option value="${f}"${f === selected ? " selected" : ""}>${f} · ${esc(n)}</option>`).join("")}</optgroup>`;
-  return `<div class="converter is-stale" id="converter">
+  const label = code => { const c = coinList.find(x => x.sym === code), f = FIATS.find(x => x[0] === code); return `${esc(code)} · ${esc(c ? shortName(c) : f ? f[1] : code)}`; };
+  const options = selected => lean ? `<option value="${esc(selected)}" selected>${label(selected)}</option>` : all(selected);
+  return `${lean ? `<template id="cvOpts">${all(null)}</template>
+        ` : ""}<div class="converter is-stale" id="converter">
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
           <div class="conv-field"><input id="cvA" type="number" inputmode="decimal" step="any" min="0" value="1" />
-          <select id="cvFrom" aria-label="Convert from">${options(from)}</select></div>
+          <select id="cvFrom"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert from">${options(from)}</select></div>
         </div>
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
           <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="${seedOut}" />
-          <select id="cvTo" aria-label="Convert to">${options(to)}</select></div>
+          <select id="cvTo"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert to">${options(to)}</select></div>
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 ${esc(from)} = ${seedOut ? usd(seedOut) : "…"}</strong> <span id="cvInverse"></span></p>
       </div>`;
@@ -654,7 +693,7 @@ ${claimBox(`${s} is up 50% this year`, `${s} never fell 30% in the last 90 days`
 
     <section class="page-section prose" aria-labelledby="about-h">
       <h2 id="about-h">About ${name}</h2>
-      <p>${esc(about[c.sym] || "")}</p>
+      <p>${esc(about[c.sym] || "")}</p>${profileHtml(c, name)}
       <h3>Where this ${s} price comes from</h3>
       <p>The price above updates live in your browser from ${list(pairs)}, and the badge shows which exchange reported the latest trade. Market cap is the live price × a circulating supply of about ${supplyText} ${s} (supply last updated ${longDate(updated)}). Prices on different exchanges can differ slightly; the table above shows each one and the spread between them.</p>
       ${c.formerly ? `<p>${name} previously traded under the ticker <strong>${esc(c.formerly)}</strong>; old ${esc(c.formerly)} links on this site redirect here.</p>` : ""}
@@ -663,7 +702,7 @@ ${claimBox(`${s} is up 50% this year`, `${s} never fell 30% in the last 90 days`
 
     <section class="page-section" id="convert" aria-labelledby="conv-h">
       <h2 id="conv-h">Convert ${s} to USD</h2>
-      ${converterHtml([c, ...RATE_COINS.filter(x => x !== c.sym).map(x => coins.find(o => o.sym === x))], c.sym, "USD", num(c.price))}
+      ${converterHtml([c, ...RATE_COINS.filter(x => x !== c.sym).map(x => coins.find(o => o.sym === x))], c.sym, "USD", num(c.price), true)}
       ${conversionTables(c)}
       <p class="disclaimer">Uses the live ${s} price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=${slug(c.sym)}">Convert ${s} to any other coin →</a></p>
     </section>
@@ -875,6 +914,7 @@ ${history.sectorMonths(x)}
       </ul>
       <p class="disclaimer">Daily closes (UTC) as of ${longDate(asOf)}. Each coin page has the full history.</p>
     </section>` : ""}
+${issuerTable(x, members)}
 
     <nav class="page-section" aria-labelledby="more-h">
       <h2 id="more-h">Other crypto sectors</h2>
@@ -1185,6 +1225,8 @@ for (const c of coins) {
   if (ns && !taken.has(ns)) { taken.add(ns); redirects.push(`/coin/${ns} ${to} 301`, `/coin/${ns}/ ${to} 301`); }
   if (c.sym !== slug(c.sym)) redirects.push(`/coin/${c.sym} ${to} 301`, `/coin/${c.sym}/ ${to} 301`);
 }
+// The previous site's language prefixes (crawlers still ask for its pages under each of them).
+const OLD_LANGS = ["de", "es", "et", "fr", "it", "ja", "ko", "pt", "ru", "tr", "zh"];
 // The domain's previous site (2020-2022) had coin pages at /en/currencies/<coin-name>, and Googlebot and old links
 // still ask for them: send each one we cover to our page for the same coin (the rest stay 404). Its language home
 // pages go home, and /rss (asked for daily by feed readers) goes to the site's feed.
@@ -1194,7 +1236,13 @@ for (const c of coins) for (const s of [nameSlug(c), slug(c.sym)]) {
   legacy.add(s);
   redirects.push(`/en/currencies/${s} /coin/${slug(c.sym)}/ 301`, `/en/currencies/${s}/ /coin/${slug(c.sym)}/ 301`);
 }
-redirects.push("/en / 301", "/en/ / 301", "/ru / 301", "/ru/ / 301", "/rss /market/feed.xml 301", "/rss/ /market/feed.xml 301");
+redirects.push("/en / 301", "/en/ / 301", "/rss /market/feed.xml 301", "/rss/ /market/feed.xml 301");
+// Googlebot also asks for the same coin pages under the old site's other languages and with no language at all
+// (/zh/currencies/unus-sed-leo, /currencies/raksur; Cloudflare logs Dec 2026): send them to the /en/ form above,
+// which goes on to our coin page or a 404 for coins we don't cover. 12 splat rules instead of ~2,700 static ones
+// (Pages allows 2,000 static and 100 dynamic). Their language home pages go home.
+for (const l of OLD_LANGS) redirects.push(`/${l}/currencies/* /en/currencies/:splat 301`, `/${l} / 301`, `/${l}/ / 301`);
+redirects.push("/currencies/* /en/currencies/:splat 301");
 // Old addresses that external sites still link to (backlink audit, docs/BACKLINKS.md): the old news articles
 // (ground.news article pages link to /en/crypto-news/<id>/<slug>) and the old movers page go to the weekly
 // market report; the old ICO page goes home. Cloudflare folds the "//en/..." form those links use into "/en/...".
@@ -1203,7 +1251,7 @@ redirects.push("/market-movers /market/ 301", "/market-movers/ /market/ 301",
   "/icos / 301", "/icos/ / 301",
   // The same old articles without the /en/ prefix or under another language (crawlers fetch both, Cloudflare logs Dec 2026).
   "/crypto-news /market/ 301", "/crypto-news/ /market/ 301", "/crypto-news/* /market/ 301",
-  ...["de", "es", "et", "fr", "it", "ja", "ko", "pt", "ru", "tr", "zh"].map(l => `/${l}/crypto-news/* /market/ 301`));
+  ...OLD_LANGS.map(l => `/${l}/crypto-news/* /market/ 301`));
 // Sitemap names crawlers guess when they lose track of the real one (Bingbot asks for these weekly; crawl-watch).
 redirects.push(...["/sitemap_index.xml", "/sitemap.xml.gz", "/sitemaps.xml", "/sitemap.txt"].map(p => `${p} /sitemap.xml 301`));
 redirects.push(...compare.redirects());
