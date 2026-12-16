@@ -1491,6 +1491,11 @@
     $("cpRange").style.width = rangePct(c).toFixed(0) + "%";
     // No candles (yet): draw live ticks once there are enough.
     if (!coinChart.loaded && liveTicks(c).length) $("cpChart").innerHTML = buildSparkline(liveTicks(c), c.change24h >= 0, 600, 140, { fluid: true, label: `${c.name} live price ticks` });
+    // Exchange boxes under the price: "—" until that exchange's first tick; unlisted ones keep the build's "Not listed".
+    ["CB", "BN", "KR"].forEach(ex => {
+      const el = $(`cpEx-${ex}`);
+      if (el && c.feeds.includes(ex) && c.exPrices[ex]) el.textContent = fmtPrice(c.exPrices[ex]);
+    });
     updateCoinDetail(c.sym, "cp");
   }
 

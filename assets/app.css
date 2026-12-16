@@ -1,110 +1,102 @@
-/* Three themes (Nov 28): Light carries the full CryptoPriceTicker branding and is the default; Kali and Parrot
-   are original dark styles inspired by those desktops (no logos or artwork). Every text colour passes WCAG AA
-   on every background of its theme (measured, see docs/knowledge/DECISIONS.md). Old theme names map on load:
-   neon, slate and oled to Kali, green to Parrot (assets/theme-init.js, app.js). */
+/* Three themes, redesigned Dec 16 (the owner's "Recommended design"): calm grounds, one action colour each, no
+   gradient washes or glows. Light is the default and carries the CryptoPriceTicker mark (navy tile, gold arrow);
+   Kali and Parrot are original dark styles inspired by those desktops (no logos or artwork). Every text colour
+   passes 4.5:1 on every background of its theme and the action colours 3:1 (measured Dec 16). Numbers use the
+   text font with even-width digits (body rule below): no web font to download, so nothing swaps or shifts.
+   Old theme names map on load: neon, slate and oled to Kali, green to Parrot (assets/theme-init.js, app.js). */
 :root, [data-theme="light"] {
   color-scheme: light;
-  --bg-primary: #f7f5ff;
+  --bg-primary: #ffffff;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #f0ecfc;
-  --bg-hover: rgba(109, 40, 217, 0.05);
-  --border: #e3dcf7;
-  --border-accent: #6d28d9;
-  --text-primary: #1a1238;
-  --text-secondary: #4b4370;
-  --text-muted: #5f5883;
-  --accent: #6d28d9;
-  --accent-glow: rgba(109, 40, 217, 0.10);
-  --up: #036a4b;
-  --up-bg: rgba(5, 150, 105, 0.12);
-  --down: #be123c;
-  --down-bg: rgba(225, 29, 72, 0.12);
+  --bg-tertiary: #f3f5f8;
+  --bg-hover: #eef6f5;
+  --border: #dde2ea;
+  --border-accent: #0f766e;
+  --text-primary: #0f1b2d;
+  --text-secondary: #3d4859;
+  --text-muted: #4f5b6b;
+  --accent: #0b5f59;
+  --accent-glow: rgba(15, 118, 110, 0.12);
+  --up: #12733b;
+  --up-bg: rgba(18, 115, 59, 0.10);
+  --down: #b42318;
+  --down-bg: rgba(180, 35, 24, 0.09);
   --warn: #9a4508;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
-  --brand-line: linear-gradient(90deg, transparent, #ff3fd8 18%, #9b5cff 50%, #22b8e0 82%, transparent);
-  --brand-ring: linear-gradient(45deg, #ff3fd8, #9b5cff 50%, #22b8e0);
-  --eyebrow: linear-gradient(90deg, #c2410c, #be1fa0 55%, #6d28d9);
-  --cta-bg: #6d28d9;
-  --cta-border: #6d28d9;
+  --font-mono: var(--font-sans); /* figures: text font, tabular digits */
+  --font-code: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace; /* code snippets only */
+  --brand-line: #dde2ea;
+  --brand-ring: #0f766e;
+  --cta-bg: #0f766e;
+  --cta-border: #0f766e;
   --cta-text: #ffffff;
-  --cta-glow: 0 6px 18px -8px rgba(109, 40, 217, 0.55);
-  --card-glow: 0 0 0 1px rgba(109, 40, 217, 0.25), 0 12px 28px -16px rgba(109, 40, 217, 0.35);
+  --cta-glow: none;
+  --card-glow: 0 0 0 1px #0f766e;
   --card-edge: none;
-  --selection: rgba(155, 92, 255, 0.28);
-  --page-bg:
-    radial-gradient(900px 420px at 88% -160px, rgba(155, 92, 255, 0.16), transparent 70%),
-    radial-gradient(700px 380px at -4% -80px, rgba(255, 63, 216, 0.08), transparent 70%),
-    var(--bg-primary);
+  --selection: rgba(15, 118, 110, 0.22);
+  --page-bg: var(--bg-primary);
 }
 
-/* Kali style: blue-black desktop, one strong blue, crisp hairlines, no glow. */
+/* Kali style: blue-black desktop, Kali blue for actions, crisp hairlines, no glow. */
 [data-theme="kali"] {
   color-scheme: dark;
-  --bg-primary: #0b0e14;
-  --bg-secondary: #121722;
-  --bg-tertiary: #1a2130;
-  --bg-hover: rgba(54, 123, 240, 0.09);
-  --border: #253046;
+  --bg-primary: #0b0f17;
+  --bg-secondary: #121826;
+  --bg-tertiary: #18202f;
+  --bg-hover: #16203a;
+  --border: #263042;
   --border-accent: #367bf0;
-  --text-primary: #eef2f8;
-  --text-secondary: #a9b6cc;
-  --text-muted: #8f9cb5;
-  --accent: #5b9bff;
+  --text-primary: #e8edf5;
+  --text-secondary: #b8c1cf;
+  --text-muted: #a3adbd;
+  --accent: #7fb0ff;
   --accent-glow: rgba(54, 123, 240, 0.18);
-  --up: #34d399;
-  --up-bg: rgba(52, 211, 153, 0.14);
-  --down: #ff6b81;
-  --down-bg: rgba(255, 107, 129, 0.15);
+  --up: #3fb950;
+  --up-bg: rgba(63, 185, 80, 0.14);
+  --down: #ff6b61;
+  --down-bg: rgba(255, 107, 97, 0.14);
   --warn: #f5b83d;
-  --brand-line: linear-gradient(90deg, transparent, #367bf0 25%, #5bc0ff 75%, transparent);
-  --brand-ring: linear-gradient(45deg, #367bf0, #5bc0ff);
-  --eyebrow: linear-gradient(90deg, #5b9bff, #7dd3fc);
-  --cta-bg: #2a62d6;
+  --brand-line: #263042;
+  --brand-ring: #367bf0;
+  --cta-bg: #367bf0;
   --cta-border: #367bf0;
-  --cta-text: #ffffff;
-  --cta-glow: 0 6px 20px -10px rgba(54, 123, 240, 0.7);
-  --card-glow: 0 0 0 1px rgba(91, 155, 255, 0.55);
-  --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --cta-text: #050b16;
+  --cta-glow: none;
+  --card-glow: 0 0 0 1px #367bf0;
+  --card-edge: none;
   --selection: rgba(54, 123, 240, 0.45);
-  --ring-conic: conic-gradient(#367bf0, #5bc0ff, #367bf0);
-  --page-bg: radial-gradient(1000px 420px at 85% -180px, rgba(54, 123, 240, 0.20), transparent 70%), var(--bg-primary);
+  --page-bg: var(--bg-primary);
 }
 
-/* Parrot style: deep teal-charcoal, teal accent, lime for the warm call to action. */
+/* Parrot style: deep teal-charcoal, Parrot aqua for actions, lime for rises. */
 [data-theme="parrot"] {
   color-scheme: dark;
-  --bg-primary: #0b1214;
-  --bg-secondary: #111b1e;
-  --bg-tertiary: #172428;
-  --bg-hover: rgba(51, 214, 196, 0.08);
-  --border: #22363b;
-  --border-accent: #1fc8b4;
-  --text-primary: #e8f5f2;
-  --text-secondary: #a3c2bd;
-  --text-muted: #87a8a3;
-  --accent: #33d6c4;
-  --accent-glow: rgba(51, 214, 196, 0.16);
-  --up: #8ee05a;
-  --up-bg: rgba(142, 224, 90, 0.14);
-  --down: #ff7b7b;
-  --down-bg: rgba(255, 123, 123, 0.15);
+  --bg-primary: #0a1614;
+  --bg-secondary: #10211e;
+  --bg-tertiary: #152a26;
+  --bg-hover: #14302b;
+  --border: #21403a;
+  --border-accent: #00d1b2;
+  --text-primary: #e6f4ef;
+  --text-secondary: #b6d3ca;
+  --text-muted: #9cbdb3;
+  --accent: #3ee6cc;
+  --accent-glow: rgba(0, 209, 178, 0.16);
+  --up: #a3e635;
+  --up-bg: rgba(163, 230, 53, 0.13);
+  --down: #fb7185;
+  --down-bg: rgba(251, 113, 133, 0.14);
   --warn: #ffd166;
-  --brand-line: linear-gradient(90deg, transparent, #1fc8b4 25%, #9be15d 75%, transparent);
-  --brand-ring: linear-gradient(45deg, #1fc8b4, #9be15d);
-  --eyebrow: linear-gradient(90deg, #33d6c4, #a3e36a);
-  --cta-bg: linear-gradient(135deg, #1fc8b4, #9be15d);
-  --cta-border: #1fc8b4;
-  --cta-text: #062019;
-  --cta-glow: 0 6px 22px -10px rgba(31, 200, 180, 0.7);
-  --card-glow: 0 0 0 1px rgba(51, 214, 196, 0.5), 0 14px 30px -18px rgba(31, 200, 180, 0.5);
-  --card-edge: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --selection: rgba(31, 200, 180, 0.40);
-  --ring-conic: conic-gradient(#1fc8b4, #9be15d, #1fc8b4);
-  --page-bg:
-    radial-gradient(900px 420px at 90% -170px, rgba(31, 200, 180, 0.18), transparent 70%),
-    radial-gradient(700px 380px at -4% -90px, rgba(155, 225, 93, 0.08), transparent 70%),
-    var(--bg-primary);
+  --brand-line: #21403a;
+  --brand-ring: #00d1b2;
+  --cta-bg: #00d1b2;
+  --cta-border: #00d1b2;
+  --cta-text: #022019;
+  --cta-glow: none;
+  --card-glow: 0 0 0 1px #00d1b2;
+  --card-edge: none;
+  --selection: rgba(0, 209, 178, 0.40);
+  --page-bg: var(--bg-primary);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -324,10 +316,9 @@ table {
 th {
   background: var(--bg-tertiary);
   color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
   padding: 9px 10px;
   border-bottom: 1px solid var(--border);
   user-select: none;
@@ -573,11 +564,9 @@ html:has(.modal-backdrop.open) { overflow: hidden; scrollbar-gutter: stable; }
   gap: 4px;
 }
 .form-group label {
-  font-size: 11px;
-  font-family: var(--font-mono);
+  font-size: 13px;
   color: var(--text-secondary);
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 .form-select, .form-input {
   background: var(--bg-primary);
@@ -903,15 +892,14 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .menu-list .theme-switcher { gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .menu-list .theme-btn { padding: 4px; border-radius: 50%; }
 .swatch { display: block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.15); }
-.sw-light { background: linear-gradient(135deg, #f7f5ff 50%, #6d28d9 50%); box-shadow: 0 0 0 2px #ff3fd8; }
-.sw-kali { background: linear-gradient(135deg, #0b0e14 50%, #367bf0 50%); }
-.sw-parrot { background: linear-gradient(135deg, #0b1214 50%, #1fc8b4 50%); }
+.sw-light { background: linear-gradient(135deg, #ffffff 50%, #0f766e 50%); box-shadow: 0 0 0 1px #9aa4b2; }
+.sw-kali { background: linear-gradient(135deg, #0b0f17 50%, #367bf0 50%); }
+.sw-parrot { background: linear-gradient(135deg, #0a1614 50%, #00d1b2 50%); }
 
 .ticker-tape-wrap { background: transparent; }
 
 /* Hero */
 .hero { padding: 26px 0 10px; }
-.hero .brand-name { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .hero-title { font-size: clamp(24px, 3.4vw, 38px); line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; margin: 6px 0 8px; max-width: 22ch; }
 .hero-sub { color: var(--text-secondary); font-size: 15.5px; }
 .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -1128,7 +1116,7 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .hm-group { position: absolute; box-sizing: border-box; border: 1px solid var(--bg-primary); background: var(--bg-primary); }
 .hm-group-label {
   position: absolute; top: 0; left: 6px; right: 6px; height: 18px; line-height: 18px; font-size: 11px; font-weight: 700;
-  color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .hm-tile {
   position: absolute; box-sizing: border-box; border: 1px solid rgba(0, 0, 0, 0.35); overflow: hidden;
@@ -1263,7 +1251,6 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 /* Phone-only tidy-ups */
 .index-toggle { margin-top: 12px; }
 @media (max-width: 640px) {
-  .hero .brand-name { display: none; }
   .coin-index.collapsed { max-height: 290px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
 }
 @media (hover: none) { .kbd-hint { display: none; } }
@@ -1321,11 +1308,6 @@ html { scrollbar-color: var(--border) var(--bg-primary); }
 .site-footer { position: relative; border-top-color: transparent; }
 .site-footer::before { top: -1px; }
 
-/* Eyebrows and section headings carry the brand gradient */
-.hero .brand-name { background: var(--eyebrow); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.page-section h2 { display: flex; align-items: center; gap: 10px; }
-.page-section h2::before { content: ""; flex-shrink: 0; width: 4px; height: 1em; border-radius: 4px; background: var(--brand-ring); }
-
 /* The one warm element on the page: the primary call to action */
 .action-btn.btn-accent { background: var(--cta-bg); border-color: var(--cta-border); color: var(--cta-text); box-shadow: var(--cta-glow); font-weight: 700; }
 .action-btn.btn-accent:hover { color: var(--cta-text); filter: brightness(1.06) saturate(1.05); transform: translateY(-1px); }
@@ -1337,13 +1319,11 @@ html { scrollbar-color: var(--border) var(--bg-primary); }
 .stat { transition: box-shadow .2s ease, border-color .2s ease; }
 .stat-bag { border-color: var(--border-accent); }
 
-/* Coin avatars wear the live ring (theme colours) */
-.coin-avatar { border-color: transparent; background: linear-gradient(var(--bg-tertiary), var(--bg-tertiary)) padding-box, var(--brand-ring) border-box; }
+/* Coin avatars: a plain hairline ring (the gradient ring went in the Dec 16 redesign) */
+.coin-avatar { border-color: var(--border); background: var(--bg-tertiary); }
 
-/* Brand sign-offs: the mark in every footer, the animated mark on the home eyebrow */
+/* Brand sign-off: the mark in every footer */
 .footer-mark { display: inline-block; width: 18px; height: 18px; vertical-align: -4px; margin-right: 8px; border-radius: 5px; }
-@media (min-width: 641px) { .hero .brand-name { display: flex; align-items: center; gap: 8px; } }
-.eyebrow-mark { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; }
 
 /* Coin logos inside the live ring. Dark themes add a faint light halo so logos with dark parts
    stay visible; it is invisible on colourful ones. Single-tone marks (class from `mono` in
@@ -1465,7 +1445,7 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
 .flash-list { list-style: none; margin: 0; padding: 0; min-height: 4.6em; display: flex; flex-direction: column; gap: 6px; }
 .flash-item { display: flex; gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.45; }
 .flash-item time { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); flex: none; }
-.flash-tag { flex: none; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 4px; background: var(--bg-tertiary); color: var(--text-secondary); }
+.flash-tag { flex: none; font-size: 12px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--bg-tertiary); color: var(--text-secondary); }
 .flash-high .flash-tag, .flash-move .flash-tag { color: var(--accent); }
 .flash-empty { font-size: 14px; color: var(--text-muted); }
 .flash-market { font-size: 14px; margin: 0 0 8px; min-height: 1.45em; }
@@ -1541,32 +1521,11 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
     @keyframes rise { from { transform: translateY(28px) scale(.985); } }
   }
 
-  /* Live ring (every theme, in its own colours): one ring per coin page spins around the logo in the header. A
-     ring-masked conic gradient that rotates with transform, so the compositor runs it: animating
-     the gradient angle through @property cost ~30 ms/s of main thread (measured). */
-  .coin-title .coin-avatar {
-    position: relative; overflow: visible; border-color: transparent; background: var(--bg-tertiary) padding-box;
-  }
-  .coin-title .coin-avatar::before {
-    content: ""; position: absolute; inset: -1px; border-radius: 50%; pointer-events: none;
-    background: var(--ring-conic, conic-gradient(#ff3fd8, #9b5cff, #22e8ff, #ff3fd8));
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
-    animation: ring-spin 6s linear infinite;
-  }
-  @keyframes ring-spin { to { transform: rotate(1turn); } }
 }
 
-/* Market mood (home): the hero's glow leans green when most coins are up over 24 h, red when most
-   are down (app.js sets --mood, 0–1, at most every 30 s). A typed property so it eases. */
+/* Market mood: app.js sets --mood (0–1, at most every 30 s) from the share of coins up over 24 h. The home hero
+   glow that used it went in the Dec 16 redesign; TV mode still tints its background with it. */
 @property --mood { syntax: "<number>"; inherits: true; initial-value: 0.5; }
-body:not(.is-embed) .hero { position: relative; isolation: isolate; }
-body:not(.is-embed) .hero::before {
-  content: ""; position: absolute; z-index: -1; inset: -10px -40px 0; pointer-events: none;
-  background: radial-gradient(60% 70% at 18% 30%, color-mix(in oklab, color-mix(in oklab, var(--up) calc(var(--mood) * 100%), var(--down)) 24%, transparent), transparent 70%);
-  transition: --mood 3s ease;
-}
-[data-theme="light"] body:not(.is-embed) .hero::before { opacity: .6; }
 .keep-alerts { display: flex; gap: 8px; align-items: center; margin: 8px 0 0; }
 .move-alert-form .form-input { width: 7.5em; }
 
@@ -1666,7 +1625,7 @@ html.tv-on, html.tv-on body { overflow: hidden; }
 .tv-board { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-rows: auto 1fr auto; gap: 14px; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   background: radial-gradient(60% 60% at 20% 20%, color-mix(in oklab, color-mix(in oklab, var(--up) calc(var(--mood) * 100%), var(--down)) 18%, transparent), transparent 70%), var(--bg-primary); color: var(--text-primary); }
 .tv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.tv-brand { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; color: var(--accent); margin-right: auto; }
+.tv-brand { font-weight: 800; font-size: 14px; color: var(--accent); margin-right: auto; }
 .tv-clock { font: 700 clamp(14px, 2vw, 22px) var(--font-mono); color: var(--text-secondary); }
 .tv-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-content: center; min-height: 0; overflow: auto; }
 .tv-tile { container-type: inline-size; display: grid; gap: 6px; align-content: center; justify-items: start; padding: clamp(14px, 2vw, 28px); border-radius: 18px; background: var(--bg-secondary); border: 1px solid var(--border); text-decoration: none; color: var(--text-primary); }
@@ -1700,7 +1659,7 @@ body.is-overlay #embedShell { zoom: 1.35; }
 
 .feed-sub>summary{list-style:none;cursor:pointer;margin-top:10px}.feed-sub>summary::-webkit-details-marker{display:none}
 /* Compare table: grouped rows, the leading side shaded (preview, Nov 24) */
-.cmp-group th{padding-top:14px;font:600 11px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.cmp-group th{padding-top:14px;font:600 13px var(--font-sans);color:var(--text-muted)}
 .cmp-lead,.cmp-swatch{background:var(--accent-glow)}
 .cmp-lead{font-weight:600}
 .cmp-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
@@ -1841,7 +1800,7 @@ p code, li code { overflow-wrap: anywhere; }
 .badge-snip h3 { flex: 1 1 100%; margin: 0; }
 .badge-swatches { flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .badge-swatch { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 8px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; text-align: center; }
-.badge-swatch.is-dark { background: #0b0e14; }
+.badge-swatch.is-dark { background: #0b0f17; }
 .badge-swatch.is-dark a { color: #8fb8ff; }
 .badge-swatch.is-light { background: #ffffff; }
 .badge-swatch.is-light a { color: #3b5bdb; }
@@ -1871,3 +1830,33 @@ p code, li code { overflow-wrap: anywhere; }
 .claim-table th { text-align: left; font-weight: 600; color: var(--text-secondary); white-space: nowrap; width: 1%; }
 .claim-table td { text-align: left; font-family: var(--font-mono); overflow-wrap: anywhere; }
 @media (max-width: 420px) { .claim-read, .claim-range { min-height: calc(4 * 1.55em); } }
+
+/* ---------- Recommended design (Dec 16) ----------
+   Layout and type for the redesign; its colours are the theme tokens at the top of this file. */
+body { font-variant-numeric: tabular-nums; }
+code, pre, kbd, samp { font-family: var(--font-code); }
+
+/* The call to action keeps its colour on hover and gains an outline (it used to brighten and lift). */
+.action-btn.btn-accent:hover { filter: none; transform: none; background: var(--cta-bg); box-shadow: inset 0 0 0 2px var(--text-primary); }
+
+
+/* Reading size: running text 16 px with 1.55 line spacing, lines under about 70 characters. */
+.hero-sub, .hero-facts, .hero-fact, .page-section > p, .prose p { font-size: 16px; line-height: 1.55; }
+.hero-facts { max-width: 66ch; color: var(--text-primary); }
+.hero-fact { margin: 10px 0 0; max-width: 62ch; color: var(--text-primary); text-wrap: pretty; }
+.hero-fact:empty { display: none; }
+
+/* Coin hero price: the page's one large element. min-width keeps the line steady when the live price arrives. */
+.hero-price { font-size: clamp(34px, 6vw, 48px); font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; min-width: 8ch; }
+
+/* Three exchange boxes under the coin price (filled by app.js; "—" until that exchange trades). */
+.ex-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; max-width: 520px; }
+.ex-strip > div { padding: 9px 12px; background: var(--bg-tertiary); min-width: 0; }
+.ex-strip > div + div { border-left: 1px solid var(--border); }
+.ex-strip dt { font-size: 13px; color: var(--text-muted); }
+.ex-strip dd { margin: 2px 0 0; font-size: 16px; font-weight: 650; line-height: 1.3; min-height: 1.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ex-strip dd.is-unlisted { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+@media (max-width: 400px) { .ex-strip > div { padding: 8px; } .ex-strip dd { font-size: 14px; } }
+
+/* Visible keyboard focus in the action colour, all themes. */
+:focus-visible { outline: 3px solid var(--border-accent); outline-offset: 2px; }

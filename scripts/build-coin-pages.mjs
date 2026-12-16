@@ -182,7 +182,7 @@ const avatarHtml = (c, eager = false) => c.logo
 // Three themes since Nov 28 (theme-init.js maps the old names). The build syncs these buttons into hand-written pages too.
 const THEMES = [["light", "Light (brand)"], ["kali", "Kali style (dark blue)"], ["parrot", "Parrot style (dark teal)"]];
 // Browser toolbar colour on dark devices: the Kali style background, which those devices get by default.
-const DARK_BAR = "#0b0e14";
+const DARK_BAR = "#0b0f17";
 const themeButtons = THEMES.map(([t, label]) => `<button type="button" class="theme-btn" data-action="theme" data-theme-val="${t}" title="${label}" aria-label="Theme: ${label}"><span class="swatch sw-${t}"></span></button>`).join("");
 const currencyButtons = [["USD", "$"], ["BTC", "₿"], ["ETH", "Ξ"], ["SOL", "◎"]]
   .map(([c, s]) => `<button type="button" class="btn-toggle" data-action="curr" data-curr="${c}" aria-label="Prices in ${c}">${s}</button>`).join("");
@@ -500,7 +500,7 @@ function coinPage(c) {
     `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}. Chart, market cap and 1-year performance.`,
     `Live ${nameSym(n, c.sym)} price in USD with chart, market cap and 1-year performance.`
   ], 160);
-  const h1 = o.h1 || `${nameSym(c.name, c.sym)} price today`;
+  const h1 = o.h1 || `${nameSym(c.name, c.sym)} price today in USD`;
   const supplyText = c.supply >= 1000 ? compact(c.supply * 1e6, "") : (c.supply * 1e6).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const relatedLinks = arr => arr.map(o => `<a href="/coin/${slug(o.sym)}/">${esc(o.sym)} <span>${esc(o.name)}</span></a>`).join("\n          ");
   const jsonLd = {
@@ -538,7 +538,7 @@ function coinPage(c) {
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${url(c.sym)}" />
   <meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <meta name="cpt-agent" content="/assets/agent.js" />
   <meta name="cpt-ondevice" content="/assets/ondevice.js" />
@@ -588,6 +588,7 @@ function coinPage(c) {
           ${c.sectors.map(x => `<span class="tag-badge">${esc(x)}</span>`).join(" ")}
           <span id="cpSource">Snapshot from ${longDate(updated)} — connecting to live feeds…</span>
         </div>
+        <dl class="ex-strip" aria-label="${s} price on each exchange">${["CB", "BN", "KR"].map(f => `<div><dt>${EXCHANGES[f]}</dt><dd id="cpEx-${f}"${c.feeds.includes(f) ? ">—" : ` class="is-unlisted">Not listed`}</dd></div>`).join("")}</dl>
       </div>
       <div class="hero-chart">
         <div class="seg chart-ranges" role="group" aria-label="Chart range">
@@ -859,7 +860,7 @@ function sectorPage(x) {
   <link rel="canonical" href="${sectorUrl(x)}" />
   <link rel="preload" href="/assets/app.css" as="style" />
   <meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -979,7 +980,7 @@ function convertPage() {
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${pageUrl}" />
   <meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -1077,7 +1078,7 @@ function heatmapPage() {
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="${pageUrl}" />
   <meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -1301,6 +1302,25 @@ writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice
   writeFileSync(indexPath, h.slice(0, h.indexOf("\n", a) + 1) + hubs + "\n" + h.slice(b));
 }
 
+// 4c. One dated fact under the home heading (Dec 16 redesign): what the largest coins did over the last full week of
+// daily closes, so the first lines of the page carry a real, checkable number. Empty until coin-stats.json has data.
+{
+  const h = readFileSync(indexPath, "utf8");
+  const a = h.indexOf("<!-- week-fact:start"), b = h.indexOf("<!-- week-fact:end -->");
+  if (a < 0 || b < 0) throw new Error("week-fact markers not found in index.html");
+  const moved = byCap.filter(c => !c.sectors.includes("Stable") && typeof stats[c.sym]?.change7d === "number");
+  let fact = "";
+  if (moved.length >= 10) {
+    const top = moved.slice(0, 10);
+    const asOf = top.map(c => stats[c.sym].asOf).sort().pop();
+    const fell = top.filter(c => stats[c.sym].change7d < 0).length;
+    const best = [...moved].sort((x, y) => stats[y.sym].change7d - stats[x.sym].change7d)[0];
+    const rose = stats[best.sym].change7d > 0;
+    fact = `        <p class="hero-fact">In the week to <time datetime="${asOf}">${longDate(asOf)}</time>, ${fell === 0 ? "none" : fell === 10 ? "all" : fell} of the 10 largest coins (stablecoins aside) fell. ${rose ? `<a href="/coin/${slug(best.sym)}/">${esc(shortName(best))}</a> did best of the ${moved.length} tracked here, up ${stats[best.sym].change7d.toFixed(2)}%.` : `Every coin tracked here fell.`} <a href="/market/">Weekly report</a></p>\n`;
+  }
+  writeFileSync(indexPath, h.slice(0, h.indexOf("\n", a) + 1) + fact + "        " + h.slice(b));
+}
+
 // 5. Home table snapshot: the top 25 rows as the first HTML, so crawlers and AI answer engines that
 // don't run scripts see names, prices, market caps and links. The markup matches the first render of
 // rowHtml() in assets/app.js (registry seed price marked is-stale, "—" until live data arrives), so the
@@ -1358,6 +1378,8 @@ const themeTag = `<script>${themeJs}</script>`;
 const themeRe = /<script>\/\*theme\*\/[\s\S]*?<\/script>|<script src="\/assets\/theme-init\.js(\?v=[0-9a-f]+)?"><\/script>/g;
 const switcherRe = /(<div class="theme-switcher" role="group" aria-label="Colour theme">)[\s\S]*?(<\/div>)/g;
 const darkColorRe = /<meta name="theme-color" content="#[0-9a-f]{6}" media="\(prefers-color-scheme: dark\)" \/>/g;
+const lightColorRe = /<meta name="theme-color" content="#[0-9a-f]{6}" media="\(prefers-color-scheme: light\)" \/>/g;
+const LIGHT_BAR = "#ffffff";
 // The consent banner is the largest thing a first-time visitor's phone paints, and it waited for every deferred
 // script before it (app.js, coins.js, flash.js ...): Lighthouse mobile put the home page's LCP at 4.1 s while
 // the heading painted at 1.4 s. consent.js needs nothing from them, so it runs first among the deferred scripts.
@@ -1372,7 +1394,8 @@ for (const f of [...htmlFiles, "sw.js"]) {
   const before = readFileSync(ROOT + f, "utf8");
   const after = consentFirst(before.replace(assetRe, (_, name) => { const n = MIN[name.replace(".min.", ".")] || name; return `/assets/${n}?v=${ver[n]}`; }).replace(themeRe, () => themeTag)
     .replace(switcherRe, (_, open, close) => open + themeButtons + close)
-    .replace(darkColorRe, `<meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />`));
+    .replace(darkColorRe, `<meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />`)
+    .replace(lightColorRe, `<meta name="theme-color" content="${LIGHT_BAR}" media="(prefers-color-scheme: light)" />`));
   if (after !== before) writeFileSync(ROOT + f, after);
 }
 {
