@@ -34,6 +34,7 @@ if [ -z "$BASE" ]; then
   if ! curl -s -o /dev/null "$BASE/"; then node tests/serve.mjs >/tmp/cpt-serve.log 2>&1 & SERVER=$!; sleep 1; fi
 fi
 step "check-live $BASE";              run node scripts/check-live.mjs "$BASE"
+step "deploy wait sees this build";  run bash tests/wait-deploy.sh "$BASE" 60
 step "smoke (home, coin, sector, widgets, embed, 404, mobile)"; run node tests/smoke.cjs "$BASE"
 step "converter";                     run node tests/converter.cjs "$BASE"
 step "heatmap";                       run node tests/heatmap.cjs "$BASE"
