@@ -1,0 +1,1090 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>CryptoPriceTicker.com: recently updated pages</title>
+  <subtitle>Coin, sector, comparison and tool pages changed in the last 30 days, newest first.</subtitle>
+  <id>https://cryptopriceticker.com/updates.xml</id>
+  <link rel="self" type="application/atom+xml" href="https://cryptopriceticker.com/updates.xml" />
+  <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/" />
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
+  <updated>2026-12-14T00:00:00Z</updated>
+  <author><name>CryptoPriceTicker.com</name><uri>https://cryptopriceticker.com/</uri></author>
+  <icon>https://cryptopriceticker.com/favicon.svg</icon>
+  <entry>
+    <title>Live Crypto Prices &amp; Real-Time Ticker | CryptoPriceTicker</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:home</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Live crypto prices from Coinbase, Binance and Kraken for 110+ coins, plus live liquidations, exchange price gaps and alerts. No account, no ads.</summary>
+  </entry>
+  <entry>
+    <title>Crypto Heatmap Today: Live Market Cap Map of Top 100 Coins</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:heatmap/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/heatmap/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Live crypto heatmap of the top 100 coins: each tile sized by market cap and coloured by its 24-hour price change. Group by sector. Free, no sign-up.</summary>
+  </entry>
+  <entry>
+    <title>Weekly Crypto Market Report: Gainers, Losers &amp; Sectors</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:market/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/market/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">This week&#39;s crypto gainers and losers by 7-day change, sector medians and new 52-week highs and lows, from exchange daily closes. Updated every Monday.</summary>
+  </entry>
+  <entry>
+    <title>Crypto Converter &amp; Calculator: Live Rates in 20 Currencies</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:convert/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/convert/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Crypto converter and calculator: convert 114 coins to each other or to USD, EUR, GBP, INR, NGN and 15 more currencies at live exchange prices. No sign-up.</summary>
+  </entry>
+  <entry>
+    <title>Free Crypto Price Widget &amp; Ticker for Websites and Streams</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:widgets/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/widgets/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Free live crypto price widget for any website: an HTML ticker bar, coin cards or one coin. Works in WordPress, Notion and as an OBS stream overlay. No ads.</summary>
+  </entry>
+  <entry>
+    <title>Compare Crypto Performance Live: Head-to-Head Coin Race</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:race/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/race/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Compare crypto performance head to head: race up to six coins from 24 hours ago, 1 hour ago or now, with live prices from Coinbase, Binance and Kraken.</summary>
+  </entry>
+  <entry>
+    <title>Layer 1 Crypto List: Blockchain Coins by Market Cap</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:sector/layer-1/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/layer-1/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">35 Layer 1 crypto coins ranked by market cap, including Bitcoin, Ethereum and BNB: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
+  </entry>
+  <entry>
+    <title>Layer 2 Crypto List: Rollup Tokens by Market Cap</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:sector/layer-2/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/layer-2/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">12 Layer 2 crypto tokens ranked by market cap, including Mantle, Arbitrum and Polygon: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
+  </entry>
+  <entry>
+    <title>AI Crypto Coins List: Top AI Tokens by Market Cap</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:sector/ai/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/ai/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">23 AI crypto coins ranked by market cap, including Chainlink, NEAR Protocol and Bittensor: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
+  </entry>
+  <entry>
+    <title>DePIN Crypto Projects List: Tokens by Market Cap</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:sector/depin/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/depin/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">23 DePIN crypto projects ranked by market cap, including Solana, Chainlink and Hedera: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
+  </entry>
+  <entry>
+    <title>DeFi Tokens List: DeFi &amp; RWA Coins by Market Cap</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:sector/defi/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/defi/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">31 DeFi and RWA tokens ranked by market cap, including Ethereum, Hyperliquid and Dai: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
+  </entry>
+  <entry>
+    <title>Privacy Coins List: Top Privacy Coins by Market Cap</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:sector/privacy/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/privacy/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">5 privacy coins ranked by market cap, including Zcash, Monero and Dash: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
+  </entry>
+  <entry>
+    <title>Gaming Crypto Coins List: GameFi Tokens by Market Cap</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:sector/gaming/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/gaming/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">9 gaming crypto coins ranked by market cap, including Beam, Immutable and FLOKI: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
+  </entry>
+  <entry>
+    <title>Meme Coins List: Top Meme Coins by Market Cap</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:sector/memecoins/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/memecoins/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">11 meme coins ranked by market cap, including Dogecoin, Shiba Inu and Pepe: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
+  </entry>
+  <entry>
+    <title>Stablecoin List by Market Cap: USDT, USDC &amp; Peg Tracker</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:sector/stablecoins/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/stablecoins/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">4 stablecoins ranked by market cap, including Tether, USD Coin and Dai: live prices and how far each peg moved from $1.00 over the year.</summary>
+  </entry>
+  <entry>
+    <title>Crypto Comparisons: Coin vs Coin Performance Side by Side</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">20 crypto comparisons, from Bitcoin vs Ethereum to USDT vs USDC: 1-year performance, volatility, market cap and monthly closes from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Bitcoin vs Ethereum: BTC vs ETH Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/btc-vs-eth/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/btc-vs-eth/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Bitcoin (BTC) vs Ethereum (ETH) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Ethereum vs Solana: ETH vs SOL Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/eth-vs-sol/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/eth-vs-sol/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Ethereum (ETH) vs Solana (SOL) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Bitcoin vs Solana: BTC vs SOL Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/btc-vs-sol/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/btc-vs-sol/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Bitcoin (BTC) vs Solana (SOL) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Bitcoin vs XRP: BTC vs XRP Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/btc-vs-xrp/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/btc-vs-xrp/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Bitcoin (BTC) vs XRP side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>XRP vs Ethereum: XRP vs ETH Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/xrp-vs-eth/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/xrp-vs-eth/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">XRP vs Ethereum (ETH) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>XRP vs Solana: XRP vs SOL Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/xrp-vs-sol/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/xrp-vs-sol/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">XRP vs Solana (SOL) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>XRP vs Stellar: XRP vs XLM Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/xrp-vs-xlm/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/xrp-vs-xlm/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">XRP vs Stellar (XLM) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>XRP vs Cardano: XRP vs ADA Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/xrp-vs-ada/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/xrp-vs-ada/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">XRP vs Cardano (ADA) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Cardano vs Ethereum: ADA vs ETH Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/ada-vs-eth/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/ada-vs-eth/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Cardano (ADA) vs Ethereum (ETH) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Cardano vs Solana: ADA vs SOL Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/ada-vs-sol/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/ada-vs-sol/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Cardano (ADA) vs Solana (SOL) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Dogecoin vs Shiba Inu: DOGE vs SHIB Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/doge-vs-shib/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/doge-vs-shib/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Dogecoin (DOGE) vs Shiba Inu (SHIB) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Dogecoin vs Pepe: DOGE vs PEPE Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/doge-vs-pepe/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/doge-vs-pepe/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Dogecoin (DOGE) vs Pepe (PEPE) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Bitcoin vs Litecoin: BTC vs LTC Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/btc-vs-ltc/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/btc-vs-ltc/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Bitcoin (BTC) vs Litecoin (LTC) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Bitcoin vs Bitcoin Cash: BTC vs BCH Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/btc-vs-bch/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/btc-vs-bch/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Bitcoin (BTC) vs Bitcoin Cash (BCH) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Ethereum vs Ethereum Classic: ETH vs ETC Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/eth-vs-etc/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/eth-vs-etc/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Ethereum (ETH) vs Ethereum Classic (ETC) side by side: market cap, 1-year performance, volatility, 52-week range and monthly closes from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Ethereum vs BNB: ETH vs BNB Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/eth-vs-bnb/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/eth-vs-bnb/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Ethereum (ETH) vs BNB side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Solana vs Avalanche: SOL vs AVAX Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/sol-vs-avax/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/sol-vs-avax/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Solana (SOL) vs Avalanche (AVAX) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Solana vs Sui: SOL vs SUI Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/sol-vs-sui/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/sol-vs-sui/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Solana (SOL) vs Sui (SUI) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Arbitrum vs Optimism: ARB vs OP Price &amp; Performance</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/arb-vs-op/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/arb-vs-op/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Arbitrum (ARB) vs Optimism (OP) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>USDT vs USDC: Tether vs USD Coin Peg and Market Cap</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:compare/usdt-vs-usdc/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/compare/usdt-vs-usdc/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Tether (USDT) vs USD Coin (USDC) side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.</summary>
+  </entry>
+  <entry>
+    <title>Bitcoin (BTC) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/btc/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/btc/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Bitcoin (BTC) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Tether (USDT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/usdt/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/usdt/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Tether (USDT) price today in USD, live from Coinbase and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Ethereum (ETH) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/eth/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/eth/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Ethereum (ETH) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>USD Coin (USDC) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/usdc/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/usdc/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">USD Coin (USDC) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>BNB Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/bnb/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/bnb/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">BNB price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>XRP Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/xrp/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/xrp/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">XRP price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Solana (SOL) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/sol/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/sol/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Solana (SOL) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>TRON (TRX) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/trx/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/trx/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">TRON (TRX) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Hyperliquid (HYPE) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/hype/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/hype/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Hyperliquid (HYPE) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Zcash (ZEC) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/zec/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/zec/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Zcash (ZEC) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Dogecoin (DOGE) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/doge/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/doge/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Dogecoin (DOGE) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Monero (XMR) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/xmr/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/xmr/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Monero (XMR) price today in USD, live from Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Dai (DAI) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/dai/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/dai/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Dai (DAI) price today in USD, live from Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Chainlink (LINK) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/link/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/link/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Chainlink (LINK) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Cardano (ADA) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/ada/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ada/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Cardano (ADA) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Stellar (XLM) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/xlm/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/xlm/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Stellar (XLM) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Bitcoin Cash (BCH) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/bch/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/bch/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Bitcoin Cash (BCH) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Litecoin (LTC) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/ltc/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ltc/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Litecoin (LTC) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>NEAR Protocol (NEAR) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/near/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/near/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">NEAR Protocol (NEAR) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Uniswap (UNI) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/uni/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/uni/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Uniswap (UNI) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Avalanche (AVAX) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/avax/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/avax/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Avalanche (AVAX) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Gram (GRAM) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/gram/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/gram/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Gram (GRAM) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Sui (SUI) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/sui/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/sui/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Sui (SUI) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Hedera (HBAR) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/hbar/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/hbar/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Hedera (HBAR) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Shiba Inu (SHIB) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/shib/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/shib/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Shiba Inu (SHIB) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>OKB Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/okb/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/okb/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">OKB price today in USD, live from Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>PAX Gold (PAXG) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/paxg/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/paxg/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">PAX Gold (PAXG) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Pepe (PEPE) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/pepe/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/pepe/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Pepe (PEPE) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Bittensor (TAO) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/tao/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/tao/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Bittensor (TAO) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Quant (QNT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/qnt/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/qnt/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Quant (QNT) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Aave (AAVE) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/aave/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/aave/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Aave (AAVE) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Sky (SKY) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/sky/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/sky/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Sky (SKY) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Polkadot (DOT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/dot/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/dot/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Polkadot (DOT) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Algorand (ALGO) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/algo/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/algo/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Algorand (ALGO) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Internet Computer (ICP) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/icp/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/icp/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Internet Computer (ICP) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>World (WLD) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/wld/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/wld/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">World (WLD) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Ethereum Classic (ETC) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/etc/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/etc/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Ethereum Classic (ETC) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Mantle (MNT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/mnt/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/mnt/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Mantle (MNT) price today in USD, live from Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Arbitrum (ARB) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/arb/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/arb/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Arbitrum (ARB) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Ethena (ENA) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/ena/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ena/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Ethena (ENA) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Aster (ASTER) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/aster/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/aster/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Aster (ASTER) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Ondo Finance (ONDO) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/ondo/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ondo/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Ondo Finance (ONDO) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Jupiter (JUP) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/jup/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/jup/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Jupiter (JUP) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Polygon (POL) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/pol/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/pol/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Polygon (POL) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Kaspa (KAS) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/kas/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/kas/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Kaspa (KAS) price today in USD, live from Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Render (RENDER) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/render/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/render/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Render (RENDER) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>PancakeSwap (CAKE) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/cake/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/cake/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">PancakeSwap (CAKE) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Injective (INJ) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/inj/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/inj/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Injective (INJ) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Cosmos (ATOM) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/atom/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/atom/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Cosmos (ATOM) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Morpho (MORPHO) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/morpho/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/morpho/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Morpho (MORPHO) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Dash (DASH) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/dash/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/dash/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Dash (DASH) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Stacks (STX) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/stx/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/stx/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Stacks (STX) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>VeChain (VET) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/vet/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/vet/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">VeChain (VET) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Aerodrome Finance (AERO) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/aero/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/aero/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Aerodrome Finance (AERO) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Raydium (RAY) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/ray/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ray/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Raydium (RAY) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Aptos (APT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/apt/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/apt/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Aptos (APT) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>First Digital USD (FDUSD) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/fdusd/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/fdusd/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">First Digital USD (FDUSD) price today in USD, live from Binance: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Filecoin (FIL) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/fil/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/fil/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Filecoin (FIL) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Pyth Network (PYTH) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/pyth/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/pyth/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Pyth Network (PYTH) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Celestia (TIA) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/tia/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/tia/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Celestia (TIA) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Artificial Superintelligence Alliance (FET) Price Today</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/fet/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/fet/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Artificial Superintelligence Alliance (FET) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Sei (SEI) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/sei/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/sei/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Sei (SEI) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Beam (BEAM) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/beam/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/beam/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Beam (BEAM) price today in USD, live from Coinbase and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Starknet (STRK) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/strk/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/strk/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Starknet (STRK) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Lido DAO (LDO) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/ldo/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ldo/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Lido DAO (LDO) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Virtuals Protocol (VIRTUAL) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/virtual/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/virtual/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Virtuals Protocol (VIRTUAL) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Curve DAO (CRV) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/crv/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/crv/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Curve DAO (CRV) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>World Liberty Financial (WLFI) Price Today &amp; Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/wlfi/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/wlfi/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">World Liberty Financial (WLFI) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Pendle (PENDLE) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/pendle/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/pendle/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Pendle (PENDLE) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>THORChain (RUNE) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/rune/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/rune/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">THORChain (RUNE) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>The Graph (GRT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/grt/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/grt/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">The Graph (GRT) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Bonk (BONK) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/bonk/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/bonk/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Bonk (BONK) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Optimism (OP) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/op/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/op/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Optimism (OP) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Immutable (IMX) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/imx/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/imx/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Immutable (IMX) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>FLOKI Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/floki/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/floki/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">FLOKI price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>JasmyCoin (JASMY) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/jasmy/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/jasmy/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">JasmyCoin (JASMY) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Arweave (AR) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/ar/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ar/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Arweave (AR) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Theta Network (THETA) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/theta/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/theta/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Theta Network (THETA) price today in USD, live from Binance: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>dogwifhat (WIF) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/wif/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/wif/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">dogwifhat (WIF) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Compound (COMP) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/comp/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/comp/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Compound (COMP) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Akash Network (AKT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/akt/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/akt/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Akash Network (AKT) price today in USD, live from Coinbase and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Decentraland (MANA) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/mana/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/mana/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Decentraland (MANA) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Sonic (S) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/s/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/s/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Sonic (S) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Axie Infinity (AXS) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/axs/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/axs/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Axie Infinity (AXS) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Golem (GLM) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/glm/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/glm/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Golem (GLM) price today in USD, live from Coinbase and Binance: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>The Sandbox (SAND) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/sand/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/sand/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">The Sandbox (SAND) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>AIOZ Network (AIOZ) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/aioz/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/aioz/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">AIOZ Network (AIOZ) price today in USD, live from Coinbase and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>1inch Network (1INCH) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/1inch/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/1inch/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">1inch Network (1INCH) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Numeraire (NMR) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/nmr/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/nmr/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Numeraire (NMR) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>MultiversX (EGLD) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/egld/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/egld/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">MultiversX (EGLD) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>SuperVerse (SUPER) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/super/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/super/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">SuperVerse (SUPER) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Horizen (ZEN) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/zen/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/zen/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Horizen (ZEN) price today in USD, live from Coinbase and Binance: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Gala (GALA) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/gala/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/gala/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Gala (GALA) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Livepeer (LPT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/lpt/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/lpt/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Livepeer (LPT) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>ZKsync (ZK) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/zk/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/zk/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">ZKsync (ZK) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>dYdX (DYDX) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/dydx/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/dydx/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">dYdX (DYDX) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Synthetix (SNX) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/snx/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/snx/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Synthetix (SNX) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Helium (HNT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/hnt/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/hnt/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Helium (HNT) price today in USD, live from Coinbase and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Turbo (TURBO) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/turbo/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/turbo/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Turbo (TURBO) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>IoTeX (IOTX) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/iotx/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/iotx/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">IoTeX (IOTX) price today in USD, live from Binance: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Arkham (ARKM) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/arkm/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/arkm/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Arkham (ARKM) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Siacoin (SC) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/sc/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/sc/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Siacoin (SC) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>BOOK OF MEME (BOME) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/bome/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/bome/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">BOOK OF MEME (BOME) price today in USD, live from Binance: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Oasis (ROSE) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/rose/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/rose/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Oasis (ROSE) price today in USD, live from Coinbase and Binance: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Mog Coin (MOG) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/mog/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/mog/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Mog Coin (MOG) price today in USD, live from Coinbase and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Ankr (ANKR) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/ankr/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ankr/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Ankr (ANKR) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Popcat (POPCAT) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/popcat/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/popcat/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Popcat (POPCAT) price today in USD, live from Coinbase and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>cat in a dogs world (MEW) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/mew/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/mew/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">cat in a dogs world (MEW) price today in USD, live from Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Phala Network (PHA) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/pha/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/pha/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Phala Network (PHA) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Flow (FLOW) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/flow/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/flow/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Flow (FLOW) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Flux (FLUX) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/flux/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/flux/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Flux (FLUX) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Manta Network (MANTA) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/manta/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/manta/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Manta Network (MANTA) price today in USD, live from Binance: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Metis (METIS) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/metis/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/metis/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Metis (METIS) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>Loopring (LRC) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-14:coin/lrc/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/lrc/" />
+    <updated>2026-12-14T00:00:00Z</updated>
+    <summary type="text">Loopring (LRC) price today in USD, live from Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
+    <title>About &amp; Data Methodology | CryptoPriceTicker.com</title>
+    <id>tag:cryptopriceticker.com,2026-12-06:about/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/about/" />
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary type="text">Where CryptoPriceTicker.com gets its crypto prices, how market cap, volume and performance figures are calculated, and how to report an error.</summary>
+  </entry>
+  <entry>
+    <title>Accessibility Statement | CryptoPriceTicker.com</title>
+    <id>tag:cryptopriceticker.com,2026-11-30:accessibility/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/accessibility/" />
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary type="text">Accessibility statement for CryptoPriceTicker.com: WCAG 2.1 AA and EN 301 549 status, the known limits of a live price site, and how to report a barrier.</summary>
+  </entry>
+  <entry>
+    <title>Is CryptoPriceTicker.com Safe? Trust and Verification</title>
+    <id>tag:cryptopriceticker.com,2026-11-30:trust/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/trust/" />
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary type="text">Verify CryptoPriceTicker.com yourself: public source code, Cloudflare hosting, no accounts, payments or wallets. Relaunched in Oct 2026 by its original owner.</summary>
+  </entry>
+  <entry>
+    <title>Brand Kit: Logos, Colours &amp; Banners | CryptoPriceTicker</title>
+    <id>tag:cryptopriceticker.com,2026-11-25:brand/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/brand/" />
+    <updated>2026-11-25T00:00:00Z</updated>
+    <summary type="text">Download the CryptoPriceTicker logo, app icon, badges, banners and colour palette, with simple usage rules for press, partners and widget embeds.</summary>
+  </entry>
+</feed>

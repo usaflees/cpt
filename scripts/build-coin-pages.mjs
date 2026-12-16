@@ -2,6 +2,7 @@
 // Generates the static, crawlable parts of the site from assets/coins.js:
 //   coin/<sym>/index.html   one page per coin (live data is filled in by assets/app.js)
 //   sitemap.xml             home + every coin page
+//   updates.xml             Atom feed of pages changed in the last 30 days (read as a sitemap; WebSub)
 //   _redirects              old tickers (e.g. /coin/ton/ → /coin/gram/)
 //   convert/index.html      the crypto converter page
 //   heatmap/index.html      the live market heatmap page
@@ -19,7 +20,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync
 import { createHash } from "node:crypto";
 import { ROOT, loadRegistry } from "./lib/registry.mjs";
 import { loadComparePairs, comparePages, compareLinksHtml } from "./lib/compare-pages.mjs";
-import { buildMarketReport } from "./lib/market-report.mjs";
+import { buildMarketReport, WEBSUB_HUB } from "./lib/market-report.mjs";
 import { buildSprite } from "./lib/sprite.mjs";
 import { esc, usd, pctText, pctClass } from "./lib/format.mjs";
 import { minifyCss } from "./lib/minify-css.mjs";
@@ -1193,22 +1194,62 @@ const homeDate = [updated, bell?.editions?.[0] ? new Date(bell.editions[0].cutof
 buildMarketReport({ SITE, esc, longDate, list, pctText, pctClass, usd, avatarHtml, topbar, slug, coins, stats, sectors, week: statsFile.updated });
 
 // 2. Sitemap
+const lastmodOf = u => STATIC_PAGES[u.slice(SITE.length)] ? pageDate(u.slice(SITE.length)) : u === `${SITE}/` ? homeDate : updated;
 const urls = [`${SITE}/`, `${SITE}/heatmap/`, `${SITE}/market/`, `${SITE}/convert/`, `${SITE}/about/`, `${SITE}/widgets/`, `${SITE}/brand/`, `${SITE}/accessibility/`, `${SITE}/trust/`, `${SITE}/race/`, ...sectors.map(sectorUrl), ...compareUrls, ...byCap.map(c => url(c.sym))];
 writeFileSync(ROOT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u}</loc><lastmod>${STATIC_PAGES[u.slice(SITE.length)] ? pageDate(u.slice(SITE.length)) : u === `${SITE}/` ? homeDate : updated}</lastmod></url>`).join("\n")}
+${urls.map(u => `  <url><loc>${u}</loc><lastmod>${lastmodOf(u)}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 // Per-section copies for Search Console's Page indexing report (filter by sitemap): submit these three there
 // to see how many coin, sector and other pages are indexed. sitemap.xml stays the complete list.
 const sitemapOf = list => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${list.map(u => `  <url><loc>${u}</loc><lastmod>${STATIC_PAGES[u.slice(SITE.length)] ? pageDate(u.slice(SITE.length)) : u === `${SITE}/` ? homeDate : updated}</lastmod></url>`).join("\n")}
+${list.map(u => `  <url><loc>${u}</loc><lastmod>${lastmodOf(u)}</lastmod></url>`).join("\n")}
 </urlset>
 `;
 writeFileSync(ROOT + "sitemap-coins.xml", sitemapOf(urls.filter(u => u.includes("/coin/"))));
 writeFileSync(ROOT + "sitemap-sectors.xml", sitemapOf(urls.filter(u => u.includes("/sector/"))));
 writeFileSync(ROOT + "sitemap-pages.xml", sitemapOf(urls.filter(u => !u.includes("/coin/") && !u.includes("/sector/"))));
+
+// 2b. Site-wide change feed (/updates.xml, Atom). Google and Bing accept an Atom feed as a sitemap and read it more
+// often than a full sitemap; the WebSub hub link lets scripts/indexnow.mjs tell Google the moment it changes.
+// One entry per sitemap page changed in the 30 days up to the newest change, newest first. Every date comes from
+// the sitemap, so the feed changes only when the sitemap does (no inflated freshness).
+{
+  const feedUrl = `${SITE}/updates.xml`;
+  const unesc = s => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const xml = s => esc(s).replace(/'/g, "&#39;");
+  const pageMeta = u => {
+    const html = readFileSync(ROOT + u.slice(SITE.length + 1) + "index.html", "utf8");
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1], desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+    if (!title || !desc) throw new Error(`updates.xml: no title or meta description in ${u}`);
+    return { title: unesc(title), desc: unesc(desc) };
+  };
+  const newest = urls.map(lastmodOf).sort().pop();
+  const since = new Date(Date.parse(newest) - 30 * 864e5).toISOString().slice(0, 10);
+  const changed = urls.map((u, i) => ({ u, i, d: lastmodOf(u) })).filter(x => x.d >= since).sort((a, b) => b.d.localeCompare(a.d) || a.i - b.i);
+  writeFileSync(ROOT + "updates.xml", `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>CryptoPriceTicker.com: recently updated pages</title>
+  <subtitle>Coin, sector, comparison and tool pages changed in the last 30 days, newest first.</subtitle>
+  <id>${feedUrl}</id>
+  <link rel="self" type="application/atom+xml" href="${feedUrl}" />
+  <link rel="alternate" type="text/html" href="${SITE}/" />
+  <link rel="hub" href="${WEBSUB_HUB}" />
+  <updated>${newest}T00:00:00Z</updated>
+  <author><name>CryptoPriceTicker.com</name><uri>${SITE}/</uri></author>
+  <icon>${SITE}/favicon.svg</icon>
+${changed.map(({ u, d }) => { const m = pageMeta(u); return `  <entry>
+    <title>${xml(m.title)}</title>
+    <id>tag:cryptopriceticker.com,${d}:${u.slice(SITE.length + 1) || "home"}</id>
+    <link rel="alternate" type="text/html" href="${u}" />
+    <updated>${d}T00:00:00Z</updated>
+    <summary type="text">${xml(m.desc)}</summary>
+  </entry>`; }).join("\n")}
+</feed>
+`);
+}
 
 // 3. Redirects for renamed tickers (Cloudflare Pages _redirects syntax)
 const redirects = coins.filter(c => c.formerly).flatMap(c => [

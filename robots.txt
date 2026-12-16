@@ -32,3 +32,4 @@ Disallow: /content/
 Disallow: /docs/
 
 Sitemap: https://cryptopriceticker.com/sitemap.xml
+Sitemap: https://cryptopriceticker.com/updates.xml
