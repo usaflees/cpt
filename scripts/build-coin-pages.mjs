@@ -615,7 +615,7 @@ function coinPage(c) {
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">${supplyText} ${s}</div></div>
       <div class="metric-box">
         <div class="metric-label">24h low / high</div>
-        <div class="metric-val" style="font-size:11.5px"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
+        <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
         <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
       </div>
     </div>
@@ -1390,13 +1390,21 @@ function consentFirst(html) {
   const first = rest.search(/\n[ \t]*<script src="\/assets\/[\w.-]+\?v=[0-9a-f]+" defer><\/script>/);
   return first < 0 || first > tag.index ? html : rest.slice(0, first) + tag[0] + rest.slice(first);
 }
+// Text size: Chrome 146+ on Android grows the page's text with the phone's own text-size setting when a page
+// opts in with <meta name="text-scale" content="scale">. Font sizes are in rem and the root keeps the browser
+// default, so everything follows. Widgets (/embed/) live in fixed-size frames on other sites and stay out.
+function textScale(f, html) {
+  if (f.startsWith("embed/") || /<meta name="text-scale"/.test(html)) return html;
+  return html.replace(/(\n([ \t]*)<meta name="viewport"[^>]*>)/, (m, tag, ind) => `${tag}\n${ind}<meta name="text-scale" content="scale" />`);
+}
 for (const f of [...htmlFiles, "sw.js"]) {
   const before = readFileSync(ROOT + f, "utf8");
   const after = consentFirst(before.replace(assetRe, (_, name) => { const n = MIN[name.replace(".min.", ".")] || name; return `/assets/${n}?v=${ver[n]}`; }).replace(themeRe, () => themeTag)
     .replace(switcherRe, (_, open, close) => open + themeButtons + close)
     .replace(darkColorRe, `<meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />`)
     .replace(lightColorRe, `<meta name="theme-color" content="${LIGHT_BAR}" media="(prefers-color-scheme: light)" />`));
-  if (after !== before) writeFileSync(ROOT + f, after);
+  const scaled = f.endsWith(".html") ? textScale(f, after) : after;
+  if (scaled !== before) writeFileSync(ROOT + f, scaled);
 }
 {
   const headers = readFileSync(ROOT + "_headers", "utf8");

@@ -51,6 +51,7 @@ step "link to a moment (coin pages)"; run node tests/moment.cjs "$BASE"
 step "spike check (coin pages)";      run node tests/spikes.cjs "$BASE"
 step "price at any moment, list (coin pages)"; run node tests/pricelist.cjs "$BASE"
 step "liquidations (home)";          run node tests/liq.cjs "$BASE"
+step "large text on phones (130% and 200%)"; run node tests/textsize.cjs "$BASE"
 step "accessibility";                 run node tests/axe.cjs "$BASE"
 step "every page: errors, CSP, failed requests"; run node tests/crawl.cjs "$BASE"
 [ -n "${SERVER:-}" ] && kill "$SERVER" 2>/dev/null
