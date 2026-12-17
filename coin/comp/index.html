@@ -18,7 +18,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=18ecb2f839" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=6dd12e7800" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -50,7 +50,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=18ecb2f839" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=6dd12e7800" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=512bb4638e" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
@@ -90,6 +90,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
           <button type="button" class="menu-item" data-action="open-widget">🧩 Get a free website widget</button>
           <a class="menu-item" href="/widgets/">📐 Widget gallery &amp; docs</a>
+          <a class="menu-item" href="/#tools">✨ Tools most sites don't have</a>
           <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
           <a class="menu-item" href="/market/">📰 Weekly market report</a>
           <a class="menu-item" href="/compare/">⚖️ Compare coins</a>
@@ -145,6 +146,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
       </div>
     </div>
+
+    <nav class="tool-nav" id="tools" aria-label="Tools on this page"><span class="tool-nav-label" aria-hidden="true">Jump to</span><a href="#ex-h">Exchanges</a><a href="#spikes-h">Spike check</a><a href="#flow-h">Buy vs sell</a><a href="#depth-h">Slippage</a><a href="#walls-h">Order book</a><a href="#moves-h">By hour</a><a href="#moment-h">Any minute</a><a href="#tm-h">What if</a><a href="#claim-h">Fact-check</a><a href="#conv-h">Convert</a></nav>
 
     <section class="flash-box" aria-labelledby="flash-h">
       <h2 id="flash-h">COMP newsflash <span class="muted">· live, from exchange prices</span></h2>

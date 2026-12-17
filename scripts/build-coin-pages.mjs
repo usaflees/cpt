@@ -199,6 +199,12 @@ const ogImage = file => existsSync(ROOT + file)
   : `<meta property="og:image" content="${SITE}/og-image.jpg" />`;
 
 // Same header as index.html: brand, link home, live-feed status, currency and menu.
+// Coin pages: a bar of links to the page's tools (sticky on wider screens; CSS highlights the section in view where
+// the browser supports scroll-target-group). Every coin page has all ten sections.
+const TOOL_LINKS = [["ex-h", "Exchanges"], ["spikes-h", "Spike check"], ["flow-h", "Buy vs sell"], ["depth-h", "Slippage"], ["walls-h", "Order book"],
+  ["moves-h", "By hour"], ["moment-h", "Any minute"], ["tm-h", "What if"], ["claim-h", "Fact-check"], ["conv-h", "Convert"]]
+  .map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
+
 function topbar(withFeeds, withCurrency = withFeeds) {
   return `<header class="topbar">
     <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
@@ -229,6 +235,7 @@ function topbar(withFeeds, withCurrency = withFeeds) {
           <div class="theme-switcher" role="group" aria-label="Colour theme">${themeButtons}</div>
           <button type="button" class="menu-item" data-action="open-widget">🧩 Get a free website widget</button>
           <a class="menu-item" href="/widgets/">📐 Widget gallery &amp; docs</a>
+          <a class="menu-item" href="/#tools">✨ Tools most sites don't have</a>
           <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
           <a class="menu-item" href="/market/">📰 Weekly market report</a>
           <a class="menu-item" href="/compare/">⚖️ Compare coins</a>
@@ -620,6 +627,8 @@ function coinPage(c) {
         <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
       </div>
     </div>
+
+    <nav class="tool-nav" id="tools" aria-label="Tools on this page"><span class="tool-nav-label" aria-hidden="true">Jump to</span>${TOOL_LINKS}</nav>
 
     <section class="flash-box" aria-labelledby="flash-h">
       <h2 id="flash-h">${s} newsflash <span class="muted">· live, from exchange prices</span></h2>

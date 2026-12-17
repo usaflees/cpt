@@ -6,9 +6,51 @@
   <link rel="self" type="application/atom+xml" href="https://cryptopriceticker.com/updates.xml" />
   <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/" />
   <link rel="hub" href="https://pubsubhubbub.appspot.com/" />
-  <updated>2026-12-14T00:00:00Z</updated>
+  <updated>2026-12-17T00:00:00Z</updated>
   <author><name>CryptoPriceTicker.com</name><uri>https://cryptopriceticker.com/</uri></author>
   <icon>https://cryptopriceticker.com/favicon.svg</icon>
+  <entry>
+    <title>About &amp; Data Methodology | CryptoPriceTicker.com</title>
+    <id>tag:cryptopriceticker.com,2026-12-17:about/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/about/" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary type="text">Where CryptoPriceTicker.com gets its crypto prices, how market cap, volume and performance figures are calculated, and how to report an error.</summary>
+  </entry>
+  <entry>
+    <title>Free Crypto Price Widget &amp; Ticker for Websites and Streams</title>
+    <id>tag:cryptopriceticker.com,2026-12-17:widgets/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/widgets/" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary type="text">Free live crypto price widget for any website: an HTML ticker bar, coin cards or one coin. Works in WordPress, Notion and as an OBS stream overlay. No ads.</summary>
+  </entry>
+  <entry>
+    <title>Brand Kit: Logos, Colours &amp; Banners | CryptoPriceTicker</title>
+    <id>tag:cryptopriceticker.com,2026-12-17:brand/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/brand/" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary type="text">Download the CryptoPriceTicker logo, app icon, badges, banners and colour palette, with simple usage rules for press, partners and widget embeds.</summary>
+  </entry>
+  <entry>
+    <title>Accessibility Statement | CryptoPriceTicker.com</title>
+    <id>tag:cryptopriceticker.com,2026-12-17:accessibility/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/accessibility/" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary type="text">Accessibility statement for CryptoPriceTicker.com: WCAG 2.1 AA and EN 301 549 status, the known limits of a live price site, and how to report a barrier.</summary>
+  </entry>
+  <entry>
+    <title>Is CryptoPriceTicker.com Safe? Trust and Verification</title>
+    <id>tag:cryptopriceticker.com,2026-12-17:trust/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/trust/" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary type="text">Verify CryptoPriceTicker.com yourself: public source code, Cloudflare hosting, no accounts, payments or wallets. Relaunched in Oct 2026 by its original owner.</summary>
+  </entry>
+  <entry>
+    <title>Compare Crypto Performance Live: Head-to-Head Coin Race</title>
+    <id>tag:cryptopriceticker.com,2026-12-17:race/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/race/" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary type="text">Compare crypto performance head to head: race up to six coins from 24 hours ago, 1 hour ago or now, with live prices from Coinbase, Binance and Kraken.</summary>
+  </entry>
   <entry>
     <title>Live Crypto Prices &amp; Real-Time Ticker | CryptoPriceTicker</title>
     <id>tag:cryptopriceticker.com,2026-12-14:home</id>
@@ -36,20 +78,6 @@
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/convert/" />
     <updated>2026-12-14T00:00:00Z</updated>
     <summary type="text">Crypto converter and calculator: convert 114 coins to each other or to USD, EUR, GBP, INR, NGN and 15 more currencies at live exchange prices. No sign-up.</summary>
-  </entry>
-  <entry>
-    <title>Free Crypto Price Widget &amp; Ticker for Websites and Streams</title>
-    <id>tag:cryptopriceticker.com,2026-12-14:widgets/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/widgets/" />
-    <updated>2026-12-14T00:00:00Z</updated>
-    <summary type="text">Free live crypto price widget for any website: an HTML ticker bar, coin cards or one coin. Works in WordPress, Notion and as an OBS stream overlay. No ads.</summary>
-  </entry>
-  <entry>
-    <title>Compare Crypto Performance Live: Head-to-Head Coin Race</title>
-    <id>tag:cryptopriceticker.com,2026-12-14:race/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/race/" />
-    <updated>2026-12-14T00:00:00Z</updated>
-    <summary type="text">Compare crypto performance head to head: race up to six coins from 24 hours ago, 1 hour ago or now, with live prices from Coinbase, Binance and Kraken.</summary>
   </entry>
   <entry>
     <title>Layer 1 Crypto List: Blockchain Coins by Market Cap</title>
@@ -1058,33 +1086,5 @@
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/lrc/" />
     <updated>2026-12-14T00:00:00Z</updated>
     <summary type="text">Loopring (LRC) price today in USD, live from Kraken: chart, market cap, 52-week range and monthly returns.</summary>
-  </entry>
-  <entry>
-    <title>About &amp; Data Methodology | CryptoPriceTicker.com</title>
-    <id>tag:cryptopriceticker.com,2026-12-06:about/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/about/" />
-    <updated>2026-12-06T00:00:00Z</updated>
-    <summary type="text">Where CryptoPriceTicker.com gets its crypto prices, how market cap, volume and performance figures are calculated, and how to report an error.</summary>
-  </entry>
-  <entry>
-    <title>Accessibility Statement | CryptoPriceTicker.com</title>
-    <id>tag:cryptopriceticker.com,2026-11-30:accessibility/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/accessibility/" />
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary type="text">Accessibility statement for CryptoPriceTicker.com: WCAG 2.1 AA and EN 301 549 status, the known limits of a live price site, and how to report a barrier.</summary>
-  </entry>
-  <entry>
-    <title>Is CryptoPriceTicker.com Safe? Trust and Verification</title>
-    <id>tag:cryptopriceticker.com,2026-11-30:trust/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/trust/" />
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary type="text">Verify CryptoPriceTicker.com yourself: public source code, Cloudflare hosting, no accounts, payments or wallets. Relaunched in Oct 2026 by its original owner.</summary>
-  </entry>
-  <entry>
-    <title>Brand Kit: Logos, Colours &amp; Banners | CryptoPriceTicker</title>
-    <id>tag:cryptopriceticker.com,2026-11-25:brand/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/brand/" />
-    <updated>2026-11-25T00:00:00Z</updated>
-    <summary type="text">Download the CryptoPriceTicker logo, app icon, badges, banners and colour palette, with simple usage rules for press, partners and widget embeds.</summary>
   </entry>
 </feed>

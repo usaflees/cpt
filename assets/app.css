@@ -1870,3 +1870,98 @@ h1, h2, h3, .hero-sub, .prose p, .page-section > p { overflow-wrap: break-word; 
 .badge-swatch { min-width: 0; overflow-wrap: anywhere; }
 /* Widgets run in fixed-size frames, so their text keeps the old 16px root whatever the visitor's text size. */
 html:has(body.is-embed) { font-size: 16px; }
+
+/* ---------- Stand-out pass (Dec 17): feature showcase, coin tool bar, motion polish ----------
+   Colours come from each theme's own tokens (color-mix in oklch), so Light, Kali and Parrot stay in step.
+   Motion moves things (transform) and never fades text, so axe and crawlers always see full contrast; the
+   reduced-motion rule near the top of this file switches all of it off. */
+:root { --ease-out: cubic-bezier(.165, .84, .44, 1); }
+
+/* Home: "Tools most price sites don't have" (index.html #tools). A grid on wide screens, a swipeable row on phones. */
+.feats { margin: 18px 0 6px; }
+.feats-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 10px; }
+.feats-head h2 { margin: 0; font-size: 1.0625rem; }
+.feats-head p { margin: 0; font-size: .8125rem; color: var(--text-muted); }
+.feat-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 10px; }
+.feat {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 2px 12px; height: 100%;
+  padding: 12px 14px; border-radius: var(--radius); background: var(--bg-secondary); border: 1px solid var(--border);
+  color: var(--text-primary); text-decoration: none; overflow: hidden;
+  transition: transform .22s var(--ease-out), border-color .2s ease, box-shadow .2s ease;
+}
+.feat::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--border-accent); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-out); }
+.feat-ico { grid-row: span 3; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: var(--accent); background: color-mix(in oklch, var(--border-accent) 14%, transparent); transition: transform .5s var(--spring), background-color .2s ease, color .2s ease; }
+.feat-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.feat strong { font-size: .9375rem; line-height: 1.3; }
+.feat-txt { font-size: .8125rem; line-height: 1.45; color: var(--text-secondary); text-wrap: pretty; }
+.feat-tag { margin-top: 4px; font-size: .75rem; font-weight: 600; color: var(--accent); }
+.feat:hover, .feat:focus-visible { border-color: color-mix(in oklch, var(--border-accent) 65%, var(--border)); box-shadow: 0 10px 24px -14px color-mix(in oklch, var(--border-accent) 70%, transparent); }
+.feat:hover::before, .feat:focus-visible::before { transform: scaleX(1); }
+.feat:hover .feat-ico, .feat:focus-visible .feat-ico { background: var(--cta-bg); color: var(--cta-text); }
+@media (max-width: 640px) {
+  .feat-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(80%, 16.5rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 28px 4px 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .feat-grid::-webkit-scrollbar { display: none; }
+  .feat-grid > li { scroll-snap-align: start; }
+}
+
+/* Coin pages: "Jump to" bar of the page's ten tools. Sticky under the header on wider screens; where the browser
+   supports scroll-target-group (Chrome 140+), the link for the section in view lights up, with no script. */
+.tool-nav {
+  display: flex; align-items: center; gap: 4px; margin: 14px 0 2px; padding: 5px; overflow-x: auto; scrollbar-width: none;
+  border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
+  -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px); scroll-target-group: auto;
+}
+.tool-nav::-webkit-scrollbar { display: none; }
+.tool-nav-label { flex: none; padding: 0 6px 0 9px; font-size: .75rem; font-weight: 600; color: var(--text-muted); }
+.tool-nav a { flex: none; padding: 6px 12px; border-radius: 999px; font-size: .8125rem; font-weight: 600; color: var(--text-secondary); text-decoration: none; transition: background-color .15s ease, color .15s ease; }
+.tool-nav a:hover { color: var(--text-primary); background: var(--bg-hover); }
+.tool-nav a:target-current { color: var(--cta-text); background: var(--cta-bg); }
+[data-page="coin"] .page-section h2, [data-page="coin"] .flash-box h2 { scroll-margin-top: 16px; }
+@media (min-width: 641px) {
+  .tool-nav { position: sticky; top: 66px; z-index: 50; }
+  [data-page="coin"] .page-section h2, [data-page="coin"] .flash-box h2 { scroll-margin-top: 130px; }
+}
+@media (max-width: 640px) { .tool-nav { border-radius: 14px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); padding-right: 24px; } }
+
+/* Live dot: a ring that ripples out from a steady dot (it used to blink). */
+.pulse-dot { position: relative; animation: none; box-shadow: none; }
+.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--up); animation: ripple 2s var(--ease-out) infinite; }
+@keyframes ripple { from { transform: scale(1); opacity: .7; } to { transform: scale(3.2); opacity: 0; } }
+
+.mover-card:hover { border-color: color-mix(in oklch, var(--border-accent) 60%, var(--border)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Tactile press on every button and chip; colour changes ease instead of snapping. */
+  .action-btn, .chip, .seg-btn, .btn-toggle, .theme-btn, .hero-links a, .hero-links button {
+    transition-property: color, background-color, border-color, box-shadow, transform; transition-duration: .15s; transition-timing-function: ease;
+  }
+  .action-btn:active, .chip:active, .seg-btn:active, .btn-toggle:active, .theme-btn:active, .hero-links a:active, .hero-links button:active, .tool-nav a:active { transform: scale(.96); transition-duration: .06s; }
+
+  /* Feature tiles rise in one after another on load, lift on hover and give on press. */
+  .feat-grid > li { animation: feat-in .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms + 60ms); }
+  @keyframes feat-in { from { transform: translateY(14px) scale(.97); } }
+  @media (hover: hover) {
+    .feat:hover { transform: translateY(-3px); }
+    .feat:hover .feat-ico { transform: rotate(-8deg) scale(1.1); }
+  }
+  .feat:active { transform: scale(.98); transition-duration: .08s; }
+
+  /* Answers, the Bell Brief method and the alert tools open smoothly instead of jumping (Chrome 131+; elsewhere they snap). */
+  :root { interpolate-size: allow-keywords; }
+  .faq details::details-content, .bell-how::details-content, .flash-tools::details-content {
+    block-size: 0; overflow-y: clip; transition: block-size .32s var(--ease-out), content-visibility .32s allow-discrete;
+  }
+  .faq details[open]::details-content, .bell-how[open]::details-content, .flash-tools[open]::details-content { block-size: auto; }
+  .faq summary::after { transition: transform .3s var(--spring); }
+  .faq details[open] summary::after { transform: rotate(180deg); }
+
+  /* Coin pages: a reading bar under the header fills as you scroll the page (scroll-driven, no script). */
+  @supports (animation-timeline: scroll()) {
+    [data-page="coin"] .topbar::before {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 1; pointer-events: none;
+      background: var(--border-accent); transform-origin: 0 50%; animation: read-bar linear both; animation-timeline: scroll(root);
+    }
+    @keyframes read-bar { from { transform: scaleX(0); } }
+  }
+}
