@@ -104,6 +104,14 @@ const comparePairs = loadComparePairs(coins); // content/compare-pairs.json
 const slug = sym => sym.toLowerCase();
 const url = sym => `${SITE}/coin/${slug(sym)}/`;
 const longDate = iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+// "If I invested $1,000 in <coin> a year ago": the answer in the HTML, from the stored 1-year change (close 365 days
+// before asOf to asOf, scripts/fetch-coin-stats.mjs), so it doesn't depend on the Time Machine script (SEO plan, Dec 21).
+const yearAgoLine = (st, n) => {
+  if (!st || !(st.historyDays >= 365) || typeof st.change1y !== "number" || !st.asOf) return `<p class="tm-year">$1,000 a year ago: — (less than a year of daily closes stored for ${esc(n)}).</p>`;
+  const from = new Date(Date.parse(st.asOf + "T00:00:00Z") - 365 * 86400e3).toISOString().slice(0, 10);
+  const v = 1000 * (1 + st.change1y / 100);
+  return `<p class="tm-year">$1,000 of ${esc(n)} bought at the <time datetime="${from}">${longDate(from)}</time> close was worth ${usd(v)} at the <time datetime="${st.asOf}">${longDate(st.asOf)}</time> close (${pctText(st.change1y)}, ${esc(st.source)} daily closes).</p>`;
+};
 const list = items => (items.length > 1 ? items.slice(0, -1).join(", ") + " and " + items[items.length - 1] : items[0] || "");
 
 function compact(v, prefix = "$") {
@@ -693,6 +701,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
 
     <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.js">
       <h2 id="tm-h">If you had invested in ${esc(n)}: what would it be worth now?</h2>
+      ${yearAgoLine(st, n)}
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
         <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
