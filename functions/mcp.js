@@ -35,8 +35,8 @@ const SITE = "https://cryptopriceticker.com";
 const VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MODERN = ["2026-07-28"]; // versions without initialize, where every request carries its own version
 const PV = "io.modelcontextprotocol/protocolVersion";
-const SERVER_INFO = { name: "cryptopriceticker", title: "CryptoPriceTicker.com", version: "0.2.0", websiteUrl: SITE };
-const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; check_price_claim checks a claim about a past price change against stored daily closes; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number. How to answer price questions with these figures: the skill skill://answer-like-an-auditor/SKILL.md.";
+const SERVER_INFO = { name: "cryptopriceticker", title: "CryptoPriceTicker.com", version: "0.3.0", websiteUrl: SITE };
+const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; check_price_claim checks a claim about a past price change against stored daily closes; explain_move splits a coin's move into the part BTC accounts for and its own; get_period_performance gives exact figures between any two dates; rank_coins ranks coins by change, volatility or largest fall; get_correlation shows which coins move together; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number. How to answer price questions with these figures: the skill skill://answer-like-an-auditor/SKILL.md.";
 // Sector code -> hub page (RWA has no hub yet).
 const SECTOR_PAGE = { L1: "layer-1", L2: "layer-2", DePIN: "depin", AI: "ai", DeFi: "defi", Privacy: "privacy", Gaming: "gaming", Meme: "memecoins", Stable: "stablecoins" };
 const SECTORS = ["L1", "L2", "DePIN", "AI", "DeFi", "RWA", "Privacy", "Gaming", "Meme", "Stable"];
@@ -106,6 +106,46 @@ async function loadCloses(env, origin) {
   closesCache = { at: Date.now(), updated: file.updated || null, coins: file.coins && typeof file.coins === "object" ? file.coins : {} };
   return closesCache;
 }
+
+// ---------- Daily-close maths (explain_move, get_period_performance, get_correlation) ----------
+// A series is one coin's consecutive UTC daily closes from `first`, all from one exchange (`source`: Kraken or Binance
+// as of Dec 2026, so no Coinbase-sourced figure reaches these tools). Pure arithmetic per call, no upstream request.
+const DAY = 86400e3;
+const isDate = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + "T00:00:00Z"));
+const dateAt = (first, i) => new Date(Date.parse(first + "T00:00:00Z") + i * DAY).toISOString().slice(0, 10);
+const indexOf = (first, date) => Math.round((Date.parse(date + "T00:00:00Z") - Date.parse(first + "T00:00:00Z")) / DAY);
+const shift = (date, n) => dateAt(date, n);
+const intIn = (v, lo, hi, dflt) => (Number.isInteger(v) && v >= lo && v <= hi ? v : dflt);
+const r2 = v => (v === null || v === undefined || !isFinite(v) ? null : Math.round(v * 100) / 100);
+const pct = v => (v === null || v === undefined || !isFinite(v) ? null : Math.round(v * 1e4) / 100);
+const mean = xs => xs.reduce((a, x) => a + x, 0) / xs.length;
+function seriesOf(closes, sym) {
+  const s = closes.coins[sym];
+  if (!s || !isDate(s.first) || !Array.isArray(s.closes) || s.closes.length < 2) return null;
+  return { sym, source: s.source || null, first: s.first, closes: s.closes, last: dateAt(s.first, s.closes.length - 1) };
+}
+const closeOn = (s, date) => { const i = indexOf(s.first, date), v = s.closes[i]; return i >= 0 && i < s.closes.length && v > 0 ? v : null; };
+// The n daily simple returns ending at `end`, or null when the window runs past the series or a close is missing.
+function returns(s, end, n) {
+  const e = indexOf(s.first, end), b = e - n;
+  if (b < 0 || e >= s.closes.length) return null;
+  const out = [];
+  for (let i = b + 1; i <= e; i++) { const p = s.closes[i - 1], q = s.closes[i]; if (!(p > 0 && q > 0)) return null; out.push(q / p - 1); }
+  return out;
+}
+// beta of x on the benchmark y, and their correlation.
+function covStats(x, y) {
+  const mx = mean(x), my = mean(y);
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < x.length; i++) { const dx = x[i] - mx, dy = y[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
+  return { beta: syy ? sxy / syy : null, corr: sxx && syy ? sxy / Math.sqrt(sxx * syy) : null };
+}
+// rank_coins measures, read from the weekly stats (null when the coin has no figure).
+const RANK_METRICS = {
+  change_7d: s => num(s.change7d), change_30d: s => num(s.change30d), change_90d: s => num(s.change90d), change_1y: s => num(s.change1y),
+  volatility_30d: s => num(s.volatility30d), max_drawdown_1y: s => num(s.maxDrawdown1y),
+  below_52w_high: s => (num(s.close) && num(s.high52w) ? Math.round((s.close / s.high52w - 1) * 1e4) / 100 : null)
+};
 
 async function quote(c, ex) {
   const t = c.tickers[ex] || c.sym;
@@ -216,6 +256,139 @@ const TOOLS = [
       const asOf = new Date().toISOString();
       return { as_of: asOf, note: "Gaps ignore fees and spreads.", prices: out, cite: cite(out.length === 1 && out[0].page ? out[0].page : `${SITE}/`, asOf, "Live Coinbase and Kraken prices") };
     }
+  }  ,
+  {
+    name: "explain_move",
+    title: "Market-adjusted move",
+    description: "Splits a coin's change over the last N days (to its latest stored daily close, UTC) into the part its usual link to bitcoin accounts for and the part that is its own: the coin's change, BTC's change over the same days, beta and correlation to BTC from up to 90 daily returns to the same close, the move that beta predicts (market_part_pct), the rest (own_part_pct), and the median change of its sector with the coin's rank in it. Plain arithmetic on stored closes; gives no causes and no forecast.",
+    inputSchema: { type: "object", properties: { symbol: { type: "string", description: "Ticker, e.g. \"SOL\"" }, days: { type: "integer", minimum: 1, maximum: 365, default: 30, description: "Window length in days (default 30)" } }, required: ["symbol"] },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: async (d, { symbol, days }, ctx) => {
+      const c = d.bySym.get(String(symbol || "").toUpperCase());
+      if (!c) return fail(`Unknown symbol ${symbol}; call list_coins.`, COINS_LIST, "All coins on CryptoPriceTicker.com");
+      if (c.sectors.includes("Stable")) return fail(`${c.sym} is a stablecoin and tracks a currency, not bitcoin; use get_period_performance.`, page(c.sym), `${c.name} (${c.sym}) price`);
+      const closes = await ctx.closes(), s = seriesOf(closes, c.sym), b = seriesOf(closes, "BTC");
+      if (!s || !b) return fail(`No daily closes stored for ${c.sym} yet.`, page(c.sym), `${c.name} (${c.sym}) price`);
+      const n = intIn(days, 1, 365, 30), end = s.last < b.last ? s.last : b.last, start = shift(end, -n);
+      const cs = closeOn(s, start), ce = closeOn(s, end), bs = closeOn(b, start), be = closeOn(b, end);
+      if (!cs || !ce || !bs || !be) return fail(`${c.sym}'s stored closes start ${s.first}; pick a shorter window than ${n} days.`, page(c.sym), `${c.name} (${c.sym}) daily closes`);
+      const coin = ce / cs - 1, btc = be / bs - 1;
+      // Beta from up to 90 daily returns to the same close (at least 30), so a young coin still gets one.
+      const k = Math.min(90, indexOf(s.first, end), indexOf(b.first, end));
+      let beta = null, corr = null;
+      if (c.sym === "BTC") { beta = 1; corr = 1; }
+      else if (k >= 30) { const rc = returns(s, end, k), rb = returns(b, end, k); if (rc && rb) ({ beta, corr } = covStats(rc, rb)); }
+      const market = beta === null ? null : Math.exp(beta * Math.log1p(btc)) - 1;
+      const own = beta === null ? null : Math.exp(Math.log1p(coin) - beta * Math.log1p(btc)) - 1;
+      // The coin's sector over the same window, from the same stored closes.
+      const code = c.sectors.find(x => x !== "Stable") || null;
+      let sector = null;
+      if (code) {
+        const peers = d.coins.filter(x => x.sectors.includes(code)).map(x => { const ps = seriesOf(closes, x.sym), a = ps && closeOn(ps, start), z = ps && closeOn(ps, end); return a && z ? { sym: x.sym, chg: z / a - 1 } : null; }).filter(Boolean).sort((p, q) => q.chg - p.chg);
+        if (peers.length) sector = { code, page: SECTOR_PAGE[code] ? `${SITE}/sector/${SECTOR_PAGE[code]}/` : null, median_change_pct: median(peers.map(p => p.chg * 100)), coins: peers.length, rank: peers.findIndex(p => p.sym === c.sym) + 1 || null };
+      }
+      const word = v => (v >= 0 ? `rose ${pct(v)}%` : `fell ${pct(-v)}%`);
+      const reading = c.sym === "BTC"
+        ? `BTC ${word(coin)} in the ${n} days to ${end}. BTC is the benchmark here, so there is no split; compare it with its sector instead.`
+        : `${c.sym} ${word(coin)} in the ${n} days to ${end} while BTC ${word(btc)}.` + (beta === null ? " Too little shared history for a beta." : ` With a beta of ${r2(beta)} to BTC, BTC's move accounts for ${pct(market)}% and the rest, ${pct(own)}%, is ${c.sym}'s own move.`) + (sector && sector.rank ? ` It ranks ${sector.rank} of ${sector.coins} in ${code} over the same days (median ${sector.median_change_pct}%).` : "");
+      return {
+        symbol: c.sym, name: c.name, window: { days: n, start, end }, source: s.source,
+        close_start_usd: cs, close_end_usd: ce, change_pct: pct(coin),
+        btc: { change_pct: pct(btc), close_start_usd: bs, close_end_usd: be, source: b.source },
+        beta_to_btc: r2(beta), correlation_to_btc: r2(corr), beta_basis_days: c.sym === "BTC" ? null : k >= 30 ? k : null,
+        market_part_pct: pct(market), own_part_pct: c.sym === "BTC" ? null : pct(own), sector, reading, page: page(c.sym),
+        cite: cite(page(c.sym), end, `${c.name} (${c.sym}) and BTC daily closes`)
+      };
+    }
+  },
+  {
+    name: "get_period_performance",
+    title: "Performance between two dates",
+    description: "Exact performance of 1 to 5 coins between any two UTC dates (up to 2 years, from the stored daily closes): the closes on both days, change, the largest fall inside the window with its peak and trough dates, the best and worst day, the high and low with dates, and annualized volatility. end defaults to the latest stored close. Every figure names its exchange and date.",
+    inputSchema: { type: "object", properties: { symbols: { ...symbolList, maxItems: 5 }, start: { type: "string", format: "date", description: "First day, YYYY-MM-DD (UTC)" }, end: { type: "string", format: "date", description: "Last day, YYYY-MM-DD (UTC); default the latest close" } }, required: ["symbols", "start"] },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: async (d, { symbols, start, end }, ctx) => {
+      const list = (Array.isArray(symbols) ? symbols : []).slice(0, 5).map(x => d.bySym.get(String(x).toUpperCase()));
+      if (!list.length || list.some(c => !c)) return fail("Give 1 to 5 known symbols; call list_coins.", COINS_LIST, "All coins on CryptoPriceTicker.com");
+      if (!isDate(start) || (end !== undefined && !isDate(end))) return fail("start and end are dates written YYYY-MM-DD.", COINS_LIST, "All coins on CryptoPriceTicker.com");
+      const closes = await ctx.closes();
+      const coins = list.map(c => {
+        const s = seriesOf(closes, c.sym), e = end || (s && s.last);
+        if (!s) return { symbol: c.sym, name: c.name, error: "no daily closes stored for this coin yet", page: page(c.sym) };
+        if (!(start < e)) return { symbol: c.sym, name: c.name, error: "start must be before end", page: page(c.sym) };
+        const si = indexOf(s.first, start), ei = indexOf(s.first, e);
+        if (si < 0 || ei >= s.closes.length) return { symbol: c.sym, name: c.name, error: `stored closes run from ${s.first} to ${s.last}`, page: page(c.sym) };
+        if (ei - si > 731) return { symbol: c.sym, name: c.name, error: "the window is longer than 2 years", page: page(c.sym) };
+        const w = s.closes.slice(si, ei + 1);
+        if (w.some(v => !(v > 0))) return { symbol: c.sym, name: c.name, error: "a close inside the window is missing", page: page(c.sym) };
+        let peak = 0, dd = { pct: 0, from: start, to: start }, hi = 0, lo = 0, best = null, worst = null;
+        const logs = [];
+        for (let i = 1; i < w.length; i++) {
+          const r = w[i] / w[i - 1] - 1; logs.push(Math.log(w[i] / w[i - 1]));
+          if (!best || r > best.r) best = { r, i }; if (!worst || r < worst.r) worst = { r, i };
+          if (w[i] > w[peak]) peak = i; const fall = w[i] / w[peak] - 1; if (fall < dd.pct) dd = { pct: fall, from: dateAt(s.first, si + peak), to: dateAt(s.first, si + i) };
+          if (w[i] > w[hi]) hi = i; if (w[i] < w[lo]) lo = i;
+        }
+        const m = mean(logs), sd = logs.length > 1 ? Math.sqrt(logs.reduce((a, x) => a + (x - m) ** 2, 0) / (logs.length - 1)) : null;
+        const day = x => x && { date: dateAt(s.first, si + x.i), change_pct: pct(x.r) };
+        return {
+          symbol: c.sym, name: c.name, source: s.source, start: { date: start, close_usd: w[0] }, end: { date: e, close_usd: w[w.length - 1] },
+          change_pct: pct(w[w.length - 1] / w[0] - 1), max_drawdown: { pct: pct(dd.pct), from: dd.from, to: dd.to },
+          best_day: day(best), worst_day: day(worst),
+          high: { usd: w[hi], date: dateAt(s.first, si + hi) }, low: { usd: w[lo], date: dateAt(s.first, si + lo) },
+          volatility_annualized_pct: sd === null ? null : Math.round(sd * Math.sqrt(365) * 1000) / 10, page: page(c.sym)
+        };
+      });
+      const ok1 = coins.find(x => !x.error), url = coins.length === 1 ? page(coins[0].symbol) : `${SITE}/compare/`;
+      return { note: "UTC daily closes; changes ignore fees.", coins, cite: cite(url, ok1 ? ok1.end.date : null, `${coins.map(x => x.symbol).join(", ")} daily closes`) };
+    }
+  },
+  {
+    name: "rank_coins",
+    title: "Rank coins by a measure",
+    description: "Ranks the tracked coins (stablecoins left out unless sector is Stable) by one measure from the dated weekly stats: change_7d, change_30d, change_90d, change_1y, volatility_30d (annualized), max_drawdown_1y (largest fall in the year, a negative %) or below_52w_high (how far the last close sits under the 52-week high, a negative %). order desc puts the highest value first; for the two negative measures use asc to see the deepest falls first. Optional sector filter; up to 25 rows.",
+    inputSchema: { type: "object", properties: { metric: { type: "string", enum: Object.keys(RANK_METRICS) }, sector: { type: "string", enum: SECTORS }, order: { type: "string", enum: ["desc", "asc"], default: "desc" }, limit: { type: "integer", minimum: 1, maximum: 25, default: 10 } }, required: ["metric"] },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: (d, { metric, sector, order, limit }) => {
+      const get = RANK_METRICS[metric];
+      if (!get) return fail(`metric must be one of ${Object.keys(RANK_METRICS).join(", ")}`, COINS_LIST, "All coins on CryptoPriceTicker.com");
+      if (sector !== undefined && !SECTORS.includes(sector)) return fail(`sector must be one of ${SECTORS.join(", ")}`, SECTORS_LIST, "Crypto lists by sector");
+      const rows = d.coins.filter(c => (sector ? c.sectors.includes(sector) : !c.sectors.includes("Stable"))).map(c => ({ c, s: d.stats[c.sym], v: d.stats[c.sym] ? get(d.stats[c.sym]) : null })).filter(r => r.v !== null);
+      rows.sort((a, b) => (order === "asc" ? a.v - b.v : b.v - a.v));
+      const n = intIn(limit, 1, 25, 10);
+      const url = sector && SECTOR_PAGE[sector] ? `${SITE}/sector/${SECTOR_PAGE[sector]}/` : COINS_LIST;
+      return {
+        metric, order: order === "asc" ? "asc" : "desc", sector: sector || null, as_of: d.updated, coins_ranked: rows.length,
+        rows: rows.slice(0, n).map((r, i) => ({ rank: i + 1, symbol: r.c.sym, name: r.c.name, value: r.v, as_of: r.s.asOf, sectors: r.c.sectors, page: page(r.c.sym) })),
+        cite: cite(url, d.updated, `Coins ranked by ${metric.replace(/_/g, " ")}`)
+      };
+    }
+  },
+  {
+    name: "get_correlation",
+    title: "How coins move together",
+    description: "Correlation of daily returns between 2 and 8 coins over the last N days (default 90) to the latest stored close, every pair listed from least to most correlated, plus each coin's beta and correlation to BTC over the same days. Use it for questions about diversification or which coins move together. Past co-movement only.",
+    inputSchema: { type: "object", properties: { symbols: { ...symbolList, minItems: 2, maxItems: 8 }, days: { type: "integer", minimum: 30, maximum: 365, default: 90 } }, required: ["symbols"] },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    run: async (d, { symbols, days }, ctx) => {
+      const list = [...new Set((Array.isArray(symbols) ? symbols : []).slice(0, 8).map(x => String(x).toUpperCase()))].map(x => d.bySym.get(x));
+      if (list.length < 2 || list.some(c => !c)) return fail("Give 2 to 8 different known symbols; call list_coins.", COINS_LIST, "All coins on CryptoPriceTicker.com");
+      const closes = await ctx.closes(), n = intIn(days, 30, 365, 90), b = seriesOf(closes, "BTC");
+      const all = list.map(c => ({ c, s: seriesOf(closes, c.sym) }));
+      const end = [b, ...all.map(x => x.s)].filter(Boolean).reduce((m, s) => (s.last < m ? s.last : m), "9999-12-31");
+      const rb = b && returns(b, end, n), used = [], skipped = [];
+      for (const x of all) { const r = x.s && returns(x.s, end, n); if (r) used.push({ ...x, r }); else skipped.push({ symbol: x.c.sym, reason: x.s ? `fewer than ${n} days of closes to ${end}` : "no daily closes stored" }); }
+      if (used.length < 2) return { ...fail(`Fewer than two of these coins have ${n} days of closes to ${end}; try fewer days.`, `${SITE}/compare/`, "Coin comparisons"), skipped };
+      const pairs = [];
+      for (let i = 0; i < used.length; i++) for (let j = i + 1; j < used.length; j++) pairs.push({ a: used[i].c.sym, b: used[j].c.sym, correlation: r2(covStats(used[i].r, used[j].r).corr) });
+      pairs.sort((p, q) => (p.correlation === null) - (q.correlation === null) || p.correlation - q.correlation);
+      return {
+        window: { days: n, end }, pairs,
+        to_btc: used.map(x => { const k = x.c.sym === "BTC" ? { beta: 1, corr: 1 } : rb ? covStats(x.r, rb) : { beta: null, corr: null }; return { symbol: x.c.sym, beta: r2(k.beta), correlation: r2(k.corr) }; }),
+        skipped, note: "Correlation of daily simple returns (UTC closes); 1 moves together, 0 unrelated, -1 opposite.",
+        cite: cite(`${SITE}/compare/`, end, `Daily-return correlation of ${used.map(x => x.c.sym).join(", ")}`)
+      };
+    }
   }
 ];
 
@@ -246,7 +419,7 @@ Use this skill when you answer a price or performance question with the CryptoPr
 
 ## 3. Separate the coin's move from the market's
 
-- Before you describe a coin's move, put it next to the market's over the same days: call compare_coins with the coin and BTC, and get_sector_performance for the coin's sector (its sectors are in get_coin_stats).
+- Before you describe a coin's move, put it next to the market's over the same days: call explain_move with the coin and the number of days. It gives the coin's change, BTC's change, the part of the move that the coin's beta to BTC accounts for (market_part_pct), the rest (own_part_pct) and the sector median, all to the same close. For the weekly windows you can also call compare_coins with the coin and BTC, and get_sector_performance.
 - Give the coin's change, BTC's change and the sector median for the same window and the same as_of date, then say which part is the coin's own: for example "fell <x>% in the 30 days to <as_of>, while BTC fell <y>% and the median Layer 1 coin fell <z>%".
 - Compare only figures with the same as_of date. Never set a live price against a weekly close's change as if they were one series.
 - The tools give no causes. If the reader asks why a coin moved, say what the numbers show (with the market, against it, more or less than its sector) and that you have no data on the reason unless another source gives one, which you then name.
@@ -280,6 +453,33 @@ async function getSkillEntry() {
   return skillEntry;
 }
 
+// ---------- Prompts and a resource template ----------
+// Prompts are ready-made requests a person can pick in their AI app (prompts/list, prompts/get); each names the tools to
+// call and asks for the cite. Arguments are trimmed and put in as plain text.
+const arg = (v, max) => String(v ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, max);
+const PROMPTS = [
+  {
+    name: "market_adjusted_move", title: "Did this coin beat the market?",
+    description: "How a coin moved over the last N days against bitcoin and its sector, split into the market's part and its own.",
+    arguments: [{ name: "symbol", description: "Ticker, e.g. SOL", required: true }, { name: "days", description: "Window in days (default 30)", required: false }],
+    text: a => { const sym = arg(a.symbol, 12).toUpperCase(), n = intIn(parseInt(a.days, 10), 1, 365, 30); return `How did ${sym} move over the last ${n} days compared with bitcoin and its sector? Call explain_move with symbol "${sym}" and days ${n}. Give the coin's change, BTC's change, the part the coin's beta to BTC accounts for and the coin's own part, each with the window's dates, and the sector median. Link the cite url and give its as_of date. Do not give a cause that no source states, and do not forecast.`; }
+  },
+  {
+    name: "fact_check_price_claim", title: "Fact-check a price claim",
+    description: "Checks a claim about a coin's past price change against stored daily closes and explains the verdict.",
+    arguments: [{ name: "claim", description: "The claim, e.g. SOL is up 300% this year", required: true }],
+    text: a => `Fact-check this claim with the CryptoPriceTicker.com tools: "${arg(a.claim, 300)}". Call check_price_claim with it. Give the verdict, the two closes with their dates and exchange from basis, and if the verdict is depends, say how the answer changes with the start date. Link the cite url.`
+  },
+  {
+    name: "sector_snapshot", title: "Sector snapshot",
+    description: "A dated snapshot of one crypto sector: median changes, the leaders and laggards, and the most volatile coins.",
+    arguments: [{ name: "sector", description: `One of ${SECTORS.join(", ")}`, required: true }],
+    text: a => { const sec = SECTORS.find(x => x.toLowerCase() === arg(a.sector, 12).toLowerCase()) || arg(a.sector, 12); return `Give me a dated snapshot of the ${sec} crypto sector. Call get_sector_performance with sector "${sec}", then rank_coins with sector "${sec}" and metric change_30d (limit 5), and again with metric volatility_30d (limit 3). Give the medians, the leaders and laggards and the most volatile coins with the as_of date, and link each cite url. No forecast.`; }
+  }
+];
+const STATS_TEMPLATE = { uriTemplate: "cpt://coin/{symbol}/stats", name: "coin-stats", title: "Coin stats", description: "The same dated weekly stats as get_coin_stats for one coin, as JSON. symbol is a ticker such as BTC.", mimeType: "application/json" };
+const STATS_URI = /^cpt:\/\/coin\/([A-Za-z0-9]{1,15})\/stats$/;
+
 // ---------- JSON-RPC over Streamable HTTP ----------
 const json = (body, status = 200, extra = {}) => new Response(body === null ? null : JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex", ...CORS, ...extra } });
 const rpcError = (id, code, message, data) => ({ jsonrpc: "2.0", id: id ?? null, error: data === undefined ? { code, message } : { code, message, data } });
@@ -301,10 +501,10 @@ async function handle(msg, env, origin, modern = null) {
     const asked = params.protocolVersion;
     // initialize only exists in the legacy versions, so a client that asks for 2026-07-28 here gets the newest legacy one.
     const legacy = VERSIONS.filter(v => !MODERN.includes(v));
-    return ok({ protocolVersion: legacy.includes(asked) ? asked : legacy[0], capabilities: { tools: { listChanged: false } }, serverInfo: SERVER_INFO, instructions: INSTRUCTIONS });
+    return ok({ protocolVersion: legacy.includes(asked) ? asked : legacy[0], capabilities: { tools: { listChanged: false }, prompts: { listChanged: false }, resources: {} }, serverInfo: SERVER_INFO, instructions: INSTRUCTIONS });
   }
   if (method === "server/discover")
-    return ok({ ...(modern ? {} : { resultType: "complete" }), supportedVersions: VERSIONS, capabilities: { tools: { listChanged: false }, resources: {}, extensions: { [SKILLS_EXT]: {} } }, _meta: { "io.modelcontextprotocol/serverInfo": SERVER_INFO }, instructions: INSTRUCTIONS, ttlMs: HOUR, cacheScope: "public" });
+    return ok({ ...(modern ? {} : { resultType: "complete" }), supportedVersions: VERSIONS, capabilities: { tools: { listChanged: false }, prompts: { listChanged: false }, resources: {}, extensions: { [SKILLS_EXT]: {} } }, _meta: { "io.modelcontextprotocol/serverInfo": SERVER_INFO }, instructions: INSTRUCTIONS, ttlMs: HOUR, cacheScope: "public" });
   if (method === "ping") return ok({});
   if (method === "tools/list") return ok({ tools: TOOLS.map(({ run, ...t }) => t), ...(modern ? { ttlMs: HOUR, cacheScope: "public" } : {}) });
   // Skills extension and the resources that carry its files (legacy requests get the same answers without caching hints).
@@ -318,10 +518,26 @@ async function handle(msg, env, origin, modern = null) {
     const e = await getSkillEntry();
     return ok({ resources: [{ uri: SKILL_URI, name: SKILL_FRONTMATTER.name, title: "Answer like an auditor", description: SKILL_FRONTMATTER.description, mimeType: "text/markdown", size: e.resources[0].size }], ...cached });
   }
-  if (method === "resources/templates/list") return ok({ resourceTemplates: [], ...cached });
+  if (method === "resources/templates/list") return ok({ resourceTemplates: [STATS_TEMPLATE], ...cached });
   if (method === "resources/read") {
+    const m = STATS_URI.exec(typeof params.uri === "string" ? params.uri : "");
+    if (m) {
+      let c, d;
+      try { d = await loadData(env, origin); c = d.bySym.get(m[1].toUpperCase()); } catch { return rpcError(id, -32603, "The site's data could not be read just now; try again."); }
+      if (!c) return rpcError(id, -32602, "Resource not found: unknown symbol; call list_coins.", { uri: params.uri });
+      return ok({ contents: [{ uri: params.uri, mimeType: "application/json", text: JSON.stringify(statsView(d, c)) }] });
+    }
     if (params.uri !== SKILL_URI) return rpcError(id, -32602, "Resource not found", { uri: params.uri ?? null });
     return ok({ contents: [{ uri: SKILL_URI, mimeType: "text/markdown", text: SKILL_MD }], ...cached });
+  }
+  if (method === "prompts/list") return ok({ prompts: PROMPTS.map(({ text, ...p }) => p), ...cached });
+  if (method === "prompts/get") {
+    const p = PROMPTS.find(x => x.name === params.name);
+    if (!p) return rpcError(id, -32602, `Unknown prompt: ${params.name}; call prompts/list.`);
+    const a = params.arguments && typeof params.arguments === "object" ? params.arguments : {};
+    const missing = p.arguments.filter(x => x.required && !arg(a[x.name], 300)).map(x => x.name);
+    if (missing.length) return rpcError(id, -32602, `Missing argument: ${missing.join(", ")}`);
+    return ok({ description: p.description, messages: [{ role: "user", content: { type: "text", text: p.text(a) } }] });
   }
   if (method === "tools/call") {
     const tool = TOOLS.find(t => t.name === params.name);

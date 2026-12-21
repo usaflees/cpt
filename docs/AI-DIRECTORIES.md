@@ -148,7 +148,14 @@ with a second stats prompt, such as "What was Bitcoin's largest fall this year?"
 
 "No ads" is true today; if ads ever go on the site (CLAUDE.md goal 4), edit both listings the same day.
 
-## MCP Registry republish (0.1.0 → 0.2.0)
+## MCP Registry republish (0.1.0 → 0.3.0)
+
+Checked 21 Dec 2026 on registry.modelcontextprotocol.io: the listing is still 0.1.0 (published 8 Dec). 0.3.0 (21 Dec)
+adds explain_move, get_period_performance, rank_coins, get_correlation, three prompts and the `cpt://coin/{symbol}/stats`
+resource template, and a new description in `scripts/mcp-registry/server.json`. Republishing goes out publicly, so it
+waits for the owner's yes; the steps are the same as below (Run workflow on `main` once 0.3.0 is live there).
+
+### Earlier note (0.1.0 → 0.2.0)
 
 The registry lists `io.github.usaflees/cryptopriceticker` at 0.1.0 (published 8 Dec according to the project notes;
 not re-checked on the registry today). `main` already carries 0.2.0 in both `scripts/mcp-registry/server.json` and

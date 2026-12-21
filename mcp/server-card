@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "io.github.usaflees/cryptopriceticker",
   "title": "CryptoPriceTicker",
-  "description": "Dated coin stats from exchange daily closes, sector tables and live Coinbase/Kraken prices.",
-  "version": "0.2.0",
+  "description": "Market-adjusted moves, any-date returns, rankings and correlation from dated closes; live prices.",
+  "version": "0.3.0",
   "websiteUrl": "https://cryptopriceticker.com/",
   "remotes": [
     {
