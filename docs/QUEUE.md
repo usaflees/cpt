@@ -86,7 +86,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   to "Chart & Performance" and the index title to "Coin vs Coin Charts & Performance". "<a> vs <b> chart" and "chart
   overlay" are the top modifiers after every pair. Done when: 20 pages show the chart in both themes at 375 px, no
   layout shift, budgets hold, QA passes.
-- [ ] **Server-rendered "$1,000 a year ago" line in the Time Machine (keyword research, 1 Dec).** What: one sentence
+- [x] **Server-rendered "$1,000 a year ago" line in the Time Machine (keyword research, 1 Dec).** Built 21 Dec (SEO plan step 11). What: one sentence
   from the stored 1-year change ("$1,000 of <coin> bought on <date> was worth $X at the <date> close"), so the answer
   to "if i invested 1000 in <coin>" is in the HTML, not only after JavaScript. Done when: present on every coin with a
   year of data, "—" otherwise, QA passes.
