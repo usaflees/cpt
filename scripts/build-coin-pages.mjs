@@ -112,6 +112,7 @@ const sectorLead = (x, members, totalCap) => {
   const cap = c => compact(c.price * c.supply * 1e6);
   const [a, b, c] = members;
   return `<p class="hero-fact">As of <time datetime="${updated}">${longDate(updated)}</time>, the largest ${esc(x.listNoun || x.noun)} by market cap are <a href="/coin/${slug(a.sym)}/">${esc(shortName(a))}</a> (${cap(a)}), <a href="/coin/${slug(b.sym)}/">${esc(shortName(b))}</a> (${cap(b)}) and <a href="/coin/${slug(c.sym)}/">${esc(shortName(c))}</a> (${cap(c)}). The ${members.length} tracked here are worth about ${compact(totalCap)} combined.</p>`;
+};
 // "If I invested $1,000 in <coin> a year ago": the answer in the HTML, from the stored 1-year change (close 365 days
 // before asOf to asOf, scripts/fetch-coin-stats.mjs), so it doesn't depend on the Time Machine script (SEO plan, Dec 21).
 const yearAgoLine = (st, n) => {
