@@ -150,6 +150,24 @@ const corrs = (sc?.pairs || []).map(p => p.correlation), known = corrs.filter(x 
 check(sc?.window?.end === "2026-12-06" && corrs.length === 3 && sc.skipped?.[0]?.symbol === "DOGE" && sc.to_btc?.find(x => x.symbol === "BTC")?.beta === 1 && known.every((x, i) => Math.abs(x) <= 1 && (!i || known[i - 1] <= x)) && (corrs.indexOf(null) === -1 || corrs.slice(corrs.indexOf(null)).every(x => x === null)),
   `get_correlation: ${JSON.stringify(sc).slice(0, 300)}`);
 check((await tool("get_correlation", { symbols: ["BTC", "PEPE"], days: 365 }))?.isError === true, "get_correlation: too little history for both is an error");
+// Review fixes: fixed values, Coinbase-sourced series refused, input edge cases.
+sc = (await tool("explain_move", { symbol: "SOL", days: "30" }))?.structuredContent;
+check(sc?.beta_to_btc === 2.41 && sc.correlation_to_btc === 1 && sc.window.days === 30, `explain_move fixed beta and correlation on the fixture, days as a string: ${sc?.beta_to_btc}/${sc?.correlation_to_btc}`);
+check(fx.DOGE.source === "Coinbase", "fixture DOGE is the Coinbase-sourced case");
+res = await tool("explain_move", { symbol: "DOGE" });
+check(res?.isError === true && /No daily closes/.test(res.structuredContent.error), "explain_move refuses a Coinbase-sourced series");
+sc = (await tool("get_period_performance", { symbols: ["DOGE", "BTC", "btc"], start: "2025-03-01" }))?.structuredContent;
+check(sc?.coins?.length === 2 && /can use/.test(sc.coins[0].error) && !sc.coins[1].error, "get_period_performance: Coinbase series refused, duplicate symbols merged");
+check((await tool("get_period_performance", { symbols: ["BTC"], start: "2025-02-30" }))?.isError === true, "get_period_performance: an impossible date is an error");
+for (const days of [400, 7.5, "x"]) check((await tool("explain_move", { symbol: "SOL", days }))?.isError === true, `explain_move days ${days} is an error, not a silent default`);
+for (const metric of ["toString", "constructor", ["change_7d"]]) check((await tool("rank_coins", { metric }))?.structuredContent?.error?.startsWith("metric must be"), `rank_coins metric ${JSON.stringify(metric)} is refused`);
+check((await tool("rank_coins", { metric: "change_7d", limit: 40 }))?.isError === true, "rank_coins limit out of range is an error");
+sc = (await tool("rank_coins", { metric: "volatility_30d", sector: "DeFi", order: "asc", limit: 25 }))?.structuredContent;
+check(sc?.rows?.length > 0 && sc.rows.every(x => !x.sectors.includes("Stable")), "rank_coins leaves stablecoins out of other sectors");
+sc = (await tool("rank_coins", { metric: "volatility_30d", sector: "Stable", limit: 3 }))?.structuredContent;
+check(sc?.rows?.every(x => x.sectors.includes("Stable")) && sc.rows.length > 0, "rank_coins sector Stable lists stablecoins");
+r = await legacy("prompts/get", { name: "sector_snapshot", arguments: { sector: "Nope" } });
+check(r.json.error?.code === -32602 && /sector must be/.test(r.json.error.message), "sector_snapshot refuses an unknown sector");
 // Prompts and the coin-stats resource template.
 r = await modern("prompts/list");
 check(r.json.result?.resultType === "complete" && r.json.result.prompts?.map(p => p.name).join() === "market_adjusted_move,fact_check_price_claim,sector_snapshot" && r.json.result.prompts.every(p => !("text" in p) && p.title && p.description), "prompts/list: three prompts");
