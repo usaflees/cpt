@@ -1352,6 +1352,16 @@ writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice
   writeFileSync(indexPath, h.slice(0, h.indexOf("\n", a) + 1) + hubs + "\n" + h.slice(b));
 }
 
+// 4b2. Comparison page links on the home page, for the same reason as 4b: the 20 /compare/ pages were linked only
+// from /compare/ and coin pages, which Google rarely fetches (Dec 2026 SEO plan, step 4).
+{
+  const h = readFileSync(indexPath, "utf8");
+  const a = h.indexOf("<!-- compare-index:start"), b = h.indexOf("<!-- compare-index:end -->");
+  if (a < 0 || b < 0) throw new Error("compare-index markers not found in index.html");
+  const pairs = comparePairs.map(p => `          <a href="/compare/${p.slug}/">${esc(shortName(p.a))} vs ${esc(shortName(p.b))}</a>`).join("\n");
+  writeFileSync(indexPath, h.slice(0, h.indexOf("\n", a) + 1) + pairs + (pairs ? "\n" : "") + h.slice(b));
+}
+
 // 4c. One dated fact under the home heading (Dec 16 redesign): what the largest coins did over the last full week of
 // daily closes, so the first lines of the page carry a real, checkable number. Empty until coin-stats.json has data.
 {
