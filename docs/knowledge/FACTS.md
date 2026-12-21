@@ -619,8 +619,8 @@ Confidence: **official** (the platform's own docs), **measured** (on this site),
   → Redirect old addresses that match today's pages (needs the owner's 404 export); keep /trust/ factual.
   _2026-11-12 · measured · `site-domain-history` · [INDEXING-PLAN.md](docs/INDEXING-PLAN.md), [DECISIONS.md](DECISIONS.md)_
 - 👀 **Search Console exports (to Nov 9): only the home page is indexed; every other sitemap URL is 'Discovered - currently not indexed'; Google crawls a handful of URLs a day, mostly re-rendering the home page; about a fifth of requests hit leftovers of the owner's 2021-2022 site on this domain.**
-  → Nothing technical blocks indexing; it's demand. Levers: request indexing for key pages, first links, keep the site cheap to crawl, wait weeks. Hold new URL families.
-  _2026-11-12 · measured · re-check by 2026-12-01 · `site-indexing-state` · [INDEXING-PLAN.md](docs/INDEXING-PLAN.md)_
+  → Nothing technical blocks indexing; it's demand. Levers: request indexing for key pages, first links, keep the site cheap to crawl, wait weeks. Hold new URL families. Re-checked 21 Dec 2026 (Cloudflare logs, 7 days): Googlebot got 200 on robots.txt, all four sitemaps and updates.xml, the home page and /coin/btc/, and still requested no other page. No Cloudflare bot, WAF or rate-limit rule touches it. Same diagnosis; only Request indexing and earned links change it.
+  _2026-11-12 · measured · re-check by 2027-01-11 · `site-indexing-state` · [INDEXING-PLAN.md](docs/INDEXING-PLAN.md)_
 - ✅ **GitHub Actions runs a step without an explicit shell as bash -e {0}, without pipefail, so 'cmd | tee' hides a failing cmd; and pushes made with GITHUB_TOKEN don't trigger other workflows.**
   → Workflows here use 'set -o pipefail' before pipes; the data-refresh workflow's push doesn't re-run Site checks, so it runs its own QA and IndexNow.
   _2026-11-09 · official · `gh-actions-shell-pipefail` · [site-checks.yml](.github/workflows/site-checks.yml), [data-refresh.yml](.github/workflows/data-refresh.yml)_

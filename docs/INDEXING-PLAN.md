@@ -3,6 +3,18 @@
 Written from the owner's first Search Console exports (Page indexing and Crawl stats, to 9 Nov). The figures
 themselves stay out of this public repo; this file records what they mean and what to do.
 
+## Update 21 Dec: deep pass, same answer
+- **Checked:** Cloudflare zone (Bot Fight Mode, AI-bot blocking, crawler protection, managed robots.txt all off;
+  security level low; no custom WAF, managed or rate-limit rules; only the www and old-host redirects), the live
+  deploy (matches `main`), `_headers` (noindex only on pages.dev, `/embed/` and repo folders), robots.txt, canonicals.
+- **Googlebot's week (zone logs):** 200 on robots.txt, all four sitemaps, `updates.xml`, the home page and
+  `/coin/btc/`; no 403, 429 or 5xx; no challenge. It has every URL and still requests no other page. `/coin/btc/`
+  is its most-read page because old external links redirect there: Google crawls where links point.
+- **So the cause is Google's choice, not a block:** a re-registered domain with an old footprint, no earned links,
+  spam links from Oct–Nov 2026, and 114 coin pages that share most of their wording (seo-audit: 38% own phrases on
+  average) in a niche full of new look-alike price sites. Only B (Request indexing) and C (first links) move it now;
+  making coin pages less alike is the slower on-site lever.
+
 ## Update 14 Dec: fresh sweep
 - **Still no technical block.** seo-lint 0 errors on 154 pages; every page `index, follow` with a self canonical; the
   only `noindex` is the widget (and `?embed=1` copies). Cloudflare zone: Bot Fight Mode, AI-bot blocking and crawler
