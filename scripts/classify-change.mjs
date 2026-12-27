@@ -32,11 +32,13 @@ const onlyAssetHashes = f => {
 const GENERATED_BLOCKS = { "race/index.html": "weekly-moves" };
 const show = f => execSync(`git show ${fork}:${f}`, { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26 });
 const read = f => execSync(`cat ${JSON.stringify(f)}`, { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26 });
+// Leaves out a generated block but keeps its marker lines: the build keeps the start line as it finds it, so anything
+// added there would survive the publish job's rebuild and has to be refused here.
+const stripBlock = (t, name) => t.replace(new RegExp(`(<!-- ${name}:start[^\\n]*\\n)[\\s\\S]*?(<!-- ${name}:end -->)`), "$1$2");
 const onlyGeneratedBlock = f => {
   const name = GENERATED_BLOCKS[f];
   if (!name) return false;
-  const strip = t => unhash(t).replace(new RegExp(`<!-- ${name}:start[\\s\\S]*?<!-- ${name}:end -->`), "");
-  try { return strip(show(f)) === strip(read(f)); } catch (_) { return false; }
+  try { return stripBlock(unhash(show(f)), name) === stripBlock(unhash(read(f)), name); } catch (_) { return false; }
 };
 const onlyGeneratedPageDates = f => {
   if (f !== "content/page-dates.json") return false;
@@ -95,11 +97,12 @@ if (changed.includes("assets/coins.js") && numbersOut(execSync(`git show ${fork}
   if (shape(sandbox.CPT_COINS) !== shape(loadRegistry().coins)) reasons.push("coin list, names, sectors, feeds or tickers changed in assets/coins.js");
 }
 
-// index.html: only the generated coin-index, bell-brief and week-fact blocks, the home table snapshot rows and their dated
-// caption may differ (data-refresh.yml's publish job then rebuilds and requires the same page).
+// index.html: only these generated blocks (each rebuilt from refreshed data), the home table snapshot rows and their
+// dated caption may differ (data-refresh.yml's publish job then rebuilds and requires the same page).
+const HOME_BLOCKS = ["coin-index", "bell-brief", "week-fact"];
 if (changed.includes("index.html")) {
-  const strip = s => s.replace(/<!-- coin-index:start[\s\S]*?<!-- coin-index:end -->/, "").replace(/<!-- bell-brief:start[\s\S]*?<!-- bell-brief:end -->/, "")
-    .replace(/<!-- week-fact:start[\s\S]*?<!-- week-fact:end -->/, "").replace(/<tbody id="tableBody">[\s\S]*?<\/tbody>/, "").replace(/ Prices shown before live data loads are from [^.<]*\./, "");
+  const strip = s => HOME_BLOCKS.reduce(stripBlock, s)
+    .replace(/<tbody id="tableBody">[\s\S]*?<\/tbody>/, "").replace(/ Prices shown before live data loads are from [^.<]*\./, "");
   const before = execSync(`git show ${fork}:index.html`, { cwd: ROOT, encoding: "utf8" });
   const after = execSync("cat index.html", { cwd: ROOT, encoding: "utf8" });
   if (unhash(strip(before)) !== unhash(strip(after))) reasons.push("index.html changed outside the generated coin list");

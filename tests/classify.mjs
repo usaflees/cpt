@@ -43,15 +43,19 @@ const chain = JSON.parse(read("content/onchain.json"));
 chain.updated = later(chain.updated);
 for (const s of Object.values(chain.coins)) { s.asOf = later(s.asOf); if (s.tvl) s.tvl = Math.round(s.tvl * 1.1); }
 write("content/onchain.json", JSON.stringify(chain));
+const bell = JSON.parse(read("content/bell.json"));
+bell.editions[0].cutoff = new Date(Date.parse(bell.editions[0].cutoff) + 6e4).toISOString();
+write("content/bell.json", JSON.stringify(bell));
 let n = 0;
 write("assets/coins.js", read("assets/coins.js")
   .replace(/(CPT_COINS_UPDATED = ")([\d-]+)"/, (_, a, d) => `${a}${later(d)}"`)
   .replace(/(supply: [^,]+, price: )([^,]+),/g, (_, a, p) => `${a}${n++ % 2 ? p : +(p * 1.7).toPrecision(6)},`));
 const block = name => read("index.html").match(new RegExp(`<!-- ${name}:start[\\s\\S]*?<!-- ${name}:end -->`))?.[0];
-const before = { fact: block("week-fact"), coins: block("coin-index") };
+const before = { fact: block("week-fact"), coins: block("coin-index"), bell: block("bell-brief") };
 build();
 check(before.fact && block("week-fact") !== before.fact, "the simulated refresh should change the dated line under the home heading");
 check(before.coins && block("coin-index") !== before.coins, "the simulated refresh should reorder the home page's coin list");
+check(before.bell && block("bell-brief") !== before.bell, "the simulated refresh should change the home page's Bell Brief");
 const refresh = classify();
 check(refresh.code === 0 && refresh.out === "data-only", `a refresh should be "data-only", got "${refresh.out}". A new generated block or file needs an entry in scripts/classify-change.mjs.`);
 
@@ -61,6 +65,15 @@ write("index.html", page.replace(/(<h1 id="hero-h"[^>]*>)/, "$1Edited: "));
 check(read("index.html") !== page, "home heading not found for the hand edit");
 const edited = classify();
 check(edited.code === 2 && /^needs-review: index\.html changed outside/.test(edited.out), `a hand edit on the home page should be refused, got "${edited.out}"`);
+
+// The build keeps each block's start-marker line as it finds it, so text added there must be refused too.
+for (const [f, name] of [["index.html", "week-fact"], ["index.html", "coin-index"], ["index.html", "bell-brief"], ["race/index.html", "weekly-moves"]]) {
+  const was = read(f);
+  write(f, was.replace(new RegExp(`(<!-- ${name}:start[^\\n]*-->)`), "$1<b>added</b>"));
+  check(read(f) !== was, `${name} marker not found in ${f}`);
+  check(classify().code === 2, `text added after the ${name} marker in ${f} should be refused`);
+  write(f, was);
+}
 write("index.html", page);
 write("assets/app.js", read("assets/app.js") + "\n// edited\n");
 const code = classify();
