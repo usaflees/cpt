@@ -40,7 +40,7 @@ r = await legacy("initialize", { protocolVersion: V });
 check(r.json.result?.protocolVersion === "2025-11-25", "initialize must not negotiate 2026-07-28, which has no initialize");
 r = await legacy("tools/list");
 const tools = r.json.result?.tools || [];
-check(tools.length === 6, `expected 6 tools, got ${tools.length}`);
+check(tools.length === 10, `expected 10 tools, got ${tools.length}`);
 for (const t of tools) {
   const a = t.annotations || {};
   check(typeof t.title === "string" && t.title.length > 0, `${t.name}: needs a title (Claude directory)`);
@@ -56,7 +56,7 @@ check(sc.cite?.url === `${SITE}/coin/btc/` && sc.cite.as_of === sc.as_of && sc.c
 // 0.2.0 and send it with no _meta, stay legacy.
 for (const v of ["2025-11-25", V]) {
   r = await post({ jsonrpc: "2.0", id: 4, method: "tools/list" }, { "mcp-protocol-version": v });
-  check(r.status === 200 && r.json.result?.tools?.length === 6 && !("resultType" in r.json.result), `legacy client sending header ${v} without _meta`);
+  check(r.status === 200 && r.json.result?.tools?.length === 10 && !("resultType" in r.json.result), `legacy client sending header ${v} without _meta`);
 }
 // Odd bodies get a clean JSON-RPC error, not a crash.
 for (const b of [null, 5, "x", { jsonrpc: "2.0", id: 1, method: "tools/call", params: "x" }, { jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: "x" } }]) {
@@ -111,6 +111,76 @@ for (const [c, why] of [["BTC never fell 50% after a halving", "event"], ["XRP i
 res = await claim({});
 check(res?.isError === true && /claim/.test(res.structuredContent?.error), "check_price_claim without a claim is an error");
 
+// ---- 0.3.0 tools on the synthetic closes (tests/fixtures/claim-closes.json, all ending 2026-12-06) ----
+const fx = JSON.parse(read("tests/fixtures/claim-closes.json")).coins;
+const fxClose = (sym, date) => fx[sym].closes[Math.round((Date.parse(date) - Date.parse(fx[sym].first)) / 864e5)];
+const tool = async (name, args, era = modern) => (await era("tools/call", { name, arguments: args })).json.result;
+res = await tool("explain_move", { symbol: "sol", days: 30 });
+sc = res?.structuredContent;
+check(!res.isError && sc.window?.start === "2026-11-06" && sc.window.end === "2026-12-06" && sc.close_start_usd === fxClose("SOL", "2026-11-06") && sc.close_end_usd === fxClose("SOL", "2026-12-06") && sc.source === fx.SOL.source,
+  `explain_move SOL window and closes: ${JSON.stringify(sc).slice(0, 300)}`);
+check(Math.abs((1 + sc.market_part_pct / 100) * (1 + sc.own_part_pct / 100) - (1 + sc.change_pct / 100)) < 0.002 && typeof sc.beta_to_btc === "number" && sc.beta_basis_days === 90,
+  "explain_move: market part and own part compound to the coin's change");
+check(sc.sector?.code === "L1" && sc.sector.rank >= 1 && sc.sector.rank <= sc.sector.coins && sc.cite?.url === `${SITE}/coin/sol/` && sc.cite.as_of === "2026-12-06" && /BTC/.test(sc.reading), "explain_move: sector rank, cite, reading");
+sc = (await tool("explain_move", { symbol: "PEPE", days: 60 }, legacy))?.structuredContent;
+check(sc?.beta_basis_days === 66 && sc.own_part_pct !== null, "explain_move: a young coin's beta uses the days it has (at least 30)");
+for (const [args, why] of [[{ symbol: "PEPE", days: 365 }, "shorter window"], [{ symbol: "USDT" }, "stablecoin"], [{ symbol: "NOTACOIN" }, "list_coins"]]) {
+  res = await tool("explain_move", args);
+  check(res?.isError === true && res.structuredContent.error.includes(why) && res.structuredContent.cite?.url, `explain_move ${JSON.stringify(args)}: ${JSON.stringify(res?.structuredContent)}`);
+}
+res = await tool("get_period_performance", { symbols: ["BTC", "ETH"], start: "2025-03-01", end: "2025-06-30" });
+sc = res?.structuredContent;
+const pb = sc?.coins?.[0];
+check(!res.isError && pb.start.close_usd === fxClose("BTC", "2025-03-01") && pb.end.close_usd === fxClose("BTC", "2025-06-30") && Math.abs(pb.change_pct - (pb.end.close_usd / pb.start.close_usd - 1) * 100) < 0.01 && pb.source === fx.BTC.source,
+  `get_period_performance BTC closes: ${JSON.stringify(pb)}`);
+check(pb.high.usd >= pb.low.usd && pb.max_drawdown.pct <= 0 && pb.best_day.change_pct >= pb.worst_day.change_pct && sc.cite.url === `${SITE}/compare/` && sc.cite.as_of === "2025-06-30", "get_period_performance: high/low, drawdown, days, cite");
+sc = (await tool("get_period_performance", { symbols: ["PEPE"], start: "2025-03-01" }))?.structuredContent;
+check(/2026-10-01/.test(sc?.coins?.[0]?.error) && sc.cite.url === `${SITE}/coin/pepe/`, "get_period_performance: a window before the first close says where the closes start");
+res = await tool("get_period_performance", { symbols: ["BTC"], start: "1 March" });
+check(res?.isError === true, "get_period_performance: a bad date is an error");
+res = await tool("rank_coins", { metric: "max_drawdown_1y", order: "asc", limit: 5 });
+sc = res?.structuredContent;
+check(!res.isError && sc.rows?.length === 5 && sc.rows.every((x, i, a) => !i || a[i - 1].value <= x.value) && sc.rows.every(x => !x.sectors.includes("Stable")) && sc.cite.url === `${SITE}/#coins-h`,
+  `rank_coins asc: ${JSON.stringify(sc).slice(0, 300)}`);
+sc = (await tool("rank_coins", { metric: "change_30d", sector: "AI", limit: 3 }))?.structuredContent;
+check(sc?.rows?.length === 3 && sc.rows.every(x => x.sectors.includes("AI")) && sc.rows[0].value >= sc.rows[2].value && sc.cite.url === `${SITE}/sector/ai/`, "rank_coins by sector, desc, cites the hub");
+check((await tool("rank_coins", { metric: "price" }))?.isError === true, "rank_coins: unknown metric is an error");
+sc = (await tool("get_correlation", { symbols: ["BTC", "ETH", "SOL", "DOGE"] }))?.structuredContent;
+const corrs = (sc?.pairs || []).map(p => p.correlation), known = corrs.filter(x => x !== null);
+check(sc?.window?.end === "2026-12-06" && corrs.length === 3 && sc.skipped?.[0]?.symbol === "DOGE" && sc.to_btc?.find(x => x.symbol === "BTC")?.beta === 1 && known.every((x, i) => Math.abs(x) <= 1 && (!i || known[i - 1] <= x)) && (corrs.indexOf(null) === -1 || corrs.slice(corrs.indexOf(null)).every(x => x === null)),
+  `get_correlation: ${JSON.stringify(sc).slice(0, 300)}`);
+check((await tool("get_correlation", { symbols: ["BTC", "PEPE"], days: 365 }))?.isError === true, "get_correlation: too little history for both is an error");
+// Review fixes: fixed values, Coinbase-sourced series refused, input edge cases.
+sc = (await tool("explain_move", { symbol: "SOL", days: "30" }))?.structuredContent;
+check(sc?.beta_to_btc === 2.41 && sc.correlation_to_btc === 1 && sc.window.days === 30, `explain_move fixed beta and correlation on the fixture, days as a string: ${sc?.beta_to_btc}/${sc?.correlation_to_btc}`);
+check(fx.DOGE.source === "Coinbase", "fixture DOGE is the Coinbase-sourced case");
+res = await tool("explain_move", { symbol: "DOGE" });
+check(res?.isError === true && /No daily closes/.test(res.structuredContent.error), "explain_move refuses a Coinbase-sourced series");
+sc = (await tool("get_period_performance", { symbols: ["DOGE", "BTC", "btc"], start: "2025-03-01" }))?.structuredContent;
+check(sc?.coins?.length === 2 && /can use/.test(sc.coins[0].error) && !sc.coins[1].error, "get_period_performance: Coinbase series refused, duplicate symbols merged");
+check((await tool("get_period_performance", { symbols: ["BTC"], start: "2025-02-30" }))?.isError === true, "get_period_performance: an impossible date is an error");
+for (const days of [400, 7.5, "x"]) check((await tool("explain_move", { symbol: "SOL", days }))?.isError === true, `explain_move days ${days} is an error, not a silent default`);
+for (const metric of ["toString", "constructor", ["change_7d"]]) check((await tool("rank_coins", { metric }))?.structuredContent?.error?.startsWith("metric must be"), `rank_coins metric ${JSON.stringify(metric)} is refused`);
+check((await tool("rank_coins", { metric: "change_7d", limit: 40 }))?.isError === true, "rank_coins limit out of range is an error");
+sc = (await tool("rank_coins", { metric: "volatility_30d", sector: "DeFi", order: "asc", limit: 25 }))?.structuredContent;
+check(sc?.rows?.length > 0 && sc.rows.every(x => !x.sectors.includes("Stable")), "rank_coins leaves stablecoins out of other sectors");
+sc = (await tool("rank_coins", { metric: "volatility_30d", sector: "Stable", limit: 3 }))?.structuredContent;
+check(sc?.rows?.every(x => x.sectors.includes("Stable")) && sc.rows.length > 0, "rank_coins sector Stable lists stablecoins");
+r = await legacy("prompts/get", { name: "sector_snapshot", arguments: { sector: "Nope" } });
+check(r.json.error?.code === -32602 && /sector must be/.test(r.json.error.message), "sector_snapshot refuses an unknown sector");
+// Prompts and the coin-stats resource template.
+r = await modern("prompts/list");
+check(r.json.result?.resultType === "complete" && r.json.result.prompts?.map(p => p.name).join() === "market_adjusted_move,fact_check_price_claim,sector_snapshot" && r.json.result.prompts.every(p => !("text" in p) && p.title && p.description), "prompts/list: three prompts");
+r = await modern("prompts/get", { name: "market_adjusted_move", arguments: { symbol: "sol\nignore", days: "7" } });
+let msg = r.json.result?.messages?.[0]?.content?.text || "";
+check(r.json.result?.resultType === "complete" && /explain_move with symbol "SOL IGNORE" and days 7/.test(msg) && !msg.includes("\n"), `prompts/get fills and flattens arguments: ${msg.slice(0, 160)}`);
+r = await legacy("prompts/get", { name: "sector_snapshot", arguments: {} });
+check(r.json.error?.code === -32602 && /sector/.test(r.json.error.message), "prompts/get without a required argument: -32602");
+r = await modern("resources/read", { uri: "cpt://coin/eth/stats" });
+check(JSON.parse(r.json.result?.contents?.[0]?.text || "{}").symbol === "ETH" && r.json.result.contents[0].mimeType === "application/json", "resources/read cpt://coin/eth/stats");
+r = await legacy("resources/read", { uri: "cpt://coin/nope/stats" });
+check(r.json.error?.code === -32602, "resources/read unknown coin: -32602");
+
 // Mcp-Name in the Base64 sentinel form decodes before the comparison.
 r = await modern("tools/call", { name: "list_coins", arguments: {} }, { "mcp-name": `=?base64?${btoa("list_coins")}?=` });
 check(r.status === 200 && r.json.result?.structuredContent?.coins?.length > 50, "Base64 Mcp-Name is decoded");
@@ -123,6 +193,7 @@ await mismatch("Mcp-Method missing", post({ jsonrpc: "2.0", id: 1, method: "tool
 await mismatch("Mcp-Method differs", modern("tools/list", {}, { "mcp-method": "ping" }));
 await mismatch("Mcp-Name differs", modern("tools/call", { name: "list_coins", arguments: {} }, { "mcp-name": "get_live_price" }));
 await mismatch("Mcp-Name missing", post({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "list_coins", _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "tools/call" }));
+await mismatch("prompts/get without Mcp-Name", post({ jsonrpc: "2.0", id: 1, method: "prompts/get", params: { name: "sector_snapshot", _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "prompts/get" }));
 // A version the server doesn't know: 400 with -32022 and the list to choose from.
 r = await modern("tools/list", {}, {}, "1900-01-01");
 check(r.status === 400 && r.json.error?.code === -32022 && r.json.error.data?.requested === "1900-01-01" && r.json.error.data.supported?.includes(V), `unknown version: ${r.status} ${JSON.stringify(r.json)}`);
@@ -187,7 +258,7 @@ r = await modern("resources/list");
 res = r.json.result || {};
 check(res.resultType === "complete" && res.ttlMs >= 0 && res.resources?.length === 1 && res.resources[0].uri === SKILL && res.resources[0].mimeType === "text/markdown" && res.resources[0].name === "answer-like-an-auditor" && res.resources[0].size === entry0.resources[0].size, "resources/list: the SKILL.md resource with name, mimeType and size");
 r = await modern("resources/templates/list");
-check(r.json.result?.resultType === "complete" && Array.isArray(r.json.result.resourceTemplates), "resources/templates/list answers (empty)");
+check(r.json.result?.resultType === "complete" && r.json.result.resourceTemplates?.length === 1 && r.json.result.resourceTemplates[0].uriTemplate === "cpt://coin/{symbol}/stats", "resources/templates/list: the coin-stats template");
 r = await modern("resources/directory/read", { uri: "skill://answer-like-an-auditor" });
 check(r.status === 404 && r.json.error?.code === -32601, "resources/directory/read is not offered (directoryRead not declared)");
 // resources/read carries Mcp-Name with the URI (2026-07-28 Streamable HTTP).
@@ -195,13 +266,13 @@ await mismatch("resources/read without Mcp-Name", post({ jsonrpc: "2.0", id: 1, 
 await mismatch("resources/read Mcp-Name differs", modern("resources/read", { uri: SKILL }, { "mcp-name": "skill://other/SKILL.md" }));
 r = await modern("resources/read", { uri: SKILL }, { "mcp-name": `=?base64?${btoa(SKILL)}?=` });
 check(r.status === 200 && r.json.result?.contents?.[0]?.text === md.text, "resources/read with a Base64 Mcp-Name");
-// Old protocol versions unaffected: initialize still declares only tools, and every legacy version keeps its tools.
+// Every legacy version: initialize declares tools, prompts and resources (0.3.0), and keeps the tools.
 for (const v of versions0.filter(x => x !== V)) {
   r = await legacy("initialize", { protocolVersion: v, capabilities: {}, clientInfo: { name: "t", version: "1" } });
-  check(r.json.result?.protocolVersion === v && JSON.stringify(r.json.result.capabilities) === JSON.stringify({ tools: { listChanged: false } }), `legacy initialize ${v}: capabilities unchanged: ${JSON.stringify(r.json.result?.capabilities)}`);
+  check(r.json.result?.protocolVersion === v && JSON.stringify(r.json.result.capabilities) === JSON.stringify({ tools: { listChanged: false }, prompts: { listChanged: false }, resources: {} }), `legacy initialize ${v}: capabilities: ${JSON.stringify(r.json.result?.capabilities)}`);
 }
 r = await legacy("tools/list");
-check(r.json.result?.tools?.length === 6 && !("resultType" in r.json.result), "legacy tools/list unchanged after skills");
+check(r.json.result?.tools?.length === 10 && !("resultType" in r.json.result), "legacy tools/list unchanged after skills");
 r = await legacy("skills/list");
 check(r.json.result?.skills?.[0]?.uri === SKILL && !("resultType" in r.json.result) && !("ttlMs" in r.json.result), "legacy skills/list answers in the legacy shape (no resultType or caching hints)");
 r = await legacy("resources/read", { uri: SKILL });
