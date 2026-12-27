@@ -67,22 +67,18 @@ to build these is off (no repository access), so threads do, on `claude/ai-<YYYY
 Ranked 27 Dec 2026 after the history review (`docs/knowledge/research/2026-12-27-history-review.md`): wrong numbers and privacy first, then
 checks that would have caught our past failures, then features people search for.
 
-- [ ] **1. One exchange decides a coin's 24 h change.** What: `applyTick` in `assets/app.js` stores the change from whichever exchange traded last, so on
-  7 Dec 13 coins moved more than 1.5 points within 20 seconds and some changed sign; sorting, movers, sentence filter and the AI tools
-  use the same figure. Pick one source per coin (the one with the most volume, changed only when it goes quiet), and take direction flashes and alerts from it
-  too. Say on /about/ which source is used. In `tests/screener.cjs` use frozen prices: seven check failures came from this. Done when: a
-  test feeds three exchanges with different changes and the shown figure doesn't flip; QA passes. Needs: the owner's yes to the source rule, because it changes what the number means; about 0.3 KB in
-  `app.min.js`, which has 0.2 KB left, so do item 5 first or remove something. PR 59 and 67 touch alerts: build after they merge.
-- [ ] **2. Sync link: carry the portfolio after `#`.** What: the "Sync link" puts its data in the query string, which a browser sends with the page request when the link is
-  opened. After `#` it stays on the device, as /about/ promises for portfolios. Keep reading old `?w=&b=` links, and ask before replacing a saved portfolio. Done when: a test opens a new link and an old
-  one, no request carries `b=` for a new link, and Cancel keeps the old portfolio; QA passes.
+- [x] **1. One exchange decides a coin's 24 h change.** Live 28 Dec (PR 102). The busiest exchange heard from sets the change and range, the
+  flashes and the alerts, until it has been quiet for 2 minutes (`applyTick` in `assets/app.js`, `tests/one-exchange.cjs`); /about/ says so. PR 59 and 67
+  touch alerts and must merge `main` first.
+- [x] **2. Sync link: carry the portfolio after `#`.** Live 28 Dec (PR 102), in `assets/home-plus.js` with `tests/synclink.cjs`. Asks before replacing
+  saved holdings; old `?w=&b=` links still work.
 - [ ] **3. Checks that notice stale data and jobs that did nothing.** What: `scripts/check-live.mjs` fails when the live coin pages' data date is more than 9 days
   old (the 21 Dec refresh was refused, and every check stayed green); the mirror and IndexNow jobs end with a warning when they publish or confirm
   nothing. Done when: a fixture with an old date fails, today's data passes.
 - [ ] **4. Layout-shift and phone checks in the QA run.** What: a test loads home, five coin pages with the longest names, a hub, a compare page and /market/ at 375 px and
   fails above 0.05 layout shift; `tests/axe.cjs` also runs at 375 px. Shift of 0.12 to 0.18 went unseen for weeks. Done when: both run in
   "Full QA" and pass on `main`.
-- [ ] **5. Make room in `app.min.js` and `app.min.css`.** What: both have under 0.6 KB left, so the next feature can't land. Move the heatmap code (about 5 KB
+- [ ] **5. Make room in `app.min.js` and `app.min.css`.** What: 1.8 KB and 0.5 KB are left, so most new features can't land. Move the heatmap code (about 5 KB
   minified) out of `app.js` into a file only `/heatmap/` loads, and page-only styles (heatmap, Market TV) out of `app.css`; no behaviour change. Done when: at least 4 KB of
   `app.min.js` is free, budgets are lowered to match, QA passes.
 - [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** Built: PR 67, after PR 59; the owner said to put both live (26 Dec). What: every alert that fires leaves a receipt
