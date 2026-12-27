@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=97c370bf96" defer></script>
+  <script src="/assets/coins.min.js?v=37626a1819" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -108,7 +108,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
         <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/zen.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="coin-h">Horizen (ZEN) price today in USD</h1></div>
-        <p class="hero-price is-stale" id="cpPrice">$3.287</p>
+        <p class="hero-price is-stale" id="cpPrice">$3.278</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#92</span>
@@ -137,7 +137,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$56.99M</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$56.84M</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (CB+BN)</div><div class="metric-val" id="cpVol">—</div></div>
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">17,338,500 ZEN</div></div>
       <div class="metric-box">
@@ -329,38 +329,38 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="3.287" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="3.278" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 ZEN = $3.287</strong> <span id="cvInverse"></span></p>
+        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 ZEN = $3.278</strong> <span id="cvInverse"></span></p>
       </div>
       <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>ZEN to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">ZEN</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
-            <tr><td class="col-left">1 ZEN</td><td data-cv-amt="1">$3.287</td></tr>
-            <tr><td class="col-left">5 ZEN</td><td data-cv-amt="5">$16.44</td></tr>
-            <tr><td class="col-left">10 ZEN</td><td data-cv-amt="10">$32.87</td></tr>
-            <tr><td class="col-left">25 ZEN</td><td data-cv-amt="25">$82.18</td></tr>
-            <tr><td class="col-left">50 ZEN</td><td data-cv-amt="50">$164.35</td></tr>
-            <tr><td class="col-left">100 ZEN</td><td data-cv-amt="100">$328.70</td></tr>
-            <tr><td class="col-left">500 ZEN</td><td data-cv-amt="500">$1,643.50</td></tr>
-            <tr><td class="col-left">1,000 ZEN</td><td data-cv-amt="1000">$3,287.00</td></tr>
+            <tr><td class="col-left">1 ZEN</td><td data-cv-amt="1">$3.278</td></tr>
+            <tr><td class="col-left">5 ZEN</td><td data-cv-amt="5">$16.39</td></tr>
+            <tr><td class="col-left">10 ZEN</td><td data-cv-amt="10">$32.78</td></tr>
+            <tr><td class="col-left">25 ZEN</td><td data-cv-amt="25">$81.95</td></tr>
+            <tr><td class="col-left">50 ZEN</td><td data-cv-amt="50">$163.90</td></tr>
+            <tr><td class="col-left">100 ZEN</td><td data-cv-amt="100">$327.80</td></tr>
+            <tr><td class="col-left">500 ZEN</td><td data-cv-amt="500">$1,639.00</td></tr>
+            <tr><td class="col-left">1,000 ZEN</td><td data-cv-amt="1000">$3,278.00</td></tr>
           </tbody>
         </table>
         <table class="history-table conv-table">
           <caption><span data-cv-other>USD</span> to ZEN</caption>
           <thead><tr><th scope="col" class="col-left"><span data-cv-other>USD</span></th><th scope="col">ZEN</th></tr></thead>
           <tbody>
-            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">0.304229 ZEN</td></tr>
-            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">3.042288 ZEN</td></tr>
-            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">15.211439 ZEN</td></tr>
-            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">30.422878 ZEN</td></tr>
-            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">152.11439 ZEN</td></tr>
-            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">304.22878 ZEN</td></tr>
-            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">1,521.14 ZEN</td></tr>
-            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">3,042.29 ZEN</td></tr>
+            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">0.305064 ZEN</td></tr>
+            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">3.050641 ZEN</td></tr>
+            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">15.253203 ZEN</td></tr>
+            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">30.506406 ZEN</td></tr>
+            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">152.532032 ZEN</td></tr>
+            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">305.064063 ZEN</td></tr>
+            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">1,525.32 ZEN</td></tr>
+            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">3,050.64 ZEN</td></tr>
           </tbody>
         </table>
       </div>
@@ -390,8 +390,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/1inch/">1INCH <span>1inch Network</span></a>
           <a href="/coin/super/">SUPER <span>SuperVerse</span></a>
           <a href="/coin/nmr/">NMR <span>Numeraire</span></a>
-          <a href="/coin/lpt/">LPT <span>Livepeer</span></a>
           <a href="/coin/dydx/">DYDX <span>dYdX</span></a>
+          <a href="/coin/lpt/">LPT <span>Livepeer</span></a>
       </div>
       <h3>More top coins</h3>
       <div class="related-list">

@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=97c370bf96" defer></script>
+  <script src="/assets/coins.min.js?v=37626a1819" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -108,7 +108,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
         <div class="coin-title"><span class="coin-avatar" aria-hidden="true">MEW</span><h1 id="coin-h">cat in a dogs world (MEW) price today in USD</h1></div>
-        <p class="hero-price is-stale" id="cpPrice">$0.000268</p>
+        <p class="hero-price is-stale" id="cpPrice">$0.000267</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#106</span>
@@ -137,7 +137,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$23.85M</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$23.73M</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (KR)</div><div class="metric-val" id="cpVol">—</div></div>
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">88.89B MEW</div></div>
       <div class="metric-box">
@@ -325,38 +325,38 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.0002683" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.000267" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 MEW = $0.000268</strong> <span id="cvInverse"></span></p>
+        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 MEW = $0.000267</strong> <span id="cvInverse"></span></p>
       </div>
       <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>MEW to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">MEW</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
-            <tr><td class="col-left">10,000 MEW</td><td data-cv-amt="10000">$2.683</td></tr>
-            <tr><td class="col-left">100,000 MEW</td><td data-cv-amt="100000">$26.83</td></tr>
-            <tr><td class="col-left">1,000,000 MEW</td><td data-cv-amt="1000000">$268.30</td></tr>
-            <tr><td class="col-left">10,000,000 MEW</td><td data-cv-amt="10000000">$2,683.00</td></tr>
-            <tr><td class="col-left">100,000,000 MEW</td><td data-cv-amt="100000000">$26,830.00</td></tr>
-            <tr><td class="col-left">1,000,000,000 MEW</td><td data-cv-amt="1000000000">$268,300.00</td></tr>
-            <tr><td class="col-left">10,000,000,000 MEW</td><td data-cv-amt="10000000000">$2,683,000.00</td></tr>
-            <tr><td class="col-left">100,000,000,000 MEW</td><td data-cv-amt="100000000000">$26,830,000.00</td></tr>
+            <tr><td class="col-left">10,000 MEW</td><td data-cv-amt="10000">$2.670</td></tr>
+            <tr><td class="col-left">100,000 MEW</td><td data-cv-amt="100000">$26.70</td></tr>
+            <tr><td class="col-left">1,000,000 MEW</td><td data-cv-amt="1000000">$267.00</td></tr>
+            <tr><td class="col-left">10,000,000 MEW</td><td data-cv-amt="10000000">$2,670.00</td></tr>
+            <tr><td class="col-left">100,000,000 MEW</td><td data-cv-amt="100000000">$26,700.00</td></tr>
+            <tr><td class="col-left">1,000,000,000 MEW</td><td data-cv-amt="1000000000">$267,000.00</td></tr>
+            <tr><td class="col-left">10,000,000,000 MEW</td><td data-cv-amt="10000000000">$2,670,000.00</td></tr>
+            <tr><td class="col-left">100,000,000,000 MEW</td><td data-cv-amt="100000000000">$26,700,000.00</td></tr>
           </tbody>
         </table>
         <table class="history-table conv-table">
           <caption><span data-cv-other>USD</span> to MEW</caption>
           <thead><tr><th scope="col" class="col-left"><span data-cv-other>USD</span></th><th scope="col">MEW</th></tr></thead>
           <tbody>
-            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">3,727.17 MEW</td></tr>
-            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">37,271.71 MEW</td></tr>
-            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">186,359 MEW</td></tr>
-            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">372,717 MEW</td></tr>
-            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">1,863,586 MEW</td></tr>
-            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">3,727,171 MEW</td></tr>
-            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">18,635,855 MEW</td></tr>
-            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">37,271,711 MEW</td></tr>
+            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">3,745.32 MEW</td></tr>
+            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">37,453.18 MEW</td></tr>
+            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">187,266 MEW</td></tr>
+            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">374,532 MEW</td></tr>
+            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">1,872,659 MEW</td></tr>
+            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">3,745,318 MEW</td></tr>
+            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">18,726,592 MEW</td></tr>
+            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">37,453,184 MEW</td></tr>
           </tbody>
         </table>
       </div>
@@ -384,8 +384,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <h3>Similar market cap</h3>
       <div class="related-list">
           <a href="/coin/ankr/">ANKR <span>Ankr</span></a>
-          <a href="/coin/iotx/">IOTX <span>IoTeX</span></a>
           <a href="/coin/rose/">ROSE <span>Oasis</span></a>
+          <a href="/coin/iotx/">IOTX <span>IoTeX</span></a>
           <a href="/coin/pha/">PHA <span>Phala Network</span></a>
       </div>
       <h3>More top coins</h3>

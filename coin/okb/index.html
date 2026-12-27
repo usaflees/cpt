@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=97c370bf96" defer></script>
+  <script src="/assets/coins.min.js?v=37626a1819" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -108,7 +108,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
         <div class="coin-title"><span class="coin-avatar" aria-hidden="true">OKB</span><h1 id="coin-h">OKB price today in USD</h1></div>
-        <p class="hero-price is-stale" id="cpPrice">$82.77</p>
+        <p class="hero-price is-stale" id="cpPrice">$82.42</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#27</span>
@@ -137,7 +137,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$1.74B</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$1.73B</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (KR)</div><div class="metric-val" id="cpVol">—</div></div>
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">21,000,000 OKB</div></div>
       <div class="metric-box">
@@ -211,11 +211,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
     <section class="page-section" aria-labelledby="chain-h">
       <h2 id="chain-h">OKB on-chain activity</h2>
-      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the X Layer network held $266 million of users' deposits (total value locked, or TVL), up 43.9% over 30 days and up 1080.6% over a year. That is the highest DefiLlama has recorded for the network. $1.3 billion of dollar stablecoins are held on X Layer. Its decentralized exchanges handled $750 million of trades in the last 30 days, down 35.7% on the 30 days before.</p>
+      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the X Layer network held $266 million of users' deposits (total value locked, or TVL), up 43.9% over 30 days and up 1080.3% over a year. That is the highest DefiLlama has recorded for the network. $1.3 billion of dollar stablecoins are held on X Layer. Its decentralized exchanges handled $750 million of trades in the last 30 days, down 35.7% on the 30 days before.</p>
       <div class="stat-grid">
         <div class="metric-box"><div class="metric-label">Value locked (TVL)</div><div class="metric-val">$266 million</div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-up">+43.91%</span></div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-up">+1080.58%</span></div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-up">+43.87%</span></div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-up">+1080.29%</span></div></div>
         <div class="metric-box"><div class="metric-label">Record TVL</div><div class="metric-val">$267 million</div><div class="metric-label">December 24, 2026</div></div>
         <div class="metric-box"><div class="metric-label">Stablecoins on the network</div><div class="metric-val">$1.3 billion</div></div>
         <div class="metric-box"><div class="metric-label">DEX volume, 30 days</div><div class="metric-val">$750 million</div><div class="metric-label">-35.74% on the previous 30</div></div>
@@ -334,38 +334,38 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="82.77" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="82.42" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 OKB = $82.77</strong> <span id="cvInverse"></span></p>
+        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 OKB = $82.42</strong> <span id="cvInverse"></span></p>
       </div>
       <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>OKB to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">OKB</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
-            <tr><td class="col-left">1 OKB</td><td data-cv-amt="1">$82.77</td></tr>
-            <tr><td class="col-left">5 OKB</td><td data-cv-amt="5">$413.85</td></tr>
-            <tr><td class="col-left">10 OKB</td><td data-cv-amt="10">$827.70</td></tr>
-            <tr><td class="col-left">25 OKB</td><td data-cv-amt="25">$2,069.25</td></tr>
-            <tr><td class="col-left">50 OKB</td><td data-cv-amt="50">$4,138.50</td></tr>
-            <tr><td class="col-left">100 OKB</td><td data-cv-amt="100">$8,277.00</td></tr>
-            <tr><td class="col-left">500 OKB</td><td data-cv-amt="500">$41,385.00</td></tr>
-            <tr><td class="col-left">1,000 OKB</td><td data-cv-amt="1000">$82,770.00</td></tr>
+            <tr><td class="col-left">1 OKB</td><td data-cv-amt="1">$82.42</td></tr>
+            <tr><td class="col-left">5 OKB</td><td data-cv-amt="5">$412.10</td></tr>
+            <tr><td class="col-left">10 OKB</td><td data-cv-amt="10">$824.20</td></tr>
+            <tr><td class="col-left">25 OKB</td><td data-cv-amt="25">$2,060.50</td></tr>
+            <tr><td class="col-left">50 OKB</td><td data-cv-amt="50">$4,121.00</td></tr>
+            <tr><td class="col-left">100 OKB</td><td data-cv-amt="100">$8,242.00</td></tr>
+            <tr><td class="col-left">500 OKB</td><td data-cv-amt="500">$41,210.00</td></tr>
+            <tr><td class="col-left">1,000 OKB</td><td data-cv-amt="1000">$82,420.00</td></tr>
           </tbody>
         </table>
         <table class="history-table conv-table">
           <caption><span data-cv-other>USD</span> to OKB</caption>
           <thead><tr><th scope="col" class="col-left"><span data-cv-other>USD</span></th><th scope="col">OKB</th></tr></thead>
           <tbody>
-            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">0.0120817 OKB</td></tr>
-            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">0.120817 OKB</td></tr>
-            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">0.604084 OKB</td></tr>
-            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">1.208167 OKB</td></tr>
-            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">6.040836 OKB</td></tr>
-            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">12.081672 OKB</td></tr>
-            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">60.408361 OKB</td></tr>
-            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">120.816721 OKB</td></tr>
+            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">0.012133 OKB</td></tr>
+            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">0.12133 OKB</td></tr>
+            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">0.606649 OKB</td></tr>
+            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">1.213298 OKB</td></tr>
+            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">6.066489 OKB</td></tr>
+            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">12.132977 OKB</td></tr>
+            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">60.664887 OKB</td></tr>
+            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">121.329774 OKB</td></tr>
           </tbody>
         </table>
       </div>

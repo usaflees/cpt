@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=97c370bf96" defer></script>
+  <script src="/assets/coins.min.js?v=37626a1819" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -108,7 +108,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
         <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/doge.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="coin-h">Dogecoin (DOGE) price today in USD</h1></div>
-        <p class="hero-price is-stale" id="cpPrice">$0.0486</p>
+        <p class="hero-price is-stale" id="cpPrice">$0.0484</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#11</span>
@@ -137,7 +137,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$8.18B</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$8.13B</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">168.16B DOGE</div></div>
       <div class="metric-box">
@@ -215,11 +215,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
     <section class="page-section" aria-labelledby="chain-h">
       <h2 id="chain-h">DOGE on-chain activity</h2>
-      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the Dogecoin network held $1.1 million of users' deposits (total value locked, or TVL), down 14.7% over 30 days and down 91.0% over a year. The highest DefiLlama has recorded was $26.6 million on September 14, 2025; TVL is 96% below that now.</p>
+      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the Dogecoin network held $1.1 million of users' deposits (total value locked, or TVL), down 13.8% over 30 days and down 90.9% over a year. The highest DefiLlama has recorded was $26.6 million on September 14, 2025; TVL is 96% below that now.</p>
       <div class="stat-grid">
         <div class="metric-box"><div class="metric-label">Value locked (TVL)</div><div class="metric-val">$1.1 million</div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-down">-14.74%</span></div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-down">-91.00%</span></div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-down">-13.85%</span></div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-down">-90.90%</span></div></div>
         <div class="metric-box"><div class="metric-label">Record TVL</div><div class="metric-val">$26.6 million</div><div class="metric-label">September 14, 2025</div></div>
       </div>
       <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of December 26, 2026. Updated weekly. TVL counts tokens that users have deposited in apps on Dogecoin; it is not DOGE's market cap.</p>
@@ -349,38 +349,38 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.04862" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.04837" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 DOGE = $0.0486</strong> <span id="cvInverse"></span></p>
+        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 DOGE = $0.0484</strong> <span id="cvInverse"></span></p>
       </div>
       <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>DOGE to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">DOGE</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
-            <tr><td class="col-left">10 DOGE</td><td data-cv-amt="10">$0.4862</td></tr>
-            <tr><td class="col-left">100 DOGE</td><td data-cv-amt="100">$4.862</td></tr>
-            <tr><td class="col-left">500 DOGE</td><td data-cv-amt="500">$24.31</td></tr>
-            <tr><td class="col-left">1,000 DOGE</td><td data-cv-amt="1000">$48.62</td></tr>
-            <tr><td class="col-left">5,000 DOGE</td><td data-cv-amt="5000">$243.10</td></tr>
-            <tr><td class="col-left">10,000 DOGE</td><td data-cv-amt="10000">$486.20</td></tr>
-            <tr><td class="col-left">50,000 DOGE</td><td data-cv-amt="50000">$2,431.00</td></tr>
-            <tr><td class="col-left">100,000 DOGE</td><td data-cv-amt="100000">$4,862.00</td></tr>
+            <tr><td class="col-left">10 DOGE</td><td data-cv-amt="10">$0.4837</td></tr>
+            <tr><td class="col-left">100 DOGE</td><td data-cv-amt="100">$4.837</td></tr>
+            <tr><td class="col-left">500 DOGE</td><td data-cv-amt="500">$24.19</td></tr>
+            <tr><td class="col-left">1,000 DOGE</td><td data-cv-amt="1000">$48.37</td></tr>
+            <tr><td class="col-left">5,000 DOGE</td><td data-cv-amt="5000">$241.85</td></tr>
+            <tr><td class="col-left">10,000 DOGE</td><td data-cv-amt="10000">$483.70</td></tr>
+            <tr><td class="col-left">50,000 DOGE</td><td data-cv-amt="50000">$2,418.50</td></tr>
+            <tr><td class="col-left">100,000 DOGE</td><td data-cv-amt="100000">$4,837.00</td></tr>
           </tbody>
         </table>
         <table class="history-table conv-table">
           <caption><span data-cv-other>USD</span> to DOGE</caption>
           <thead><tr><th scope="col" class="col-left"><span data-cv-other>USD</span></th><th scope="col">DOGE</th></tr></thead>
           <tbody>
-            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">20.567668 DOGE</td></tr>
-            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">205.676676 DOGE</td></tr>
-            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">1,028.38 DOGE</td></tr>
-            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">2,056.77 DOGE</td></tr>
-            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">10,283.83 DOGE</td></tr>
-            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">20,567.67 DOGE</td></tr>
-            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">102,838 DOGE</td></tr>
-            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">205,677 DOGE</td></tr>
+            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">20.673971 DOGE</td></tr>
+            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">206.739715 DOGE</td></tr>
+            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">1,033.7 DOGE</td></tr>
+            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">2,067.4 DOGE</td></tr>
+            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">10,336.99 DOGE</td></tr>
+            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">20,673.97 DOGE</td></tr>
+            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">103,370 DOGE</td></tr>
+            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">206,740 DOGE</td></tr>
           </tbody>
         </table>
       </div>

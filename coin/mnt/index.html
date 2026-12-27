@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=97c370bf96" defer></script>
+  <script src="/assets/coins.min.js?v=37626a1819" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -108,7 +108,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
         <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-light" src="/coin-icons/mnt.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="coin-h">Mantle (MNT) price today in USD</h1></div>
-        <p class="hero-price is-stale" id="cpPrice">$0.1947</p>
+        <p class="hero-price is-stale" id="cpPrice">$0.1935</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#43</span>
@@ -137,7 +137,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$633.35M</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$629.44M</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (KR)</div><div class="metric-val" id="cpVol">—</div></div>
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">3.25B MNT</div></div>
       <div class="metric-box">
@@ -338,38 +338,38 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.1947" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.1935" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 MNT = $0.1947</strong> <span id="cvInverse"></span></p>
+        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 MNT = $0.1935</strong> <span id="cvInverse"></span></p>
       </div>
       <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>MNT to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">MNT</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
-            <tr><td class="col-left">10 MNT</td><td data-cv-amt="10">$1.947</td></tr>
-            <tr><td class="col-left">100 MNT</td><td data-cv-amt="100">$19.47</td></tr>
-            <tr><td class="col-left">500 MNT</td><td data-cv-amt="500">$97.35</td></tr>
-            <tr><td class="col-left">1,000 MNT</td><td data-cv-amt="1000">$194.70</td></tr>
-            <tr><td class="col-left">5,000 MNT</td><td data-cv-amt="5000">$973.50</td></tr>
-            <tr><td class="col-left">10,000 MNT</td><td data-cv-amt="10000">$1,947.00</td></tr>
-            <tr><td class="col-left">50,000 MNT</td><td data-cv-amt="50000">$9,735.00</td></tr>
-            <tr><td class="col-left">100,000 MNT</td><td data-cv-amt="100000">$19,470.00</td></tr>
+            <tr><td class="col-left">10 MNT</td><td data-cv-amt="10">$1.935</td></tr>
+            <tr><td class="col-left">100 MNT</td><td data-cv-amt="100">$19.35</td></tr>
+            <tr><td class="col-left">500 MNT</td><td data-cv-amt="500">$96.75</td></tr>
+            <tr><td class="col-left">1,000 MNT</td><td data-cv-amt="1000">$193.50</td></tr>
+            <tr><td class="col-left">5,000 MNT</td><td data-cv-amt="5000">$967.50</td></tr>
+            <tr><td class="col-left">10,000 MNT</td><td data-cv-amt="10000">$1,935.00</td></tr>
+            <tr><td class="col-left">50,000 MNT</td><td data-cv-amt="50000">$9,675.00</td></tr>
+            <tr><td class="col-left">100,000 MNT</td><td data-cv-amt="100000">$19,350.00</td></tr>
           </tbody>
         </table>
         <table class="history-table conv-table">
           <caption><span data-cv-other>USD</span> to MNT</caption>
           <thead><tr><th scope="col" class="col-left"><span data-cv-other>USD</span></th><th scope="col">MNT</th></tr></thead>
           <tbody>
-            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">5.136107 MNT</td></tr>
-            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">51.361068 MNT</td></tr>
-            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">256.805342 MNT</td></tr>
-            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">513.610683 MNT</td></tr>
-            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">2,568.05 MNT</td></tr>
-            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">5,136.11 MNT</td></tr>
-            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">25,680.53 MNT</td></tr>
-            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">51,361.07 MNT</td></tr>
+            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">5.167959 MNT</td></tr>
+            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">51.679587 MNT</td></tr>
+            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">258.397933 MNT</td></tr>
+            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">516.795866 MNT</td></tr>
+            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">2,583.98 MNT</td></tr>
+            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">5,167.96 MNT</td></tr>
+            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">25,839.79 MNT</td></tr>
+            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">51,679.59 MNT</td></tr>
           </tbody>
         </table>
       </div>

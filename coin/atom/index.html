@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=97c370bf96" defer></script>
+  <script src="/assets/coins.min.js?v=37626a1819" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -108,7 +108,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
         <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/atom.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="coin-h">Cosmos (ATOM) price today in USD</h1></div>
-        <p class="hero-price is-stale" id="cpPrice">$0.9370</p>
+        <p class="hero-price is-stale" id="cpPrice">$0.9340</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#50</span>
@@ -137,7 +137,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$439.83M</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$438.42M</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">469,402,000 ATOM</div></div>
       <div class="metric-box">
@@ -338,38 +338,38 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.937" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.934" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 ATOM = $0.9370</strong> <span id="cvInverse"></span></p>
+        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 ATOM = $0.9340</strong> <span id="cvInverse"></span></p>
       </div>
       <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>ATOM to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">ATOM</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
-            <tr><td class="col-left">10 ATOM</td><td data-cv-amt="10">$9.370</td></tr>
-            <tr><td class="col-left">100 ATOM</td><td data-cv-amt="100">$93.70</td></tr>
-            <tr><td class="col-left">500 ATOM</td><td data-cv-amt="500">$468.50</td></tr>
-            <tr><td class="col-left">1,000 ATOM</td><td data-cv-amt="1000">$937.00</td></tr>
-            <tr><td class="col-left">5,000 ATOM</td><td data-cv-amt="5000">$4,685.00</td></tr>
-            <tr><td class="col-left">10,000 ATOM</td><td data-cv-amt="10000">$9,370.00</td></tr>
-            <tr><td class="col-left">50,000 ATOM</td><td data-cv-amt="50000">$46,850.00</td></tr>
-            <tr><td class="col-left">100,000 ATOM</td><td data-cv-amt="100000">$93,700.00</td></tr>
+            <tr><td class="col-left">10 ATOM</td><td data-cv-amt="10">$9.340</td></tr>
+            <tr><td class="col-left">100 ATOM</td><td data-cv-amt="100">$93.40</td></tr>
+            <tr><td class="col-left">500 ATOM</td><td data-cv-amt="500">$467.00</td></tr>
+            <tr><td class="col-left">1,000 ATOM</td><td data-cv-amt="1000">$934.00</td></tr>
+            <tr><td class="col-left">5,000 ATOM</td><td data-cv-amt="5000">$4,670.00</td></tr>
+            <tr><td class="col-left">10,000 ATOM</td><td data-cv-amt="10000">$9,340.00</td></tr>
+            <tr><td class="col-left">50,000 ATOM</td><td data-cv-amt="50000">$46,700.00</td></tr>
+            <tr><td class="col-left">100,000 ATOM</td><td data-cv-amt="100000">$93,400.00</td></tr>
           </tbody>
         </table>
         <table class="history-table conv-table">
           <caption><span data-cv-other>USD</span> to ATOM</caption>
           <thead><tr><th scope="col" class="col-left"><span data-cv-other>USD</span></th><th scope="col">ATOM</th></tr></thead>
           <tbody>
-            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">1.067236 ATOM</td></tr>
-            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">10.672359 ATOM</td></tr>
-            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">53.361793 ATOM</td></tr>
-            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">106.723586 ATOM</td></tr>
-            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">533.61793 ATOM</td></tr>
-            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">1,067.24 ATOM</td></tr>
-            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">5,336.18 ATOM</td></tr>
-            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">10,672.36 ATOM</td></tr>
+            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">1.070664 ATOM</td></tr>
+            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">10.706638 ATOM</td></tr>
+            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">53.533191 ATOM</td></tr>
+            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">107.066381 ATOM</td></tr>
+            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">535.331906 ATOM</td></tr>
+            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">1,070.66 ATOM</td></tr>
+            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">5,353.32 ATOM</td></tr>
+            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">10,706.64 ATOM</td></tr>
           </tbody>
         </table>
       </div>

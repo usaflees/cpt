@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=97c370bf96" defer></script>
+  <script src="/assets/coins.min.js?v=37626a1819" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -137,7 +137,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$98.48M</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$98.29M</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">3.78B S</div></div>
       <div class="metric-box">
@@ -215,11 +215,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
     <section class="page-section" aria-labelledby="chain-h">
       <h2 id="chain-h">S on-chain activity</h2>
-      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the Sonic network held $10.0 million of users' deposits (total value locked, or TVL), down 6.0% over 30 days and down 86.3% over a year. The highest DefiLlama has recorded was $1.1 billion on May 11, 2025; TVL is 99% below that now. $49.7 million of dollar stablecoins are held on Sonic. Its decentralized exchanges handled $33.0 million of trades in the last 30 days, down 6.9% on the 30 days before.</p>
+      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the Sonic network held $10.0 million of users' deposits (total value locked, or TVL), down 5.8% over 30 days and down 86.3% over a year. The highest DefiLlama has recorded was $1.1 billion on May 11, 2025; TVL is 99% below that now. $49.7 million of dollar stablecoins are held on Sonic. Its decentralized exchanges handled $33.0 million of trades in the last 30 days, down 6.9% on the 30 days before.</p>
       <div class="stat-grid">
         <div class="metric-box"><div class="metric-label">Value locked (TVL)</div><div class="metric-val">$10.0 million</div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-down">-6.02%</span></div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-down">-86.33%</span></div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-down">-5.77%</span></div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-down">-86.29%</span></div></div>
         <div class="metric-box"><div class="metric-label">Record TVL</div><div class="metric-val">$1.1 billion</div><div class="metric-label">May 11, 2025</div></div>
         <div class="metric-box"><div class="metric-label">Stablecoins on the network</div><div class="metric-val">$49.7 million</div></div>
         <div class="metric-box"><div class="metric-label">DEX volume, 30 days</div><div class="metric-val">$33.0 million</div><div class="metric-label">-6.87% on the previous 30</div></div>
@@ -342,7 +342,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.02602" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.02597" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 S = $0.0260</strong> <span id="cvInverse"></span></p>
@@ -352,28 +352,28 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <caption>S to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">S</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
-            <tr><td class="col-left">10 S</td><td data-cv-amt="10">$0.2602</td></tr>
-            <tr><td class="col-left">100 S</td><td data-cv-amt="100">$2.602</td></tr>
-            <tr><td class="col-left">500 S</td><td data-cv-amt="500">$13.01</td></tr>
-            <tr><td class="col-left">1,000 S</td><td data-cv-amt="1000">$26.02</td></tr>
-            <tr><td class="col-left">5,000 S</td><td data-cv-amt="5000">$130.10</td></tr>
-            <tr><td class="col-left">10,000 S</td><td data-cv-amt="10000">$260.20</td></tr>
-            <tr><td class="col-left">50,000 S</td><td data-cv-amt="50000">$1,301.00</td></tr>
-            <tr><td class="col-left">100,000 S</td><td data-cv-amt="100000">$2,602.00</td></tr>
+            <tr><td class="col-left">10 S</td><td data-cv-amt="10">$0.2597</td></tr>
+            <tr><td class="col-left">100 S</td><td data-cv-amt="100">$2.597</td></tr>
+            <tr><td class="col-left">500 S</td><td data-cv-amt="500">$12.99</td></tr>
+            <tr><td class="col-left">1,000 S</td><td data-cv-amt="1000">$25.97</td></tr>
+            <tr><td class="col-left">5,000 S</td><td data-cv-amt="5000">$129.85</td></tr>
+            <tr><td class="col-left">10,000 S</td><td data-cv-amt="10000">$259.70</td></tr>
+            <tr><td class="col-left">50,000 S</td><td data-cv-amt="50000">$1,298.50</td></tr>
+            <tr><td class="col-left">100,000 S</td><td data-cv-amt="100000">$2,597.00</td></tr>
           </tbody>
         </table>
         <table class="history-table conv-table">
           <caption><span data-cv-other>USD</span> to S</caption>
           <thead><tr><th scope="col" class="col-left"><span data-cv-other>USD</span></th><th scope="col">S</th></tr></thead>
           <tbody>
-            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">38.431975 S</td></tr>
-            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">384.319754 S</td></tr>
-            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">1,921.6 S</td></tr>
-            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">3,843.2 S</td></tr>
-            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">19,215.99 S</td></tr>
-            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">38,431.98 S</td></tr>
-            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">192,160 S</td></tr>
-            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">384,320 S</td></tr>
+            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">38.505968 S</td></tr>
+            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">385.059684 S</td></tr>
+            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">1,925.3 S</td></tr>
+            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">3,850.6 S</td></tr>
+            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">19,252.98 S</td></tr>
+            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">38,505.97 S</td></tr>
+            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">192,530 S</td></tr>
+            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">385,060 S</td></tr>
           </tbody>
         </table>
       </div>

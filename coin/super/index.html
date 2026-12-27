@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=97c370bf96" defer></script>
+  <script src="/assets/coins.min.js?v=37626a1819" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -108,7 +108,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
         <div class="coin-title"><span class="coin-avatar" aria-hidden="true">SUPE</span><h1 id="coin-h">SuperVerse (SUPER) price today in USD</h1></div>
-        <p class="hero-price is-stale" id="cpPrice">$0.1004</p>
+        <p class="hero-price is-stale" id="cpPrice">$0.1019</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#90</span>
@@ -137,7 +137,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$63.09M</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$64.04M</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">628,413,000 SUPER</div></div>
       <div class="metric-box">
@@ -329,38 +329,38 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.1004" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.1019" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 SUPER = $0.1004</strong> <span id="cvInverse"></span></p>
+        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 SUPER = $0.1019</strong> <span id="cvInverse"></span></p>
       </div>
       <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>SUPER to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">SUPER</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
-            <tr><td class="col-left">10 SUPER</td><td data-cv-amt="10">$1.004</td></tr>
-            <tr><td class="col-left">100 SUPER</td><td data-cv-amt="100">$10.04</td></tr>
-            <tr><td class="col-left">500 SUPER</td><td data-cv-amt="500">$50.20</td></tr>
-            <tr><td class="col-left">1,000 SUPER</td><td data-cv-amt="1000">$100.40</td></tr>
-            <tr><td class="col-left">5,000 SUPER</td><td data-cv-amt="5000">$502.00</td></tr>
-            <tr><td class="col-left">10,000 SUPER</td><td data-cv-amt="10000">$1,004.00</td></tr>
-            <tr><td class="col-left">50,000 SUPER</td><td data-cv-amt="50000">$5,020.00</td></tr>
-            <tr><td class="col-left">100,000 SUPER</td><td data-cv-amt="100000">$10,040.00</td></tr>
+            <tr><td class="col-left">10 SUPER</td><td data-cv-amt="10">$1.019</td></tr>
+            <tr><td class="col-left">100 SUPER</td><td data-cv-amt="100">$10.19</td></tr>
+            <tr><td class="col-left">500 SUPER</td><td data-cv-amt="500">$50.95</td></tr>
+            <tr><td class="col-left">1,000 SUPER</td><td data-cv-amt="1000">$101.90</td></tr>
+            <tr><td class="col-left">5,000 SUPER</td><td data-cv-amt="5000">$509.50</td></tr>
+            <tr><td class="col-left">10,000 SUPER</td><td data-cv-amt="10000">$1,019.00</td></tr>
+            <tr><td class="col-left">50,000 SUPER</td><td data-cv-amt="50000">$5,095.00</td></tr>
+            <tr><td class="col-left">100,000 SUPER</td><td data-cv-amt="100000">$10,190.00</td></tr>
           </tbody>
         </table>
         <table class="history-table conv-table">
           <caption><span data-cv-other>USD</span> to SUPER</caption>
           <thead><tr><th scope="col" class="col-left"><span data-cv-other>USD</span></th><th scope="col">SUPER</th></tr></thead>
           <tbody>
-            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">9.960159 SUPER</td></tr>
-            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">99.601594 SUPER</td></tr>
-            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">498.007968 SUPER</td></tr>
-            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">996.015936 SUPER</td></tr>
-            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">4,980.08 SUPER</td></tr>
-            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">9,960.16 SUPER</td></tr>
-            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">49,800.8 SUPER</td></tr>
-            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">99,601.59 SUPER</td></tr>
+            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">9.813543 SUPER</td></tr>
+            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">98.135427 SUPER</td></tr>
+            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">490.677134 SUPER</td></tr>
+            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">981.354269 SUPER</td></tr>
+            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">4,906.77 SUPER</td></tr>
+            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">9,813.54 SUPER</td></tr>
+            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">49,067.71 SUPER</td></tr>
+            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">98,135.43 SUPER</td></tr>
           </tbody>
         </table>
       </div>

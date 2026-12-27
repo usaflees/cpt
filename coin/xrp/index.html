@@ -52,7 +52,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=97c370bf96" defer></script>
+  <script src="/assets/coins.min.js?v=37626a1819" defer></script>
   <script src="/assets/app.min.js?v=01af65043a" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
@@ -108,7 +108,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
         <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-light" src="/coin-icons/xrp.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="coin-h">XRP price today in USD</h1></div>
-        <p class="hero-price is-stale" id="cpPrice">$0.8028</p>
+        <p class="hero-price is-stale" id="cpPrice">$0.7998</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#6</span>
@@ -137,7 +137,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$47.99B</div></div>
+      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$47.81B</div></div>
       <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
       <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">59.78B XRP</div></div>
       <div class="metric-box">
@@ -351,38 +351,38 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.8028" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.7998" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 XRP = $0.8028</strong> <span id="cvInverse"></span></p>
+        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 XRP = $0.7998</strong> <span id="cvInverse"></span></p>
       </div>
       <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>XRP to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">XRP</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
           <tbody>
-            <tr><td class="col-left">10 XRP</td><td data-cv-amt="10">$8.028</td></tr>
-            <tr><td class="col-left">100 XRP</td><td data-cv-amt="100">$80.28</td></tr>
-            <tr><td class="col-left">500 XRP</td><td data-cv-amt="500">$401.40</td></tr>
-            <tr><td class="col-left">1,000 XRP</td><td data-cv-amt="1000">$802.80</td></tr>
-            <tr><td class="col-left">5,000 XRP</td><td data-cv-amt="5000">$4,014.00</td></tr>
-            <tr><td class="col-left">10,000 XRP</td><td data-cv-amt="10000">$8,028.00</td></tr>
-            <tr><td class="col-left">50,000 XRP</td><td data-cv-amt="50000">$40,140.00</td></tr>
-            <tr><td class="col-left">100,000 XRP</td><td data-cv-amt="100000">$80,280.00</td></tr>
+            <tr><td class="col-left">10 XRP</td><td data-cv-amt="10">$7.998</td></tr>
+            <tr><td class="col-left">100 XRP</td><td data-cv-amt="100">$79.98</td></tr>
+            <tr><td class="col-left">500 XRP</td><td data-cv-amt="500">$399.90</td></tr>
+            <tr><td class="col-left">1,000 XRP</td><td data-cv-amt="1000">$799.80</td></tr>
+            <tr><td class="col-left">5,000 XRP</td><td data-cv-amt="5000">$3,999.00</td></tr>
+            <tr><td class="col-left">10,000 XRP</td><td data-cv-amt="10000">$7,998.00</td></tr>
+            <tr><td class="col-left">50,000 XRP</td><td data-cv-amt="50000">$39,990.00</td></tr>
+            <tr><td class="col-left">100,000 XRP</td><td data-cv-amt="100000">$79,980.00</td></tr>
           </tbody>
         </table>
         <table class="history-table conv-table">
           <caption><span data-cv-other>USD</span> to XRP</caption>
           <thead><tr><th scope="col" class="col-left"><span data-cv-other>USD</span></th><th scope="col">XRP</th></tr></thead>
           <tbody>
-            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">1.24564 XRP</td></tr>
-            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">12.456403 XRP</td></tr>
-            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">62.282013 XRP</td></tr>
-            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">124.564026 XRP</td></tr>
-            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">622.82013 XRP</td></tr>
-            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">1,245.64 XRP</td></tr>
-            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">6,228.2 XRP</td></tr>
-            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">12,456.4 XRP</td></tr>
+            <tr><td class="col-left" data-cv-label="1">1 USD</td><td data-cv-amt="1" data-cv-dir="rev">1.250313 XRP</td></tr>
+            <tr><td class="col-left" data-cv-label="10">10 USD</td><td data-cv-amt="10" data-cv-dir="rev">12.503126 XRP</td></tr>
+            <tr><td class="col-left" data-cv-label="50">50 USD</td><td data-cv-amt="50" data-cv-dir="rev">62.515629 XRP</td></tr>
+            <tr><td class="col-left" data-cv-label="100">100 USD</td><td data-cv-amt="100" data-cv-dir="rev">125.031258 XRP</td></tr>
+            <tr><td class="col-left" data-cv-label="500">500 USD</td><td data-cv-amt="500" data-cv-dir="rev">625.156289 XRP</td></tr>
+            <tr><td class="col-left" data-cv-label="1000">1,000 USD</td><td data-cv-amt="1000" data-cv-dir="rev">1,250.31 XRP</td></tr>
+            <tr><td class="col-left" data-cv-label="5000">5,000 USD</td><td data-cv-amt="5000" data-cv-dir="rev">6,251.56 XRP</td></tr>
+            <tr><td class="col-left" data-cv-label="10000">10,000 USD</td><td data-cv-amt="10000" data-cv-dir="rev">12,503.13 XRP</td></tr>
           </tbody>
         </table>
       </div>
