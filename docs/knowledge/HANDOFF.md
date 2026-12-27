@@ -30,7 +30,7 @@ history (`git show f440da148:docs/knowledge/HANDOFF.md`); what it taught is in `
 - **Live:** 154 URLs. What's on the site: STATE.md.
 - **Weekly data refresh:** Mondays, due 05:23 UTC but often 8 to 17 hours late. The 14 Dec run published and then failed its own check of the live
   site (fixed by PR 89); the 21 Dec run was refused because `scripts/classify-change.mjs` didn't know the redesign's `week-fact` block (fixed by
-  PR 98, 27 Dec, which also added a test that simulates a refresh). If the data date
+  PR 98, 27 Dec, which also added a test that simulates a refresh). Don't merge to `main` while it runs (~15 minutes), or it can't publish. If the data date
   in `content/coin-stats.json` is more than 9 days old, look at this workflow's last run first.
 - **Being merged by other threads** on the owner's "Put all four live" (26 Dec): PR 97 (/mcp 0.3.0), PR 59 then 67 (price alerts with the site closed, alert
   receipts). PR 96 (sector intros) and PR 98 (refresh) are in.

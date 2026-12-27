@@ -22,7 +22,8 @@ fix the cause, and start that step again. Merging to `main` deploys the site wit
    turned into `-`, cut to 28 characters. The preview applies the real `_headers`, so Content Security Policy problems show there.
    Required when `_headers`, `_redirects`, `functions/` or a new outside address changed; if you can't reach it, look at the
    preview in the cloud browser and say so.
-5. **Merge** the PR, or fast-forward: `git fetch origin main`, confirm `git merge-base --is-ancestor origin/main HEAD`, then
+5. **Merge** the PR when no "Weekly data refresh" run is in progress (a push to `main` during its ~15 minutes stops the new data from
+   publishing), or fast-forward: `git fetch origin main`, confirm `git merge-base --is-ancestor origin/main HEAD`, then
    `git push origin HEAD:main`. Never force-push.
 6. **Production check.** With network access: `bash tests/wait-deploy.sh https://cryptopriceticker.com` and
    `node scripts/check-live.mjs`. Without it: run the "Live check" workflow and read its result
