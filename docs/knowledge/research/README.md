@@ -5,6 +5,13 @@ Each file is a dated, sourced snapshot of web research done for this site. Facts
 
 | File | Topic | Key takeaways |
 | --- | --- | --- |
+| [2026-12-27-opus-5-6.md](2026-12-27-opus-5-6.md) | Opus 5.6, Claude Code 2.1.333–2.1.358 and Claude Duet: official changes and about 95 user reports | Start at `medium`; name one check instead of rituals; it can widen scope and overstate "done"; `ship` is a reserved skill name; Duet has a model and effort setting |
+| [2026-12-27-history-review.md](2026-12-27-history-review.md) | What this repo's 100 pull requests and 556 CI runs teach | Tell every script when a generated block changes; green jobs that did nothing; mockup before code; notes in the same PR; six open defects |
+| [2026-12-21-seo-plan.md](2026-12-21-seo-plan.md) | Ranked SEO plan and an indexing deep pass | No technical block; demand and the owner's Search Console steps are the lever |
+| [2026-12-16-discovery-round3.md](2026-12-16-discovery-round3.md) | Ways search engines and AI find changed pages | `updates.xml` as an Atom sitemap with a WebSub ping (built, PR 92) |
+| [2026-12-10-data-rights.md](2026-12-10-data-rights.md) | Each data source's terms per use, with quotes | Coinbase needs consent for public display and bars AI-related use; only U.S. federal data is free of limits |
+| [2026-12-07-discovery-ideas.md](2026-12-07-discovery-ideas.md) | Six ideas for being found without ads | None picked yet |
+| [2026-11-30-plugin-audit.md](2026-11-30-plugin-audit.md) | Plugins and an audit of the live site with them | Google's tag causes most of the home page's blocking time |
 | [2026-12-06-crawl-and-outreach.md](2026-12-06-crawl-and-outreach.md) | What crawlers fetch (Cloudflare logs); automated outreach within platform rules | Google reads almost nothing beyond the home page; Bing and ChatGPT search read most pages; automate finding and drafting, never posting; `crawl-watch` and `outreach-scan` scripts |
 | [2026-12-06-claude-ideas.md](2026-12-06-claude-ideas.md) | New Claude capabilities and original features they allow | Claim Check with a cherry-pick range; price watches as MCP background tasks; a citing skill over MCP; release markers; U.S. release reaction table; checked against CapTicker, CoinGraph, CoinGecko and others |
 | [2026-11-30-cloudflare-paid-plan.md](2026-11-30-cloudflare-paid-plan.md) | Would a paid Cloudflare plan take the site to a new level? Usage, free vs Workers Paid, features ranked, cost, risks | Workers Paid ($5) when the first server feature ships (Web Push alerts first); not Pro; data terms decide history/API |

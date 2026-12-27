@@ -3,8 +3,9 @@
 # CryptoPriceTicker.com
 
 Live crypto prices streamed straight from Coinbase, Binance and Kraken into the browser.
-Plain static files hosted on **Cloudflare Pages**. There is no framework and no build step:
-whatever is in this repository is what gets deployed.
+Plain static files hosted on **Cloudflare Pages**, with no framework. Cloudflare runs no build: whatever is in this
+repository is what gets deployed, so run `node scripts/build-coin-pages.mjs` and commit its output (pages, sitemaps and the
+`*.min.js` / `*.min.css` copies that visitors load).
 
 ## Layout
 
@@ -24,6 +25,7 @@ whatever is in this repository is what gets deployed.
 | `trust/index.html` | Trust and verification: public source code, hosted on Cloudflare Pages, what the site never does, how to check it, why old domain scores differ |
 | `widgets/index.html` | Free widget landing page: live examples and how to embed |
 | `sector/<slug>/index.html` | Sector hub pages (**generated** from `content/sectors.json`) |
+| `compare/`, `market/`, `race/` | Coin comparison pages and the weekly market report (**generated**), and Coin Race |
 | `heatmap/index.html` | Live market heatmap: treemap sized by market cap, coloured by 24h change (**generated**) |
 | `convert/index.html` | Crypto converter: any coin ⇄ any coin or 20 fiat currencies (**generated**; fiat rates from Coinbase's public exchange-rates API) |
 | `brand/` | Brand kit page (`/brand/`) and every logo asset: vector mark (`mark.svg`, `mark-glow.svg`), CPT badges, lockup, banners, poster. Masters and the colour rationale are on the page |
@@ -39,12 +41,15 @@ whatever is in this repository is what gets deployed.
 | `content/page-dates.json` | **Generated.** Content hash and last-changed date of each hand-written page, so its sitemap `lastmod` moves only when its content does |
 | `_headers` | Security headers (incl. Content-Security-Policy), cache rules and `noindex` for the `pages.dev` copy |
 | `_redirects` | Old tickers → new coin pages (**generated**) |
-| `sitemap.xml` | **Generated** list of all pages for search engines |
-| `robots.txt` (with a Content-Signal line), `site.webmanifest`, `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `og-image.jpg` | Search/social/app metadata |
+| `sitemap*.xml`, `updates.xml` | **Generated** list of all pages for search engines, and a feed of pages changed in the last 30 days |
+| `robots.txt`, `site.webmanifest`, `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `og-image.jpg` | Search/social/app metadata |
 | `scripts/` | Maintenance scripts (Node 18+, no dependencies) — see below |
 | `scripts/telemetry/` | Google Apps Script that collects Search Console + Cloudflare data into a private Sheet |
-| `.github/workflows/site-checks.yml` | Runs the generator and `seo-lint` on every pull request and push to `main` (actions pinned to commit SHAs) |
-| `functions/_middleware.js`, `_routes.json` | Cloudflare Pages function that returns 404 for the repo's working files (`/scripts`, `/docs`, `/content`, `/tests`, `/.claude`, `/.github`, `CLAUDE.md`, `README.md`, `SECURITY.md`, `.gitignore`); `_routes.json` limits it to those paths so page requests never run it. `seo-lint` checks both lists match |
+| `.github/workflows/site-checks.yml` | Runs the generator, `seo-lint` and the other non-browser checks on every pull request and push to `main`, the full browser QA on pull requests only, and tells search engines about changed pages after a push (actions pinned to commit SHAs) |
+| `.github/workflows/live-check.yml`, `data-refresh.yml` | Daily check of the live site (can be run by hand) and the weekly data refresh |
+| `functions/mcp.js`, `functions/bell.js` | The public `/mcp` server for AI apps, and `/bell`, the latest Bell Brief edition |
+| `scripts/bell-worker/`, `scripts/spend-guard/` | Cloudflare Workers, deployed separately from the site: Bell Brief editions and the spending guard |
+| `functions/_middleware.js`, `_routes.json` | Cloudflare Pages function that returns 404 for the repo's working files (`/scripts`, `/docs`, `/content`, `/tests`, `/.claude`, `/.github`, `CLAUDE.md`, `README.md`, `REVIEW.md`, `SECURITY.md`, `.gitignore`); `_routes.json` limits it to those paths so page requests never run it. `seo-lint` checks both lists match |
 | `.github/dependabot.yml` | One grouped monthly PR to update those pinned actions |
 | `SECURITY.md`, `.well-known/security.txt` | How to report a security problem |
 | `docs/SELF-IMPROVING.md` | How the weekly self-improvement loop works and the rules it must follow |
@@ -52,9 +57,9 @@ whatever is in this repository is what gets deployed.
 | `docs/AUDIT.md` | The October 2026 audit: what was wrong, what changed, and the evidence |
 | `docs/STRATEGY.md` | Strategy 2026–2027: measured baseline, research, prioritized backlog, roadmap, what we decided against, KPIs |
 | `docs/NEWS-AND-MONETIZATION.md` | News block (original daily briefs + licensed headlines) and the phased, compliance-gated monetization plan |
-| `docs/knowledge/` | Knowledge base: playbook, decision log, current state, Opus 5.5 guide and dated research snapshots |
+| `docs/knowledge/` | Knowledge base: playbook, decision log, current state, the Claude guides and dated research snapshots |
 | `tests/` | QA suite: `bash tests/run.sh` (local emulator, links, browser tests, accessibility) |
-| `CLAUDE.md`, `.claude/skills/ship/` | Instructions every Claude session loads, and the go-live procedure |
+| `CLAUDE.md`, `.claude/rules/`, `.claude/skills/go-live/`, `REVIEW.md` | Instructions every Claude session loads, the go-live procedure, and what a code review here looks for |
 
 ## Common tasks
 
@@ -104,8 +109,8 @@ in `_headers`, or browsers will block it.
 These settings live in the Cloudflare dashboard, not in this repository:
 
 - [ ] **Google Tag Manager:** GA4 (`G-DF18LSQFVW`) is already loaded by `assets/consent.js`, so do **not** add a Google tag for that ID in GTM (it would double-count). Use GTM for other tags; Custom HTML tags won't run (the CSP has no 'unsafe-inline').
-- [ ] **Web Analytics:** Workers & Pages → your project → Metrics → *Enable* (free, cookie-less). The CSP already allows it.
-- [ ] **www → apex redirect:** Rules → Redirect Rules → "Redirect from WWW to root" template (301), so `www.cryptopriceticker.com` doesn't serve a duplicate site.
+- [x] **Web Analytics:** already on. `assets/consent.js` loads the cookieless beacon, so leave the dashboard's automatic install off: it rewrites the pages and strips their ETags.
+- [x] **www → apex redirect:** done (301), so `www.cryptopriceticker.com` doesn't serve a duplicate site.
 - [ ] **Always Use HTTPS:** SSL/TLS → Edge Certificates → on.
 - [ ] **Early Hints:** Speed → Settings → on (`preload`/`preconnect` tags are already in the HTML).
 - [ ] **Rocket Loader:** leave **off**. It rewrites scripts, which conflicts with the CSP.

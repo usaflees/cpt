@@ -1,4 +1,22 @@
-# Retrospective: Oct 29 – Nov 3, 2026
+# Retrospectives
+
+## Nov 4 – Dec 27, 2026
+Full review with evidence: [research/2026-12-27-history-review.md](research/2026-12-27-history-review.md).
+
+**Achieved:** 85 of the first 97 pull requests merged; from 130 to 154 pages; the live market-structure boxes, Claim Check, Bell Brief, price at any minute, an MCP server for AI
+apps, a redesign in three themes, minified and lazily loaded scripts, and automatic checks on every pull request and every day on production.
+
+**Not achieved:** Google still reads little beyond the home page. The scheduled build and SEO tasks never shipped anything.
+
+**Lessons, each now a rule:**
+1. Before changing a generated file or block, find every script that reads it. (The weekly data stopped for two weeks.)
+2. A job that did nothing must not be green.
+3. Mockup first for a new look; one thread per set of files; list open pull requests before fixing a failure.
+4. Notes travel with the change. Facts leave a pull request before it's closed.
+5. Test with the longest name and frozen prices, not with whatever the market shows.
+6. Have a fresh reader check page sentences against the code: it found something nearly every time.
+
+# Oct 29 – Nov 3, 2026
 
 ## What we did
 | Date | Release |
@@ -43,7 +61,7 @@
    flagged "recent input" that a page-side observer ignores; low weekend volume looked like a bug. → Measure in a
    throttled real browser before optimising; note known differences in STATE.md.
 7. **Costly shapes of work:** 20 turns for one weekly run, multi-thousand-line diffs, verbose QA output, polling loops.
-   → See "Keeping Pro plan usage low" in [CLAUDE-OPUS-5-5.md](CLAUDE-OPUS-5-5.md).
+   → See "Keeping plan usage low" in [CLAUDE-MODEL.md](CLAUDE-MODEL.md).
 
 ## Lessons worth keeping
 - Verify on the Cloudflare preview, not only locally: headers, CSP and network timing change behaviour.

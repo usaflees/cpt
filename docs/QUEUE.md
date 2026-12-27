@@ -1,14 +1,15 @@
-# Work queue for the daily build task
+# Work queue
 
-The "CPT daily build" scheduled task takes the **first item under Ready** each day, builds only that, and ships it
-if every check passes (prompt: `docs/DAILY-TASKS.md`). To ask for something, add a line under Ready (or tell any
-chat "queue: …") instead of opening a new long chat: that is the cheapest way to get work done.
+Take the **first item under Ready** that has no open pull request, build only that, and ship it if every check passes
+(recipe: `docs/knowledge/CLAUDE-CODE-WORKFLOW.md` §2). To ask for something, add a line under Ready (or tell any chat
+"queue: …"). The scheduled tasks that used to take items from here can't write to the repo (`docs/DAILY-TASKS.md`), so a thread
+does it. Tick an item in the pull request that builds it.
 
 Item format: `- [ ] Title. What: … Done when: … Needs: …` (keep each item small enough for one run).
 
-## AI resource plan (one item per daily run, draft pull request only)
-Order set 10 Dec 2026 from the plan "CryptoPriceTicker as an AI resource" (task thread of 8 Dec). A daily routine
-works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull request a day, titled "AI <n>: <item>":
+## AI resource plan (one item at a time, draft pull request only)
+Order set 10 Dec 2026 from the plan "CryptoPriceTicker as an AI resource" (task thread of 8 Dec). The daily routine meant
+to build these is off (no repository access), so threads do, on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull request a day, titled "AI <n>: <item>":
 - Take the first item that is unticked, has no open or merged pull request titled "AI <n>:", and whose "Needs" are met
   on `main`. Stop without building when 3 "AI" draft pull requests are already open (the owner hasn't caught up).
 - Build only that item, touching only the files it names plus generated output, notes and this queue. Unlike the
@@ -17,7 +18,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
 - Never merge, push to `main`, submit to a directory, join a program, send anything or change a Cloudflare, GitHub or
   account setting: each waits on the owner's yes. Tick the item here in its own pull request.
 
-- [ ] **1. Data-rights digest (gate for any paid tool or licensing).** What: start from what is already known
+- [x] **1. Data-rights digest (gate for any paid tool or licensing).** Live 13 Dec (PR 78): `docs/knowledge/research/2026-12-10-data-rights.md`. Sending the requests is the owner's. What: start from what is already known
   (research/2026-11-08-competitor-gaps-and-news.md, fact `exchange-data-terms`: Coinbase's "Derived Works", OKX and
   Binance restrict even free public display; Kraken has no market-data licence). Re-read each source's current terms
   (Coinbase Exchange, Kraken, Binance, CoinLore, DefiLlama, CoinMarketCap, the federal release agencies) and record per
@@ -27,13 +28,13 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   request to Coinbase and Kraken. File: `docs/knowledge/research/<date>-data-rights.md`; update fact
   `exchange-data-terms`. Mark anything not confirmed on the source's own page. Done when: every source has a verdict
   per use, `kb.mjs --check` passes. Needs: nothing (reads only; sending the request is the owner's).
-- [ ] **2. Directory submission packet.** What: `docs/AI-DIRECTORIES.md` with the exact values the owner pastes into the
+- [x] **2. Directory submission packet.** Live 13 Dec (PR 79): `docs/AI-DIRECTORIES.md`. What: `docs/AI-DIRECTORIES.md` with the exact values the owner pastes into the
   Claude Connectors Directory and the ChatGPT apps directory (name, short and long description, server URL, auth: none,
   tool list with hints, 5 test prompts with the answers /mcp gives today, privacy and terms URLs, logo file), the MCP
   Registry 0.2.0 republish step (workflow `mcp-registry.yml`), and the recommended /mcp rate-limit rule before listing.
   Read each directory's current submission page first; mark fields not confirmed. Done when: every field has a value or
   "owner to decide", test prompts are checked against `tests/mcp.mjs`. Needs: nothing.
-- [ ] **3. Terms of use and Privacy pages (draft wording for the owner).** What: `/terms/` (no warranty, not
+- [ ] **3. Terms of use and Privacy pages (draft wording for the owner).** Built 13 Dec, waiting for the owner to read it (PR 82). What: `/terms/` (no warranty, not
   financial advice, data sources and their terms from item 1, acceptable use of /mcp, contact) and `/privacy/` (the
   About page's privacy section expanded: no accounts, what stays in the browser, Cloudflare and Google Tag Manager on
   consent), linked in every footer. Plain words, no legal boilerplate copied from other sites. The pull request says
@@ -43,37 +44,59 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   explorer, and correct it in a way the weekly data refresh keeps (read how the refresh writes supply in
   `assets/coins.js` first; an override with source and date per coin). Done when: the identity watch shows 0
   unexplained gaps, QA passes. Needs: nothing.
-  2026-12-13 (draft PR, branch `claude/ai-2026-12-13-supply`): 21 gaps that day; 10 corrected from the project's
+  Part done, live 14 Dec (PR 83): 21 gaps that day; 10 corrected from the project's
   own figures in `content/supply-overrides.json`, which the refresh applies and the watch counts as explained. 11 left
   listed (ARKM, ASTER, ENA, HYPE, METIS, MORPHO, ONDO, PYTH, SEI, STRK, ZK): no figure on a primary source we could read.
   Left unticked until those 11 are corrected or explained. The weekly refresh notes now flag overrides whose figure is
   over 90 days old (by `asOf`) and ones CoinLore agrees with again.
-- [x] **5. Bell Brief edition archive.** Built 13 Dec as a draft pull request; the Worker redeploy waits on the owner. What: `scripts/bell-worker/index.mjs` also writes each edition under a dated
+- [x] **5. Bell Brief edition archive.** Live 14 Dec with the Worker redeployed (PR 85). What: `scripts/bell-worker/index.mjs` also writes each edition under a dated
   KV key and `functions/bell.js` serves the last 60 as `/bell?history=1` (no new page). The site's own record of what it
   said and when, the base for a paid release-history tool. Done when: tests cover the key format and the cap, QA passes.
   Needs: the owner's yes to redeploy the Worker after merge.
 - [ ] **6. Release reaction table (was "idea #5, data part").** What: BTC's change 5, 15 and 60 minutes after each CPI,
   jobs report and FOMC statement of the last 12 months, release times from the agencies' published calendars and moves
   from Coinbase 1-minute candles, committed as `content/release-reactions.json` and shown in the home Bell Brief
-  section. Done when: every row recomputes from the candles in a test, QA passes. Needs: item 1 verdict for Coinbase.
-- [x] **7. /mcp polish from the 8 Dec review.** Built 13 Dec as a draft pull request. What: error answers carry a cite to the page that lists valid input;
+  section. Done when: every row recomputes from the candles in a test, QA passes. Needs: Coinbase's consent (item 1's verdict: its terms bar this without it).
+- [x] **7. /mcp polish from the 8 Dec review.** Live 14 Dec (PR 84). What: error answers carry a cite to the page that lists valid input;
   notifications check `Mcp-Method` like requests; a short "Using the /mcp tools" section in `llms.txt` with three
   example calls. Done when: `tests/mcp.mjs` covers each, QA passes. Needs: nothing.
 - [x] **8. Skill over MCP and Claim Check.** The two items of that name under Ready, in that order, as draft pull
   requests. Halves: [x] Skill over MCP (8a), live 14 Dec (#86). [x] Claim Check (8b), live 14 Dec (#87).
 
 ## Ready
-- [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** What: every alert that fires leaves a receipt
+Ranked 27 Dec 2026 after the history review (`docs/knowledge/research/2026-12-27-history-review.md`): wrong numbers and privacy first, then
+checks that would have caught our past failures, then features people search for.
+
+- [ ] **1. One exchange decides a coin's 24 h change.** What: `applyTick` in `assets/app.js` stores the change from whichever exchange traded last, so on
+  7 Dec 13 coins moved more than 1.5 points within 20 seconds and some changed sign; sorting, movers, sentence filter and the AI tools
+  use the same figure. Pick one source per coin (the one with the most volume, changed only when it goes quiet), and take direction flashes and alerts from it
+  too. Say on /about/ which source is used. In `tests/screener.cjs` use frozen prices: seven check failures came from this. Done when: a
+  test feeds three exchanges with different changes and the shown figure doesn't flip; QA passes. Needs: about 0.3 KB in
+  `app.min.js`, which has 0.2 KB left, so do item 5 first or remove something. PR 59 and 67 touch alerts: build after they merge.
+- [ ] **2. Keep holdings out of the sync link's query string.** What: the "Sync link" is `/?w=…&b=…` with amounts and average buy prices, and a browser
+  sends a query string to the server when the link is opened, while /about/ says portfolio quantities are "never sent to us". Put the data after `#` (never
+  sent), keep reading old `?w=&b=` links, and ask before replacing a saved portfolio. Done when: a test opens a new link and an old
+  one, no request carries `b=` for a new link, and Cancel keeps the old portfolio; QA passes.
+- [ ] **3. Checks that notice stale data and jobs that did nothing.** What: `scripts/check-live.mjs` fails when the live coin pages' data date is more than 9 days
+  old (the site was frozen from 13 Dec and every check stayed green); the mirror and IndexNow jobs end with a warning when they publish or confirm
+  nothing. Done when: a fixture with an old date fails, today's data passes. Needs: PR 98 merged and one successful refresh first.
+- [ ] **4. Layout-shift and phone checks in the QA run.** What: a test loads home, five coin pages with the longest names, a hub, a compare page and /market/ at 375 px and
+  fails above 0.05 layout shift; `tests/axe.cjs` also runs at 375 px. Shift of 0.12 to 0.18 went unseen for weeks. Done when: both run in
+  "Full QA" and pass on `main`.
+- [ ] **5. Make room in `app.min.js` and `app.min.css`.** What: both have under 0.6 KB left, so the next feature can't land. Move the heatmap code (about 5 KB
+  minified) out of `app.js` into a file only `/heatmap/` loads, and page-only styles (heatmap, Market TV) out of `app.css`; no behaviour change. Done when: at least 4 KB of
+  `app.min.js` is free, budgets are lowered to match, QA passes.
+- [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** Built: PR 67, after PR 59; the owner said to put both live (26 Dec). What: every alert that fires leaves a receipt
   (when the price crossed, when the alert was shown, which feed, the delay between them) in the alert history, and a
   "Send me a test alert" button checks sound, notification permission and, once PR #59 is live, push delivery, then
   says which step failed. Needs: build on PR #59 (alerts engine) after it merges; don't duplicate its push code.
   Done when: a test alert shows a receipt with a measured delay, a blocked permission names the fix, QA passes.
 
 - [ ] **Widget-only bundle for /embed/.** Measured 1 Dec on the live grid widget: 66 KB transferred from our origin
-  (app.js 40 KB, app.min.css 18 KB, coins.js 6 KB, document 3 KB, Brotli). What: widgets load the whole site bundle inside other people's pages, and caches are per site, so every embedding site's visitors pay that again.
+  (app.js 40 KB, app.min.css 18 KB, coins.js 6 KB, document 3 KB, Brotli; app.js is about 10 KB smaller since PR 80, so measure again). What: widgets load the whole site bundle inside other people's pages, and caches are per site, so every embedding site's visitors pay that again.
   Build `assets/embed.js` + `assets/embed.css` with only the widget markup, the feeds for the shown coins and the
   formatting (move shared code into a small module both files load, or duplicate the ~3 KB of helpers). Done when:
-  /embed/ transfers ≤ 15 KB of JS+CSS gzip, the three layouts and six themes look the same (screenshots before/after),
+  /embed/ transfers ≤ 15 KB of JS+CSS gzip, the three layouts and three themes look the same (screenshots before/after),
   widget tests and full QA pass, and the site's own pages are unchanged.
 
 - [ ] **All-time high on coin pages (keyword research, 1 Dec).** What: the highest daily close in the stored exchange
@@ -84,7 +107,7 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
 - [ ] **1-year overlay chart on compare pages (keyword research, 1 Dec).** What: an SVG drawn at build time from the
   stored daily closes, both coins rebased to 100, space reserved; then switch compare titles from "Price & Performance"
   to "Chart & Performance" and the index title to "Coin vs Coin Charts & Performance". "<a> vs <b> chart" and "chart
-  overlay" are the top modifiers after every pair. Done when: 20 pages show the chart in both themes at 375 px, no
+  overlay" are the top modifiers after every pair. Done when: 20 pages show the chart in all three themes at 375 px, no
   layout shift, budgets hold, QA passes.
 - [x] **Server-rendered "$1,000 a year ago" line in the Time Machine (keyword research, 1 Dec).** Built 21 Dec (SEO plan step 11). What: one sentence
   from the stored 1-year change ("$1,000 of <coin> bought on <date> was worth $X at the <date> close"), so the answer
@@ -113,24 +136,33 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   out); the weekly refresh reads the GitHub Releases API (unauthenticated, cached) and the coin page draws ticks with
   tag, date and link; security releases marked from release labels or "security" in the title. Done when: markers show
   on at least 20 coin pages, dates match GitHub, no layout shift, QA passes.
-- [ ] **Release reaction table for the Bell Brief (idea #5, data part).** Moved to "AI resource plan" item 6 below
-  (10 Dec): `content/bell.json` keeps no history (the Worker overwrites one KV key), so the table needs the release
-  dates from the agencies' calendars instead. Old wording: from `content/bell.json` history and Coinbase 1-minute candles, a dated table per recurring release (CPI, jobs report, FOMC statement) of BTC's change over
-  the 5, 15 and 60 minutes after each release time, on the existing home Bell Brief section (no new page). The released
-  figure itself (needs extraction) is a later step. Done when: every row's numbers recompute from the candles, QA passes.
+- [ ] **"At this coin's market cap" line on compare pages.** What: one computed sentence each way ("If Solana had Ethereum's market cap, one SOL would be $X"), dated, labelled as
+  arithmetic and not a forecast. A phrase people search for with every pair, on pages that exist. Done when: 20 pages show it, seo-lint and QA pass.
+- [ ] **Brand page and share images in the current look.** What: `/brand/` lockups, badge and banners, the social preview, `og-image.jpg`, the coin share images and the sector ones
+  (which also show the old heading) still use the neon look from before 17 Dec. Done when: every image a shared link shows matches the site.
+- [ ] **Small clean-ups, one pull request.** Delete four unlinked images from the repo root that the site serves (`gaps.png`, `tm375.png`, `tv.png`, `tv375.png`, 385 KB), and have the
+  crawl test ignore a dropped connection to Google's tag hosts, which failed one run.
+
+## Ideas parked
+Offered in earlier sessions and never picked. Kept so nobody re-invents or re-offers them; an idea moves to Ready when the owner picks it.
+
+| Theme | Ideas |
+| --- | --- |
+| Coming back | "Since you were away" recap; market clock with a calendar file; weekly share card; spoken price updates; browser extension with alerts |
+| Checkable numbers | "Where this number came from" on every figure; how-fresh page; exchange status page; holdings maths you can check; price from your own exchange |
+| History nobody shows | Flash-wick record; depeg log; recovery calculator; moves-with map; Bell Brief reaction ledger; exchange-gap history and full price download (both need data rights) |
+| Busy days | Storm mode (lighter page when markets run hot); crowd against market; a mood index for the empty Fear and Greed strip |
+| Being found | Data badges; curated-list finder; monthly mention check; Bluesky account (owner) |
+| Needs an owner decision | Which data sources to show; token-unlock dates checked by a person; anonymous "most watched" counts; ETF flows; email alerts |
 
 ## Waiting on the owner
-- **Give the daily build and SEO tasks repository access (blocks this whole queue).** Since mid-November both stop at
-  their access test (git proxy 403), so nothing in "Ready" ships unattended and the SEO log stopped on 19 Nov (fact
-  `scheduled-tasks-no-repo`). claude.ai/code → Scheduled tasks → CPT daily build, then CPT daily SEO → Edit →
+- **Only if unattended builds are wanted again: give the scheduled tasks repository access.** Since mid-November the build and SEO tasks
+  stop at their access test (git proxy 403) and ship nothing (fact `scheduled-tasks-no-repo`). claude.ai/code → Scheduled tasks → CPT daily build, then CPT daily SEO → Edit →
   Repository → add `usaflees/cpt`.
 - **When GA4 (gtag.js) loads (plugin audit, 30 Nov).** Lighthouse mobile, live home: performance 87, TBT 470 ms, of
   which gtag.js is 313 ms even though it already waits for `load` plus idle. Options: (a) keep; (b) load it on the
   first scroll, tap or key press, or after 8 s (visits that leave sooner without touching the page aren't counted);
   (c) load it only after "Accept" (Consent Mode basic). Details: `docs/knowledge/research/2026-11-30-plugin-audit.md`.
-- **Build step with JS minification (plugin audit, 30 Nov).** app.js ships unminified at 125.4 of its 126 KB budget;
-  a minifier in `scripts/build-coin-pages.mjs` (like the CSS one) frees room in every at-budget file. Needs the
-  owner's OK to add a build dependency (e.g. esbuild) or a hand-written minifier and its tests.
 - **Access lock-down settings (code live Nov 23, PR #17).** Needs from the owner: the settings in
   `docs/knowledge/ACCESS.md` §3 (ruleset on `main`, Actions limits, account 2FA and token review, fewer connectors
   on Claude sessions).
@@ -144,12 +176,10 @@ works through these on `claude/ai-<YYYY-MM-DD>` branches, one **draft** pull req
   heatmap, converter result or widgets; reserved space; loaded after the page), switch consent to Google's
   certified message for EEA/UK/CH, add the ad origins to the CSP and `seo-lint`, and rewrite every "no ads"
   statement (home, footers, FAQ, About, Trust, widgets page, `llms.txt`, brand kit, launch kit).
-- **PR #16 (quant SEO engine, `dist/` build, comparison and category pages).** Needs four owner decisions listed in
-  the PR, and `docs/INDEXING-PLAN.md` §E recommends holding new URL families until Google has indexed the current
-  pages.
 - **News headlines and AI "why it moved" lines.** Need a licensed headline source, a Cloudflare Worker and an owner
   decision (research/2026-11-08).
-- **Exchange market-data terms.** Decide before the first ad is shown (research/2026-11-08; ads weaken the
+- **Exchange market-data terms.** Permission requests to Coinbase and Kraken are drafted in `docs/knowledge/research/2026-12-10-data-rights.md` for the owner to send.
+  Decide before the first ad is shown (research/2026-11-08; ads weaken the
   "ad-free" argument under Binance's terms).
 
 ## Done

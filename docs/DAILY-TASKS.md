@@ -1,5 +1,9 @@
 # The daily scheduled tasks (and how to keep usage low)
 
+> **27 Dec 2026: none of the three Claude tasks below ships work.** Build and SEO never had the repository attached and were refused at
+> their first step from mid-November; the owner was asked on 2 Dec to switch all three off. What replaced them: "Live check" and "Weekly
+> data refresh" in GitHub Actions, and threads that build from `docs/QUEUE.md`. The prompts are kept in case the repository gets attached.
+
 Created 12 Nov 2026 (SEO task 16 Nov). Each runs in a fresh session each day, so they start with a small context and cost little.
 The prompts stored on the tasks are copied below; if they differ, the stored ones win.
 
