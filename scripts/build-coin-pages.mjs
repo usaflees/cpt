@@ -104,6 +104,15 @@ const comparePairs = loadComparePairs(coins); // content/compare-pairs.json
 const slug = sym => sym.toLowerCase();
 const url = sym => `${SITE}/coin/${slug(sym)}/`;
 const longDate = iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+// Sector hubs open with the answer to their own title, dated (SEO plan step 6, Dec 21: pages whose first paragraph
+// answers the searcher's question, with a figure and a date, are the ones AI answers cite). Market caps are the
+// build snapshot of the same date that the coin pages show.
+const sectorLead = (x, members, totalCap) => {
+  if (members.length < 3) return "";
+  const cap = c => compact(c.price * c.supply * 1e6);
+  const [a, b, c] = members;
+  return `<p class="hero-fact">As of <time datetime="${updated}">${longDate(updated)}</time>, the largest ${esc(x.listNoun || x.noun)} by market cap are <a href="/coin/${slug(a.sym)}/">${esc(shortName(a))}</a> (${cap(a)}), <a href="/coin/${slug(b.sym)}/">${esc(shortName(b))}</a> (${cap(b)}) and <a href="/coin/${slug(c.sym)}/">${esc(shortName(c))}</a> (${cap(c)}). The ${members.length} tracked here are worth about ${compact(totalCap)} combined.</p>`;
+};
 // "If I invested $1,000 in <coin> a year ago": the answer in the HTML, from the stored 1-year change (close 365 days
 // before asOf to asOf, scripts/fetch-coin-stats.mjs), so it doesn't depend on the Time Machine script (SEO plan, Dec 21).
 const yearAgoLine = (st, n) => {
@@ -907,6 +916,7 @@ function sectorPage(x) {
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">${esc(x.name)}</span></nav>
     <section class="hero" aria-labelledby="sector-h">
       <h1 id="sector-h" class="hero-title">${esc(x.h1)}</h1>
+      ${sectorLead(x, members, totalCap)}
       <p class="hero-sub">${esc(x.intro)}</p>
       <p class="hero-actions"><a class="action-btn btn-accent" href="/?sector=${x.keys[0]}">⚡ Watch these ${members.length} coins live</a></p>
     </section>
