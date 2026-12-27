@@ -5,7 +5,9 @@
 set -u
 cd "$(dirname "$0")/.."
 URL="${1:?usage: bash tests/wait-deploy.sh <base-url> [timeout-seconds]}"; URL="${URL%/}"; MAX="${2:-600}"
-WANT="$(grep -oE '/assets/[a-z-]+\.(js|css)\?v=[0-9a-f]+' index.html | sort -u)"
+# The [a-z.-] class matches minified copies too (app.min.js): pages load only those since PR 80, and the old [a-z-]
+# pattern then found no links at all, which failed the data refresh's production check on 2026-12-14.
+WANT="$(grep -oE '/assets/[a-z.-]+\.(js|css)\?v=[0-9a-f]+' index.html | sort -u)"
 [ -n "$WANT" ] || { echo "no hashed asset links found in index.html"; exit 1; }
 # Also compare (byte for byte) up to 5 served, non-HTML files changed in the latest commit, so a commit that touches
 # neither assets nor the sitemap is detected too. HTML is skipped: the CDN may rewrite it.
@@ -15,7 +17,7 @@ WANT="$(grep -oE '/assets/[a-z-]+\.(js|css)\?v=[0-9a-f]+' index.html | sort -u)"
 CHANGED="$(git diff --name-only --diff-filter=AM HEAD~1 HEAD 2>/dev/null | grep -vE '^_|^\.git|\.html$|^assets/|^(scripts|docs|content|tests|functions|\.claude|\.github)/|^(CLAUDE|README|SECURITY)\.md$' | head -5)"
 files_match() { local f; for f in $CHANGED; do [ "$(curl -s --max-time 10 "$URL/$f" | md5sum)" = "$(md5sum < "$f")" ] || return 1; done; }
 for ((t = 0; t < MAX; t += 10)); do
-  GOT="$(curl -s --max-time 10 "$URL/" | grep -oE '/assets/[a-z-]+\.(js|css)\?v=[0-9a-f]+' | sort -u)"
+  GOT="$(curl -s --max-time 10 "$URL/" | grep -oE '/assets/[a-z.-]+\.(js|css)\?v=[0-9a-f]+' | sort -u)"
   SITEMAP_OK=0; [ "$(curl -s --max-time 10 "$URL/sitemap.xml" | md5sum)" = "$(md5sum < sitemap.xml)" ] && SITEMAP_OK=1
   [ "$GOT" = "$WANT" ] && [ "$SITEMAP_OK" = 1 ] && files_match && { echo "deployed: $URL serves the current build (after ${t}s)"; exit 0; }
   sleep 10

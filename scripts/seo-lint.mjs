@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { ROOT, loadRegistry, logoTone } from "./lib/registry.mjs";
 import { minifyCss } from "./lib/minify-css.mjs";
+import { minifyJs } from "./lib/minify-js.mjs";
 
 const SITE = "https://cryptopriceticker.com";
 const COOLDOWN_DAYS = 28;
@@ -85,6 +86,21 @@ const sections = ["coins", "sectors", "pages"].flatMap(x => [...read(`sitemap-${
 if (sections.length !== sitemap.length || sections.some(u => !sitemap.includes(u))) err("sitemap-*.xml: the section sitemaps don't list exactly the URLs in sitemap.xml");
 if (!/Sitemap: https:\/\/cryptopriceticker\.com\/sitemap\.xml/.test(read("robots.txt"))) err("robots.txt: no Sitemap line");
 if (/^Disallow:\s*\/\s*$/m.test(read("robots.txt"))) err("robots.txt: blocks the whole site");
+// updates.xml: the Atom change feed search engines read as a sitemap (built by build-coin-pages.mjs). Every entry
+// must be a sitemap page with the sitemap's date, the feed must name the WebSub hub and itself, and robots.txt lists it.
+{
+  const feed = existsSync(join(ROOT, "updates.xml")) ? read("updates.xml") : "";
+  if (!feed) err("updates.xml: missing (run node scripts/build-coin-pages.mjs)");
+  else {
+    if (!feed.includes('<link rel="self" type="application/atom+xml" href="https://cryptopriceticker.com/updates.xml" />') || !/<link rel="hub" href="https:\/\/[^"]+" \/>/.test(feed)) err("updates.xml: must name itself (rel=self) and the WebSub hub");
+    const dates = new Map([...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]]));
+    const entries = [...feed.matchAll(/<entry>[\s\S]*?<link rel="alternate" type="text\/html" href="([^"]+)" \/>\s*<updated>(\d{4}-\d\d-\d\d)T[^<]*<\/updated>[\s\S]*?<\/entry>/g)];
+    if (entries.length !== (feed.match(/<entry>/g) || []).length) err("updates.xml: an entry lacks its link or updated date");
+    if (!entries.length) err("updates.xml: no entries");
+    for (const [, u, d] of entries) if (!dates.has(u)) err(`updates.xml: ${u} isn't in sitemap.xml`); else if (dates.get(u) !== d) err(`updates.xml: ${u} dated ${d}, sitemap.xml says ${dates.get(u)} (rebuild)`);
+  }
+  if (!/^Sitemap: https:\/\/cryptopriceticker\.com\/updates\.xml$/m.test(read("robots.txt"))) err("robots.txt: no Sitemap line for updates.xml");
+}
 // Only RFC 9309 directives plus Sitemap: Lighthouse and other validators flag anything else (e.g. Content-Signal).
 for (const line of read("robots.txt").split("\n")) {
   const t = line.trim();
@@ -112,19 +128,25 @@ for (const line of read("robots.txt").split("\n")) {
 {
   const dir = ".github/workflows";
   const WRITERS = { "data-refresh.yml": ["publish"], "bell-brief.yml": ["publish"] };   // file → jobs that may hold a write token
-  const SECRETS = { "publish-public.yml": { mirror: ["PUBLIC_MIRROR_KEY"] } };            // file → job → secrets it may read
+  // file → jobs that may ask for an OIDC token (id-token: write) and no other write permission: it proves the run's
+  // repository to an outside service and can't change this repository (DECISIONS 2026-12-07, MCP Registry listing).
+  const OIDC = { "mcp-registry.yml": ["publish"] };
+  const SECRETS = {                                                                     // file → job → secrets it may read
+    "publish-public.yml": { mirror: ["PUBLIC_MIRROR_KEY"] },
+    "data-refresh.yml": { similar: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_AI_TOKEN"] }     // DECISIONS 2026-12-06
+  };
   for (const f of existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).filter(n => /\.ya?ml$/.test(n)) : []) {
     const p = `${dir}/${f}`, lines = read(p).split("\n");
     const text = lines.filter(l => !/^\s*#/.test(l)).map(l => l.replace(/\s+#.*$/, "")).join("\n");
     if (!/^permissions: \{\}$/m.test(text)) err(`${p}: needs a top-level "permissions: {}" (each job then asks for what it needs)`);
     if (/pull_request_target|workflow_run|issue_comment|\bissues:|repository_dispatch/.test(text)) err(`${p}: trigger not allowed (it would run with a privileged token on outside input)`);
-    // One exception (DECISIONS 2026-11-23): the public mirror's deploy key, read only by the job that pushes the
-    // served files to usaflees/CryptoPriceTicker. That job installs nothing and can't write to this repository.
+    // Two exceptions, each read by one job that installs nothing and can't write to this repository: the public
+    // mirror's deploy key (DECISIONS 2026-11-23), and a Workers AI token for the "similar projects" embeddings in the
+    // weekly refresh (DECISIONS 2026-12-06; the token can run AI models and nothing else).
     const allowed = SECRETS[f] || {};
     const textNoAllowed = text.replace(/\bsecrets\.([A-Z0-9_]+)\b(?![\w.[(])/g, (m, n) => Object.values(allowed).flat().includes(n) ? "" : m);
     // Any other mention of secrets or vars (toJSON(secrets), secrets['X'], secrets.X) is refused.
     if (/\bsecrets\b|\bvars\b/.test(textNoAllowed)) err(`${p}: uses a repository secret or variable; workflows here run without any (decide in DECISIONS.md first)`);
-    if (Object.keys(allowed).length && /npm |npx |setup-node|pip |apt-get|curl |wget /.test(text)) err(`${p}: a job that reads a secret must install and download nothing`);
     for (const m of text.matchAll(/^\s*(?:-\s*)?uses:\s*(\S+)/gm)) {
       if (!/^[\w.-]+\/[\w./-]+@[0-9a-f]{40}$/.test(m[1])) err(`${p}: "${m[1]}" must be pinned to a full commit SHA`);
       else if (!/^actions\//.test(m[1])) err(`${p}: "${m[1]}" is not a GitHub-maintained action (actions/*); add it to seo-lint.mjs if intended`);
@@ -133,6 +155,7 @@ for (const line of read("robots.txt").split("\n")) {
     if ((text.match(/persist-credentials: false/g) || []).length !== checkouts) err(`${p}: every actions/checkout needs "persist-credentials: false" (keeps the token out of .git/config)`);
     // Expressions belong in "key: ${{ … }}" lines (if, env, with), never inside a shell script.
     let job = "", inRun = false, runIndent = 0;
+    const jobText = {};
     // (A comment line inside a run script counts too: Actions fills in expressions there as well.)
     for (const raw of lines) {
       const indent = raw.search(/\S/);
@@ -142,6 +165,7 @@ for (const line of read("robots.txt").split("\n")) {
       const l = inRun ? raw : raw.replace(/\s+#.*$/, "");
       const j = l.match(/^  ([\w-]+):\s*$/);
       if (j) job = j[1];
+      jobText[job] = (jobText[job] || "") + l + "\n";
       const run = l.match(/^(\s*)(?:-\s*)?run:\s*(.*)$/);
       if (run) {
         runIndent = l.search(/r/);
@@ -150,11 +174,15 @@ for (const line of read("robots.txt").split("\n")) {
         continue;
       }
       if (inRun && l.includes("${{")) err(`${p}: expression inside a run script; pass it through env instead: ${l.trim()}`);
-      if (/:\s*write\b/.test(l) && !(WRITERS[f] || []).includes(job)) err(`${p}: job "${job || "(workflow)"}" asks for a write permission; only ${JSON.stringify(WRITERS)} may`);
+      const oidcOk = /^\s*id-token:\s*write\s*$/.test(l) && (OIDC[f] || []).includes(job);
+      if (/:\s*write\b/.test(l) && !oidcOk && !(WRITERS[f] || []).includes(job)) err(`${p}: job "${job || "(workflow)"}" asks for a write permission; only ${JSON.stringify(WRITERS)} may`);
       if (/\bgithub\.token\b|GITHUB_TOKEN/.test(l) && !(WRITERS[f] || []).includes(job)) err(`${p}: job "${job}" reads the token; only the publishing job may`);
       if (/\bsecrets\b/.test(l) && !/\bsecrets\.[A-Z0-9_]+\b/.test(l)) err(`${p}: job "${job}" reads secrets in a form other than secrets.NAME`);
       for (const m of l.matchAll(/\bsecrets\.([A-Z0-9_]+)/g)) if (!((SECRETS[f] || {})[job] || []).includes(m[1])) err(`${p}: job "${job}" reads secrets.${m[1]}; only ${JSON.stringify(SECRETS)} may`);
     }
+    // A job that reads a secret installs, downloads and takes in nothing (no packages, no artifacts from other jobs),
+    // so no outside code or file can run next to the secret. Other jobs in the same file may.
+    for (const job of Object.keys(allowed)) if (/npm |npx |setup-|pip |apt-get|curl |wget |download-artifact|actions\/cache|^\s*(container|services):/m.test(jobText[job] || "")) err(`${p}: job "${job}" reads a secret, so it must install and download nothing`);
     if (/permissions:\s*write-all/.test(text)) err(`${p}: "write-all" is never allowed`);
   }
   if (!/^\*\s+@usaflees\s*$/m.test(existsSync(join(ROOT, ".github/CODEOWNERS")) ? read(".github/CODEOWNERS") : "")) err(".github/CODEOWNERS: must give every file to @usaflees");
@@ -205,10 +233,19 @@ for (const c of coins) {
 // loads only when the search box first gets focus, so it is not part of the home page's first load).
 // app.css 90 → 91 KB, flow.js 11 → 12.5 KB (Nov 27, review of buyers/sellers, alert landing): reserved heights at phone width, run checks.
 // liq.js 12.5 KB, liq.min.css 3.5 KB (Nov 28): live liquidations on the home page; liq.js loads deferred, opens its streams only in view.
+// lazy.js 3 KB (Dec 6): loads a coin page's lower boxes (Time Machine, order cost, walls, flow, moves) when scrolled near.
 // Nov 28: stylesheets are served minified, so the budgets apply to the .min.css copies (app.css 91 KB raw = 70.3 KB minified);
 // comments in the source files cost visitors nothing.
 // app.min.css 72 → 74 KB (Nov 29, PR 44): the three theme token sets and phone layouts for the compare and market tables.
-const BUDGET = { "assets/app.js": 126_000, "assets/app.min.css": 74_000, "assets/coins.js": 25_000, "assets/consent.js": 6_000, "assets/flash.js": 20_000, "assets/bell.js": 6_000, "assets/bell.min.css": 5_000, "assets/race.js": 10_000, "assets/race.min.css": 4_000, "assets/agent.js": 14_000, "assets/ondevice.js": 14_000, "assets/chart.js": 8_000, "assets/home-plus.js": 9_000, "assets/timemachine.js": 7_000, "assets/screener.js": 22_000, "assets/depth.js": 7_000, "assets/flow.js": 12_500, "assets/moves.js": 7_000, "assets/walls.js": 12_500, "assets/liq.js": 12_500, "assets/liq.min.css": 3_500, "assets/push.js": 7_000, "assets/receipts.js": 9_000 };
+// pricelist.js 11.5 KB (Dec 3): price at any moment, list mode inside the Time Machine box; fetches only on Look up; still loaded deferred, not lazily.
+// app.min.css 74 → 76 KB (Dec 6): the three Dec 6 coin-page boxes left 45 bytes of room (73,955).
+// app.min.css 76 → 80 KB (Dec 17): the owner asked for a stand-out pass (home tools showcase, coin-page tool bar, motion);
+// about 5.7 KB minified, under 1.3 KB Brotli. No new request or script.
+// spikes.js 12.5 KB (Dec 3; 8.5 KB minified, loaded by lazy.js since Dec 6): spike check on coin pages; reads minute candles when the box comes into view.
+// moment.js 8.5 KB (Dec 3; 6.5 KB minified, loaded by lazy.js since Dec 6): "Link to a moment" box on coin pages; fetches only on Show or a #at= link.
+// Dec 6: scripts are served minified too (scripts/lib/minify-js.mjs), so the budgets apply to the .min.js copies, each the
+// old source budget scaled by its file's minified/source ratio (app.js 126 KB source = 92 KB minified).
+const BUDGET = { "assets/app.min.js": 92_000, "assets/app.min.css": 80_000, "assets/coins.min.js": 19_500, "assets/consent.min.js": 4_000, "assets/flash.min.js": 14_500, "assets/bell.min.js": 4_000, "assets/bell.min.css": 5_000, "assets/race.min.js": 7_000, "assets/race.min.css": 4_000, "assets/agent.min.js": 10_500, "assets/ondevice.min.js": 10_500, "assets/chart.min.js": 6_000, "assets/home-plus.min.js": 6_500, "assets/timemachine.min.js": 5_500, "assets/pricelist.min.js": 8_500, "assets/moment.min.js": 6_500, "assets/spikes.min.js": 8_500, "assets/screener.min.js": 17_000, "assets/depth.min.js": 5_500, "assets/flow.min.js": 9_000, "assets/moves.min.js": 5_500, "assets/walls.min.js": 9_000, "assets/liq.min.js": 8_500, "assets/liq.min.css": 3_500, "assets/lazy.min.js": 2_000, "assets/claim.min.js": 26_000, "assets/claim-box.min.js": 4_500, "assets/push.min.js": 5_500, "assets/receipts.min.js": 7_000 };
 for (const [f, max] of Object.entries(BUDGET)) {
   const size = statSync(join(ROOT, f)).size;
   if (size > max) err(`budget: ${f} is ${size} bytes (budget ${max})`);
@@ -226,6 +263,21 @@ for (const name of ["app", "bell", "race", "liq"]) {
   const min = join(ROOT, `assets/${name}.min.css`);
   if (!existsSync(min) || readFileSync(min, "utf8") !== minifyCss(readFileSync(join(ROOT, `assets/${name}.css`), "utf8")))
     err(`cache: assets/${name}.min.css is missing or older than assets/${name}.css (run node scripts/build-coin-pages.mjs)`);
+}
+// Scripts too: every assets/*.js except theme-init.js (inlined by the build) has a generated .min.js that pages link.
+const minJs = readdirSync(join(ROOT, "assets")).filter(f => f.endsWith(".js") && !f.endsWith(".min.js") && f !== "theme-init.js").map(f => f.slice(0, -3));
+for (const name of minJs) {
+  const min = join(ROOT, `assets/${name}.min.js`);
+  let want = null;
+  try { want = minifyJs(readFileSync(join(ROOT, `assets/${name}.js`), "utf8")); } catch (e) { err(`cache: assets/${name}.js does not minify: ${e.message}`); continue; }
+  if (!existsSync(min) || readFileSync(min, "utf8") !== want)
+    err(`cache: assets/${name}.min.js is missing or older than assets/${name}.js (run node scripts/build-coin-pages.mjs)`);
+}
+const rawJsRe = new RegExp(`/assets/(${minJs.join("|")})\\.js\\b`);
+for (const p of [...pages, "embed/index.html", "404.html", "sw.js"]) {
+  if (!existsSync(join(ROOT, p))) continue;
+  const rawJs = readFileSync(join(ROOT, p), "utf8").match(rawJsRe);
+  if (rawJs) err(`cache: ${p} links ${rawJs[0]} instead of the minified copy (run node scripts/build-coin-pages.mjs)`);
 }
 for (const p of [...pages, "embed/index.html", "404.html", "sw.js"]) {
   if (!existsSync(join(ROOT, p))) continue;

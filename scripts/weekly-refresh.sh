@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Steps 2–4 of the weekly task in one command, with a short summary (fewer agent turns, less usage):
-# refresh market data, rebuild pages, run seo-lint and the link check, then classify the change.
+# refresh market data and the home page's Bell Brief snapshot, rebuild pages, run seo-lint and the link check, then classify the change.
 #   bash scripts/weekly-refresh.sh [git-base]    (default base: origin/main)
 # Exit codes: 0 data-only (may auto-merge after CI + preview QA), 3 no changes, 2 needs review, 1 a step failed.
 set -u
@@ -14,6 +14,7 @@ step() {
 step refresh node scripts/refresh-coins.mjs
 step stats   node scripts/fetch-coin-stats.mjs
 step onchain node scripts/fetch-onchain.mjs
+step bell    node scripts/fetch-bell.mjs
 step build   node scripts/build-coin-pages.mjs
 step lint    node scripts/seo-lint.mjs
 step links   node tests/links.mjs

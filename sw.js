@@ -1,8 +1,8 @@
 // CryptoPriceTicker service worker: makes the site installable and usable offline.
 // Strategy is network-first for everything, so visitors always get the latest deploy;
 // the cache is only a fallback when the network is unavailable. Exchange APIs are never cached.
-const CACHE = "cpt-v3";
-const CORE = ["/", "/assets/app.min.css?v=9d61bb14ea", "/assets/app.js?v=e6f120d50e", "/assets/coins.js?v=0803a26b9a", "/favicon.svg", "/brand/mark.svg", "/site.webmanifest"];
+const CACHE = "cpt-v4";
+const CORE = ["/", "/assets/app.min.css?v=3c46c423fc", "/assets/app.min.js?v=4d0c9aef65", "/assets/coins.min.js?v=512bb4638e", "/favicon.svg", "/brand/mark.svg", "/site.webmanifest"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

@@ -226,7 +226,7 @@ async function decrypt(body, ua) {
   const offer = page.locator('#cp-push button');
   await offer.waitFor({ timeout: 8000 }).catch(async () => issues.push('site: no offer after saving an alert ' + JSON.stringify(await page.evaluate(() => ({
     line: document.getElementById('cp-push')?.textContent, pushUi: typeof window.CPT?.pushUi, perm: Notification.permission,
-    script: !!document.querySelector('script[src*="/assets/push.js"]'), sw: 'serviceWorker' in navigator, alerts: window.CPT?.state.alerts
+    script: !!document.querySelector('script[src*="/assets/push."]'), sw: 'serviceWorker' in navigator, alerts: window.CPT?.state.alerts
   }))) + ' key asks ' + keyAsks));
   if (await offer.count()) {
     await offer.click();
@@ -251,7 +251,7 @@ async function decrypt(body, ua) {
     { t: t + 3100, msg: 'ETH crossed $3000', sym: 'ETH', f: 'Binance', x: t, push: 1 }
   ])), t0);
   await page.goto(B + '/', { waitUntil: 'load' });
-  if (await page.locator('script[src*="/assets/receipts.js"]').count()) issues.push('receipts: loaded before its box was opened');
+  if (await page.locator('script[src*="/assets/receipts."]').count()) issues.push('receipts: loaded before its box was opened');
   await page.click('.flash-tools summary');
   await page.waitForFunction(() => window.CPT && window.CPT.renderLog, null, { timeout: 8000 }).catch(() => issues.push('receipts: script did not load when the box opened'));
   const hist = () => page.locator('#alertLog').textContent();

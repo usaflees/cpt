@@ -4,13 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DeFi &amp; RWA Crypto Prices: Live Token Prices</title>
-  <meta name="description" content="Live prices for 31 DeFi and RWA tokens, including Ethereum and Hyperliquid, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance." />
+  <meta name="text-scale" content="scale" />
+  <title>DeFi Tokens List: DeFi &amp; RWA Coins by Market Cap</title>
+  <meta name="description" content="31 DeFi and RWA tokens ranked by market cap, including Ethereum, Hyperliquid and Dai: live prices, 7-day, 30-day and 1-year performance, sector median." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/sector/defi/" />
-  <link rel="preload" href="/assets/app.min.css?v=9d61bb14ea" as="style" />
-  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <link rel="preload" href="/assets/app.min.css?v=3c46c423fc" as="style" />
+  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -18,14 +19,14 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CryptoPriceTicker.com" />
-  <meta property="og:title" content="DeFi and real-world asset tokens: live prices" />
-  <meta property="og:description" content="Live prices for 31 DeFi and RWA tokens, including Ethereum and Hyperliquid, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance." />
+  <meta property="og:title" content="DeFi tokens list: DeFi and RWA coins by market cap" />
+  <meta property="og:description" content="31 DeFi and RWA tokens ranked by market cap, including Ethereum, Hyperliquid and Dai: live prices, 7-day, 30-day and 1-year performance, sector median." />
   <meta property="og:url" content="https://cryptopriceticker.com/sector/defi/" />
   <meta property="og:image" content="https://cryptopriceticker.com/og/sector-defi.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://cryptopriceticker.com/sector/defi/","url":"https://cryptopriceticker.com/sector/defi/","name":"DeFi & RWA Crypto Prices: Live Token Prices","description":"Live prices for 31 DeFi and RWA tokens, including Ethereum and Hyperliquid, from Coinbase, Binance and Kraken, with 7-day, 30-day and 1-year performance.","dateModified":"2026-11-30","isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"DeFi & real-world assets","item":"https://cryptopriceticker.com/sector/defi/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://cryptopriceticker.com/sector/defi/","url":"https://cryptopriceticker.com/sector/defi/","name":"DeFi Tokens List: DeFi & RWA Coins by Market Cap","description":"31 DeFi and RWA tokens ranked by market cap, including Ethereum, Hyperliquid and Dai: live prices, 7-day, 30-day and 1-year performance, sector median.","dateModified":"2026-12-14","isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"DeFi & real-world assets","item":"https://cryptopriceticker.com/sector/defi/"}]}]}</script>
   <script>/*theme*/(function () {
 var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
 var q = new URLSearchParams(location.search);
@@ -43,10 +44,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=9d61bb14ea" />
-  <script src="/assets/consent.js?v=ff680b0c20" defer></script>
-  <script src="/assets/coins.js?v=0803a26b9a" defer></script>
-  <script src="/assets/app.js?v=e6f120d50e" defer></script>
+  <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
+  <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
+  <script src="/assets/coins.min.js?v=512bb4638e" defer></script>
+  <script src="/assets/app.min.js?v=4d0c9aef65" defer></script>
 </head>
 <body data-page="sector">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,6 +68,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
           <button type="button" class="menu-item" data-action="open-widget">🧩 Get a free website widget</button>
           <a class="menu-item" href="/widgets/">📐 Widget gallery &amp; docs</a>
+          <a class="menu-item" href="/#tools">✨ Tools most sites don't have</a>
           <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
           <a class="menu-item" href="/market/">📰 Weekly market report</a>
           <a class="menu-item" href="/compare/">⚖️ Compare coins</a>
@@ -81,14 +83,15 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <main class="container" id="main">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">DeFi &amp; real-world assets</span></nav>
     <section class="hero" aria-labelledby="sector-h">
-      <h1 id="sector-h" class="hero-title">DeFi and real-world asset tokens: live prices</h1>
+      <h1 id="sector-h" class="hero-title">DeFi tokens list: DeFi and RWA coins by market cap</h1>
+      <p class="hero-fact">As of <time datetime="2026-12-14">December 14, 2026</time>, the largest DeFi and RWA tokens by market cap are <a href="/coin/eth/">Ethereum</a> ($167.66B), <a href="/coin/hype/">Hyperliquid</a> ($20.15B) and <a href="/coin/dai/">Dai</a> ($5.36B). The 31 tracked here are worth about $211.23B combined.</p>
       <p class="hero-sub">DeFi tokens govern on-chain exchanges, lending markets and derivatives protocols. Real-world asset (RWA) tokens represent off-chain assets such as gold or US Treasuries on a blockchain.</p>
       <p class="hero-actions"><a class="action-btn btn-accent" href="/?sector=DeFi">⚡ Watch these 31 coins live</a></p>
     </section>
 
     <section class="page-section" aria-labelledby="perf-h">
-      <h2 id="perf-h">DeFi &amp; real-world assets performance</h2>
-      <p class="prose">This page tracks 31 DeFi and RWA tokens with a combined market cap of about $249.28B. Over the last 30 days the median coin here lost 27.1%, and over one year lost 43.4%. The best 30-day performer was Dai (+0.02%) and the weakest was World Liberty Financial (-69.32%). Across these coins, the median largest fall within the year was 57.6% and the median 90-day correlation with Bitcoin's daily returns was 0.54.</p>
+      <h2 id="perf-h">Top DeFi and RWA tokens by market cap</h2>
+      <p class="prose">This page tracks 31 DeFi and RWA tokens with a combined market cap of about $211.23B. Over the last 30 days the median coin here lost 26.9%, and over one year lost 47.5%. The best 30-day performer was Dai (-0.01%) and the weakest was World Liberty Financial (-86.62%). Across these coins, the median largest fall within the year was 63.2% and the median 90-day correlation with Bitcoin's daily returns was 0.56.</p>
       <div class="table-wrap" style="margin-top:12px">
         <table class="history-table sector-table">
           <caption class="sr-only">DeFi and RWA tokens by market cap with daily-close performance</caption>
@@ -97,328 +100,355 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <tr>
             <td class="col-center muted">1</td>
             <td class="col-left"><a class="coin-cell" href="/coin/eth/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-eth" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Ethereum</span><span class="coin-sym-row"><span class="coin-sym">ETH</span></span></span></a></td>
-            <td>$1,656.21</td>
-            <td><span class="chg-pill chg-down">-3.95%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-26.24%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-44.59%</span></td>
-            <td class="hide-mobile">$200.46B</td>
+            <td>$1,469.86</td>
+            <td><span class="chg-pill chg-up">+2.65%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-23.84%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-52.81%</span></td>
+            <td class="hide-mobile">$167.66B</td>
           </tr>
           <tr>
             <td class="col-center muted">2</td>
             <td class="col-left"><a class="coin-cell" href="/coin/hype/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-hype" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Hyperliquid</span><span class="coin-sym-row"><span class="coin-sym">HYPE</span></span></span></a></td>
-            <td>$65.86</td>
-            <td><span class="chg-pill chg-up">+4.54%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-26.71%</span></td>
+            <td>$61.44</td>
+            <td><span class="chg-pill chg-down">-1.55%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-14.25%</span></td>
             <td class="hide-mobile"><span class="chg-pill ">—</span></td>
-            <td class="hide-mobile">$21.63B</td>
+            <td class="hide-mobile">$20.15B</td>
           </tr>
           <tr>
             <td class="col-center muted">3</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/link/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-link" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Chainlink</span><span class="coin-sym-row"><span class="coin-sym">LINK</span></span></span></a></td>
-            <td>$9.156</td>
-            <td><span class="chg-pill chg-up">+3.77%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-20.14%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-29.52%</span></td>
-            <td class="hide-mobile">$6.17B</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/dai/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-dai" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Dai</span><span class="coin-sym-row"><span class="coin-sym">DAI</span></span></span></a></td>
+            <td>$0.9995</td>
+            <td><span class="chg-pill chg-down">-0.02%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-0.01%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-0.04%</span></td>
+            <td class="hide-mobile">$5.36B</td>
           </tr>
           <tr>
             <td class="col-center muted">4</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/dai/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-dai" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Dai</span><span class="coin-sym-row"><span class="coin-sym">DAI</span></span></span></a></td>
-            <td>$0.9998</td>
-            <td><span class="chg-pill chg-up">+0.01%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-up">+0.02%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-up">+0.00%</span></td>
-            <td class="hide-mobile">$5.35B</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/link/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-link" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Chainlink</span><span class="coin-sym-row"><span class="coin-sym">LINK</span></span></span></a></td>
+            <td>$7.210</td>
+            <td><span class="chg-pill chg-down">-4.48%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-26.86%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-47.53%</span></td>
+            <td class="hide-mobile">$4.60B</td>
           </tr>
           <tr>
             <td class="col-center muted">5</td>
             <td class="col-left"><a class="coin-cell" href="/coin/uni/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-uni" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Uniswap</span><span class="coin-sym-row"><span class="coin-sym">UNI</span></span></span></a></td>
-            <td>$4.655</td>
-            <td><span class="chg-pill chg-down">-0.68%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-35.00%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-23.15%</span></td>
-            <td class="hide-mobile">$2.93B</td>
+            <td>$3.960</td>
+            <td><span class="chg-pill chg-down">-1.20%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-31.09%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-28.00%</span></td>
+            <td class="hide-mobile">$2.35B</td>
           </tr>
           <tr>
             <td class="col-center muted">6</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/qnt/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-dark" src="/coin-icons/sprite.svg?v=e4ff608e95#c-qnt" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Quant</span><span class="coin-sym-row"><span class="coin-sym">QNT</span></span></span></a></td>
-            <td>$136.10</td>
-            <td><span class="chg-pill chg-down">-5.22%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-29.21%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-up">+42.56%</span></td>
-            <td class="hide-mobile">$1.65B</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/paxg/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-paxg" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">PAX Gold</span><span class="coin-sym-row"><span class="coin-sym">PAXG</span></span></span></a></td>
+            <td>$3,715.15</td>
+            <td><span class="chg-pill chg-down">-1.78%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-4.21%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-13.94%</span></td>
+            <td class="hide-mobile">$1.58B</td>
           </tr>
           <tr>
             <td class="col-center muted">7</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/aave/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-aave" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Aave</span><span class="coin-sym-row"><span class="coin-sym">AAVE</span></span></span></a></td>
-            <td>$91.65</td>
-            <td><span class="chg-pill chg-down">-6.54%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-29.04%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-49.66%</span></td>
-            <td class="hide-mobile">$1.41B</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/qnt/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-dark" src="/coin-icons/sprite.svg?v=e4ff608e95#c-qnt" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Quant</span><span class="coin-sym-row"><span class="coin-sym">QNT</span></span></span></a></td>
+            <td>$119.41</td>
+            <td><span class="chg-pill chg-down">-0.56%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-25.35%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-up">+48.19%</span></td>
+            <td class="hide-mobile">$1.33B</td>
           </tr>
           <tr>
             <td class="col-center muted">8</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/sky/"><span class="coin-avatar" aria-hidden="true">SKY</span><span class="coin-main"><span class="coin-name">Sky (formerly Maker)</span><span class="coin-sym-row"><span class="coin-sym">SKY</span></span></span></a></td>
-            <td>$0.0469</td>
-            <td><span class="chg-pill chg-up">+12.46%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-30.21%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-13.69%</span></td>
-            <td class="hide-mobile">$1.15B</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/aave/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-aave" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Aave</span><span class="coin-sym-row"><span class="coin-sym">AAVE</span></span></span></a></td>
+            <td>$90.08</td>
+            <td><span class="chg-pill chg-up">+5.65%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-19.41%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-54.40%</span></td>
+            <td class="hide-mobile">$1.30B</td>
           </tr>
           <tr>
             <td class="col-center muted">9</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/paxg/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-paxg" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">PAX Gold</span><span class="coin-sym-row"><span class="coin-sym">PAXG</span></span></span></a></td>
-            <td>$3,686.73</td>
-            <td><span class="chg-pill chg-up">+3.01%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-5.51%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-13.22%</span></td>
-            <td class="hide-mobile">$1.05B</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/sky/"><span class="coin-avatar" aria-hidden="true">SKY</span><span class="coin-main"><span class="coin-name">Sky (formerly Maker)</span><span class="coin-sym-row"><span class="coin-sym">SKY</span></span></span></a></td>
+            <td>$0.0437</td>
+            <td><span class="chg-pill chg-down">-2.19%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-23.65%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-25.03%</span></td>
+            <td class="hide-mobile">$980.54M</td>
           </tr>
           <tr>
             <td class="col-center muted">10</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/ondo/"><span class="coin-avatar" aria-hidden="true">ONDO</span><span class="coin-main"><span class="coin-name">Ondo Finance</span><span class="coin-sym-row"><span class="coin-sym">ONDO</span></span></span></a></td>
-            <td>$0.2780</td>
-            <td><span class="chg-pill chg-down">-1.97%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-33.19%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-45.44%</span></td>
-            <td class="hide-mobile">$870.65M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/ena/"><span class="coin-avatar" aria-hidden="true">ENA</span><span class="coin-main"><span class="coin-name">Ethena</span><span class="coin-sym-row"><span class="coin-sym">ENA</span></span></span></a></td>
+            <td>$0.1009</td>
+            <td><span class="chg-pill chg-up">+9.91%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-24.98%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-59.15%</span></td>
+            <td class="hide-mobile">$671.68M</td>
           </tr>
           <tr>
             <td class="col-center muted">11</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/jup/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-jup" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Jupiter</span><span class="coin-sym-row"><span class="coin-sym">JUP</span></span></span></a></td>
-            <td>$0.2500</td>
-            <td><span class="chg-pill chg-up">+11.21%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-4.07%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-up">+1.46%</span></td>
-            <td class="hide-mobile">$810.26M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/aster/"><span class="coin-avatar" aria-hidden="true">ASTE</span><span class="coin-main"><span class="coin-name">Aster</span><span class="coin-sym-row"><span class="coin-sym">ASTER</span></span></span></a></td>
+            <td>$0.3957</td>
+            <td><span class="chg-pill chg-up">+0.33%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-38.79%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-58.57%</span></td>
+            <td class="hide-mobile">$642.58M</td>
           </tr>
           <tr>
             <td class="col-center muted">12</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/aster/"><span class="coin-avatar" aria-hidden="true">ASTE</span><span class="coin-main"><span class="coin-name">Aster</span><span class="coin-sym-row"><span class="coin-sym">ASTER</span></span></span></a></td>
-            <td>$0.4962</td>
-            <td><span class="chg-pill chg-down">-1.80%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-27.57%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-52.56%</span></td>
-            <td class="hide-mobile">$795.37M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/ondo/"><span class="coin-avatar" aria-hidden="true">ONDO</span><span class="coin-main"><span class="coin-name">Ondo Finance</span><span class="coin-sym-row"><span class="coin-sym">ONDO</span></span></span></a></td>
+            <td>$0.2136</td>
+            <td><span class="chg-pill chg-down">-7.37%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-37.01%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-53.89%</span></td>
+            <td class="hide-mobile">$635.30M</td>
           </tr>
           <tr>
             <td class="col-center muted">13</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/ena/"><span class="coin-avatar" aria-hidden="true">ENA</span><span class="coin-main"><span class="coin-name">Ethena</span><span class="coin-sym-row"><span class="coin-sym">ENA</span></span></span></a></td>
-            <td>$0.0996</td>
-            <td><span class="chg-pill chg-down">-1.68%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-47.63%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-64.89%</span></td>
-            <td class="hide-mobile">$685.46M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/jup/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-jup" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Jupiter</span><span class="coin-sym-row"><span class="coin-sym">JUP</span></span></span></a></td>
+            <td>$0.2011</td>
+            <td><span class="chg-pill chg-down">-4.83%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-24.17%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-1.42%</span></td>
+            <td class="hide-mobile">$618.07M</td>
           </tr>
           <tr>
             <td class="col-center muted">14</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/inj/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-inj" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Injective</span><span class="coin-sym-row"><span class="coin-sym">INJ</span></span></span></a></td>
-            <td>$6.104</td>
-            <td><span class="chg-pill chg-down">-2.10%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-15.01%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-up">+2.59%</span></td>
-            <td class="hide-mobile">$569.07M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/cake/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-cake" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">PancakeSwap</span><span class="coin-sym-row"><span class="coin-sym">CAKE</span></span></span></a></td>
+            <td>$1.399</td>
+            <td><span class="chg-pill chg-up">+1.97%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-18.04%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-38.15%</span></td>
+            <td class="hide-mobile">$460.75M</td>
           </tr>
           <tr>
             <td class="col-center muted">15</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/cake/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-cake" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">PancakeSwap</span><span class="coin-sym-row"><span class="coin-sym">CAKE</span></span></span></a></td>
-            <td>$1.549</td>
-            <td><span class="chg-pill chg-up">+1.57%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-19.24%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-34.17%</span></td>
-            <td class="hide-mobile">$527.46M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/inj/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-inj" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Injective</span><span class="coin-sym-row"><span class="coin-sym">INJ</span></span></span></a></td>
+            <td>$4.857</td>
+            <td><span class="chg-pill chg-down">-8.70%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-39.84%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-9.89%</span></td>
+            <td class="hide-mobile">$446.71M</td>
           </tr>
           <tr>
             <td class="col-center muted">16</td>
             <td class="col-left"><a class="coin-cell" href="/coin/morpho/"><span class="coin-avatar" aria-hidden="true">MORP</span><span class="coin-main"><span class="coin-name">Morpho</span><span class="coin-sym-row"><span class="coin-sym">MORPHO</span></span></span></a></td>
-            <td>$1.532</td>
-            <td><span class="chg-pill chg-down">-2.98%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-26.49%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-up">+2.96%</span></td>
-            <td class="hide-mobile">$520.40M</td>
+            <td>$1.313</td>
+            <td><span class="chg-pill chg-up">+6.83%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-32.46%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-up">+15.18%</span></td>
+            <td class="hide-mobile">$427.57M</td>
           </tr>
           <tr>
             <td class="col-center muted">17</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/ray/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-ray" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Raydium</span><span class="coin-sym-row"><span class="coin-sym">RAY</span></span></span></a></td>
-            <td>$1.287</td>
-            <td><span class="chg-pill chg-down">-2.51%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-21.28%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-up">+17.74%</span></td>
-            <td class="hide-mobile">$350.15M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/aero/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-aero" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Aerodrome Finance</span><span class="coin-sym-row"><span class="coin-sym">AERO</span></span></span></a></td>
+            <td>$0.3398</td>
+            <td><span class="chg-pill chg-up">+4.27%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-27.49%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-43.94%</span></td>
+            <td class="hide-mobile">$287.08M</td>
           </tr>
           <tr>
             <td class="col-center muted">18</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/aero/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-aero" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Aerodrome Finance</span><span class="coin-sym-row"><span class="coin-sym">AERO</span></span></span></a></td>
-            <td>$0.3795</td>
-            <td><span class="chg-pill chg-down">-11.17%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-38.72%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-43.58%</span></td>
-            <td class="hide-mobile">$340.00M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/ray/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-ray" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Raydium</span><span class="coin-sym-row"><span class="coin-sym">RAY</span></span></span></a></td>
+            <td>$1.110</td>
+            <td><span class="chg-pill chg-down">-10.02%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-25.41%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-up">+2.73%</span></td>
+            <td class="hide-mobile">$280.65M</td>
           </tr>
           <tr>
             <td class="col-center muted">19</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/wlfi/"><span class="coin-avatar" aria-hidden="true">WLFI</span><span class="coin-main"><span class="coin-name">World Liberty Financial</span><span class="coin-sym-row"><span class="coin-sym">WLFI</span></span></span></a></td>
-            <td>$0.0154</td>
-            <td><span class="chg-pill chg-down">-64.84%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-69.32%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-90.39%</span></td>
-            <td class="hide-mobile">$317.51M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/pyth/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-dark" src="/coin-icons/sprite.svg?v=e4ff608e95#c-pyth" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Pyth Network</span><span class="coin-sym-row"><span class="coin-sym">PYTH</span></span></span></a></td>
+            <td>$0.0412</td>
+            <td><span class="chg-pill chg-down">-2.21%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-35.69%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-36.76%</span></td>
+            <td class="hide-mobile">$227.07M</td>
           </tr>
           <tr>
             <td class="col-center muted">20</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/pyth/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-dark" src="/coin-icons/sprite.svg?v=e4ff608e95#c-pyth" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Pyth Network</span><span class="coin-sym-row"><span class="coin-sym">PYTH</span></span></span></a></td>
-            <td>$0.0458</td>
-            <td><span class="chg-pill chg-down">-11.35%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-29.40%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-39.19%</span></td>
-            <td class="hide-mobile">$256.28M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/ldo/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-ldo" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Lido DAO</span><span class="coin-sym-row"><span class="coin-sym">LDO</span></span></span></a></td>
+            <td>$0.1869</td>
+            <td><span class="chg-pill chg-down">-6.36%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-38.40%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-68.84%</span></td>
+            <td class="hide-mobile">$160.98M</td>
           </tr>
           <tr>
             <td class="col-center muted">21</td>
             <td class="col-left"><a class="coin-cell" href="/coin/crv/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-crv" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Curve DAO</span><span class="coin-sym-row"><span class="coin-sym">CRV</span></span></span></a></td>
-            <td>$0.1701</td>
-            <td><span class="chg-pill chg-down">-6.49%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-41.20%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-59.62%</span></td>
-            <td class="hide-mobile">$236.36M</td>
+            <td>$0.1257</td>
+            <td><span class="chg-pill chg-down">-2.10%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-45.63%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-68.44%</span></td>
+            <td class="hide-mobile">$159.80M</td>
           </tr>
           <tr>
             <td class="col-center muted">22</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/ldo/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-ldo" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Lido DAO</span><span class="coin-sym-row"><span class="coin-sym">LDO</span></span></span></a></td>
-            <td>$0.2337</td>
-            <td><span class="chg-pill chg-down">-1.77%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-31.53%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-64.00%</span></td>
-            <td class="hide-mobile">$208.18M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/wlfi/"><span class="coin-avatar" aria-hidden="true">WLFI</span><span class="coin-main"><span class="coin-name">World Liberty Financial</span><span class="coin-sym-row"><span class="coin-sym">WLFI</span></span></span></a></td>
+            <td>$0.006300</td>
+            <td><span class="chg-pill chg-down">-13.70%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-86.62%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-95.64%</span></td>
+            <td class="hide-mobile">$155.06M</td>
           </tr>
           <tr>
             <td class="col-center muted">23</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/rune/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-rune" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">THORChain</span><span class="coin-sym-row"><span class="coin-sym">RUNE</span></span></span></a></td>
-            <td>$0.5660</td>
-            <td><span class="chg-pill chg-up">+11.86%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-12.92%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-11.01%</span></td>
-            <td class="hide-mobile">$199.18M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/pendle/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-pendle" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Pendle</span><span class="coin-sym-row"><span class="coin-sym">PENDLE</span></span></span></a></td>
+            <td>$0.9410</td>
+            <td><span class="chg-pill chg-down">-4.85%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-38.66%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-56.83%</span></td>
+            <td class="hide-mobile">$149.61M</td>
           </tr>
           <tr>
             <td class="col-center muted">24</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/pendle/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-pendle" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Pendle</span><span class="coin-sym-row"><span class="coin-sym">PENDLE</span></span></span></a></td>
-            <td>$1.173</td>
-            <td><span class="chg-pill chg-down">-9.28%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-36.42%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-56.08%</span></td>
-            <td class="hide-mobile">$197.00M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/rune/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-rune" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">THORChain</span><span class="coin-sym-row"><span class="coin-sym">RUNE</span></span></span></a></td>
+            <td>$0.4320</td>
+            <td><span class="chg-pill chg-down">-3.14%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-20.73%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-33.64%</span></td>
+            <td class="hide-mobile">$145.08M</td>
           </tr>
           <tr>
             <td class="col-center muted">25</td>
             <td class="col-left"><a class="coin-cell" href="/coin/grt/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-grt" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">The Graph</span><span class="coin-sym-row"><span class="coin-sym">GRT</span></span></span></a></td>
-            <td>$0.0162</td>
-            <td><span class="chg-pill chg-up">+1.06%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-21.97%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-67.84%</span></td>
-            <td class="hide-mobile">$170.97M</td>
+            <td>$0.0141</td>
+            <td><span class="chg-pill chg-down">-4.21%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-18.62%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-66.49%</span></td>
+            <td class="hide-mobile">$140.39M</td>
           </tr>
           <tr>
             <td class="col-center muted">26</td>
             <td class="col-left"><a class="coin-cell" href="/coin/comp/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-comp" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Compound</span><span class="coin-sym-row"><span class="coin-sym">COMP</span></span></span></a></td>
-            <td>$18.03</td>
-            <td><span class="chg-pill chg-up">+4.76%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-12.26%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-43.39%</span></td>
-            <td class="hide-mobile">$168.16M</td>
+            <td>$11.29</td>
+            <td><span class="chg-pill chg-down">-0.35%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-41.50%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-62.86%</span></td>
+            <td class="hide-mobile">$102.83M</td>
           </tr>
           <tr>
             <td class="col-center muted">27</td>
             <td class="col-left"><a class="coin-cell" href="/coin/1inch/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-1inch" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">1inch Network</span><span class="coin-sym-row"><span class="coin-sym">1INCH</span></span></span></a></td>
-            <td>$0.0547</td>
-            <td><span class="chg-pill chg-down">-9.88%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-31.80%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-72.23%</span></td>
-            <td class="hide-mobile">$76.59M</td>
+            <td>$0.0480</td>
+            <td><span class="chg-pill chg-up">+1.48%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-32.58%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-72.67%</span></td>
+            <td class="hide-mobile">$63.87M</td>
           </tr>
           <tr>
             <td class="col-center muted">28</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/dydx/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-dydx" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">dYdX</span><span class="coin-sym-row"><span class="coin-sym">DYDX</span></span></span></a></td>
-            <td>$0.0690</td>
-            <td><span class="chg-pill chg-down">-0.50%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-36.23%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-71.75%</span></td>
-            <td class="hide-mobile">$55.39M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/nmr/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-dark" src="/coin-icons/sprite.svg?v=e4ff608e95#c-nmr" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Numeraire</span><span class="coin-sym-row"><span class="coin-sym">NMR</span></span></span></a></td>
+            <td>$7.850</td>
+            <td><span class="chg-pill chg-up">+27.85%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-8.61%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-30.16%</span></td>
+            <td class="hide-mobile">$57.02M</td>
           </tr>
           <tr>
             <td class="col-center muted">29</td>
-            <td class="col-left"><a class="coin-cell" href="/coin/nmr/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-dark" src="/coin-icons/sprite.svg?v=e4ff608e95#c-nmr" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Numeraire</span><span class="coin-sym-row"><span class="coin-sym">NMR</span></span></span></a></td>
-            <td>$6.900</td>
-            <td><span class="chg-pill chg-down">-8.24%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-27.06%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-38.34%</span></td>
-            <td class="hide-mobile">$54.13M</td>
+            <td class="col-left"><a class="coin-cell" href="/coin/dydx/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-dydx" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">dYdX</span><span class="coin-sym-row"><span class="coin-sym">DYDX</span></span></span></a></td>
+            <td>$0.0541</td>
+            <td><span class="chg-pill chg-up">+1.42%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-39.61%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-72.29%</span></td>
+            <td class="hide-mobile">$40.95M</td>
           </tr>
           <tr>
             <td class="col-center muted">30</td>
             <td class="col-left"><a class="coin-cell" href="/coin/snx/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-dark" src="/coin-icons/sprite.svg?v=e4ff608e95#c-snx" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Synthetix</span><span class="coin-sym-row"><span class="coin-sym">SNX</span></span></span></a></td>
-            <td>$0.1405</td>
-            <td><span class="chg-pill chg-down">-1.20%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-24.66%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-74.45%</span></td>
-            <td class="hide-mobile">$48.46M</td>
+            <td>$0.1133</td>
+            <td><span class="chg-pill chg-down">-2.07%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-30.10%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-75.69%</span></td>
+            <td class="hide-mobile">$36.85M</td>
           </tr>
           <tr>
             <td class="col-center muted">31</td>
             <td class="col-left"><a class="coin-cell" href="/coin/lrc/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-lrc" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Loopring</span><span class="coin-sym-row"><span class="coin-sym">LRC</span></span></span></a></td>
-            <td>$0.006010</td>
-            <td><span class="chg-pill chg-up">+0.84%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-25.30%</span></td>
-            <td class="hide-mobile"><span class="chg-pill chg-down">-88.66%</span></td>
-            <td class="hide-mobile">$8.28M</td>
+            <td>$0.005398</td>
+            <td><span class="chg-pill chg-down">-7.46%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-22.08%</span></td>
+            <td class="hide-mobile"><span class="chg-pill chg-down">-91.94%</span></td>
+            <td class="hide-mobile">$7.41M</td>
           </tr>
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) as of November 29, 2026; updated weekly. Tap any coin for its live price.</p>
+      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) as of December 13, 2026; updated weekly. Tap any coin for its live price.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="months-h">
+      <h2 id="months-h">DeFi &amp; real-world assets month by month</h2>
+      <p class="prose">In 4 of the 12 complete months to Nov 2026 the median DeFi and RWA token closed the month higher. The strongest month was Sep 2026 (median +30.14%) and the weakest was Nov 2026 (median -27.06%).</p>
+      <div class="table-wrap">
+        <table class="history-table sector-months">
+          <caption class="sr-only">Each month's median change among DeFi and RWA tokens, how many rose, and the best and worst one that month</caption>
+          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Median</th><th scope="col" class="hide-mobile">Rose</th><th scope="col">Best</th><th scope="col">Worst</th></tr></thead>
+          <tbody>
+          <tr><td class="col-left">Nov 2026</td><td><span class="chg-pill chg-down">-27.06%</span></td><td class="hide-mobile">0 of 30</td><td><a href="/coin/jup/">JUP</a> <span class="chg-pill chg-down">-4.10%</span></td><td><a href="/coin/wlfi/">WLFI</a> <span class="chg-pill chg-down">-73.85%</span></td></tr>
+          <tr><td class="col-left">Oct 2026</td><td><span class="chg-pill chg-down">-18.77%</span></td><td class="hide-mobile">0 of 30</td><td><a href="/coin/inj/">INJ</a> <span class="chg-pill chg-down">-2.46%</span></td><td><a href="/coin/qnt/">QNT</a> <span class="chg-pill chg-down">-29.96%</span></td></tr>
+          <tr><td class="col-left">Sep 2026</td><td><span class="chg-pill chg-up">+30.14%</span></td><td class="hide-mobile">27 of 30</td><td><a href="/coin/qnt/">QNT</a> <span class="chg-pill chg-up">+369.81%</span></td><td><a href="/coin/paxg/">PAXG</a> <span class="chg-pill chg-down">-6.41%</span></td></tr>
+          <tr><td class="col-left">Aug 2026</td><td><span class="chg-pill chg-up">+16.30%</span></td><td class="hide-mobile">26 of 30</td><td><a href="/coin/ena/">ENA</a> <span class="chg-pill chg-up">+86.18%</span></td><td><a href="/coin/lrc/">LRC</a> <span class="chg-pill chg-down">-24.45%</span></td></tr>
+          <tr><td class="col-left">Jul 2026</td><td><span class="chg-pill chg-up">+7.46%</span></td><td class="hide-mobile">19 of 30</td><td><a href="/coin/uni/">UNI</a> <span class="chg-pill chg-up">+56.55%</span></td><td><a href="/coin/dydx/">DYDX</a> <span class="chg-pill chg-down">-36.91%</span></td></tr>
+          <tr><td class="col-left">Jun 2026</td><td><span class="chg-pill chg-down">-11.70%</span></td><td class="hide-mobile">4 of 30</td><td><a href="/coin/aero/">AERO</a> <span class="chg-pill chg-up">+16.01%</span></td><td><a href="/coin/grt/">GRT</a> <span class="chg-pill chg-down">-31.96%</span></td></tr>
+          <tr><td class="col-left">May 2026</td><td><span class="chg-pill chg-down">-2.71%</span></td><td class="hide-mobile">11 of 30</td><td><a href="/coin/inj/">INJ</a> <span class="chg-pill chg-up">+91.20%</span></td><td><a href="/coin/comp/">COMP</a> <span class="chg-pill chg-down">-21.66%</span></td></tr>
+          <tr><td class="col-left">Apr 2026</td><td><span class="chg-pill chg-up">+7.98%</span></td><td class="hide-mobile">21 of 30</td><td><a href="/coin/dydx/">DYDX</a> <span class="chg-pill chg-up">+49.80%</span></td><td><a href="/coin/wlfi/">WLFI</a> <span class="chg-pill chg-down">-38.59%</span></td></tr>
+          <tr><td class="col-left">Mar 2026</td><td><span class="chg-pill chg-down">-6.98%</span></td><td class="hide-mobile">10 of 30</td><td><a href="/coin/hype/">HYPE</a> <span class="chg-pill chg-up">+17.10%</span></td><td><a href="/coin/lrc/">LRC</a> <span class="chg-pill chg-down">-37.24%</span></td></tr>
+          <tr><td class="col-left">Feb 2026</td><td><span class="chg-pill chg-down">-11.41%</span></td><td class="hide-mobile">5 of 30</td><td><a href="/coin/morpho/">MORPHO</a> <span class="chg-pill chg-up">+55.01%</span></td><td><a href="/coin/dydx/">DYDX</a> <span class="chg-pill chg-down">-29.96%</span></td></tr>
+          <tr><td class="col-left">Jan 2026</td><td><span class="chg-pill chg-down">-14.85%</span></td><td class="hide-mobile">3 of 29</td><td><a href="/coin/paxg/">PAXG</a> <span class="chg-pill chg-up">+11.60%</span></td><td><a href="/coin/ena/">ENA</a> <span class="chg-pill chg-down">-30.62%</span></td></tr>
+          <tr><td class="col-left">Dec 2025</td><td><span class="chg-pill chg-down">-22.79%</span></td><td class="hide-mobile">2 of 29</td><td><a href="/coin/sky/">SKY</a> <span class="chg-pill chg-up">+4.57%</span></td><td><a href="/coin/aero/">AERO</a> <span class="chg-pill chg-down">-39.29%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer" style="margin-top:8px">Each coin's change from one month-end daily close (UTC) to the next, for the coins on this page with data that month; stablecoins left out. Data as of December 13, 2026, updated weekly. The <a href="/heatmap/#sector-months-h">sector heatmap by month</a> puts every sector side by side.</p>
     </section>
 
     <section class="page-section prose" aria-labelledby="each-h">
-      <h2 id="each-h">DeFi and RWA tokens one by one</h2>
+      <h2 id="each-h">DeFi and RWA tokens: 1-year performance and rank</h2>
       <ul class="brand-rules">
-        <li><a href="/coin/eth/">Ethereum (ETH)</a>: -44.59% over one year, 16th of 29 here; mainly listed under <a href="/sector/layer-1/">Layer 1</a>.</li>
-        <li><a href="/coin/hype/">Hyperliquid (HYPE)</a>: -26.71% over 30 days; mainly listed under <a href="/sector/layer-1/">Layer 1</a>.</li>
-        <li><a href="/coin/link/">Chainlink (LINK)</a> closed at $9.156, -20.14% over 30 days, -29.52% over one year. That ranks it 10th of the 29 DeFi and RWA tokens here with a full year of data. Chainlink traded between $7.201 and $15.45 over the past year; its largest fall in that time was 50.8%.</li>
-        <li><a href="/coin/dai/">Dai (DAI)</a> closed at $0.9998 and stayed between $0.9947 and $1.006 over the past year.</li>
-        <li><a href="/coin/uni/">Uniswap (UNI)</a> closed at $4.655, -35.00% over 30 days, -23.15% over one year. That ranks it 9th of the 29 DeFi and RWA tokens here with a full year of data. Uniswap traded between $2.396 and $10.23 over the past year; its largest fall in that time was 61.7%.</li>
-        <li><a href="/coin/qnt/">Quant (QNT)</a> closed at $136.10, -29.21% over 30 days, +42.56% over one year. That ranks it 1st of the 29 DeFi and RWA tokens here with a full year of data. Quant traded between $55.89 and $287.15 over the past year; its largest fall in that time was 52.6%.</li>
-        <li><a href="/coin/aave/">Aave (AAVE)</a> closed at $91.65, -29.04% over 30 days, -49.66% over one year. That ranks it 18th of the 29 DeFi and RWA tokens here with a full year of data. Aave traded between $60.96 and $202.45 over the past year; its largest fall in that time was 69.9%.</li>
-        <li><a href="/coin/sky/">Sky (formerly Maker) (SKY)</a> closed at $0.0469, -30.21% over 30 days, -13.69% over one year. That ranks it 8th of the 29 DeFi and RWA tokens here with a full year of data. Sky traded between $0.0404 and $0.0978 over the past year; its largest fall in that time was 58.7%.</li>
-        <li><a href="/coin/paxg/">PAX Gold (PAXG)</a> closed at $3,686.73, -5.51% over 30 days, -13.22% over one year. That ranks it 7th of the 29 DeFi and RWA tokens here with a full year of data. PAX Gold traded between $3,539.71 and $5,541.45 over the past year; its largest fall in that time was 36.1%.</li>
-        <li><a href="/coin/ondo/">Ondo Finance (ONDO)</a> closed at $0.2780, -33.19% over 30 days, -45.44% over one year. That ranks it 17th of the 29 DeFi and RWA tokens here with a full year of data. Ondo Finance traded between $0.2251 and $0.5877 over the past year; its largest fall in that time was 56.1%.</li>
-        <li><a href="/coin/jup/">Jupiter (JUP)</a> closed at $0.2500, -4.07% over 30 days, +1.46% over one year. That ranks it 5th of the 29 DeFi and RWA tokens here with a full year of data. Jupiter traded between $0.1375 and $0.3749 over the past year; its largest fall in that time was 46.1%.</li>
-        <li><a href="/coin/aster/">Aster (ASTER)</a> closed at $0.4962, -27.57% over 30 days, -52.56% over one year. That ranks it 19th of the 29 DeFi and RWA tokens here with a full year of data. Aster traded between $0.4680 and $1.065 over the past year; its largest fall in that time was 56.1%.</li>
-        <li><a href="/coin/ena/">Ethena (ENA)</a> closed at $0.0996, -47.63% over 30 days, -64.89% over one year. That ranks it 23rd of the 29 DeFi and RWA tokens here with a full year of data. Ethena traded between $0.0714 and $0.2971 over the past year; its largest fall in that time was 76.0%.</li>
-        <li><a href="/coin/inj/">Injective (INJ)</a>: +2.59% over one year, 4th of 29 here; mainly listed under <a href="/sector/layer-1/">Layer 1</a>.</li>
-        <li><a href="/coin/cake/">PancakeSwap (CAKE)</a> closed at $1.549, -19.24% over 30 days, -34.17% over one year. That ranks it 11th of the 29 DeFi and RWA tokens here with a full year of data. PancakeSwap traded between $1.163 and $2.831 over the past year; its largest fall in that time was 51.6%.</li>
-        <li><a href="/coin/morpho/">Morpho (MORPHO)</a> closed at $1.532, -26.49% over 30 days, +2.96% over one year. That ranks it 3rd of the 29 DeFi and RWA tokens here with a full year of data. Morpho traded between $1.027 and $2.905 over the past year; its largest fall in that time was 47.3%.</li>
-        <li><a href="/coin/ray/">Raydium (RAY)</a> closed at $1.287, -21.28% over 30 days, +17.74% over one year. That ranks it 2nd of the 29 DeFi and RWA tokens here with a full year of data. Raydium traded between $0.5580 and $2.468 over the past year; its largest fall in that time was 55.0%.</li>
-        <li><a href="/coin/aero/">Aerodrome Finance (AERO)</a> closed at $0.3795, -38.72% over 30 days, -43.58% over one year. That ranks it 15th of the 29 DeFi and RWA tokens here with a full year of data. Aerodrome Finance traded between $0.2807 and $0.9439 over the past year; its largest fall in that time was 60.0%.</li>
-        <li><a href="/coin/wlfi/">World Liberty Financial (WLFI)</a> closed at $0.0154, -69.32% over 30 days, -90.39% over one year. That ranks it 29th of the 29 DeFi and RWA tokens here with a full year of data. World Liberty Financial traded between $0.0154 and $0.1801 over the past year; its largest fall in that time was 91.4%.</li>
-        <li><a href="/coin/pyth/">Pyth Network (PYTH)</a> closed at $0.0458, -29.40% over 30 days, -39.19% over one year. That ranks it 13th of the 29 DeFi and RWA tokens here with a full year of data. Pyth Network traded between $0.0311 and $0.0933 over the past year; its largest fall in that time was 58.5%.</li>
-        <li><a href="/coin/crv/">Curve DAO (CRV)</a> closed at $0.1701, -41.20% over 30 days, -59.62% over one year. That ranks it 21st of the 29 DeFi and RWA tokens here with a full year of data. Curve DAO traded between $0.1701 and $0.4384 over the past year; its largest fall in that time was 61.2%.</li>
-        <li><a href="/coin/ldo/">Lido DAO (LDO)</a> closed at $0.2337, -31.53% over 30 days, -64.00% over one year. That ranks it 22nd of the 29 DeFi and RWA tokens here with a full year of data. Lido DAO traded between $0.2288 and $0.6651 over the past year; its largest fall in that time was 65.6%.</li>
-        <li><a href="/coin/rune/">THORChain (RUNE)</a> closed at $0.5660, -12.92% over 30 days, -11.01% over one year. That ranks it 6th of the 29 DeFi and RWA tokens here with a full year of data. THORChain traded between $0.3210 and $0.8000 over the past year; its largest fall in that time was 54.1%.</li>
-        <li><a href="/coin/pendle/">Pendle (PENDLE)</a> closed at $1.173, -36.42% over 30 days, -56.08% over one year. That ranks it 20th of the 29 DeFi and RWA tokens here with a full year of data. Pendle traded between $1.014 and $2.744 over the past year; its largest fall in that time was 63.0%.</li>
-        <li><a href="/coin/grt/">The Graph (GRT)</a>: -67.84% over one year, 24th of 29 here; mainly listed under <a href="/sector/ai/">AI</a>.</li>
-        <li><a href="/coin/comp/">Compound (COMP)</a> closed at $18.03, -12.26% over 30 days, -43.39% over one year. That ranks it 14th of the 29 DeFi and RWA tokens here with a full year of data. Compound traded between $15.19 and $35.80 over the past year; its largest fall in that time was 57.6%.</li>
-        <li><a href="/coin/1inch/">1inch Network (1INCH)</a> closed at $0.0547, -31.80% over 30 days, -72.23% over one year. That ranks it 26th of the 29 DeFi and RWA tokens here with a full year of data. 1inch Network traded between $0.0547 and $0.2035 over the past year; its largest fall in that time was 73.1%.</li>
-        <li><a href="/coin/dydx/">dYdX (DYDX)</a> closed at $0.0690, -36.23% over 30 days, -71.75% over one year. That ranks it 25th of the 29 DeFi and RWA tokens here with a full year of data. dYdX traded between $0.0671 and $0.2404 over the past year; its largest fall in that time was 72.1%.</li>
-        <li><a href="/coin/nmr/">Numeraire (NMR)</a>: -38.34% over one year, 12th of 29 here; mainly listed under <a href="/sector/ai/">AI</a>.</li>
-        <li><a href="/coin/snx/">Synthetix (SNX)</a> closed at $0.1405, -24.66% over 30 days, -74.45% over one year. That ranks it 27th of the 29 DeFi and RWA tokens here with a full year of data. Synthetix traded between $0.1394 and $0.5690 over the past year; its largest fall in that time was 75.5%.</li>
-        <li><a href="/coin/lrc/">Loopring (LRC)</a>: -88.66% over one year, 28th of 29 here; mainly listed under <a href="/sector/layer-2/">Layer 2</a>.</li>
+        <li><a href="/coin/eth/">Ethereum (ETH)</a>: -52.81% over one year, 15th of 29 here; mainly listed under <a href="/sector/layer-1/">Layer 1</a>.</li>
+        <li><a href="/coin/hype/">Hyperliquid (HYPE)</a>: -14.25% over 30 days; mainly listed under <a href="/sector/layer-1/">Layer 1</a>.</li>
+        <li><a href="/coin/dai/">Dai (DAI)</a> closed at $0.9995 and stayed between $0.9947 and $1.006 over the past year.</li>
+        <li><a href="/coin/link/">Chainlink (LINK)</a> closed at $7.210, -26.86% over 30 days, -47.53% over one year. That ranks it 14th of the 29 DeFi and RWA tokens here with a full year of data. Chainlink traded between $7.128 and $15.45 over the past year; its largest fall in that time was 53.9%.</li>
+        <li><a href="/coin/uni/">Uniswap (UNI)</a> closed at $3.960, -31.09% over 30 days, -28.00% over one year. That ranks it 8th of the 29 DeFi and RWA tokens here with a full year of data. Uniswap traded between $2.396 and $10.23 over the past year; its largest fall in that time was 63.6%.</li>
+        <li><a href="/coin/paxg/">PAX Gold (PAXG)</a> closed at $3,715.15, -4.21% over 30 days, -13.94% over one year. That ranks it 6th of the 29 DeFi and RWA tokens here with a full year of data. PAX Gold traded between $3,539.71 and $5,541.45 over the past year; its largest fall in that time was 36.1%.</li>
+        <li><a href="/coin/qnt/">Quant (QNT)</a> closed at $119.41, -25.35% over 30 days, +48.19% over one year. That ranks it 1st of the 29 DeFi and RWA tokens here with a full year of data. Quant traded between $55.89 and $287.15 over the past year; its largest fall in that time was 61.0%.</li>
+        <li><a href="/coin/aave/">Aave (AAVE)</a> closed at $90.08, -19.41% over 30 days, -54.40% over one year. That ranks it 17th of the 29 DeFi and RWA tokens here with a full year of data. Aave traded between $60.96 and $192.95 over the past year; its largest fall in that time was 68.4%.</li>
+        <li><a href="/coin/sky/">Sky (formerly Maker) (SKY)</a> closed at $0.0437, -23.65% over 30 days, -25.03% over one year. That ranks it 7th of the 29 DeFi and RWA tokens here with a full year of data. Sky traded between $0.0401 and $0.0978 over the past year; its largest fall in that time was 59.0%.</li>
+        <li><a href="/coin/ena/">Ethena (ENA)</a> closed at $0.1009, -24.98% over 30 days, -59.15% over one year. That ranks it 20th of the 29 DeFi and RWA tokens here with a full year of data. Ethena traded between $0.0714 and $0.2725 over the past year; its largest fall in that time was 72.2%.</li>
+        <li><a href="/coin/aster/">Aster (ASTER)</a> closed at $0.3957, -38.79% over 30 days, -58.57% over one year. That ranks it 19th of the 29 DeFi and RWA tokens here with a full year of data. Aster traded between $0.3409 and $0.9270 over the past year; its largest fall in that time was 63.2%.</li>
+        <li><a href="/coin/ondo/">Ondo Finance (ONDO)</a> closed at $0.2136, -37.01% over 30 days, -53.89% over one year. That ranks it 16th of the 29 DeFi and RWA tokens here with a full year of data. Ondo Finance traded between $0.2136 and $0.5877 over the past year; its largest fall in that time was 63.7%.</li>
+        <li><a href="/coin/jup/">Jupiter (JUP)</a> closed at $0.2011, -24.17% over 30 days, -1.42% over one year. That ranks it 4th of the 29 DeFi and RWA tokens here with a full year of data. Jupiter traded between $0.1375 and $0.3749 over the past year; its largest fall in that time was 48.5%.</li>
+        <li><a href="/coin/cake/">PancakeSwap (CAKE)</a> closed at $1.399, -18.04% over 30 days, -38.15% over one year. That ranks it 12th of the 29 DeFi and RWA tokens here with a full year of data. PancakeSwap traded between $1.163 and $2.831 over the past year; its largest fall in that time was 56.0%.</li>
+        <li><a href="/coin/inj/">Injective (INJ)</a>: -9.89% over one year, 5th of 29 here; mainly listed under <a href="/sector/layer-1/">Layer 1</a>.</li>
+        <li><a href="/coin/morpho/">Morpho (MORPHO)</a> closed at $1.313, -32.46% over 30 days, +15.18% over one year. That ranks it 2nd of the 29 DeFi and RWA tokens here with a full year of data. Morpho traded between $1.027 and $2.905 over the past year; its largest fall in that time was 57.7%.</li>
+        <li><a href="/coin/aero/">Aerodrome Finance (AERO)</a> closed at $0.3398, -27.49% over 30 days, -43.94% over one year. That ranks it 13th of the 29 DeFi and RWA tokens here with a full year of data. Aerodrome Finance traded between $0.2807 and $0.9439 over the past year; its largest fall in that time was 67.1%.</li>
+        <li><a href="/coin/ray/">Raydium (RAY)</a> closed at $1.110, -25.41% over 30 days, +2.73% over one year. That ranks it 3rd of the 29 DeFi and RWA tokens here with a full year of data. Raydium traded between $0.5580 and $2.468 over the past year; its largest fall in that time was 56.9%.</li>
+        <li><a href="/coin/pyth/">Pyth Network (PYTH)</a> closed at $0.0412, -35.69% over 30 days, -36.76% over one year. That ranks it 11th of the 29 DeFi and RWA tokens here with a full year of data. Pyth Network traded between $0.0311 and $0.0933 over the past year; its largest fall in that time was 59.4%.</li>
+        <li><a href="/coin/ldo/">Lido DAO (LDO)</a> closed at $0.1869, -38.40% over 30 days, -68.84% over one year. That ranks it 24th of the 29 DeFi and RWA tokens here with a full year of data. Lido DAO traded between $0.1823 and $0.6651 over the past year; its largest fall in that time was 72.6%.</li>
+        <li><a href="/coin/crv/">Curve DAO (CRV)</a> closed at $0.1257, -45.63% over 30 days, -68.44% over one year. That ranks it 23rd of the 29 DeFi and RWA tokens here with a full year of data. Curve DAO traded between $0.1257 and $0.4384 over the past year; its largest fall in that time was 71.3%.</li>
+        <li><a href="/coin/wlfi/">World Liberty Financial (WLFI)</a> closed at $0.006300, -86.62% over 30 days, -95.64% over one year. That ranks it 29th of the 29 DeFi and RWA tokens here with a full year of data. World Liberty Financial traded between $0.006300 and $0.1801 over the past year; its largest fall in that time was 96.5%.</li>
+        <li><a href="/coin/pendle/">Pendle (PENDLE)</a> closed at $0.9410, -38.66% over 30 days, -56.83% over one year. That ranks it 18th of the 29 DeFi and RWA tokens here with a full year of data. Pendle traded between $0.9180 and $2.713 over the past year; its largest fall in that time was 66.2%.</li>
+        <li><a href="/coin/rune/">THORChain (RUNE)</a> closed at $0.4320, -20.73% over 30 days, -33.64% over one year. That ranks it 10th of the 29 DeFi and RWA tokens here with a full year of data. THORChain traded between $0.3210 and $0.8000 over the past year; its largest fall in that time was 52.7%.</li>
+        <li><a href="/coin/grt/">The Graph (GRT)</a>: -66.49% over one year, 22nd of 29 here; mainly listed under <a href="/sector/ai/">AI</a>.</li>
+        <li><a href="/coin/comp/">Compound (COMP)</a> closed at $11.29, -41.50% over 30 days, -62.86% over one year. That ranks it 21st of the 29 DeFi and RWA tokens here with a full year of data. Compound traded between $10.75 and $28.57 over the past year; its largest fall in that time was 62.4%.</li>
+        <li><a href="/coin/1inch/">1inch Network (1INCH)</a> closed at $0.0480, -32.58% over 30 days, -72.67% over one year. That ranks it 26th of the 29 DeFi and RWA tokens here with a full year of data. 1inch Network traded between $0.0443 and $0.1673 over the past year; its largest fall in that time was 73.5%.</li>
+        <li><a href="/coin/nmr/">Numeraire (NMR)</a>: -30.16% over one year, 9th of 29 here; mainly listed under <a href="/sector/ai/">AI</a>.</li>
+        <li><a href="/coin/dydx/">dYdX (DYDX)</a> closed at $0.0541, -39.61% over 30 days, -72.29% over one year. That ranks it 25th of the 29 DeFi and RWA tokens here with a full year of data. dYdX traded between $0.0520 and $0.2148 over the past year; its largest fall in that time was 75.8%.</li>
+        <li><a href="/coin/snx/">Synthetix (SNX)</a> closed at $0.1133, -30.10% over 30 days, -75.69% over one year. That ranks it 27th of the 29 DeFi and RWA tokens here with a full year of data. Synthetix traded between $0.1097 and $0.5340 over the past year; its largest fall in that time was 79.5%.</li>
+        <li><a href="/coin/lrc/">Loopring (LRC)</a>: -91.94% over one year, 28th of 29 here; mainly listed under <a href="/sector/layer-2/">Layer 2</a>.</li>
       </ul>
-      <p class="disclaimer">Daily closes (UTC) as of November 29, 2026. Each coin page has the full history.</p>
+      <p class="disclaimer">Daily closes (UTC) as of December 13, 2026. Each coin page has the full history.</p>
     </section>
 
+
     <nav class="page-section" aria-labelledby="more-h">
-      <h2 id="more-h">Other sectors</h2>
+      <h2 id="more-h">Other crypto sectors</h2>
       <div class="coin-index">
         <a href="/sector/layer-1/">Layer 1</a>
         <a href="/sector/layer-2/">Layer 2</a>

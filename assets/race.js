@@ -15,7 +15,7 @@
   "use strict";
   const api = window.CPT;
   if (!api || api.MODE !== "race") return;
-  const { state, fmtPrice, esc, coinUrl, showToast, avatar } = api;
+  const { state, fmtPrice, esc, coinUrl, hrefAttr, showToast, avatar } = api;
   const $ = id => document.getElementById(id);
   const lanesEl = $("raceLanes");
   if (!lanesEl) return;
@@ -77,7 +77,7 @@
       const c = state.coins.get(s), e = esc(s);
       return `<li class="race-lane" id="rl-${e}">
         <span class="race-place" id="rp-${e}">—</span>
-        <a class="race-coin" href="${coinUrl(s)}">${avatar(s, "sm")}<span><strong>${e}</strong><small>${esc(c.name)}</small></span></a>
+        <a class="race-coin" ${hrefAttr(coinUrl(s))}>${avatar(s, "sm")}<span><strong>${e}</strong><small>${esc(c.name)}</small></span></a>
         <span class="race-track" aria-hidden="true"><span class="race-bar" id="rb-${e}"></span></span>
         <span class="race-pct" id="rc-${e}">—</span>
         <span class="race-price" id="rq-${e}">—</span>

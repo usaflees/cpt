@@ -57,6 +57,10 @@
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
   const coinUrl = sym => `/coin/${sym.toLowerCase()}/`;
+  // Builds the href attribute for links in template HTML. The quote marks are written as \u0022 escapes so this
+  // file's source never shows a link attribute wrapped around an unfilled template: crawlers that scan scripts for
+  // links (GPTBot, crawler report 7 Dec 2026) requested such a template as a page under /assets/.
+  const hrefAttr = url => "href=\u0022" + url + "\u0022";
 
   /* ------------------------------------------------------------------
    * Coin registry → state
@@ -279,7 +283,7 @@
     const link = c => (c.hasPage ? SITE + coinUrl(c.sym) : SITE + "/");
 
     if (cfg.layout === "marquee") {
-      const items = picked.map(c => `<a href="${link(c)}" target="_blank" rel="noopener" class="tape-item">
+      const items = picked.map(c => `<a ${hrefAttr(link(c))} target="_blank" rel="noopener" class="tape-item">
           ${HAS_LOGO.has(c.sym) ? logoImg(c.sym, 14, "tape-logo") : ""}<span class="tape-sym">${esc(c.sym)}</span>
           <span class="tape-price" data-wg-price="${esc(c.sym)}">${fmtPrice(c.price, curr)}</span>
           <span data-wg-chg="${esc(c.sym)}">${chgPill(c, "padding:1px 5px;font-size:12px")}</span>
@@ -288,7 +292,7 @@
           <div class="ticker-tape-wrap" style="border:none;flex:1;background:transparent">
             <div class="ticker-tape" style="animation-duration:28s">${items}<span aria-hidden="true" style="display:contents">${items.replace(/<a /g, "<a tabindex=\"-1\" ")}</span></div>
           </div>
-          <a href="${SITE}/" target="_blank" rel="noopener" class="embed-brand-dock"><img src="/brand/mark.svg" width="14" height="14" alt="" style="border-radius:3px" />CryptoPriceTicker.com</a>
+          <a ${hrefAttr(SITE + "/")} target="_blank" rel="noopener" class="embed-brand-dock"><img src="/brand/mark.svg" width="14" height="14" alt="" style="border-radius:3px" />CryptoPriceTicker.com</a>
         </div>`;
     }
 
@@ -319,12 +323,12 @@
           </div>
           <div class="embed-footer-bar" style="border-radius:4px">
             <span class="embed-live"><span class="pulse-dot" aria-hidden="true"></span>Live exchange feed</span>
-            <a href="${link(c)}" target="_blank" rel="noopener" class="embed-credit"><img src="/brand/mark.svg" width="14" height="14" alt="" />CryptoPriceTicker.com ↗</a>
+            <a ${hrefAttr(link(c))} target="_blank" rel="noopener" class="embed-credit"><img src="/brand/mark.svg" width="14" height="14" alt="" />CryptoPriceTicker.com ↗</a>
           </div>
         </div>`;
     }
 
-    const cards = picked.slice(0, 8).map(c => `<a href="${link(c)}" target="_blank" rel="noopener" class="embed-card">
+    const cards = picked.slice(0, 8).map(c => `<a ${hrefAttr(link(c))} target="_blank" rel="noopener" class="embed-card">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <strong style="font-family:var(--font-mono);font-size:12.5px;display:inline-flex;align-items:center;gap:6px">${HAS_LOGO.has(c.sym) ? logoImg(c.sym, 14, "tape-logo") : ""}${esc(c.sym)}</strong>
             <span data-wg-chg="${esc(c.sym)}">${chgPill(c, "font-size:12px;padding:1px 5px")}</span>
@@ -339,7 +343,7 @@
         <div class="embed-grid-wrap">${cards}</div>
         <div class="embed-footer-bar">
           <span class="embed-live"><span class="pulse-dot" aria-hidden="true"></span>Live multi-exchange prices</span>
-          <a href="${SITE}/" target="_blank" rel="noopener" class="embed-credit"><img src="/brand/mark.svg" width="14" height="14" alt="" />CryptoPriceTicker.com ↗</a>
+          <a ${hrefAttr(SITE + "/")} target="_blank" rel="noopener" class="embed-credit"><img src="/brand/mark.svg" width="14" height="14" alt="" />CryptoPriceTicker.com ↗</a>
         </div>
       </div>`;
   }
@@ -425,7 +429,7 @@
                 <span class="coin-sym-row"><span class="coin-sym">${s}</span><span class="ex-badge" id="src-${s}" title="Exchange that sent the latest price">${c.lastSource === "BOOT" ? "…" : c.lastSource}</span></span>
               </span>`;
     const coinCell = c.hasPage
-      ? `<a class="coin-cell" href="${coinUrl(c.sym)}">${ident}</a>`
+      ? `<a class="coin-cell" ${hrefAttr(coinUrl(c.sym))}>${ident}</a>`
       : `<button type="button" class="coin-cell" data-action="open-coin" data-sym="${s}">${ident}</button>`;
     return `<tr id="row-${s}" data-sym="${s}" style="--vtn:r-${s}">
           <td class="col-center col-star"><button type="button" class="star-btn${isFav ? " on" : ""}" data-action="toggle-fav" data-sym="${s}" aria-pressed="${isFav}" aria-label="${isFav ? "Remove" : "Add"} ${s} ${isFav ? "from" : "to"} watchlist">${isFav ? "★" : "☆"}</button></td>
@@ -585,7 +589,7 @@
       .sort((a, b) => (state.moverMode === "gainers" ? mv(b) - mv(a) : mv(a) - mv(b)))
       .slice(0, 6);
     const pill7 = c => { const v = mv(c); return `<span class="chg-pill ${v >= 0 ? "chg-up" : "chg-down"}">${v >= 0 ? "+" : ""}${v.toFixed(2)}%</span>`; };
-    $("moversList").innerHTML = movers.length ? movers.map(m => `<a class="mover-card" href="${coinUrl(m.sym)}">
+    $("moversList").innerHTML = movers.length ? movers.map(m => `<a class="mover-card" ${hrefAttr(coinUrl(m.sym))}>
           <span class="mc-head">${avatar(m.sym, "sm")}<span><strong>${esc(m.sym)}</strong><span class="mc-name">${esc(m.name)}</span></span></span>
           <span class="mc-price">${fmtPrice(m.price)}</span>
           ${wk ? pill7(m) : chgPill(m)}
@@ -596,7 +600,7 @@
   // data), so it is hidden from screen readers and its links are skipped by Tab.
   function renderTape() {
     const top = Array.from(state.coins.values()).filter(c => c.hasPage).sort((a, b) => a.rank - b.rank).slice(0, 16);
-    const html = top.map(c => `<a class="tape-item" href="${coinUrl(c.sym)}" tabindex="-1">
+    const html = top.map(c => `<a class="tape-item" ${hrefAttr(coinUrl(c.sym))} tabindex="-1">
           ${HAS_LOGO.has(c.sym) ? logoImg(c.sym, 14, "tape-logo") : ""}<span class="tape-sym">${esc(c.sym)}</span>
           <span class="tape-price" data-tape="${esc(c.sym)}">${fmtPrice(c.price)}</span>
           <span style="color:${c.change24h >= 0 ? "var(--up)" : "var(--down)"}">${c.live ? (c.change24h >= 0 ? "▲ " : "▼ ") + Math.abs(c.change24h).toFixed(2) + "%" : ""}</span>
@@ -1145,7 +1149,7 @@
       <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
         <div class="modal-card">
           <div class="modal-head"><h2 id="syncTitle">💾 Sync watchlist &amp; bag (no account)</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
-          <p style="color:var(--text-secondary);font-size:12.5px">Open this link on another device to copy your watchlist and bag quantities there. Anyone with the link can see them, so keep it private.</p>
+          <p style="color:var(--text-secondary);font-size:.7813rem">Open this link on another device to copy your watchlist and bag quantities there. Anyone with the link can see them, so keep it private.</p>
           <input type="text" class="sync-input" id="syncUrlInput" readonly aria-label="Sync link" />
           <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="action-btn btn-accent" data-action="copy" data-target="syncUrlInput" data-msg="📋 Sync link copied.">📋 Copy sync link</button></div>
         </div>
@@ -1159,7 +1163,7 @@
       <div class="modal-backdrop" id="widgetModal" role="dialog" aria-modal="true" aria-labelledby="widgetTitle">
         <div class="modal-card modal-wide">
           <div class="modal-head"><h2 id="widgetTitle">🧩 Free live crypto ticker widget</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
-          <p style="color:var(--text-secondary);font-size:12.5px;margin-bottom:12px">Add a live, ad-free price ticker to your blog, docs or portal. Pick a layout, coins and theme, then paste the snippet into your HTML.</p>
+          <p style="color:var(--text-secondary);font-size:.7813rem;margin-bottom:12px">Add a live, ad-free price ticker to your blog, docs or portal. Pick a layout, coins and theme, then paste the snippet into your HTML.</p>
           <div class="form-grid">
             <div class="form-group"><label for="wgLayout">1. Layout</label>
               <select id="wgLayout" class="form-select">
@@ -1196,7 +1200,7 @@
           <div class="form-group"><label for="wgEmbedCode">HTML snippet (responsive iframe + credit link)</label><textarea id="wgEmbedCode" class="code-textarea" readonly></textarea></div>
           <div class="form-group"><label for="wgEmbedUrl">Widget link only (Notion <code>/embed</code>, Google Sites, other "embed a URL" blocks)</label><input type="text" id="wgEmbedUrl" class="form-input" readonly /></div>
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <span style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono)"><img src="/brand/mark.svg" width="14" height="14" alt="" style="vertical-align:-3px;margin-right:4px;border-radius:3px" />No scripts on your page • lazy-loaded iframe • free</span>
+            <span style="font-size:.6875rem;color:var(--text-muted);font-family:var(--font-mono)"><img src="/brand/mark.svg" width="14" height="14" alt="" style="vertical-align:-3px;margin-right:4px;border-radius:3px" />No scripts on your page • lazy-loaded iframe • free</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <a class="action-btn" id="wgOpenStandalone" href="/embed/" target="_blank" rel="noopener">↗ Open widget</a>
               <button type="button" class="action-btn btn-accent" data-action="copy" data-target="wgEmbedCode" data-msg="📋 Widget snippet copied.">📋 Copy HTML</button>
@@ -1267,7 +1271,7 @@
         </div>
       </div>` + coinDetailHtml(sym, "md") + `
       <div class="qv-foot">
-        ${c.hasPage ? `<a class="action-btn btn-accent" href="${coinUrl(sym)}">Full ${esc(sym)} page: chart &amp; history →</a>` : ""}
+        ${c.hasPage ? `<a class="action-btn btn-accent" ${hrefAttr(coinUrl(sym))}>Full ${esc(sym)} page: chart &amp; history →</a>` : ""}
         <button type="button" class="action-btn" data-action="open-widget" data-sym="${esc(sym)}">🧩 Put ${esc(sym)} on your website</button>
       </div>`;
     updateCoinDetail(sym, "md");
@@ -1289,13 +1293,12 @@
   function saveAlert(sym, inputId) {
     const val = parseFloat($(inputId).value);
     if (!(val > 0)) return showToast("Enter a target price above 0.");
-    state.alerts[sym] = val;
-    store.set("cpt_alerts", state.alerts);
     showToast(`🔔 Alert set: ${sym} at $${val}`);
-    refreshAlertUi(sym);
+    setAlert(sym, val);
   }
-  function clearAlert(sym) {
-    delete state.alerts[sym];
+  // No price (or 0) clears the alert. Also used by assets/agent.js and assets/push.js (window.CPT).
+  function setAlert(sym, usd) {
+    if (usd > 0) state.alerts[sym] = usd; else delete state.alerts[sym];
     store.set("cpt_alerts", state.alerts);
     refreshAlertUi(sym);
   }
@@ -1424,7 +1427,7 @@
 <div class="cpt-widget-embed" style="width:100%;max-width:100%;overflow:hidden;border-radius:8px;font-family:sans-serif;">
   <iframe src="${embedUrl}" width="100%" height="${height}" style="border:0;display:block;width:100%;height:${height}px;" loading="lazy" title="${title} — CryptoPriceTicker.com"></iframe>
   <div style="text-align:right;font-size:11px;padding:3px 4px;opacity:0.85;">
-    <a href="${href}" target="_blank" rel="noopener" style="color:#7c3aed;text-decoration:none;font-weight:600;">${anchor}</a>
+    <a ${hrefAttr(href)} target="_blank" rel="noopener" style="color:#7c3aed;text-decoration:none;font-weight:600;">${anchor}</a>
   </div>
 </div>
 <!-- End CryptoPriceTicker.com widget -->`;
@@ -1492,6 +1495,11 @@
     $("cpRange").style.width = rangePct(c).toFixed(0) + "%";
     // No candles (yet): draw live ticks once there are enough.
     if (!coinChart.loaded && liveTicks(c).length) $("cpChart").innerHTML = buildSparkline(liveTicks(c), c.change24h >= 0, 600, 140, { fluid: true, label: `${c.name} live price ticks` });
+    // Exchange boxes under the price: "—" until that exchange's first tick; unlisted ones keep the build's "Not listed".
+    ["CB", "BN", "KR"].forEach(ex => {
+      const el = $(`cpEx-${ex}`);
+      if (el && c.feeds.includes(ex) && c.exPrices[ex]) el.textContent = fmtPrice(c.exPrices[ex]);
+    });
     updateCoinDetail(c.sym, "cp");
   }
 
@@ -1621,7 +1629,8 @@
 
   function initConverter() {
     if (!$("converter")) return;
-    const a = $("cvA"), b = $("cvB");
+    const a = $("cvA"), b = $("cvB"), opts = $("cvOpts");
+    if (opts) ["cvFrom", "cvTo"].forEach(id => $(id).replaceChildren(opts.content.cloneNode(true))); // coin pages ship one option each
     $("cvFrom").value = conv.from;
     $("cvTo").value = conv.to;
     a.value = inputValue(conv.amount);
@@ -1733,7 +1742,7 @@
       const side = Math.min(r.w, r.h);
       const fs = Math.max(8, Math.min(30, side / 3.6, (r.w - 4) / (c.sym.length * 0.72)));
       const show = r.w > 26 && r.h > 16;
-      return `<a class="hm-tile" id="hm-${s}" href="${coinUrl(c.sym)}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;font-size:${fs.toFixed(1)}px;background:${heatColor(c)}">` +
+      return `<a class="hm-tile" id="hm-${s}" ${hrefAttr(coinUrl(c.sym))} style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;font-size:${fs.toFixed(1)}px;background:${heatColor(c)}">` +
         (r.h > fs * 4.6 + 12 && r.w > 80 && HAS_LOGO.has(c.sym) ? logoImg(c.sym, Math.round(fs * 1.15), "hm-logo") : "") +
         (show ? `<span class="hm-sym">${s}</span>` : "") +
         (r.h > 38 && r.w > 46 ? `<span class="hm-chg">${fmtChange(c)}</span>` : "") +
@@ -1760,7 +1769,7 @@
     const weighted = live.reduce((t, c) => t + c.change24h * c.mcap, 0) / (cap || 1);
     const best = live.reduce((a, b) => (b.change24h > a.change24h ? b : a));
     const worst = live.reduce((a, b) => (b.change24h < a.change24h ? b : a));
-    $("hmSummary").innerHTML = `<strong>${up} of ${live.length}</strong> coins are up over 24 hours · market-cap-weighted move <strong class="${weighted >= 0 ? "chg-up" : "chg-down"}">${weighted >= 0 ? "+" : ""}${weighted.toFixed(2)}%</strong> · best <a href="${coinUrl(best.sym)}">${esc(best.sym)} ${fmtChange(best)}</a> · worst <a href="${coinUrl(worst.sym)}">${esc(worst.sym)} ${fmtChange(worst)}</a>`;
+    $("hmSummary").innerHTML = `<strong>${up} of ${live.length}</strong> coins are up over 24 hours · market-cap-weighted move <strong class="${weighted >= 0 ? "chg-up" : "chg-down"}">${weighted >= 0 ? "+" : ""}${weighted.toFixed(2)}%</strong> · best <a ${hrefAttr(coinUrl(best.sym))}>${esc(best.sym)} ${fmtChange(best)}</a> · worst <a ${hrefAttr(coinUrl(worst.sym))}>${esc(worst.sym)} ${fmtChange(worst)}</a>`;
   }
 
   function updateHeatmap(dirty) {
@@ -1814,7 +1823,7 @@
     const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
     const render = () => {
       if (!input.value.trim()) return close();
-      list.innerHTML = items.length ? items.map((c, i) => `<li role="option" id="qs-${i}" aria-selected="${i === active}"><a href="${coinUrl(c.sym)}" tabindex="-1">${avatar(c.sym, "sm")}<strong>${esc(c.sym)}</strong><span class="qs-name">${esc(c.name)}</span></a></li>`).join("")
+      list.innerHTML = items.length ? items.map((c, i) => `<li role="option" id="qs-${i}" aria-selected="${i === active}"><a ${hrefAttr(coinUrl(c.sym))} tabindex="-1">${avatar(c.sym, "sm")}<strong>${esc(c.sym)}</strong><span class="qs-name">${esc(c.name)}</span></a></li>`).join("")
         : `<li class="qs-empty" role="option" aria-disabled="true">No coin matches “${esc(input.value.trim())}”</li>`;
       list.hidden = false;
       input.setAttribute("aria-expanded", "true");
@@ -1973,7 +1982,7 @@
     d.body.className = "pip-body";
     d.body.innerHTML = `<ul class="pip-list">${syms.map(s => {
       const c = state.coins.get(s);
-      return `<li class="pip-row">${avatar(s, "sm")}<a class="pip-sym" href="${coinUrl(s)}" target="_blank" rel="noopener">${esc(s)}</a>` +
+      return `<li class="pip-row">${avatar(s, "sm")}<a class="pip-sym" ${hrefAttr(coinUrl(s))} target="_blank" rel="noopener">${esc(s)}</a>` +
         `<span class="pip-price" data-pip-price="${esc(s)}">${fmtPrice(c.price)}</span><span class="chg-pill ${chgClass(c)}" data-pip-chg="${esc(s)}">${fmtChange(c)}</span></li>`;
     }).join("")}</ul><p class="pip-foot"><img src="/brand/mark.svg" width="14" height="14" alt="" /> CryptoPriceTicker.com · live</p>`;
     // Images in the PiP document resolve against about:blank; point them at this site.
@@ -2042,7 +2051,7 @@
     "open-coin": el => openCoinModal(el.dataset.sym),
     "open-widget": el => openWidgetModal(el.dataset.sym),
     "save-alert": el => { saveAlert(el.dataset.sym, el.dataset.input); if (state.alerts[el.dataset.sym]) askNotifyPermission(); },
-    "clear-alert": el => clearAlert(el.dataset.sym),
+    "clear-alert": el => setAlert(el.dataset.sym),
     theme: el => applyTheme(el.getAttribute("data-theme-val")),
     curr(el) { applyCurrency(el.getAttribute("data-curr")); deferRender(rerender); },
     sector(el) {
@@ -2241,15 +2250,13 @@
   /* ------------------------------------------------------------------
    * Installable app: service worker (offline fallback only — always network-first) + install prompt
    * ------------------------------------------------------------------ */
-  // Read-only hooks for the modules loaded after this file.
-  if (MODE === "home" || MODE === "coin" || MODE === "race") window.CPT = { state, MODE, fmtPrice, esc, coinUrl, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, render: () => deferRender(glideTable), setAlert(sym, usd) {
-    if (usd > 0) state.alerts[sym] = usd; else delete state.alerts[sym];
-    store.set("cpt_alerts", state.alerts);
-    refreshAlertUi(sym);
-  } };
+  // Read-only hooks for the modules loaded after this file (flash.js, race.js, chart.js, home-plus.js, timemachine.js).
+  if (MODE === "home" || MODE === "coin" || MODE === "race") window.CPT = { state, MODE, fmtPrice, esc, coinUrl, hrefAttr, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, render: () => deferRender(glideTable), setAlert };
   // WebMCP agent tools: only browsers with document.modelContext fetch assets/agent.js (hashed URL in
-  // <meta name="cpt-agent">). The two setters below are its only write access.
-  const agentSrc = document.querySelector('meta[name="cpt-agent"]')?.content;
+  // <meta name="cpt-agent">). setWatch below and setAlert are its only write access.
+  const meta = n => document.querySelector(`meta[name="cpt-${n}"]`)?.content;
+  const addScript = src => document.head.appendChild(Object.assign(document.createElement("script"), { src }));
+  const agentSrc = meta("agent");
   if ((MODE === "home" || MODE === "coin") && agentSrc && typeof document.modelContext?.registerTool === "function") {
     window.CPT.setWatch = (sym, on) => {
       if (on) state.watchlist.add(sym); else state.watchlist.delete(sym);
@@ -2257,27 +2264,21 @@
       if (MODE === "home") deferRender(glideTable); else syncFavButton();
       refreshQuickActions();
     };
-    const s = document.createElement("script");
-    s.src = agentSrc; s.defer = true; document.head.append(s);
+    addScript(agentSrc);
   }
   // Plain-words filter for the home table (assets/screener.js), fetched the first time the search box gets focus.
-  const scrSrc = MODE === "home" && document.querySelector('meta[name="cpt-screener"]')?.content;
-  if (scrSrc) $("searchInput").addEventListener("focus", () => { const s = document.createElement("script"); s.src = scrSrc; document.head.append(s); }, { once: true });
+  const scrSrc = MODE === "home" && meta("screener");
+  if (scrSrc) $("searchInput").addEventListener("focus", () => addScript(scrSrc), { once: true });
   // On-device AI (assets/ondevice.js): coin pages, in browsers with Chrome's built-in model or translator.
-  const odSrc = MODE === "coin" && document.querySelector('meta[name="cpt-ondevice"]')?.content;
-  if (odSrc && ("LanguageModel" in self || "Translator" in self)) {
-    const s = document.createElement("script");
-    s.src = odSrc; s.defer = true; document.head.append(s);
-  }
+  const odSrc = MODE === "coin" && meta("ondevice");
+  if (odSrc && ("LanguageModel" in self || "Translator" in self)) addScript(odSrc);
 
   // Phone alerts (assets/push.js), fetched once an alert exists; pushAsked keeps an early save.
   function pushAlerts(changed) {
     if (window.CPT?.pushUi) return window.CPT.pushUi(changed);
     if (changed && window.CPT) CPT.pushAsked = 1;
-    const src = window.CPT && document.querySelector('meta[name="cpt-push"]')?.content;
-    if (!src || pushAlerts.s || !Object.keys(state.alerts).length || !("PushManager" in window)) return;
-    pushAlerts.s = document.head.appendChild(document.createElement("script"));
-    pushAlerts.s.src = src;
+    const src = window.CPT && meta("push");
+    if (src && !pushAlerts.s && Object.keys(state.alerts).length && "PushManager" in window) pushAlerts.s = addScript(src);
   }
   if (store.get("cpt_push") === "1") pushAlerts();
 

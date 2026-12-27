@@ -2,23 +2,23 @@
 .race-board { display: grid; gap: 14px; }
 .race-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .race-controls .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.race-controls .seg button { font: 600 13px/1 var(--font-sans); padding: 10px 12px; min-height: 40px; background: transparent; color: var(--text-secondary); border: 0; cursor: pointer; }
+.race-controls .seg button { font: 600 .8125rem/1 var(--font-sans); padding: 10px 12px; min-height: 40px; background: transparent; color: var(--text-secondary); border: 0; cursor: pointer; }
 .race-controls .seg button[aria-pressed="true"] { background: var(--bg-tertiary); color: var(--accent); }
-.race-add { min-height: 40px; max-width: 100%; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary); font: inherit; font-size: 14px; }
+.race-add { min-height: 40px; max-width: 100%; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary); font: inherit; font-size: .875rem; }
 .race-lanes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .race-lane {
   display: grid; grid-template-columns: 36px minmax(110px, 170px) minmax(0, 1fr) 76px 96px 32px; gap: 10px; align-items: center;
   padding: 8px 10px; border-radius: var(--radius); background: var(--bg-secondary); border: 1px solid var(--border);
 }
 .race-lane.is-lead { border-color: var(--warn); box-shadow: 0 0 0 1px var(--warn) inset; }
-.race-place { font-family: var(--font-mono); font-weight: 800; font-size: 13px; color: var(--text-muted); text-align: center; }
+.race-place { font-family: var(--font-mono); font-weight: 800; font-size: .8125rem; color: var(--text-muted); text-align: center; }
 .race-lane.is-lead .race-place { color: var(--warn); }
 [data-theme="light"] .race-lane.is-lead .race-place { color: #8a5a00; }
 .race-lane.is-lead .race-place::before { content: "♛ "; }
 .race-coin { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--text-primary); text-decoration: none; }
 .race-coin span { display: grid; min-width: 0; }
-.race-coin strong { font-size: 14px; }
-.race-coin small { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-coin strong { font-size: .875rem; }
+.race-coin small { font-size: .6875rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .race-track {
   position: relative; height: 28px; border-radius: 8px; overflow: hidden; background: var(--bg-tertiary);
   background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--border) calc(10% - 1px) 10%);
@@ -28,14 +28,14 @@
 .race-bar.up { background: var(--up); }
 .race-bar.down { background: var(--down); }
 @media (prefers-reduced-motion: no-preference) { .race-bar { transition: left .45s cubic-bezier(.2, .8, .2, 1), width .45s cubic-bezier(.2, .8, .2, 1); } }
-.race-pct, .race-price { font-family: var(--font-mono); font-weight: 700; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.race-pct, .race-price { font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; text-align: right; font-variant-numeric: tabular-nums; }
 .race-pct.up { color: var(--up); }
 .race-pct.down { color: var(--down); }
 .race-price { color: var(--text-secondary); font-weight: 600; }
-.race-remove { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: 18px; line-height: 1; cursor: pointer; }
+.race-remove { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: 1.125rem; line-height: 1; cursor: pointer; }
 .race-remove:hover:not(:disabled) { color: var(--down); border-color: var(--down); }
 .race-remove:disabled { opacity: .4; cursor: default; }
-.race-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+.race-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); }
 .race-foot b { color: var(--text-primary); font-weight: 700; }
 .race-lanes:empty { min-height: 260px; }
 @media (max-width: 640px) {

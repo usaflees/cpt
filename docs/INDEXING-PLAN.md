@@ -3,6 +3,44 @@
 Written from the owner's first Search Console exports (Page indexing and Crawl stats, to 9 Nov). The figures
 themselves stay out of this public repo; this file records what they mean and what to do.
 
+## Update 21 Dec: deep pass, same answer
+- **Checked:** Cloudflare zone (Bot Fight Mode, AI-bot blocking, crawler protection, managed robots.txt all off;
+  security level low; no custom WAF, managed or rate-limit rules; only the www and old-host redirects), the live
+  deploy (matches `main`), `_headers` (noindex only on pages.dev, `/embed/` and repo folders), robots.txt, canonicals.
+- **Googlebot's week (zone logs):** 200 on robots.txt, all four sitemaps, `updates.xml`, the home page and
+  `/coin/btc/`; no 403, 429 or 5xx; no challenge. It has every URL and still requests no other page. `/coin/btc/`
+  is its most-read page because old external links redirect there: Google crawls where links point.
+- **So the cause is Google's choice, not a block:** a re-registered domain with an old footprint, no earned links,
+  spam links from Oct–Nov 2026, and 114 coin pages that share most of their wording (seo-audit: 38% own phrases on
+  average) in a niche full of new look-alike price sites. Only B (Request indexing) and C (first links) move it now;
+  making coin pages less alike is the slower on-site lever.
+
+## Update 14 Dec: fresh sweep
+- **Still no technical block.** seo-lint 0 errors on 154 pages; every page `index, follow` with a self canonical; the
+  only `noindex` is the widget (and `?embed=1` copies). Cloudflare zone: Bot Fight Mode, AI-bot blocking and crawler
+  protection off, security level low, no custom WAF rules. Googlebot gets 200s.
+- **What Googlebot did (11-14 Dec):** robots.txt, the home page, `/coin/btc/`, the scripts those pages load, and old
+  coin pages from the previous site under other languages (`/zh/currencies/unus-sed-leo`, `/ko/…`, `/tr/…`), which
+  were 404. Only `/en/currencies/*` redirected. **Fixed:** every `/<lang>/currencies/*` and `/currencies/*` now
+  301s to the `/en/` form and on to our coin page, so the URLs Google already wants lead it to current pages.
+- **Template-heavy coin pages fixed:** 34 coin pages were under 35% own wording (seo-audit), now none. The
+  converter's 58 currency options (the same on every coin page) moved out of the page text into a template the
+  script fills, and 71 coins got a "How it works" section with dated key facts (`content/coin-profiles.json`).
+- **Owner steps are still the lever:** A3 (sitemap swap), B (Request indexing), A4 (Bing import), C (first links).
+
+## Update 6 Dec: robots.txt, sitemaps and crawler logs checked
+- **robots.txt and all four sitemaps are correct** (live copies match the repo; 154 URLs, exactly the indexable
+  pages; canonical, `index, follow`; lastmod from content hashes). Repo folders return 404 through the middleware,
+  and the guessed sitemap names (`/sitemap_index.xml`, `.gz`, `/sitemaps.xml`, `/sitemap.txt`) now 301 (PR #68).
+- **Fixed since 24 Nov:** `www`, `mail.`, `secure.` and `app.` now 301 instead of failing DNS (A6), and HTML pages
+  answer conditional requests with 304 (the ETag fact in `facts.jsonl`).
+- **Still the same picture:** Googlebot's week (zone analytics, 30 Nov–6 Dec) reached the home page, `/coin/btc/`
+  and the widget, nothing else; Bingbot read most coin pages. So the lever is still crawl demand, not the files.
+- **Built:** the home page (the page Google re-reads) now links all nine sector hubs ("Crypto lists by sector");
+  before, no hub was linked from it.
+- **Owner steps that still matter most:** A3 (remove the old `http://` sitemap and submit the four current ones),
+  B (Request indexing, starting with the sector hubs), A4 (Bing Webmaster Tools import), and first links (A7).
+
 ## Update 24 Nov: new exports (crawl stats to 17 Nov, Sitemaps, Bing Site Explorer, referring domains)
 - **Crawling is still flat:** 4–11 Googlebot requests a day since 4 Nov, 99% "Refresh" and under 1% "Discovery";
   only ~7% of requests are HTML pages. About a fifth still fail: DNS errors on the old `mail.` and `secure.` hosts

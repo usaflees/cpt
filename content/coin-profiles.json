@@ -1,0 +1,486 @@
+{
+ "_note": "Durable background for coin pages (How it works, key facts), written in the site's own words from each project's documentation and widely reported history, as of the date in 'checked'. Facts only: no prices, forecasts or opinions. Leave a field empty rather than guess; correct a line when a project changes (a rename, a chain move, a supply change). Coins without an entry show only the one-line description in coin-about.json.",
+ "checked": "2026-12-14",
+ "coins": {
+  "ANKR": {
+   "launched": "2017",
+   "by": "Chandler Song and Ryan Fang",
+   "network": "ERC-20 token on Ethereum, also issued on BNB Chain",
+   "supply": "Fixed total supply of 10 billion ANKR",
+   "text": "Ankr started out renting spare computing capacity and turned into one of the larger providers of blockchain RPC endpoints, the addresses wallets and apps call to read and write chain data. Its token sale ran on Binance Launchpad in 2019. Developers can pay for premium endpoints with ANKR, and node operators stake it."
+  },
+  "ASTER": {
+   "launched": "Token launched September 2025",
+   "by": "Formed from the merger of Astherus and APX Finance",
+   "network": "BNB Chain, with trading on several other chains",
+   "supply": "Maximum supply of 8 billion ASTER",
+   "text": "Aster grew out of Astherus, a liquid-staking project, and APX Finance, a perpetuals exchange, which combined under the Aster name in late 2024. Traders can post yield-bearing assets as margin, so collateral keeps earning while positions are open. ASTER is used for governance, fee discounts and staking."
+  },
+  "ATOM": {
+   "launched": "Mainnet March 2019",
+   "by": "Tendermint (now Ignite) and the Interchain Foundation",
+   "network": "Cosmos Hub, a proof-of-stake chain built with the Cosmos SDK and CometBFT",
+   "supply": "No fixed cap: new ATOM is issued to stakers",
+   "text": "The Cosmos Hub was the first chain built with the Cosmos SDK, a toolkit many later chains use, including dYdX, Celestia, Injective and Sei. Chains connect through IBC, a protocol for passing tokens and messages between them. ATOM holders stake with validators to secure the Hub and vote on its proposals."
+  },
+  "COMP": {
+   "launched": "Protocol 2018, COMP token June 2020",
+   "by": "Robert Leshner and Geoffrey Hayes (Compound Labs)",
+   "network": "Ethereum, with deployments on several layer-2 networks",
+   "supply": "Maximum supply of 10 million COMP",
+   "text": "Compound pools deposits into markets where borrowers pay interest set by an algorithm based on how much of each pool is lent out. When COMP launched in June 2020 it was handed to the protocol's users, which set off the 2020 wave of DeFi liquidity mining. COMP holders propose and vote on changes such as interest-rate models and new assets."
+  },
+  "DOT": {
+   "launched": "Mainnet May 2020",
+   "by": "Gavin Wood (Ethereum co-founder), the Web3 Foundation and Parity Technologies",
+   "network": "Polkadot relay chain, using nominated proof-of-stake",
+   "text": "The Polkadot relay chain secures many connected chains at once, so each one gets shared security without running its own validator set. Teams that build on it buy blockspace in DOT, and DOT holders nominate validators and vote in on-chain governance (OpenGov). Kusama, an earlier network from the same team, serves as its testing ground with real value at stake."
+  },
+  "FLUX": {
+   "launched": "2018 as ZelCash, renamed Flux in 2021",
+   "by": "The Flux team (formerly Zel Technologies)",
+   "network": "Flux proof-of-work chain",
+   "supply": "Maximum supply of 440 million FLUX",
+   "text": "Flux runs a network of FluxNodes, servers that host applications in containers, spread over many independent operators. Operators lock FLUX as collateral to run a node, in tiers sized by the hardware they provide, and earn block rewards for doing so. Developers pay in FLUX to deploy apps across the network."
+  },
+  "JASMY": {
+   "launched": "2016 (company), token 2021",
+   "by": "Jasmy Inc., founded by former Sony executives including Kunitake Ando",
+   "network": "ERC-20 token on Ethereum",
+   "supply": "Total supply of 50 billion JASMY",
+   "text": "Jasmy is a Tokyo-based company building tools that let people keep personal data from phones, cars and home devices in a personal store and decide who can use it. It is one of the few Japanese crypto projects with a large international following. The token pays for data use on its platform."
+  },
+  "LPT": {
+   "launched": "2017",
+   "by": "Doug Petkanics and Eric Tang",
+   "network": "Ethereum token; the protocol runs on Arbitrum since 2022",
+   "text": "Video platforms send streams to Livepeer orchestrators, who convert them into the formats and sizes viewers' devices need, a job called transcoding. Holders delegate LPT to orchestrators they trust, and both earn fees, paid in ETH, plus newly issued LPT. The network has added AI video jobs, such as generating or restyling clips, to the same setup."
+  },
+  "SNX": {
+   "launched": "2018, launched as Havven",
+   "by": "Kain Warwick",
+   "network": "Ethereum and Optimism",
+   "text": "Synthetix began as a stablecoin project and turned into a pool of SNX collateral that backs synthetic assets such as the sUSD dollar token, which other exchanges built on. Stakers take on the pool's debt in return for fees. The team has since shifted toward running its own perpetual-futures exchange on Ethereum."
+  },
+  "VET": {
+   "launched": "2015, own chain (VeChainThor) since 2018",
+   "by": "Sunny Lu, former IT chief of Louis Vuitton China",
+   "network": "VeChainThor, a layer-1 that started with proof-of-authority validators",
+   "supply": "About 86.7 billion VET",
+   "text": "VeChain uses two tokens: holding VET generates VTHO, and VTHO pays transaction fees, which lets businesses budget for fees separately from the price of VET. Its projects have focused on tracking goods through supply chains and recording carbon and sustainability data for companies."
+  },
+  "1INCH": {
+   "launched": "2019, token December 2020",
+   "by": "Sergej Kunz and Anton Bukov",
+   "network": "ERC-20 token on Ethereum, also on other chains the aggregator covers",
+   "supply": "Maximum supply of 1.5 billion 1INCH",
+   "text": "1inch started as a hackathon project that split one trade across several decentralized exchanges to get a better price than any single one. It later added limit orders and Fusion, a mode where professional market makers compete to fill a swap. 1INCH is staked to vote on the protocol and to take part in that resolver system."
+  },
+  "AR": {
+   "launched": "2018 mainnet (started as Archain in 2017)",
+   "by": "Sam Williams and William Jones",
+   "network": "Arweave's own proof-of-access chain, called a blockweave",
+   "supply": "Maximum supply of 66 million AR",
+   "text": "On Arweave you pay once and the data is meant to stay online for good: part of each fee goes into an endowment that keeps paying miners to store copies over time. Miners have to prove they can still reach old data to win new blocks. Web apps, NFT media and archives are stored this way, and the AO computing network is built on top of it."
+  },
+  "DYDX": {
+   "launched": "2017 (company), own chain October 2023",
+   "by": "Antonio Juliano",
+   "network": "dYdX Chain, built with the Cosmos SDK",
+   "supply": "Maximum supply of 1 billion DYDX",
+   "text": "dYdX first ran on Ethereum, then on a layer-2 network, before moving to a chain of its own in 2023 so its order book could be run by validators. Trading fees go to people who stake DYDX rather than to a company. It was one of the first exchanges to offer perpetual futures without custody of users' funds."
+  },
+  "EGLD": {
+   "launched": "Mainnet July 2020 (as Elrond), renamed MultiversX in November 2022",
+   "by": "Beniamin Mincu, Lucian Mincu and Lucian Todea",
+   "network": "MultiversX, a sharded proof-of-stake layer-1",
+   "text": "MultiversX splits its network into shards that process transactions in parallel, adding shards as demand grows. Its consensus, called Secure Proof of Stake, picks validators for each round at random. EGLD stands for eGold; it pays fees and is staked with validators."
+  },
+  "ENA": {
+   "launched": "USDe February 2024, ENA April 2024",
+   "by": "Ethena Labs, founded by Guy Young",
+   "network": "Ethereum, with USDe on many chains",
+   "supply": "Maximum supply of 15 billion ENA",
+   "text": "Ethena holds crypto such as staked ETH and bitcoin and opens equal short futures positions against it, so price moves cancel out and USDe stays near $1. Its yield comes from staking rewards and the funding payments that futures traders pay, which can turn negative in falling markets. ENA holders vote on collateral and risk settings."
+  },
+  "ETC": {
+   "launched": "July 2016",
+   "by": "The original Ethereum chain, kept going by a community that rejected the DAO fork",
+   "network": "Ethereum Classic proof-of-work chain (Etchash)",
+   "supply": "Capped at about 210.7 million ETC under its 5M20 schedule",
+   "text": "When most of the Ethereum community moved funds out of the hacked DAO with a hard fork in July 2016, the chain without that change carried on as Ethereum Classic under the motto \"code is law\". It kept proof-of-work after Ethereum moved to proof-of-stake in 2022, and block rewards fall by 20% every 5 million blocks."
+  },
+  "LINK": {
+   "launched": "Token sale September 2017, mainnet May 2019",
+   "by": "Sergey Nazarov and Steve Ellis",
+   "network": "ERC-20 token on Ethereum, used on many chains",
+   "supply": "Total supply of 1 billion LINK",
+   "text": "Most DeFi lending and derivatives apps need outside prices to work, and Chainlink's price feeds are among the most widely used source. Independent node operators fetch the data and are paid in LINK, and since 2022 holders can stake LINK to back the network's service. CCIP, launched in 2023, moves tokens and messages between chains."
+  },
+  "LTC": {
+   "launched": "October 2011",
+   "by": "Charlie Lee, then a Google engineer",
+   "network": "Litecoin's own proof-of-work chain (Scrypt)",
+   "supply": "Maximum supply of 84 million LTC",
+   "text": "Litecoin copied Bitcoin's code with changes: blocks every 2.5 minutes instead of 10 and a different mining algorithm. It often tried new features first, such as SegWit in 2017 before Bitcoin. Its block reward halves every 840,000 blocks, about every four years, and the MWEB upgrade in 2022 added optional private transfers."
+  },
+  "MORPHO": {
+   "launched": "2022, Morpho Blue 2024",
+   "by": "Paul Frambot and Morpho Labs",
+   "network": "Ethereum and Base, among others",
+   "supply": "Total supply of 1 billion MORPHO",
+   "text": "Morpho first sat on top of Aave and Compound, matching lenders and borrowers directly for better rates. Its newer design, Morpho Blue, lets anyone open a lending market with one collateral, one loan asset and fixed risk settings, while vault curators spread deposits across markets. MORPHO became transferable in November 2024."
+  },
+  "PENDLE": {
+   "launched": "2021",
+   "by": "TN Lee and the Pendle team",
+   "network": "Ethereum, Arbitrum and other chains",
+   "text": "Pendle splits a yield-bearing token, such as staked ETH, into a principal token, which works like a fixed-rate bond, and a yield token, which collects the floating yield until a set date. Traders use it to lock in a rate or to bet on rates rising. It has been a common way to trade airdrop points and Ethena yields."
+  },
+  "PYTH": {
+   "launched": "2021, PYTH token November 2023",
+   "by": "Incubated by Jump Crypto",
+   "network": "Pythnet, a Solana-based chain, delivering to over 100 chains",
+   "supply": "Maximum supply of 10 billion PYTH",
+   "text": "Pyth's prices come straight from the firms that make markets, such as exchanges and trading firms, rather than from scraped websites. Apps pull a fresh price on-chain when they need it, which suits fast-moving trading apps. PYTH holders vote on fees and can stake to back the publishers they trust."
+  },
+  "QNT": {
+   "launched": "2018",
+   "by": "Gilbert Verdian, Quant Network (London)",
+   "network": "ERC-20 token on Ethereum",
+   "supply": "Total supply of about 14.6 million QNT",
+   "text": "Quant sells Overledger to banks and businesses that want one system to connect several blockchains and their own databases. Customers pay licence fees that are settled in QNT, which ties the token to enterprise use rather than to a chain of its own. It has worked on pilots for tokenized deposits and central-bank digital currency projects."
+  },
+  "RENDER": {
+   "launched": "2017 token sale, moved to Solana in 2023",
+   "by": "OTOY, led by Jules Urbach",
+   "network": "Solana (formerly Ethereum, ticker RNDR)",
+   "text": "Render grew out of OTOY, the company behind the OctaneRender 3D software, to let artists send rendering jobs to people with idle graphics cards. Jobs are priced in credits and the tokens used to pay for them are burned, while operators receive newly minted RENDER, a model it calls burn-and-mint equilibrium. It has since added AI computing jobs."
+  },
+  "SC": {
+   "launched": "2015",
+   "by": "David Vorick and Luke Champine (Nebulous), now the Sia Foundation",
+   "network": "Sia's own proof-of-work chain",
+   "text": "Files stored on Sia are encrypted, split into pieces and spread across hosts around the world, so no single host can read them. Renters and hosts agree contracts on the chain and hosts must keep proving they still hold the data to get paid. It is one of the oldest decentralized storage networks still running."
+  },
+  "TIA": {
+   "launched": "Mainnet October 2023",
+   "by": "Mustafa Al-Bassam, Ismail Khoffi and John Adler",
+   "network": "Celestia, a proof-of-stake chain built with the Cosmos SDK",
+   "text": "Celestia began as the LazyLedger research paper in 2019. It only orders data and makes sure it was published, leaving apps to run their own execution as rollups, an approach called modular blockchains. Light nodes can check that data is available by sampling small pieces of it. Rollups pay for blobspace in TIA."
+  },
+  "WLFI": {
+   "launched": "Project 2024, token tradable September 2025",
+   "by": "World Liberty Financial, a company associated with Donald Trump's family",
+   "network": "ERC-20 token on Ethereum",
+   "supply": "Total supply of 100 billion WLFI",
+   "text": "WLFI was sold in 2024 and 2025 as a governance token that could not be transferred, until holders voted to let it trade. The project issues USD1, a US-dollar stablecoin. WLFI holders vote on the project's proposals."
+  },
+  "ADA": {
+   "launched": "September 2017",
+   "by": "Charles Hoskinson (Ethereum co-founder); IOG, the Cardano Foundation and Emurgo",
+   "network": "Cardano, using the Ouroboros proof-of-stake protocol",
+   "supply": "Maximum supply of 45 billion ADA",
+   "text": "Cardano was built in phases, each one first described in peer-reviewed research papers: smart contracts (Plutus) arrived in 2021 and on-chain governance in 2024. Holders delegate ADA to stake pools without locking it up or handing it over. Its smart contracts are written in languages based on Haskell."
+  },
+  "AIOZ": {
+   "launched": "",
+   "by": "AIOZ, a team based in Singapore and Vietnam",
+   "network": "AIOZ chain, built with the Cosmos SDK and EVM-compatible",
+   "text": "AIOZ runs on ordinary computers whose owners install its node software and share spare bandwidth, storage and processing power. The network uses them to deliver video, store files and run AI tasks, and the operators are paid in AIOZ. Apps pay for those services in the same token."
+  },
+  "AKT": {
+   "launched": "Mainnet September 2020",
+   "by": "Greg Osuri and Adam Bozanich (Overclock Labs)",
+   "network": "Akash chain, built with the Cosmos SDK",
+   "text": "On Akash, users post what server or GPU they need and providers bid to supply it, which often costs less than the big cloud companies. Since 2023 it has drawn demand for GPUs to train and run AI models. AKT is staked to secure the chain and part of each lease goes to stakers."
+  },
+  "ALGO": {
+   "launched": "Mainnet June 2019",
+   "by": "Silvio Micali, MIT professor and Turing Award winner",
+   "network": "Algorand, using pure proof-of-stake",
+   "supply": "Maximum supply of 10 billion ALGO",
+   "text": "Algorand picks the people who propose and approve each block by secret lottery, weighted by how much ALGO they hold, so no one knows in advance whom to attack. Blocks are final as soon as they are added, with no chance of being reversed. It has been used for tokenized assets and government and payments pilots."
+  },
+  "APT": {
+   "launched": "Mainnet October 2022",
+   "by": "Mo Shaikh and Avery Ching, former engineers on Meta's Diem project",
+   "network": "Aptos, a proof-of-stake layer-1",
+   "text": "Aptos was built from the code and Move programming language Meta developed for its Diem currency, which was dropped in 2022. It runs many transactions at once and re-runs only the ones that clash, a method called Block-STM. APT pays fees and is staked with validators."
+  },
+  "AVAX": {
+   "launched": "Mainnet September 2020",
+   "by": "Ava Labs, led by Emin Gün Sirer",
+   "network": "Avalanche primary network (X-, P- and C-Chain)",
+   "supply": "Maximum supply of 720 million AVAX",
+   "text": "Avalanche's consensus works by validators repeatedly polling small random groups of other validators until they agree, which settles transactions in about a second. Its C-Chain runs Ethereum-style smart contracts, and companies and games can launch their own layer-1 networks connected to it. Fees paid in AVAX are burned."
+  },
+  "FIL": {
+   "launched": "Token sale 2017, mainnet October 2020",
+   "by": "Protocol Labs, led by Juan Benet, creator of IPFS",
+   "network": "Filecoin's own chain",
+   "supply": "Maximum supply of 2 billion FIL",
+   "text": "Filecoin pays storage providers to keep data, and they post FIL as collateral that they lose if they fail to prove the data is still stored. Its 2017 token sale raised over $200 million, one of the largest of that era. It works alongside IPFS, a file-sharing protocol from the same team."
+  },
+  "FLOW": {
+   "launched": "Mainnet 2020",
+   "by": "Dapper Labs, maker of CryptoKitties and NBA Top Shot",
+   "network": "Flow, a proof-of-stake layer-1",
+   "text": "Dapper Labs built Flow after CryptoKitties slowed Ethereum down in 2017, splitting the work of a node into separate roles so the network could handle consumer apps. Smart contracts are written in Cadence, and an Ethereum-compatible environment was added in 2024. FLOW pays fees and is staked by node operators."
+  },
+  "GLM": {
+   "launched": "2016 crowdsale (GNT), GLM token November 2020",
+   "by": "Julian Zawistowski, Piotr Janiuk and Andrzej Regulski",
+   "network": "ERC-20 token on Ethereum and Polygon",
+   "supply": "Total supply of 1 billion GLM",
+   "text": "Golem was one of the first Ethereum projects, raising funds in 2016 for a network where anyone could rent out spare computer time. People who need computing, the requestors, pay providers in GLM for tasks such as rendering and AI jobs. GLM replaced the original GNT token in 2020."
+  },
+  "HBAR": {
+   "launched": "Public mainnet September 2019",
+   "by": "Leemon Baird and Mance Harmon (Swirlds)",
+   "network": "Hedera, using hashgraph consensus",
+   "supply": "Fixed supply of 50 billion HBAR",
+   "text": "Hedera uses hashgraph, where nodes gossip about transactions and reach agreement without mining or blocks. Fees are set in US dollars and paid in HBAR, so costs stay predictable. It is governed by a council of up to 39 organizations, which has included Google, IBM and Boeing, and its code is open source."
+  },
+  "HNT": {
+   "launched": "2019 (company founded 2013), moved to Solana April 2023",
+   "by": "Amir Haleem, Shawn Fanning and Sean Carey",
+   "network": "Solana (formerly its own chain)",
+   "supply": "Maximum supply of 223 million HNT",
+   "text": "People install Helium hotspots at home or work to give coverage to sensors (IoT) and phones (Helium Mobile), and earn tokens for it. It was one of the first DePIN projects, where users build physical infrastructure in return for tokens. HNT is burned to pay for network use, and new HNT is issued as rewards."
+  },
+  "INJ": {
+   "launched": "Mainnet November 2021",
+   "by": "Eric Chen and Albert Chon (Injective Labs), backed by Binance Labs",
+   "network": "Injective, built with the Cosmos SDK",
+   "supply": "Initial supply of 100 million INJ",
+   "text": "Injective has an order book built into the chain itself, so exchanges and derivatives apps can share one pool of orders. Part of the fees from apps on it are used to buy INJ and burn it. INJ is staked to secure the chain and used for governance."
+  },
+  "KAS": {
+   "launched": "November 2021, fair launch with no premine",
+   "by": "Yonatan Sompolinsky and the Kaspa community",
+   "network": "Kaspa proof-of-work blockDAG (kHeavyHash)",
+   "supply": "Maximum supply of about 28.7 billion KAS",
+   "text": "Kaspa keeps blocks that are found at the same time instead of discarding them, ordering them with the GHOSTDAG protocol its founder co-authored. That lets it make blocks many times per second, ten per second since the Crescendo upgrade in 2025, while staying proof-of-work. No coins were sold or set aside before launch."
+  },
+  "ONDO": {
+   "launched": "2021",
+   "by": "Nathan Allman, a former Goldman Sachs employee",
+   "network": "Ethereum, with its products on many chains",
+   "supply": "Total supply of 10 billion ONDO",
+   "text": "Ondo issues tokens backed by short-term US Treasuries, such as OUSG for qualified investors and USDY for non-US users, which pay out the yield of the underlying bonds. In 2025 it added tokenized US stocks and ETFs through Ondo Global Markets. ONDO is used to govern the Ondo ecosystem."
+  },
+  "RAY": {
+   "launched": "February 2021",
+   "by": "The Raydium team",
+   "network": "Solana",
+   "supply": "Maximum supply of 555 million RAY",
+   "text": "Raydium was one of the first exchanges on Solana, and its pools originally also placed orders on Serum's order book. It is where many new Solana tokens get their first trading pool, including through LaunchLab, its token-launch tool. Part of trading fees buy back RAY."
+  },
+  "SEI": {
+   "launched": "Mainnet August 2023",
+   "by": "Jeff Feng and Jayendra Jog",
+   "network": "Sei, a proof-of-stake layer-1",
+   "supply": "Total supply of 10 billion SEI",
+   "text": "Sei was designed for trading apps, with blocks that settle in under half a second. Its 2024 upgrade added an Ethereum-compatible engine that runs transactions in parallel, so Ethereum apps can move over without rewriting. SEI pays gas and is staked with validators."
+  },
+  "SUI": {
+   "launched": "Mainnet May 2023",
+   "by": "Mysten Labs, founded by former Meta Diem engineers including Evan Cheng and Sam Blackshear",
+   "network": "Sui, a proof-of-stake layer-1",
+   "supply": "Maximum supply of 10 billion SUI",
+   "text": "In Sui every asset is an object with an owner, so transfers that touch different objects can be processed at once without full consensus. It uses its own version of the Move language. Storage fees go into a fund that pays future validators for keeping data, and part is refunded when data is deleted."
+  },
+  "THETA": {
+   "launched": "Mainnet March 2019",
+   "by": "Mitch Liu and Jieyi Long",
+   "network": "Theta blockchain, with validator and guardian nodes",
+   "supply": "Fixed supply of 1 billion THETA",
+   "text": "Theta started with the esports streaming site SLIVER.tv and lets viewers share spare bandwidth to relay video, earning TFUEL. Validator nodes, run by companies, and guardian nodes, run by users, stake THETA to secure the chain. Its EdgeCloud product adds GPU computing for AI and video jobs."
+  },
+  "XLM": {
+   "launched": "2014",
+   "by": "Jed McCaleb (Ripple co-founder) and Joyce Kim; run by the Stellar Development Foundation",
+   "network": "Stellar, using the Stellar Consensus Protocol",
+   "supply": "About 50 billion XLM after a 2019 burn; no new issuance",
+   "text": "On Stellar, banks and payment firms issue digital dollars and other assets that move between accounts in a few seconds for a fraction of a cent. USDC and MoneyGram's cash-to-crypto service run on it. Smart contracts, called Soroban, were added in 2024. In 2019 the foundation burned about half of all XLM."
+  },
+  "USDT": {
+   "launched": "2014",
+   "by": "Tether Limited, related to the Bitfinex exchange",
+   "network": "Tron, Ethereum and many other chains",
+   "supply": "No cap: Tether issues and redeems tokens as dollars come in and go out",
+   "text": "Tether publishes quarterly reports from an accounting firm on its reserves, most of which are short-term US Treasury bills, along with some gold and bitcoin. It is the most traded crypto asset and the main dollar used on exchanges outside the US. Tether can freeze tokens at addresses linked to crime."
+  },
+  "USDC": {
+   "launched": "September 2018",
+   "by": "Circle Internet Financial",
+   "network": "Ethereum, Solana, Base and many other chains",
+   "supply": "No cap: Circle issues and redeems USDC one for one with dollars",
+   "text": "Circle holds USDC's reserves in cash at banks and in a government money-market fund managed by BlackRock, and publishes monthly reports on them. In March 2023 USDC fell to about $0.88 for a weekend after Silicon Valley Bank, which held part of its cash, failed, then recovered once deposits were guaranteed."
+  },
+  "DAI": {
+   "launched": "December 2017",
+   "by": "MakerDAO, now Sky",
+   "network": "Ethereum",
+   "supply": "No cap: DAI is minted when users borrow against collateral",
+   "text": "Users lock collateral such as ETH or other approved assets in vaults and borrow newly minted DAI against it, and the vault is sold off if its value falls too far. Over time Maker added US Treasuries and other real-world assets as backing. In 2024 Maker renamed itself Sky and launched USDS, which DAI can be swapped into one for one."
+  },
+  "FDUSD": {
+   "launched": "June 2023",
+   "by": "First Digital Labs, part of First Digital Group in Hong Kong",
+   "network": "Ethereum, BNB Chain and others",
+   "supply": "No cap: issued and redeemed against dollar reserves",
+   "text": "FDUSD became one of the main dollars on Binance after the exchange stopped supporting BUSD in 2023. Its reserves are held in cash and short-term US Treasuries and reported monthly. In April 2025 it briefly fell to about $0.87 after public claims that its issuer was insolvent, which First Digital denied."
+  },
+  "BTC": {
+   "launched": "January 2009",
+   "by": "Satoshi Nakamoto, a pseudonym whose identity is unknown",
+   "network": "Bitcoin's own proof-of-work chain (SHA-256)",
+   "supply": "Maximum supply of 21 million BTC",
+   "text": "Miners compete to add a block about every 10 minutes, and the difficulty resets every 2,016 blocks to keep that pace. The reward for each block halves every 210,000 blocks, roughly every four years; the April 2024 halving cut it to 3.125 BTC. The Lightning Network carries small, fast payments off the main chain, and US spot bitcoin ETFs have traded since January 2024."
+  },
+  "ETH": {
+   "launched": "July 2015",
+   "by": "Vitalik Buterin, with co-founders including Gavin Wood and Joseph Lubin",
+   "network": "Ethereum, proof-of-stake since The Merge in September 2022",
+   "supply": "No fixed cap: new ETH goes to stakers and part of every fee is burned",
+   "text": "Ethereum was the first blockchain built to run general-purpose programs, called smart contracts, which most DeFi apps, stablecoins and NFTs still use. Since 2021 the base part of each transaction fee is burned, so supply can shrink when the network is busy. Layer-2 networks such as Arbitrum, Optimism and Base process transactions cheaply and post the results back to Ethereum."
+  },
+  "XRP": {
+   "launched": "2012 (XRP Ledger)",
+   "by": "David Schwartz, Jed McCaleb and Arthur Britto; Ripple, the company, holds and sells part of the supply",
+   "network": "XRP Ledger, where validators agree on each ledger without mining",
+   "supply": "100 billion XRP created at launch; fees are burned",
+   "text": "The XRP Ledger settles a transaction in a few seconds, and Ripple has promoted XRP as a bridge currency for moving money between banks and payment firms in different countries. A US securities lawsuit against Ripple, filed in December 2020, ended in 2025. Ripple also issues a US-dollar stablecoin, RLUSD, on the ledger."
+  },
+  "SOL": {
+   "launched": "Mainnet beta March 2020",
+   "by": "Anatoly Yakovenko and Raj Gokal (Solana Labs)",
+   "network": "Solana, proof-of-stake with Proof of History timestamps",
+   "supply": "No fixed cap: issuance started at 8% a year and falls toward 1.5%",
+   "text": "Solana keeps one fast chain rather than splitting work across layers, producing a block about every 400 milliseconds with very low fees. Proof of History is a running clock of hashes that lets validators agree on the order of events quickly. It became the main home of memecoin trading in 2024, and Jump Crypto's Firedancer client adds a second independent validator program."
+  },
+  "BNB": {
+   "launched": "July 2017",
+   "by": "Binance, the exchange founded by Changpeng Zhao",
+   "network": "BNB Smart Chain (and the opBNB layer-2)",
+   "supply": "Burned quarterly from 200 million toward a target of 100 million BNB",
+   "text": "BNB was sold in 2017 to fund the Binance exchange, where it gives trading-fee discounts. It now pays fees on BNB Smart Chain, an Ethereum-compatible chain run by a small set of staked validators. Binance burns BNB every quarter using a formula tied to price and blocks produced, until 100 million are left."
+  },
+  "DOGE": {
+   "launched": "December 2013",
+   "by": "Billy Markus and Jackson Palmer, as a joke on the Shiba Inu \"doge\" meme",
+   "network": "Dogecoin proof-of-work chain (Scrypt), merge-mined with Litecoin",
+   "supply": "No cap: 10,000 DOGE is added with each block, about 5 billion a year",
+   "text": "Dogecoin began as a parody of the 2013 coin boom and turned into a tipping currency and then a major market asset, helped by attention from Elon Musk. Blocks come every minute. Since 2014 most of its mining is done alongside Litecoin's with the same hardware, which keeps it secure."
+  },
+  "TRX": {
+   "launched": "2017 token sale, mainnet 2018",
+   "by": "Justin Sun",
+   "network": "Tron, using delegated proof-of-stake with 27 elected Super Representatives",
+   "text": "Tron carries more USDT than any other blockchain, because sending it costs little, so it is widely used for dollar payments in emerging markets. Holders stake TRX to get the energy and bandwidth that pay for transactions and to vote for the block producers. Justin Sun also bought the BitTorrent company in 2018."
+  },
+  "SHIB": {
+   "launched": "August 2020",
+   "by": "An anonymous founder known as Ryoshi",
+   "network": "ERC-20 token on Ethereum, plus its own layer-2, Shibarium",
+   "supply": "About 1 quadrillion created; hundreds of trillions have been burned",
+   "text": "Shiba Inu was launched as a Dogecoin spin-off, with half the supply sent to Vitalik Buterin, who burned most of it and gave part to a COVID-19 relief fund in India in 2021. The project added the ShibaSwap exchange and, in August 2023, Shibarium, a layer-2 where transaction fees burn SHIB."
+  },
+  "BCH": {
+   "launched": "August 2017",
+   "by": "A group of miners and developers who wanted larger blocks",
+   "network": "Bitcoin Cash proof-of-work chain (SHA-256)",
+   "supply": "Maximum supply of 21 million BCH",
+   "text": "Bitcoin Cash split from Bitcoin in August 2017 over how to scale: it raised the block size so more payments fit on-chain, while Bitcoin kept small blocks and added SegWit. Everyone who held bitcoin at the split received the same amount of BCH. It shares Bitcoin's supply schedule and mining algorithm."
+  },
+  "NEAR": {
+   "launched": "Mainnet 2020",
+   "by": "Illia Polosukhin and Alexander Skidanov",
+   "network": "NEAR Protocol, a sharded proof-of-stake layer-1",
+   "text": "NEAR splits its network into shards that grow with demand, using a design it calls Nightshade. Accounts have readable names instead of long addresses, and its chain abstraction tools let one NEAR account sign transactions on other blockchains. Co-founder Illia Polosukhin co-wrote the 2017 Transformer paper behind modern AI models, and the project has leaned into AI agents."
+  },
+  "UNI": {
+   "launched": "Uniswap November 2018, UNI token September 2020",
+   "by": "Hayden Adams (Uniswap Labs)",
+   "network": "Ethereum, with Uniswap on many chains and its own layer-2, Unichain",
+   "supply": "1 billion UNI created at launch",
+   "text": "Uniswap made the automated market maker popular: prices come from a formula over two pooled tokens instead of an order book. Version 3 (2021) let liquidity providers pick price ranges, and version 4 (2025) lets developers add custom code called hooks. UNI was airdropped to past users, 400 each, and is used to vote on the protocol."
+  },
+  "PEPE": {
+   "launched": "April 2023",
+   "by": "An anonymous team",
+   "network": "ERC-20 token on Ethereum",
+   "supply": "Total supply of about 420.69 trillion PEPE",
+   "text": "PEPE is a memecoin named after the Pepe the Frog cartoon, launched with no presale and no taxes on trades. It went from nothing to a market cap in the billions within weeks of launch in 2023, and became one of the largest memecoins. It has no use beyond trading and community."
+  },
+  "ICP": {
+   "launched": "Mainnet May 2021",
+   "by": "The DFINITY Foundation, led by Dominic Williams",
+   "network": "Internet Computer, run by independent node machines in subnets",
+   "text": "On the Internet Computer, programs called canisters can store data and serve web pages directly to browsers, so whole apps can run on-chain. Apps pay for computing with cycles, made by converting ICP, so users don't need tokens to use them. ICP holders lock tokens in neurons to vote in its governance system, the Network Nervous System."
+  },
+  "TAO": {
+   "launched": "2021",
+   "by": "Jacob Steeves and Ala Shaabana (Opentensor Foundation)",
+   "network": "Bittensor chain, built with Substrate",
+   "supply": "Maximum supply of 21 million TAO, with halvings like Bitcoin",
+   "text": "Bittensor is split into subnets, each a market for one kind of AI work, such as text generation or price prediction. Miners in a subnet produce the work, validators score it, and new TAO is shared out according to those scores. Since 2025 each subnet also has its own token that trades against TAO."
+  },
+  "XMR": {
+   "launched": "April 2014",
+   "by": "An anonymous group of developers, forked from Bytecoin",
+   "network": "Monero proof-of-work chain (RandomX)",
+   "supply": "No hard cap: 0.6 XMR per block has been added since 2022",
+   "text": "Monero hides who sends, who receives and how much on every transaction, using ring signatures, one-time stealth addresses and confidential amounts. Privacy is the default, not an option. Its mining algorithm favours ordinary computer processors over specialised mining machines, and several exchanges have delisted it over regulators' concerns."
+  },
+  "POL": {
+   "launched": "2017 as Matic Network, POL since September 2024",
+   "by": "Jaynti Kanani, Sandeep Nailwal and Anurag Arjun",
+   "network": "Polygon PoS chain and the AggLayer",
+   "text": "Polygon started as a faster, cheaper chain alongside Ethereum and became one of its most used scaling networks. In 2024 MATIC was upgraded to POL, which validators stake to secure Polygon's chains. The AggLayer is its system for linking separate chains so tokens can move between them."
+  },
+  "ARB": {
+   "launched": "Mainnet August 2021, ARB token March 2023",
+   "by": "Offchain Labs, founded by Ed Felten, Steven Goldfeder and Harry Kalodner",
+   "network": "Arbitrum One, an optimistic rollup on Ethereum",
+   "supply": "Total supply of 10 billion ARB",
+   "text": "Arbitrum runs transactions off Ethereum and posts them back in batches, assuming they are valid unless someone proves otherwise within a challenge period. ARB holders vote in the Arbitrum DAO, which controls the network's upgrades and treasury."
+  },
+  "AAVE": {
+   "launched": "2017 as ETHLend, Aave in January 2020",
+   "by": "Stani Kulechov",
+   "network": "Ethereum and many other chains",
+   "supply": "Maximum supply of 16 million AAVE",
+   "text": "Aave is one of the largest lending protocols: users deposit crypto to earn interest and borrow against it. It introduced flash loans, which are borrowed and repaid in the same transaction, and issues its own stablecoin, GHO. AAVE holders vote on the protocol and can stake to back it against shortfalls."
+  },
+  "OP": {
+   "launched": "OP Mainnet December 2021, OP token May 2022",
+   "by": "Optimism Foundation (founded as Plasma Group)",
+   "network": "OP Mainnet, an optimistic rollup on Ethereum",
+   "text": "Optimism's open-source OP Stack is used by many other layer-2s, including Coinbase's Base, which together form the Superchain. Governance is split between token holders and a Citizens' House that hands out funding for public goods. OP is used to vote in the Token House."
+  },
+  "RUNE": {
+   "launched": "2018; multichain network live in 2021, mainnet declared 2022",
+   "by": "A largely pseudonymous team",
+   "network": "THORChain, built with the Cosmos SDK",
+   "supply": "Maximum supply of 500 million RUNE",
+   "text": "THORChain swaps native coins across chains, such as real bitcoin for real ether, without wrapped tokens. Every pool pairs an asset with RUNE, and the nodes that hold the vaults must bond RUNE worth more than the funds they guard."
+  },
+  "HYPE": {
+   "launched": "Token November 2024",
+   "by": "Jeffrey Yan (Hyperliquid Labs), without venture funding",
+   "network": "Hyperliquid's own layer-1 (HyperBFT), with HyperEVM",
+   "supply": "Maximum supply of 1 billion HYPE",
+   "text": "Hyperliquid runs a perpetual-futures exchange with its order book fully on its own chain, and became the largest decentralized derivatives exchange in 2025. When HYPE launched, 31% of supply was airdropped to users and none went to investors. Most trading fees are used to buy HYPE on the market."
+  },
+  "ZEC": {
+   "launched": "October 2016",
+   "by": "Zooko Wilcox and the Electric Coin Company, from the Zerocash research",
+   "network": "Zcash proof-of-work chain (Equihash)",
+   "supply": "Maximum supply of 21 million ZEC",
+   "text": "Zcash was the first widely used coin to apply zero-knowledge proofs, which let a shielded transaction prove it is valid without showing sender, receiver or amount. Unlike Monero, privacy is a choice: transparent addresses work like Bitcoin's. It follows Bitcoin's 21 million cap and halving schedule."
+  }
+ }
+}

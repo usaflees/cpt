@@ -1,0 +1,36 @@
+# Weekly SEO and outreach watch: read-only. It reruns the on-page SEO audit and lists recent public questions a
+# page of the site answers, plus any public mention of the site (scripts/outreach-scan.mjs), in the run summary
+# (Actions → Weekly SEO and outreach watch → latest run). It posts nothing anywhere: answering a thread is the
+# owner's job, in their own words. No token, no secrets; the scan uses anonymous public APIs.
+name: Weekly SEO and outreach watch
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays 13:17 UTC (7:17 AM Central)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: On-page SEO audit
+        run: |
+          {
+            echo "### On-page SEO audit"
+            echo '```'
+            node scripts/seo-audit.mjs
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Outreach scan (last 14 days)
+        run: node scripts/outreach-scan.mjs --days 14 --markdown >> "$GITHUB_STEP_SUMMARY"

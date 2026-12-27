@@ -2,14 +2,21 @@
 // Builds content/coin-stats.json: per-coin performance figures computed from daily candles,
 // used by scripts/build-coin-pages.mjs for the "Performance" and "Price history" sections.
 //
-//   node scripts/fetch-coin-stats.mjs
+//   node scripts/fetch-coin-stats.mjs                 rewrites content/coin-stats.json and content/daily-closes.json
+//   node scripts/fetch-coin-stats.mjs --closes-only   rewrites only content/daily-closes.json, from the exchange each
+//                                                     coin's stats name and cut at their date, so the two agree
 //
 // Source per coin: Binance (USDT) if listed, else Kraken (USD), else Coinbase (USD).
 // Run it before build-coin-pages.mjs whenever you refresh the site (the weekly maintenance
 // task does this), so the stats and the pages' "updated" dates move together.
-import { writeFileSync } from "node:fs";
+// content/daily-closes.json keeps the same exchange's completed daily closes (up to CLOSE_DAYS) for the Claim Check
+// (assets/claim.js, used by the coin and home page box through /mcp, and by the /mcp tool check_price_claim).
+// It stays in the private /content path: only the few closes an answer cites ever leave the server.
+import { readFileSync, writeFileSync } from "node:fs";
 import { ROOT, loadRegistry } from "./lib/registry.mjs";
-if (process.argv.length > 2) { console.error("Unknown argument(s): " + process.argv.slice(2).join(" ") + "\nUsage: node scripts/fetch-coin-stats.mjs   (no options; rewrites content/coin-stats.json)"); process.exit(1); }
+const CLOSES_ONLY = process.argv[2] === "--closes-only";
+if (process.argv.length > (CLOSES_ONLY ? 3 : 2)) { console.error("Unknown argument(s): " + process.argv.slice(2).join(" ") + "\nUsage: node scripts/fetch-coin-stats.mjs [--closes-only]   (rewrites content/coin-stats.json and content/daily-closes.json; --closes-only: only the closes)"); process.exit(1); }
+const CLOSE_DAYS = 730;
 
 const DAY = 86400e3;
 
@@ -24,7 +31,8 @@ const tick = (c, ex) => c.tickers?.[ex] || c.sym;
 // Each loader returns [{ t: openTimeMs, close }] for daily candles, oldest first.
 const loaders = {
   async BN(c) {
-    const k = await getJson(`https://data-api.binance.vision/api/v3/klines?symbol=${tick(c, "BN")}USDT&interval=1d&limit=400`);
+    // 1000 days (one request) so the stored closes reach two years back; the stats use the last 400 at most.
+    const k = await getJson(`https://data-api.binance.vision/api/v3/klines?symbol=${tick(c, "BN")}USDT&interval=1d&limit=1000`);
     return k.map(r => ({ t: r[0], close: +r[4] }));
   },
   async KR(c) {
@@ -40,10 +48,34 @@ const loaders = {
 };
 const SOURCE_NAMES = { BN: "Binance", KR: "Kraken", CB: "Coinbase" };
 
+// Completed daily candles only (today's unfinished one dropped).
+const completedDays = candles => { const today = Math.floor(Date.now() / DAY) * DAY; return candles.filter(d => d.t < today && d.close > 0); };
+
+// One coin's stored closes: the last CLOSE_DAYS completed days up to `until` (ISO date), one per UTC day from
+// `first`, null for a day the exchange has no candle for.
+function closesRow(source, candles, until) {
+  const byDay = new Map(completedDays(candles).map(d => [Math.floor(d.t / DAY), d.close]));
+  const end = until ? Math.floor(Date.parse(until + "T00:00:00Z") / DAY) : Math.max(...byDay.keys());
+  const have = [...byDay.keys()].filter(k => k <= end);
+  if (!have.length) return null;
+  const start = Math.max(Math.min(...have), end - CLOSE_DAYS + 1);
+  const closes = [];
+  for (let k = start; k <= end; k++) closes.push(byDay.has(k) ? byDay.get(k) : null);
+  while (closes.length && closes[closes.length - 1] === null) closes.pop();
+  return closes.length ? { source, first: new Date(start * DAY).toISOString().slice(0, 10), closes } : null;
+}
+function writeCloses(rows) {
+  const updated = Object.values(rows).map(r => new Date(Date.parse(r.first + "T00:00:00Z") + (r.closes.length - 1) * DAY).toISOString().slice(0, 10)).sort().pop() || null;
+  // One coin per line, like coin-stats.json.
+  const body = Object.entries(rows).map(([sym, v]) => `  ${JSON.stringify(sym)}: ${JSON.stringify(v)}`).join(",\n");
+  writeFileSync(ROOT + "content/daily-closes.json", `{\n "updated": ${JSON.stringify(updated)},\n "coins": {\n${body}\n }\n}\n`);
+  return updated;
+}
+
 function summarize(candles) {
-  // Drop today's unfinished candle so every figure uses completed days.
-  const today = Math.floor(Date.now() / DAY) * DAY;
-  const days = candles.filter(d => d.t < today && d.close > 0);
+  // Drop today's unfinished candle so every figure uses completed days; the stats read the last 400 days at most,
+  // as they did before the Binance request asked for 1000.
+  const days = completedDays(candles).slice(-400);
   if (days.length < 8) return null;
   const last = days[days.length - 1];
   const back = n => (days.length > n ? days[days.length - 1 - n].close : null);
@@ -114,14 +146,21 @@ async function main() {
       let best = null;
       for (const ex of ["BN", "KR", "CB"].filter(e => c.feeds.includes(e))) {
         try {
-          const s = summarize(await loaders[ex](c));
-          if (s && (!best || s.historyDays > best.historyDays)) best = { source: SOURCE_NAMES[ex], ...s };
+          const candles = await loaders[ex](c);
+          const s = summarize(candles);
+          if (s && (!best || s.historyDays > best.historyDays)) best = { source: SOURCE_NAMES[ex], ...s, _candles: candles };
           if (best?.historyDays >= 365) break;
         } catch (_) { /* try the next exchange */ }
       }
       if (best) out[c.sym] = best; else failed.push(c.sym);
     }));
     await new Promise(r => setTimeout(r, 400));
+  }
+  const closes = {};
+  for (const [sym, s] of Object.entries(out)) {
+    const row = closesRow(s.source, s._candles, s.asOf);
+    if (row) closes[sym] = row;
+    delete s._candles;
   }
   const btc = out.BTC && out.BTC._rets;
   for (const [sym, s] of Object.entries(out)) {
@@ -132,8 +171,28 @@ async function main() {
   // One coin per line: a weekly refresh then diffs ~114 lines instead of ~7,000 (smaller PRs, cheaper to review).
   const body = Object.entries(out).map(([sym, v]) => `  ${JSON.stringify(sym)}: ${JSON.stringify(v)}`).join(",\n");
   writeFileSync(ROOT + "content/coin-stats.json", `{\n "updated": ${JSON.stringify(updated)},\n "coins": {\n${body}\n }\n}\n`);
-  console.log(`Stats for ${Object.keys(out).length}/${coins.length} coins (as of ${updated}).`);
+  writeCloses(closes);
+  console.log(`Stats for ${Object.keys(out).length}/${coins.length} coins (as of ${updated}); daily closes for ${Object.keys(closes).length}.`);
   if (failed.length) console.log(`⚠ No candle data: ${failed.join(", ")}`);
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+// --closes-only: the closes for the coins in today's coin-stats.json, from the exchange and up to the date it names.
+async function closesOnly() {
+  const stats = JSON.parse(readFileSync(ROOT + "content/coin-stats.json", "utf8")).coins;
+  const bySym = new Map(loadRegistry().coins.map(c => [c.sym, c]));
+  const code = Object.fromEntries(Object.entries(SOURCE_NAMES).map(([k, v]) => [v, k]));
+  const rows = {}, failed = [];
+  const list = Object.entries(stats).filter(([sym]) => bySym.has(sym));
+  for (let i = 0; i < list.length; i += 6) {
+    await Promise.all(list.slice(i, i + 6).map(async ([sym, s]) => {
+      try { const row = closesRow(s.source, await loaders[code[s.source]](bySym.get(sym)), s.asOf); if (row) rows[sym] = row; else failed.push(sym); }
+      catch (_) { failed.push(sym); }
+    }));
+    await new Promise(r => setTimeout(r, 400));
+  }
+  const updated = writeCloses(Object.fromEntries(list.filter(([sym]) => rows[sym]).map(([sym]) => [sym, rows[sym]])));
+  console.log(`Daily closes for ${Object.keys(rows).length}/${list.length} coins (to ${updated}).`);
+  if (failed.length) console.log(`⚠ No candle data: ${failed.join(", ")}`);
+}
+
+(CLOSES_ONLY ? closesOnly() : main()).catch(err => { console.error(err); process.exit(1); });

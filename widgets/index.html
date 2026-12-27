@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Live Crypto Price Widget for Any Website</title>
-  <meta name="description" content="Add a free, ad-free live crypto price ticker to your website, blog, Notion or WordPress in one copy-paste. Real-time prices from Coinbase, Binance and Kraken." />
+  <meta name="text-scale" content="scale" />
+  <title>Free Crypto Price Widget &amp; Ticker for Websites and Streams</title>
+  <meta name="description" content="Free live crypto price widget for any website: an HTML ticker bar, coin cards or one coin. Works in WordPress, Notion and as an OBS stream overlay. No ads." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/widgets/" />
-  <link rel="preload" href="/assets/app.min.css?v=9d61bb14ea" as="style" />
-  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <link rel="preload" href="/assets/app.min.css?v=3c46c423fc" as="style" />
+  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -30,7 +31,7 @@
         "@type": "WebPage",
         "@id": "https://cryptopriceticker.com/widgets/",
         "url": "https://cryptopriceticker.com/widgets/",
-        "name": "Free Live Crypto Price Widget for Any Website",
+        "name": "Free Crypto Price Widget & Ticker for Websites and Streams",
         "isPartOf": { "@id": "https://cryptopriceticker.com/#website" }
       },
       {
@@ -60,10 +61,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=9d61bb14ea" />
-  <script src="/assets/consent.js?v=ff680b0c20" defer></script>
-  <script src="/assets/coins.js?v=0803a26b9a" defer></script>
-  <script src="/assets/app.js?v=e6f120d50e" defer></script>
+  <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
+  <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
+  <script src="/assets/coins.min.js?v=512bb4638e" defer></script>
+  <script src="/assets/app.min.js?v=4d0c9aef65" defer></script>
 </head>
 <body data-page="widgets">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -82,6 +83,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="pop-panel menu-list">
           <p class="pop-title">Theme</p>
           <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
+          <a class="menu-item" href="/#tools">✨ Tools most sites don't have</a>
           <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
           <a class="menu-item" href="/race/">🏁 Coin Race</a>
           <a class="menu-item" href="/convert/">🔁 Crypto converter</a>
@@ -95,13 +97,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Widgets</span></nav>
 
     <section class="hero" aria-labelledby="w-h">
-      <h1 id="w-h" class="hero-title">A free live crypto ticker for your website</h1>
+      <h1 id="w-h" class="hero-title">Free crypto price widget and ticker for your website</h1>
       <p class="hero-sub">One copy-paste. No scripts on your page, no ads, no account. Prices stream live from Coinbase, Binance and Kraken.</p>
       <p class="hero-actions"><button type="button" class="action-btn btn-accent" data-action="open-widget">🧩 Build your widget</button></p>
     </section>
 
     <section class="page-section" aria-labelledby="ex-h">
-      <h2 id="ex-h">Three layouts</h2>
+      <h2 id="ex-h">Scrolling ticker tape, coin cards or one coin</h2>
       <h3>Scrolling ticker bar</h3>
       <p class="prose">A slim, full-width bar for headers, footers or the top of an article.</p>
       <iframe class="widget-demo" src="/embed/?layout=marquee&amp;coins=BTC,ETH,SOL,XRP,HYPE,TAO,KAS,SUI" height="54" loading="lazy" title="Example: scrolling crypto ticker"></iframe>
@@ -114,7 +116,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
 
     <section class="page-section prose" aria-labelledby="how-h">
-      <h2 id="how-h">How to add it</h2>
+      <h2 id="how-h">Add the crypto widget HTML to your site</h2>
       <ol class="steps">
         <li>Click <strong>Build your widget</strong>, pick a layout, coins, theme and currency.</li>
         <li>Click <strong>Copy HTML</strong>.</li>
@@ -127,10 +129,52 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </ul>
         </li>
       </ol>
-      <h3>Use it in a live stream</h3>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="params-h">
+      <h2 id="params-h">Widget link settings</h2>
+      <p>Every widget is one link to <code>https://cryptopriceticker.com/embed/</code>. The builder writes it for you, but you can also change the settings in the link by hand, for example to swap coins without opening the builder again.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="params-cap">
+        <table class="history-table">
+          <caption id="params-cap">Settings the widget link accepts, their values and what each one does</caption>
+          <thead><tr><th scope="col" class="col-left">Setting</th><th scope="col" class="col-left">Values</th><th scope="col" class="col-left">What it does</th></tr></thead>
+          <tbody>
+            <tr><td class="col-left"><code>layout</code></td><td class="col-left"><code>marquee</code>, <code>grid</code>, <code>single</code></td><td class="col-left">Scrolling ticker bar (54 px tall), coin cards (225 px) or one coin in detail (180 px). Default: <code>marquee</code>.</td></tr>
+            <tr><td class="col-left"><code>coins</code></td><td class="col-left">Tickers separated by commas, up to 24</td><td class="col-left">Which coins to show, in that order. <code>grid</code> shows the first eight and <code>single</code> the first one. Old tickers of renamed coins still work.</td></tr>
+            <tr><td class="col-left"><code>theme</code></td><td class="col-left"><code>light</code>, <code>kali</code>, <code>parrot</code>, <code>auto</code></td><td class="col-left">Colours. <code>auto</code> follows each visitor's light or dark setting. Default: <code>kali</code> (dark).</td></tr>
+            <tr><td class="col-left"><code>curr</code></td><td class="col-left"><code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>CAD</code>, <code>AUD</code>, <code>JPY</code>, <code>INR</code>, <code>BRL</code>, <code>KRW</code>, or <code>BTC</code>, <code>ETH</code>, <code>SOL</code></td><td class="col-left">Currency the prices are shown in. Default: <code>USD</code>.</td></tr>
+            <tr><td class="col-left"><code>overlay</code></td><td class="col-left"><code>1</code></td><td class="col-left">Transparent background and larger type for streams (see below).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Example, three coin cards in euros that match each visitor's theme: <code class="code-inline">https://cryptopriceticker.com/embed/?layout=grid&amp;coins=BTC,ETH,SOL&amp;theme=auto&amp;curr=EUR</code></p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="obs-h">
+      <h2 id="obs-h">Crypto price overlay for OBS streams</h2>
       <p>Add <code>&amp;overlay=1</code> to any widget link and use it as a <em>Browser source</em> in OBS, Streamlabs or a similar app: the background turns transparent, the type gets larger and prices keep a soft shadow so they stay readable over video. For a ticker bar across the bottom of a 1920 × 1080 scene, set the source to 1920 × 200 and use:</p>
       <p><code class="code-inline">https://cryptopriceticker.com/embed/?layout=marquee&amp;coins=BTC,ETH,SOL,XRP&amp;overlay=1</code></p>
       <p>The widget lives in a lazy-loaded iframe, so it adds no JavaScript to your page and doesn't slow down your first paint. It works on phones and in dark or light designs (pick the matching theme).</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="badge-h">
+      <h2 id="badge-h">For exchanges, coin projects and blogs</h2>
+      <p>Showing our prices, or just want to say where they come from? Paste one of these into your footer or a coin page. It is a plain link: no script, no tracking, nothing that slows your page.</p>
+      <div class="badge-snips">
+        <div class="badge-snip">
+          <h3>Text link</h3>
+          <div class="badge-swatches" aria-hidden="true"><span class="badge-swatch is-dark"><a href="https://cryptopriceticker.com/" tabindex="-1">Prices by CryptoPriceTicker.com</a></span><span class="badge-swatch is-light"><a href="https://cryptopriceticker.com/" tabindex="-1">Prices by CryptoPriceTicker.com</a></span></div>
+          <textarea class="sync-input cite-text" rows="2" id="badgeText" readonly aria-label="Text link HTML">&lt;a href="https://cryptopriceticker.com/"&gt;Prices by CryptoPriceTicker.com&lt;/a&gt;</textarea>
+          <button type="button" class="action-btn" data-action="copy" data-target="badgeText" data-msg="📋 Link copied.">📋 Copy link HTML</button>
+        </div>
+        <div class="badge-snip">
+          <h3>88 × 31 badge</h3>
+          <div class="badge-swatches" aria-hidden="true"><span class="badge-swatch is-dark"><img src="/brand/badge-88x31.svg" width="88" height="31" alt="" loading="lazy"></span><span class="badge-swatch is-light"><img src="/brand/badge-88x31.svg" width="88" height="31" alt="" loading="lazy"></span></div>
+          <textarea class="sync-input cite-text" rows="3" id="badgeImg" readonly aria-label="Badge HTML">&lt;a href="https://cryptopriceticker.com/"&gt;&lt;img src="https://cryptopriceticker.com/brand/badge-88x31.svg" width="88" height="31" alt="Prices by CryptoPriceTicker.com"&gt;&lt;/a&gt;</textarea>
+          <button type="button" class="action-btn" data-action="copy" data-target="badgeImg" data-msg="📋 Badge copied.">📋 Copy badge HTML</button>
+        </div>
+      </div>
+      <p>On a page about one coin, point the link at that coin's page instead, for example <code>https://cryptopriceticker.com/coin/btc/</code>.</p>
     </section>
 
     <section class="page-section prose faq" aria-labelledby="wfaq-h">

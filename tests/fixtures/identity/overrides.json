@@ -1,0 +1,7 @@
+{
+  "about": "Test overrides for tests/identity.mjs. CCC matches the registry but was checked long ago; AAA does not match the registry.",
+  "coins": {
+    "AAA": { "supply": 150, "checked": "2020-01-01", "sources": ["https://example.org/aaa"] },
+    "CCC": { "supply": 20, "checked": "2020-01-01", "sources": ["https://example.org/ccc"] }
+  }
+}

@@ -4,18 +4,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crypto Heatmap: Live Market Map of the Top 100 Coins</title>
-  <meta name="description" content="See the whole crypto market at a glance: every coin sized by market cap and coloured by its live 24-hour price change, grouped by sector if you like." />
+  <meta name="text-scale" content="scale" />
+  <title>Crypto Heatmap Today: Live Market Cap Map of Top 100 Coins</title>
+  <meta name="description" content="Live crypto heatmap of the top 100 coins: each tile sized by market cap and coloured by its 24-hour price change. Group by sector. Free, no sign-up." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/heatmap/" />
-  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f7f5ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=9d61bb14ea" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3c46c423fc" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -23,11 +24,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CryptoPriceTicker.com" />
   <meta property="og:title" content="Live crypto heatmap" />
-  <meta property="og:description" content="See the whole crypto market at a glance: every coin sized by market cap and coloured by its live 24-hour price change, grouped by sector if you like." />
+  <meta property="og:description" content="Live crypto heatmap of the top 100 coins: each tile sized by market cap and coloured by its 24-hour price change. Group by sector. Free, no sign-up." />
   <meta property="og:url" content="https://cryptopriceticker.com/heatmap/" />
   <meta property="og:image" content="https://cryptopriceticker.com/og/heatmap.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cryptopriceticker.com/heatmap/","url":"https://cryptopriceticker.com/heatmap/","name":"Crypto Heatmap: Live Market Map of the Top 100 Coins","description":"See the whole crypto market at a glance: every coin sized by market cap and coloured by its live 24-hour price change, grouped by sector if you like.","isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"Crypto heatmap","item":"https://cryptopriceticker.com/heatmap/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://cryptopriceticker.com/heatmap/","url":"https://cryptopriceticker.com/heatmap/","name":"Crypto Heatmap Today: Live Market Cap Map of Top 100 Coins","description":"Live crypto heatmap of the top 100 coins: each tile sized by market cap and coloured by its 24-hour price change. Group by sector. Free, no sign-up.","isPartOf":{"@id":"https://cryptopriceticker.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Live crypto prices","item":"https://cryptopriceticker.com/"},{"@type":"ListItem","position":2,"name":"Crypto heatmap","item":"https://cryptopriceticker.com/heatmap/"}]}]}</script>
   <script>/*theme*/(function () {
 var themes = ["light", "kali", "parrot"], old = { neon: "kali", slate: "kali", oled: "kali", green: "parrot" };
 var q = new URLSearchParams(location.search);
@@ -45,10 +46,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=9d61bb14ea" />
-  <script src="/assets/consent.js?v=ff680b0c20" defer></script>
-  <script src="/assets/coins.js?v=0803a26b9a" defer></script>
-  <script src="/assets/app.js?v=e6f120d50e" defer></script>
+  <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
+  <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
+  <script src="/assets/coins.min.js?v=512bb4638e" defer></script>
+  <script src="/assets/app.min.js?v=4d0c9aef65" defer></script>
 </head>
 <body data-page="heatmap">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -79,6 +80,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
           <button type="button" class="menu-item" data-action="open-widget">🧩 Get a free website widget</button>
           <a class="menu-item" href="/widgets/">📐 Widget gallery &amp; docs</a>
+          <a class="menu-item" href="/#tools">✨ Tools most sites don't have</a>
           <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
           <a class="menu-item" href="/market/">📰 Weekly market report</a>
           <a class="menu-item" href="/compare/">⚖️ Compare coins</a>
@@ -94,7 +96,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Crypto heatmap</span></nav>
     <section class="hm-head" aria-labelledby="hm-h">
       <div>
-        <h1 id="hm-h" class="hero-title">Crypto heatmap</h1>
+        <h1 id="hm-h" class="hero-title">Crypto heatmap: live market cap map of the top coins</h1>
         <p class="hero-sub">Each box is a coin: bigger means a larger market cap, green is up and red is down over 24 hours. Live from Coinbase, Binance and Kraken.</p>
       </div>
       <div class="hm-controls">
@@ -115,20 +117,46 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section" aria-labelledby="moves-h">
       <h2 id="moves-h">Biggest moves of the week</h2>
-      <p class="prose">From daily closes as of <time datetime="2026-11-29">November 29, 2026</time>: 42 of the 110 non-stablecoins tracked here rose over 7 days. Artificial Superintelligence Alliance gained most (+15.28%) and World Liberty Financial fell most (-64.84%).</p>
-      <div class="conv-tables"><table class="history-table conv-table sector-table"><caption>Biggest 7-day risers</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">7 days</th><th scope="col" class="hide-mobile">Close</th></tr></thead><tbody><tr><td class="col-left"><a href="/coin/fet/">Artificial Superintelligence Alliance (FET)</a></td><td><span class="chg-pill chg-up">+15.28%</span></td><td class="hide-mobile">$0.1245</td></tr><tr><td class="col-left"><a href="/coin/wif/">dogwifhat (WIF)</a></td><td><span class="chg-pill chg-up">+13.52%</span></td><td class="hide-mobile">$0.1369</td></tr><tr><td class="col-left"><a href="/coin/sky/">Sky (formerly Maker) (SKY)</a></td><td><span class="chg-pill chg-up">+12.46%</span></td><td class="hide-mobile">$0.0469</td></tr><tr><td class="col-left"><a href="/coin/rune/">THORChain (RUNE)</a></td><td><span class="chg-pill chg-up">+11.86%</span></td><td class="hide-mobile">$0.5660</td></tr><tr><td class="col-left"><a href="/coin/jup/">Jupiter (JUP)</a></td><td><span class="chg-pill chg-up">+11.21%</span></td><td class="hide-mobile">$0.2500</td></tr></tbody></table><table class="history-table conv-table sector-table"><caption>Biggest 7-day fallers</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">7 days</th><th scope="col" class="hide-mobile">Close</th></tr></thead><tbody><tr><td class="col-left"><a href="/coin/wlfi/">World Liberty Financial (WLFI)</a></td><td><span class="chg-pill chg-down">-64.84%</span></td><td class="hide-mobile">$0.0154</td></tr><tr><td class="col-left"><a href="/coin/manta/">Manta Network (MANTA)</a></td><td><span class="chg-pill chg-down">-18.94%</span></td><td class="hide-mobile">$0.0323</td></tr><tr><td class="col-left"><a href="/coin/xmr/">Monero (XMR)</a></td><td><span class="chg-pill chg-down">-17.51%</span></td><td class="hide-mobile">$407.26</td></tr><tr><td class="col-left"><a href="/coin/zk/">ZKsync (ZK)</a></td><td><span class="chg-pill chg-down">-14.24%</span></td><td class="hide-mobile">$0.005840</td></tr><tr><td class="col-left"><a href="/coin/beam/">Beam (BEAM)</a></td><td><span class="chg-pill chg-down">-14.20%</span></td><td class="hide-mobile">$0.002997</td></tr></tbody></table></div>
+      <p class="prose">From daily closes as of <time datetime="2026-12-13">December 13, 2026</time>: 34 of the 110 non-stablecoins tracked here rose over 7 days. IoTeX gained most (+69.07%) and Starknet fell most (-34.20%).</p>
+      <div class="conv-tables"><table class="history-table conv-table sector-table"><caption>Biggest 7-day risers</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">7 days</th><th scope="col" class="hide-mobile">Close</th></tr></thead><tbody><tr><td class="col-left"><a href="/coin/iotx/">IoTeX (IOTX)</a></td><td><span class="chg-pill chg-up">+69.07%</span></td><td class="hide-mobile">$0.003253</td></tr><tr><td class="col-left"><a href="/coin/nmr/">Numeraire (NMR)</a></td><td><span class="chg-pill chg-up">+27.85%</span></td><td class="hide-mobile">$7.850</td></tr><tr><td class="col-left"><a href="/coin/xmr/">Monero (XMR)</a></td><td><span class="chg-pill chg-up">+24.78%</span></td><td class="hide-mobile">$372.08</td></tr><tr><td class="col-left"><a href="/coin/okb/">OKB</a></td><td><span class="chg-pill chg-up">+16.10%</span></td><td class="hide-mobile">$85.18</td></tr><tr><td class="col-left"><a href="/coin/ltc/">Litecoin (LTC)</a></td><td><span class="chg-pill chg-up">+15.32%</span></td><td class="hide-mobile">$40.04</td></tr></tbody></table><table class="history-table conv-table sector-table"><caption>Biggest 7-day fallers</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">7 days</th><th scope="col" class="hide-mobile">Close</th></tr></thead><tbody><tr><td class="col-left"><a href="/coin/strk/">Starknet (STRK)</a></td><td><span class="chg-pill chg-down">-34.20%</span></td><td class="hide-mobile">$0.0384</td></tr><tr><td class="col-left"><a href="/coin/algo/">Algorand (ALGO)</a></td><td><span class="chg-pill chg-down">-24.76%</span></td><td class="hide-mobile">$0.0930</td></tr><tr><td class="col-left"><a href="/coin/mog/">Mog Coin (MOG)</a></td><td><span class="chg-pill chg-down">-19.04%</span></td><td class="hide-mobile">$0.0000000553</td></tr><tr><td class="col-left"><a href="/coin/mnt/">Mantle (MNT)</a></td><td><span class="chg-pill chg-down">-16.75%</span></td><td class="hide-mobile">$0.2302</td></tr><tr><td class="col-left"><a href="/coin/wlfi/">World Liberty Financial (WLFI)</a></td><td><span class="chg-pill chg-down">-13.70%</span></td><td class="hide-mobile">$0.006300</td></tr></tbody></table></div>
       <p class="disclaimer">Updated weekly. Live 24-hour moves are on the page above once it connects to the exchanges.</p>
     </section>
 
+    <section class="page-section" aria-labelledby="sector-months-h">
+      <h2 id="sector-months-h">Sector heatmap by month</h2>
+      <p class="prose">The median coin of each sector, month by month, from month-end daily closes. Across all 110 non-stablecoins, the median coin closed higher in 3 of the 12 complete months to Nov 2026. Privacy had the best median in 4 of them.</p>
+      <div class="table-wrap">
+        <table class="history-table sector-heat">
+          <caption class="sr-only">Median monthly change of each sector's coins, newest month first</caption>
+          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col"><a href="/sector/layer-1/">Layer 1</a></th><th scope="col"><a href="/sector/layer-2/">Layer 2</a></th><th scope="col"><a href="/sector/ai/">AI</a></th><th scope="col"><a href="/sector/depin/">DePIN</a></th><th scope="col"><a href="/sector/defi/">DeFi &amp; real-world assets</a></th><th scope="col"><a href="/sector/privacy/">Privacy</a></th><th scope="col"><a href="/sector/gaming/">Gaming</a></th><th scope="col"><a href="/sector/memecoins/">Memecoins</a></th></tr></thead>
+          <tbody>
+          <tr><th scope="row" class="col-left">Nov 2026</th><td><span class="chg-pill chg-down">-23.23%</span></td><td><span class="chg-pill chg-down">-24.70%</span></td><td><span class="chg-pill chg-down">-22.81%</span></td><td><span class="chg-pill chg-down">-22.28%</span></td><td><span class="chg-pill chg-down">-27.06%</span></td><td><span class="chg-pill chg-down">-29.30%</span></td><td><span class="chg-pill chg-down">-25.87%</span></td><td><span class="chg-pill chg-down">-25.10%</span></td></tr>
+          <tr><th scope="row" class="col-left">Oct 2026</th><td><span class="chg-pill chg-down">-19.40%</span></td><td><span class="chg-pill chg-down">-13.09%</span></td><td><span class="chg-pill chg-down">-20.79%</span></td><td><span class="chg-pill chg-down">-21.20%</span></td><td><span class="chg-pill chg-down">-18.77%</span></td><td><span class="chg-pill chg-down">-20.60%</span></td><td><span class="chg-pill chg-down">-17.24%</span></td><td><span class="chg-pill chg-down">-20.02%</span></td></tr>
+          <tr><th scope="row" class="col-left">Sep 2026</th><td><span class="chg-pill chg-up">+27.64%</span></td><td><span class="chg-pill chg-up">+34.03%</span></td><td><span class="chg-pill chg-up">+38.93%</span></td><td><span class="chg-pill chg-up">+32.76%</span></td><td><span class="chg-pill chg-up">+30.14%</span></td><td><span class="chg-pill chg-up">+34.95%</span></td><td><span class="chg-pill chg-up">+28.56%</span></td><td><span class="chg-pill chg-up">+14.13%</span></td></tr>
+          <tr><th scope="row" class="col-left">Aug 2026</th><td><span class="chg-pill chg-up">+13.26%</span></td><td><span class="chg-pill chg-up">+12.95%</span></td><td><span class="chg-pill chg-up">+15.93%</span></td><td><span class="chg-pill chg-up">+16.82%</span></td><td><span class="chg-pill chg-up">+16.30%</span></td><td><span class="chg-pill chg-up">+45.27%</span></td><td><span class="chg-pill chg-up">+6.76%</span></td><td><span class="chg-pill chg-up">+19.00%</span></td></tr>
+          <tr><th scope="row" class="col-left">Jul 2026</th><td><span class="chg-pill chg-down">-1.23%</span></td><td><span class="chg-pill chg-down">-9.97%</span></td><td><span class="chg-pill chg-down">-7.54%</span></td><td><span class="chg-pill chg-down">-7.66%</span></td><td><span class="chg-pill chg-up">+7.46%</span></td><td><span class="chg-pill chg-down">-3.19%</span></td><td><span class="chg-pill chg-down">-5.25%</span></td><td><span class="chg-pill chg-down">-3.41%</span></td></tr>
+          <tr><th scope="row" class="col-left">Jun 2026</th><td><span class="chg-pill chg-down">-22.87%</span></td><td><span class="chg-pill chg-down">-24.02%</span></td><td><span class="chg-pill chg-down">-23.74%</span></td><td><span class="chg-pill chg-down">-27.75%</span></td><td><span class="chg-pill chg-down">-11.70%</span></td><td><span class="chg-pill chg-down">-29.79%</span></td><td><span class="chg-pill chg-down">-25.60%</span></td><td><span class="chg-pill chg-down">-23.99%</span></td></tr>
+          <tr><th scope="row" class="col-left">May 2026</th><td><span class="chg-pill chg-down">-1.33%</span></td><td><span class="chg-pill chg-down">-0.73%</span></td><td><span class="chg-pill chg-up">+7.84%</span></td><td><span class="chg-pill chg-up">+0.42%</span></td><td><span class="chg-pill chg-down">-2.71%</span></td><td><span class="chg-pill chg-up">+1.63%</span></td><td><span class="chg-pill chg-down">-6.48%</span></td><td><span class="chg-pill chg-down">-10.23%</span></td></tr>
+          <tr><th scope="row" class="col-left">Apr 2026</th><td><span class="chg-pill chg-up">+5.49%</span></td><td><span class="chg-pill chg-up">+8.66%</span></td><td><span class="chg-pill chg-up">+3.76%</span></td><td><span class="chg-pill chg-up">+0.22%</span></td><td><span class="chg-pill chg-up">+7.98%</span></td><td><span class="chg-pill chg-up">+8.16%</span></td><td><span class="chg-pill chg-up">+13.66%</span></td><td><span class="chg-pill chg-up">+11.60%</span></td></tr>
+          <tr><th scope="row" class="col-left">Mar 2026</th><td><span class="chg-pill chg-down">-1.84%</span></td><td><span class="chg-pill chg-down">-9.70%</span></td><td><span class="chg-pill chg-down">-7.24%</span></td><td><span class="chg-pill chg-down">-6.44%</span></td><td><span class="chg-pill chg-down">-6.98%</span></td><td><span class="chg-pill chg-down">-0.40%</span></td><td><span class="chg-pill chg-down">-12.77%</span></td><td><span class="chg-pill chg-down">-1.84%</span></td></tr>
+          <tr><th scope="row" class="col-left">Feb 2026</th><td><span class="chg-pill chg-down">-11.07%</span></td><td><span class="chg-pill chg-down">-13.60%</span></td><td><span class="chg-pill chg-down">-13.12%</span></td><td><span class="chg-pill chg-down">-12.23%</span></td><td><span class="chg-pill chg-down">-11.41%</span></td><td><span class="chg-pill chg-down">-27.32%</span></td><td><span class="chg-pill chg-down">-22.64%</span></td><td><span class="chg-pill chg-down">-16.27%</span></td></tr>
+          <tr><th scope="row" class="col-left">Jan 2026</th><td><span class="chg-pill chg-down">-14.85%</span></td><td><span class="chg-pill chg-down">-16.88%</span></td><td><span class="chg-pill chg-down">-13.65%</span></td><td><span class="chg-pill chg-down">-13.72%</span></td><td><span class="chg-pill chg-down">-14.85%</span></td><td><span class="chg-pill chg-up">+6.41%</span></td><td><span class="chg-pill chg-down">-11.90%</span></td><td><span class="chg-pill chg-down">-11.62%</span></td></tr>
+          <tr><th scope="row" class="col-left">Dec 2025</th><td><span class="chg-pill chg-down">-18.77%</span></td><td><span class="chg-pill chg-down">-20.71%</span></td><td><span class="chg-pill chg-down">-24.15%</span></td><td><span class="chg-pill chg-down">-21.19%</span></td><td><span class="chg-pill chg-down">-22.79%</span></td><td><span class="chg-pill chg-down">-11.33%</span></td><td><span class="chg-pill chg-down">-24.44%</span></td><td><span class="chg-pill chg-down">-20.11%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer" style="margin-top:8px">A coin listed in several sectors counts in each. Stablecoins are left out. Data as of December 13, 2026, updated weekly.</p>
+    </section>
+
     <section class="page-section prose" aria-labelledby="read-h">
-      <h2 id="read-h">How to read the heatmap</h2>
+      <h2 id="read-h">How to read the crypto heat map</h2>
       <p>Bigger boxes mean a larger market cap (live price × circulating supply). By default the map is “balanced”: box area follows the square root of market cap, with a minimum size so the smallest coins stay readable and easy to tap; the order is unchanged. Choose “True market cap” to make every area exactly proportional, which shows how much of the market Bitcoin really is. The colour shows the price change over the last 24 hours, from deep red at −8% or worse through grey to deep green at +8% or better. Stablecoins are hidden by default because they barely move; switch them on to see their share of the market.</p>
       <p>“By sector” groups coins by their main category, which makes it easy to spot when a whole sector, such as AI tokens or memecoins, moves together. Tap any box for that coin's live price page.</p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
     </section>
 
     <nav class="page-section" aria-labelledby="sec-h">
-      <h2 id="sec-h">Sector performance tables</h2>
+      <h2 id="sec-h">Crypto sector performance</h2>
       <div class="coin-index">
         <a href="/sector/layer-1/">Layer 1</a>
         <a href="/sector/layer-2/">Layer 2</a>
