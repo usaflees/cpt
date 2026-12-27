@@ -27,12 +27,13 @@ history (`git show f440da148:docs/knowledge/HANDOFF.md`); what it taught is in `
 - **Research-backed plans** with sources, saved in `docs/` so later sessions can build on them.
 
 ## Where things stand (27 Dec 2026)
-- **Live:** `main` at `f440da148` (PR 96). 154 URLs. What's on the site: STATE.md.
-- **The weekly data refresh has not published since 13 Dec.** It failed on 14 Dec (fixed by PR 89) and 21 Dec (the redesign's new
-  `week-fact` block isn't known to `scripts/classify-change.mjs`; PR 98 fixes it). It runs Mondays, due 05:23 UTC but often hours late. If
-  `content/coin-stats.json` still says `2026-12-13`, look here first.
-- **Being merged by other threads** on the owner's "Put all four live" (26 Dec): PR 98 (refresh), PR 97 (/mcp 0.3.0), PR 59 then 67 (price
-  alerts with the site closed, alert receipts). PR 96 (sector intros) is in.
+- **Live:** 154 URLs. What's on the site: STATE.md.
+- **Weekly data refresh:** Mondays, due 05:23 UTC but often 8 to 17 hours late. The 14 Dec run published and then failed its own check of the live
+  site (fixed by PR 89); the 21 Dec run was refused because `scripts/classify-change.mjs` didn't know the redesign's `week-fact` block (fixed by
+  PR 98, 27 Dec, which also added a test that simulates a refresh). If the data date
+  in `content/coin-stats.json` is more than 9 days old, look at this workflow's last run first.
+- **Being merged by other threads** on the owner's "Put all four live" (26 Dec): PR 97 (/mcp 0.3.0), PR 59 then 67 (price alerts with the site closed, alert
+  receipts). PR 96 (sector intros) and PR 98 (refresh) are in.
 - **Waiting on the owner:** PR 100 (SEO round 2), PR 82 (Terms and Privacy wording), PR 65 (private-repo claims).
 - **Close PR 73** (two-theme revamp): the redesign replaced it, and its three facts are now in `facts.jsonl`.
 - **Indexing** is still the main limit on growth: Google has read almost none of the site's pages, no technical block was found
@@ -41,7 +42,7 @@ history (`git show f440da148:docs/knowledge/HANDOFF.md`); what it taught is in `
 ## Scheduled jobs
 | Job | State on 27 Dec |
 | --- | --- |
-| Weekly data refresh (GitHub Actions, Mondays) | Failing until PR 98 is in |
+| Weekly data refresh (GitHub Actions, Mondays) | Fixed by PR 98; run by hand the same day |
 | Live check (GitHub Actions, daily) | Green, but it doesn't check how old the data is |
 | Outreach watch (GitHub Actions, Mondays) | Green; output only in the run summary |
 | Public mirror (GitHub Actions) | Green 77 times, published nothing: no deploy key |

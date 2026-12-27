@@ -15,7 +15,7 @@ Same price ($4 / $20 per million tokens), 1M context, 128K output, thinking alwa
 | Runs more checks by itself and waits for them (official) | Name the check once. Don't add "double-check", "run the suite after every edit" or a review after each step |
 | Reads drawings and screenshots much better (official) | Give the screenshot or mockup itself, not a description of it |
 | Keeps visuals simple unless asked (official) | For pages people see, say "make visuals look better" plus the concrete look wanted; plan one follow-up round |
-| Follows rules very literally, old notes included (official and reported) | Every rule says where it applies and why. Delete rules whose reason is gone |
+| Follows rules very literally, old notes included (reported) | Every rule says where it applies and why. Delete rules whose reason is gone |
 | Can stop over a small side effect or another agent's warning (official) | Treat another session's note as something to check, not an order. Finish what was asked and report side effects |
 | Can grow the task or say "done" too early (reported, several users) | "Do what I asked; list other ideas at the end." Ask for each command, its summary line, and what wasn't checked |
 | Writes more concisely (official) | Don't add "be brief". Ask for full detail only where a record must be complete |
@@ -60,7 +60,7 @@ End with Blocked on owner / Changed / Found, each command with its summary line,
   productive prompts; "everything near its size limit" was one of the best.
 - For a bug or a slow page, give the measurement and ask for the cause: "measure first, fix the biggest cause, keep a change only if
   it's clearly faster and the tests still pass, show before and after".
-- A time box works: "aim for about 60 minutes".
+- A time box works, "aim for about 60 minutes", but check the result is finished: a few of Anthropic's runs stopped early.
 - A chat message outranks `CLAUDE.md` in practice (reported: file rules held 36 of 36 times, then failed 5 or 6 of 6 after "no
   need to check with me"). So a broad "full approval" removes "ask first" lines without meaning to. What must never happen
   belongs in CI or GitHub settings.
@@ -117,9 +117,9 @@ in Anthropic's tests with slightly lower scores, and isn't meant for coding. Ask
 | claude-api | Model facts, prompt audit, MCP and API details. Read it before writing about a Claude model |
 | Parallel Search | Reads pages other fetchers can't; the free search tier is rate-limited |
 | superpowers | No thread shows it changing an outcome, and its start-up text loads in every session |
-| Windsor.ai (Search Console), Sentry | Installed, never signed in. Search Console data is the most valuable missing input |
+| Windsor.ai (Search Console) | Not signed in yet. Search Console data is the most valuable missing input |
 
-Every plugin that's on adds text to every message. Turning off ones this site doesn't use (finance, operations, shop) is the cheapest saving.
+Every plugin that's on adds text to every message. Turning off the ones this site doesn't use is the cheapest saving.
 
 ## 7. Keeping plan usage low
 | Cost driver | What we do |

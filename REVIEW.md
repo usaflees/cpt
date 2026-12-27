@@ -17,7 +17,7 @@ Read by `/code-review` and by anyone reviewing a pull request here.
 - A broken rule in `CLAUDE.md`, sideways scrolling at 320 or 375 px, or a break in one of the three themes.
 
 ## Leave out
-- Generated files: `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, `sitemap.xml`, `_redirects`, `assets/*.min.*`, `sw.js` hashes,
+- Generated files: `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, `market/`, the sitemaps, `updates.xml`, `_redirects`, `assets/*.min.*`, `sw.js` hashes,
   `docs/knowledge/FACTS.md`. Review `scripts/build-coin-pages.mjs` and `content/` instead.
 - Style, naming and wording preferences. Dated files in `docs/knowledge/research/`, which are snapshots.
 - More than three minor points: give the three that matter most and a count of the rest.

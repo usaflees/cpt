@@ -19,8 +19,8 @@ loads in every session. Re-check by 2027-01-31.
 | Plugins, skills and connectors turned on in the Claude account | ✅ | ✅ | ✅ | ✅ |
 
 The first three columns are Anthropic's docs. No Anthropic page says what a Duet thread loads, so the last column is one
-measurement. Our skill was named `ship` until 27 Dec, a name Claude Code reserves for its own command (it never loads a
-repo skill called `ship`, `ship-local` or `steward`), so its absence proves little: look again now that it's `go-live`.
+measurement. Our skill was named `ship` until 27 Dec. Where Claude Code has its own `/ship` (terminal and desktop, since about 30 Nov) it doesn't load a repo
+skill called `ship`, `ship-local` or `steward`. Why the Duet thread didn't list ours is unknown: look again now that it's `go-live`.
 
 - What every session must know goes in `CLAUDE.md` or a rules file without `paths`. Keep both short.
 - Name procedures by path too (`.claude/skills/go-live/SKILL.md`), so any session can open them.
@@ -48,15 +48,16 @@ repo skill called `ship`, `ship-local` or `steward`), so its absence proves litt
    touches `assets/`, `content/` or the page builder restamps all ~155 pages, so it overlaps every other such PR.
 6. **Adding or renaming a generated file or block?** Search for its old shape in `scripts/classify-change.mjs`,
    `tests/wait-deploy.sh`, `scripts/indexnow.mjs`, `content/page-dates.json`, `sw.js` and `scripts/seo-lint.mjs`, then
-   simulate a refresh (`node tests/classify.mjs` once PR 98 is in). Missing this froze the site's weekly data for two weeks.
+   run `node tests/classify.mjs`, which simulates a data refresh. Missing this stopped the 21 Dec refresh and left the site's data
+   two weeks old.
 7. **Check what you changed as you go** (build, `seo-lint`, `links`), and run the full QA once at the end. Tests that read live
    prices use frozen data; layout tests use the longest coin name.
-8. **One fresh review** by a subagent that didn't write it. Ask for gaps that affect correctness, users or `CLAUDE.md` rules,
-   plus: "which sentences on the page aren't true in the code?" and "what else reads the files this changes?". Check each
-   finding, fix what's real, list the rest in the PR.
-9. **Merge main once, last.** Rebuild generated pages and `FACTS.md`; never hand-resolve them.
-10. **Stay in the turn until Site checks answers.** No checks on a PR means it's untested: it conflicts with `main`, or its base
-    isn't `main`. If a live-price test fails, re-run once; the second time, fix the test in its own PR.
+8. **Merge main once, just before the review.** Rebuild generated pages and `FACTS.md`; never hand-resolve them.
+9. **One fresh review** by a subagent that didn't write it, using `REVIEW.md`: gaps that affect correctness, users or `CLAUDE.md` rules, plus
+   "which sentences on the page aren't true in the code?" and "what else reads the files this changes?". Check each finding, fix
+   what's real, list the rest in the PR.
+10. **Stay in the turn until Site checks answers.** A PR with no checks is untested, usually because it conflicts with
+    `main`. One based on another PR's branch is only tested against that branch: point it at `main` before going live. If a live-price test fails, re-run once; the second time, fix the test in its own PR.
 11. **Going live** follows [`go-live`](../../.claude/skills/go-live/SKILL.md). The same PR carries its one line in `STATE.md`, its `QUEUE.md`
     tick and any `DECISIONS.md` row: notes left for later weren't written for 15 releases in a row.
 
@@ -75,7 +76,7 @@ repo skill called `ship`, `ship-local` or `steward`), so its absence proves litt
 - **Model and effort:** Settings in Claude Duet (since 21 Dec 2026). It covers chat and the tasks you start; morning briefs, check-ins
   and scheduled tasks keep Duet's default. Which level for what: [CLAUDE-MODEL.md](CLAUDE-MODEL.md) section 2. Claude
   Code Projects: Project settings > General > Threads.
-- **At most three threads at a time, never two on the same files** (Anthropic, 16 Dec). Bursts of up to eight here ended in
+- **At most three threads at a time, never two on the same files** (Anthropic's suggestion, 16 Dec). Bursts of up to eight here ended in
   usage-limit stops of a day and of three days.
 - **Close finished tasks.** Open ones are re-checked every few hours and use the plan while idle (reported).
 - **New work, new thread.** A thread idle for over an hour re-reads its history, and one that watches a PR wakes on every event.

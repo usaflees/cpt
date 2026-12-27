@@ -15,8 +15,8 @@ fix the cause, and start that step again. Merging to `main` deploys the site wit
    and check that no other open PR changes the same files. The PR includes its own line in `docs/knowledge/STATE.md`, its tick in
    `docs/QUEUE.md`, and a `docs/knowledge/DECISIONS.md` row for any choice that isn't obvious.
 3. **Site checks must be green on the PR's last commit,** "Full QA" included. That job runs the browser tests against a real
-   browser and live prices, and it runs on pull requests only. A PR with no checks is untested: it conflicts with `main` or
-   targets another branch.
+   browser and live prices, and it runs on pull requests only. A PR with no checks usually conflicts with
+   `main` and is untested. If its base is another PR's branch, green means tested against that branch only: point it at `main` and wait for a new run.
 4. **Preview QA, where this session can reach it:** `bash tests/wait-deploy.sh https://<alias>.cryptopriceticker.pages.dev`, then
    `bash tests/run.sh` with that URL. The alias is the branch name in lower case, with everything except letters and digits
    turned into `-`, cut to 28 characters. The preview applies the real `_headers`, so Content Security Policy problems show there.
@@ -27,7 +27,7 @@ fix the cause, and start that step again. Merging to `main` deploys the site wit
 6. **Production check.** With network access: `bash tests/wait-deploy.sh https://cryptopriceticker.com` and
    `node scripts/check-live.mjs`. Without it: run the "Live check" workflow and read its result
    (`gh api -X POST repos/usaflees/cpt/actions/workflows/live-check.yml/dispatches -f ref=main`). Also confirm that Site checks
-   on `main` is green.
+   on `main` is green (it runs only the generator and seo-lint there, not the browser tests).
 7. **Search engines** are told by the `indexnow` job on `main`. Read its summary, since it can stay green without confirming
    anything. Don't run `scripts/indexnow.mjs` by hand.
 8. **Finish.** Tell the owner what's live and what wasn't checked. Don't push to the merged branch again.

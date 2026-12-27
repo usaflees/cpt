@@ -13,8 +13,8 @@ What's live now. Update it in the same pull request as the change (one line is e
 
 ## Features
 - **Home:** live table (top 25 plus starred coins, "Show all"), movers over 24 h and 7 days, sector filters, plain-words filter, watchlist with
-  its own order, holdings with profit and loss, price, move and portfolio alerts (while a tab is open), quick view, column choice, 8 display
-  currencies, CSV, backup and restore, sync link, pop-out ticker, Market TV (`/?tv=1`), exchange price gaps, live liquidations, newsflash. A
+  its own order, holdings with profit and loss, price, move and portfolio alerts (while a tab is open), quick view, column choice, prices in 9
+  currencies or in BTC, ETH and SOL, CSV, backup and restore, sync link, pop-out ticker, Market TV (`/?tv=1`), exchange price gaps, live liquidations, newsflash. A
   "Tools most price sites don't have" grid sits under the heading, and one dated sentence covers the week's largest coins.
 - **Bell Brief (home):** up to three official U.S. releases before the New York open and after the close, with Bitcoin's move since each.
   Published by a Cloudflare cron Worker (`scripts/bell-worker/` → Workers KV → `/bell`) since 24 Nov; the last 60 editions are at
@@ -38,8 +38,9 @@ What's live now. Update it in the same pull request as the change (one line is e
   `content/supply-overrides.json`; 11 gaps have no primary source yet.
 - **Crawler report** (`scripts/crawl-watch.mjs`, weekly routine) and **outreach scan** (`outreach-watch.yml`, Mondays, run summary only).
 - **Spend guard** (`scripts/spend-guard/`): hourly Worker, deployed 7 Dec, waiting for the owner's read-only analytics token.
-- **Live check** (`live-check.yml`, daily): 58 checks on production. It doesn't check how old the data is.
-- **Weekly data refresh:** last published 13 Dec; blocked until PR 98 is in (see HANDOFF).
+- **Live check** (`live-check.yml`, daily): about 60 checks on production. It doesn't check how old the data is.
+- **Weekly data refresh** (`data-refresh.yml`, Mondays): the 21 Dec run was refused and PR 98 fixed the cause on 27 Dec. The data's date is `updated` in
+  `content/coin-stats.json`.
 
 ## Hosting plan (Dec 2)
 - **Cloudflare Workers Paid, $5 a month, since 2 Dec 2026** (owner bought it in the dashboard; the Cloudflare
@@ -80,7 +81,7 @@ Ordered by what they unlock. `node scripts/kb.mjs --status owner` has the detail
 3. **Exchange data permission:** send the Coinbase and Kraken requests drafted in `research/2026-12-10-data-rights.md`, and decide whether `/mcp` and the Bell
    Brief keep Coinbase data. Blocks paid tools, a data download and the release-reaction table.
 4. **Private repo, if still wanted:** mirror deploy key and Issues on the mirror, then PR 65, then the switch.
-5. **Spend guard token** (Account Analytics: Read) and the billing-cycle day.
+5. **Spend guard token** (Account Analytics: Read) and the billing-cycle day. Optional: the private telemetry collector (`scripts/telemetry/README.md`).
 6. **Reputation:** ScamAdviser "Update score" and Gridinsoft claim (scores date from the domain's earlier registration).
 7. **Listings and launch posts** in the owner's own words: `docs/LAUNCH-KIT.md`, `docs/AI-DIRECTORIES.md`; GitHub repo description, website and topics.
 8. **Repository and account settings:** `ACCESS.md` §3. `main` has no protection today.

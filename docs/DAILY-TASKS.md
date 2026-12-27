@@ -33,9 +33,9 @@ job to the daily SEO task.
 - Long chats get more expensive with every message, because the whole history is re-read.
 
 ## Rules of thumb
-1. **One chat at a time.** Start a new chat for a new topic (it reads `docs/knowledge/HANDOFF.md`) and let the old
+1. **Few chats at a time:** at most three, never two on the same files. Start a new chat for a new topic (it reads `docs/knowledge/HANDOFF.md`) and let the old
    one go.
-2. **Queue, don't chat, for builds.** Add a line to `docs/QUEUE.md`; the daily build ships one item a day.
+2. **Queue, don't chat, for builds.** Add a line to `docs/QUEUE.md`; a thread builds one item at a time.
 3. **Research only before a real decision,** and ask for a "quick check" unless you need the full report.
 4. **Smaller model for routine work.** Use the largest models for hard bugs, audits and redesigns only.
 5. **Drop Search Console or other exports into one short chat** once a week (see `docs/INDEXING-PLAN.md` §F).

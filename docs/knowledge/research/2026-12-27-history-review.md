@@ -16,7 +16,7 @@
 ## Defects that reached the live site, by cause
 | Cause | Examples | What stops it now |
 | --- | --- | --- |
-| A script wasn't told that a file or block it reads had changed | The redesign's `week-fact` block stopped the weekly data refresh from 21 Dec (PR 91); `.min` file names broke the deploy waiter for 60 hours (PR 80) | Recipe step 6, reviewer question 2, PR 98's simulated refresh |
+| A script wasn't told that a file or block it reads had changed | The redesign's `week-fact` block stopped the 21 Dec data refresh, leaving the data two weeks old (PR 91); `.min` file names broke the deploy waiter for 60 hours (PR 80) | Recipe step 6, reviewer question 2, PR 98's simulated refresh |
 | Tested with short or lucky live values | Liquidation amounts cut off at 375 px; layout shift of 0.12 to 0.18 on 25 coins with long names | Frozen prices and longest names in tests; a layout-shift check is queued |
 | Merge or branch accidents | A fix pushed to a merged branch never reached `main` for 65 hours (PR 30 → 54); three merges silently broke code, all caught before `main` | "Never push to a merged branch"; rebuild, never hand-resolve |
 | A feature live before its data | Claim Check answered "Can't check" for 21 hours | Commit the data in the feature's PR |
@@ -29,7 +29,7 @@ Of 22 such defects, 2 were first caught by an automated run on `main`, 2 by the 
 - The public mirror ran green 77 of 77 times and published nothing (no deploy key).
 - IndexNow hid a failed build check behind `|| echo` on 8 pushes.
 - `QA PASSED` once appeared with the accessibility check missing (fixed by PR 25).
-- The daily Live check stayed green while the site's data was frozen: it never looks at the data's date.
+- The daily Live check stayed green after the 21 Dec refresh was refused: it never looks at the data's date.
 - Scheduled Claude tasks that write to the repo were blocked 12 times and shipped nothing; read-only ones that use connectors work.
 
 ## What cost the most
@@ -52,8 +52,8 @@ Of 22 such defects, 2 were first caught by an automated run on `main`, 2 by the 
 ## Defects found in the code, not fixed here
 1. **24 h change flips between exchanges.** `applyTick` in `assets/app.js` stores the change from whichever exchange ticked last. On 7 Dec, 13 coins moved more than 1.5 points within 20 seconds, some
    changing sign. It also causes the failures of `tests/screener.cjs`.
-2. **The sync link puts holdings in the address.** The `sync` action in `assets/app.js` makes `/?w=…&b=…` with holdings and average buy prices, and a query string is sent to the server when the link is opened, while /about/ says the portfolio is never sent. A `#` fragment
-   stays in the browser. Opening such a link also replaces the saved portfolio without asking.
+2. **The sync link carries its data in the query string,** which a browser sends with the page request. After `#` it would stay on the device. Opening such a link also replaces the saved portfolio without
+   asking.
 3. **`scripts/check-live.mjs` has no data-age check.**
 4. **No test measures layout shift,** and the accessibility scan runs at desktop width only.
 5. **Four stray images** in the repo root (`gaps.png`, `tm375.png`, `tv.png`, `tv375.png`, about 385 KB) are served publicly and linked from nowhere.

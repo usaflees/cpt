@@ -45,7 +45,7 @@ repository is what gets deployed, so run `node scripts/build-coin-pages.mjs` and
 | `robots.txt`, `site.webmanifest`, `favicon.*`, `icon-*.png`, `apple-touch-icon.png`, `og-image.jpg` | Search/social/app metadata |
 | `scripts/` | Maintenance scripts (Node 18+, no dependencies) — see below |
 | `scripts/telemetry/` | Google Apps Script that collects Search Console + Cloudflare data into a private Sheet |
-| `.github/workflows/site-checks.yml` | Runs the generator, `seo-lint` and the other non-browser checks on every pull request and push to `main`, the full browser QA on pull requests only, and tells search engines about changed pages after a push (actions pinned to commit SHAs) |
+| `.github/workflows/site-checks.yml` | Runs the generator and `seo-lint` on every pull request and push to `main`, everything else (links, unit tests, browser tests) on pull requests only, and tells search engines about changed pages after a push (actions pinned to commit SHAs) |
 | `.github/workflows/live-check.yml`, `data-refresh.yml` | Daily check of the live site (can be run by hand) and the weekly data refresh |
 | `functions/mcp.js`, `functions/bell.js` | The public `/mcp` server for AI apps, and `/bell`, the latest Bell Brief edition |
 | `scripts/bell-worker/`, `scripts/spend-guard/` | Cloudflare Workers, deployed separately from the site: Bell Brief editions and the spending guard |

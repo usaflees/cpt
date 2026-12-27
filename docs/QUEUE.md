@@ -1,7 +1,7 @@
 # Work queue
 
-Take the **first item under Ready** that has no open pull request, build only that, and ship it if every check passes
-(recipe: `docs/knowledge/CLAUDE-CODE-WORKFLOW.md` §2). To ask for something, add a line under Ready (or tell any chat
+Take the **first item under Ready** that has no open pull request and build only that, as a draft pull request (recipe:
+`docs/knowledge/CLAUDE-CODE-WORKFLOW.md` §2). It goes live when the owner says so (`.claude/skills/go-live/SKILL.md`). To ask for something, add a line under Ready (or tell any chat
 "queue: …"). The scheduled tasks that used to take items from here can't write to the repo (`docs/DAILY-TASKS.md`), so a thread
 does it. Tick an item in the pull request that builds it.
 
@@ -71,15 +71,14 @@ checks that would have caught our past failures, then features people search for
   7 Dec 13 coins moved more than 1.5 points within 20 seconds and some changed sign; sorting, movers, sentence filter and the AI tools
   use the same figure. Pick one source per coin (the one with the most volume, changed only when it goes quiet), and take direction flashes and alerts from it
   too. Say on /about/ which source is used. In `tests/screener.cjs` use frozen prices: seven check failures came from this. Done when: a
-  test feeds three exchanges with different changes and the shown figure doesn't flip; QA passes. Needs: about 0.3 KB in
+  test feeds three exchanges with different changes and the shown figure doesn't flip; QA passes. Needs: the owner's yes to the source rule, because it changes what the number means; about 0.3 KB in
   `app.min.js`, which has 0.2 KB left, so do item 5 first or remove something. PR 59 and 67 touch alerts: build after they merge.
-- [ ] **2. Keep holdings out of the sync link's query string.** What: the "Sync link" is `/?w=…&b=…` with amounts and average buy prices, and a browser
-  sends a query string to the server when the link is opened, while /about/ says portfolio quantities are "never sent to us". Put the data after `#` (never
-  sent), keep reading old `?w=&b=` links, and ask before replacing a saved portfolio. Done when: a test opens a new link and an old
+- [ ] **2. Sync link: carry the portfolio after `#`.** What: the "Sync link" puts its data in the query string, which a browser sends with the page request when the link is
+  opened. After `#` it stays on the device, as /about/ promises for portfolios. Keep reading old `?w=&b=` links, and ask before replacing a saved portfolio. Done when: a test opens a new link and an old
   one, no request carries `b=` for a new link, and Cancel keeps the old portfolio; QA passes.
 - [ ] **3. Checks that notice stale data and jobs that did nothing.** What: `scripts/check-live.mjs` fails when the live coin pages' data date is more than 9 days
-  old (the site was frozen from 13 Dec and every check stayed green); the mirror and IndexNow jobs end with a warning when they publish or confirm
-  nothing. Done when: a fixture with an old date fails, today's data passes. Needs: PR 98 merged and one successful refresh first.
+  old (the 21 Dec refresh was refused, and every check stayed green); the mirror and IndexNow jobs end with a warning when they publish or confirm
+  nothing. Done when: a fixture with an old date fails, today's data passes.
 - [ ] **4. Layout-shift and phone checks in the QA run.** What: a test loads home, five coin pages with the longest names, a hub, a compare page and /market/ at 375 px and
   fails above 0.05 layout shift; `tests/axe.cjs` also runs at 375 px. Shift of 0.12 to 0.18 went unseen for weeks. Done when: both run in
   "Full QA" and pass on `main`.

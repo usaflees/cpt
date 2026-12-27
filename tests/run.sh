@@ -25,6 +25,7 @@ if [ -z "$BASE" ]; then
   step "knowledge store";              run node scripts/kb.mjs --check
   step "minified scripts mean the same"; run node tests/minify.cjs
   step "coin identity watch (fixtures)"; run node tests/identity.mjs
+  step "data refresh gate (simulated refresh)"; run node tests/classify.mjs
   step "spend guard Worker (fake usage)"; run node tests/spend-guard.mjs
   step "MCP Registry listing and feed hub"; run node tests/mcp-registry.mjs
   step "Claim Check parser and verdicts (fixtures)"; run node tests/claims.mjs

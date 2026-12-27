@@ -9,7 +9,7 @@ apps, a redesign in three themes, minified and lazily loaded scripts, and automa
 **Not achieved:** Google still reads little beyond the home page. The scheduled build and SEO tasks never shipped anything.
 
 **Lessons, each now a rule:**
-1. Before changing a generated file or block, find every script that reads it. (The weekly data stopped for two weeks.)
+1. Before changing a generated file or block, find every script that reads it. (One missed refresh left the site's data two weeks old.)
 2. A job that did nothing must not be green.
 3. Mockup first for a new look; one thread per set of files; list open pull requests before fixing a failure.
 4. Notes travel with the change. Facts leave a pull request before it's closed.

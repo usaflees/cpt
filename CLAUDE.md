@@ -35,8 +35,8 @@ Backlinks: none was earned by today's site. Never buy links, answer the spam sit
 - Scripts reject unknown flags; read a script's header comment instead of trying `--help`.
 
 ## Where the code misleads
-- Generated: `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, the sitemaps, `_redirects`, and in `index.html` the `tableBody` rows and
-  every block between `<name>:start` and `<name>:end` comments (`coin-index`, `sector-index`, `compare-index`, `bell-brief`, `claim-check`,
+- Generated: `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, `market/`, the sitemaps, `updates.xml`, `_redirects`, the `weekly-moves` block in
+  `race/index.html`, and in `index.html` the `tableBody` rows and every block between `<name>:start` and `<name>:end` comments (`coin-index`, `sector-index`, `compare-index`, `bell-brief`, `claim-check`,
   `week-fact`). Edit `scripts/build-coin-pages.mjs`, `scripts/lib/` or `content/*.json`, then rebuild.
 - Adding or renaming a generated file or block: `scripts/classify-change.mjs` must know it, or the weekly data refresh stops. The
   workflow guide lists the other files that read it.
@@ -45,14 +45,14 @@ Backlinks: none was earned by today's site. Never buy links, answer the spam sit
 - Strict CSP: no `on*` attributes and no inline scripts except the theme script the build inlines (allowed by its hash).
   Wire UI through `data-action` and the `actions` map in `assets/app.js`.
 - Pages load generated `*.min.css` and `*.min.js` with a content hash (`?v=…`): edit the normal file in `assets/`, then rebuild. seo-lint
-  enforces size budgets (app.js and app.css have about 0.5 KB left) and a CSP origin allowlist.
+  enforces size budgets (0.2 KB left in app.js, 0.5 KB in app.css) and a CSP origin allowlist.
 - Widgets (`/embed/`) run in narrow iframes: phone-width rules for the site must be scoped to `body:not(.is-embed)`.
 - Prices start as a build-time snapshot (`is-stale`) and go live in the browser. Don't put opacity on the largest
   element, and reserve space for anything JavaScript fills in (layout shift).
 - `scripts/`, `tests/`, `_headers`, `.github/`, `assets/app.*`, `CLAUDE.md` are off-limits to automated builds and the data refresh
   (enforced by `seo-lint --base` on `claude/seo-*` branches and by `classify-change`).
-- Workflows are linted (seo-lint section 3c): SHA-pinned `actions/*` only, two allowed secrets, no `${{ }}` inside `run:`, one job with a
-  write token. Who can publish and why: `docs/knowledge/ACCESS.md`.
+- Workflows are linted (seo-lint section 3c): SHA-pinned `actions/*` only, two allowed secrets, no `${{ }}` inside `run:`, write access
+  only in the `publish` jobs. Who can publish and why: `docs/knowledge/ACCESS.md`.
 
 ## Decisions (reasons in docs/knowledge/DECISIONS.md)
 - No live prices or dates in titles ("Today" is fine); titles ≤ 60, descriptions ≤ 160 (seo-lint enforces).
