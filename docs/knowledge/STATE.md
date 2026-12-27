@@ -39,7 +39,7 @@ What's live now. Update it in the same pull request as the change (one line is e
 - **Crawler report** (`scripts/crawl-watch.mjs`, weekly routine) and **outreach scan** (`outreach-watch.yml`, Mondays, run summary only).
 - **Spend guard** (`scripts/spend-guard/`): hourly Worker, deployed 7 Dec, waiting for the owner's read-only analytics token.
 - **Live check** (`live-check.yml`, daily): about 60 checks on production. It doesn't check how old the data is.
-- **Weekly data refresh** (`data-refresh.yml`, Mondays): the 21 Dec run was refused and PR 98 fixed the cause on 27 Dec. The data's date is `updated` in
+- **Weekly data refresh** (`data-refresh.yml`, Mondays): the 21 Dec run was refused, PR 98 fixed the cause, and a run on 27 Dec published data to 26 Dec. The data's date is `updated` in
   `content/coin-stats.json`.
 
 ## Hosting plan (Dec 2)

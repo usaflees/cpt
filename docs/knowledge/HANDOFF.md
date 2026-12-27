@@ -42,7 +42,7 @@ history (`git show f440da148:docs/knowledge/HANDOFF.md`); what it taught is in `
 ## Scheduled jobs
 | Job | State on 27 Dec |
 | --- | --- |
-| Weekly data refresh (GitHub Actions, Mondays) | Fixed by PR 98; run by hand the same day |
+| Weekly data refresh (GitHub Actions, Mondays) | Working again: run by hand on 27 Dec after PR 98, published (data to 26 Dec) |
 | Live check (GitHub Actions, daily) | Green, but it doesn't check how old the data is |
 | Outreach watch (GitHub Actions, Mondays) | Green; output only in the run summary |
 | Public mirror (GitHub Actions) | Green 77 times, published nothing: no deploy key |
