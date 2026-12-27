@@ -919,3 +919,4 @@
 /compare/op-vs-arb/ /compare/arb-vs-op/ 301
 /compare/usdc-vs-usdt /compare/usdt-vs-usdc/ 301
 /compare/usdc-vs-usdt/ /compare/usdt-vs-usdc/ 301
+/coin/:sym/:rest /coin/:sym/ 301
