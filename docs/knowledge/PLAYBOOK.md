@@ -66,8 +66,8 @@ Techniques that measurably worked here:
 - ✅ Content-hashed asset URLs (`/assets/app.js?v=…`) stamped by the build, with long-lived caching; the theme
   script is inlined (allowed by its CSP hash); speculation rules prerender likely next pages (PRs #2–#3). Validate
   `speculation-rules.json` by loading a page and reading Chrome's console: an invalid rule is silently ignored.
-- ✅ Performance budgets in `seo-lint` (app.js 115 KB, app.css 80 KB, coins.js 25 KB, consent.js 6 KB raw,
-  60 KB HTML per page) and an allowlist of third-party origins in the CSP. Raise a budget only on purpose, in the
+- ✅ Performance budgets in `seo-lint` on the minified files (list: `BUDGET` in `scripts/seo-lint.mjs`; `app.min.js` 92 KB and `app.min.css`
+  80 KB, with 0.2 and 0.5 KB left on 27 Dec) and an allowlist of third-party origins in the CSP. Raise a budget only on purpose, in the
   same PR, with the reason.
 - 🔜 Field data (CrUX) once the site passes Google's popularity threshold; until then "not found" is expected. [ANA]
 - Lighthouse's simulated LCP can stay high (2.7 s on coin pages) even when real throttled loads paint at ~1.0 s;
@@ -127,7 +127,8 @@ Rules in [../SELF-IMPROVING.md](../SELF-IMPROVING.md); evidence in [LOOP] and [E
   `frame-ancestors *` only so widgets embed. [SEC]
 - ✅ Public repo: nothing private is committed; the repo's working files return 404 on the site (`functions/_middleware.js`).
 - ✅ Who can publish is written down in [ACCESS.md](ACCESS.md). Workflow rules are enforced by seo-lint (section 3c):
-  SHA-pinned `actions/*` only, read-only tokens, no secrets, no privileged triggers, no expressions in shell scripts.
+  SHA-pinned `actions/*` only, read-only tokens, no privileged triggers, no expressions in shell scripts, and no secrets except two named
+  ones (the mirror's deploy key, the Workers AI token).
   The one job that can push (`data-refresh.yml` → `publish`) installs nothing and re-checks the patch it is given.
 - 👤 Owner settings from ACCESS.md §3: ruleset on `main` (no deletion, no force-push), Actions limits, account 2FA.
 - ✅ Agent guardrails: `claude/*` branches only, CI "Site checks" on every PR, `classify-change` auto-merges data
@@ -140,6 +141,6 @@ Rules in [../SELF-IMPROVING.md](../SELF-IMPROVING.md); evidence in [LOOP] and [E
   issues or comments in the public repo trigger an agent. [SEC][AGENT]
 
 ## 9. Working with Claude on this site
-See [CLAUDE-OPUS-5-5.md](CLAUDE-OPUS-5-5.md). In short: give the whole task with a clear "done means…",
-verify with `bash tests/run.sh`, use effort `medium` for routine work and `high`/`xhigh` for audits, redesigns and
-debugging, and put rules that must never be broken in CI or hooks, not in prose.
+See [CLAUDE-MODEL.md](CLAUDE-MODEL.md) and [CLAUDE-CODE-WORKFLOW.md](CLAUDE-CODE-WORKFLOW.md). In short: give the whole task with a
+clear "done means…", check what changed as you go and run the full QA once at the end, start at effort `medium` and go to
+`high` or `xhigh` for audits, redesigns and hard bugs, and put rules that must never be broken in CI, not in prose.

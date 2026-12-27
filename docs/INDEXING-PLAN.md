@@ -140,7 +140,7 @@ Never buy links or use link exchanges: on a domain with an old footprint that is
   scripts and styles before it gets to pages.
 
 ## E. Hold for now
-- **No new URL families** (comparison pages, category hubs, per-currency pages, PR #16) until at least half of
+- **No new URL families** (comparison pages, category hubs, per-currency pages; PR #16, closed 6 Dec) until at least half of
   today's pages are indexed. Google has not crawled the pages that exist; more templated URLs lengthen the queue and
   raise the risk that the site is judged as mass-produced.
 - **Don't `noindex` or remove coin pages yet.** If the indexed count hasn't moved four weeks after steps A–C,

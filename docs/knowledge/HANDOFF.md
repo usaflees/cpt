@@ -1,159 +1,72 @@
-# Handoff: start here in a new session (updated 2026-11-09)
+# Handoff: start here in a new session (updated 2026-12-27)
 
-Everything earlier sessions produced is in this repo; nothing lives only in a chat. This note is the short version
-of where things stand and what the owner wants. Details are in the files it links.
+Everything earlier sessions produced is in this repo; nothing should live only in a chat. This is the short version: what the
+owner wants, where things stand, what's blocked. The session-by-session log that used to be here (Nov 4 to Dec 2) is in git
+history (`git show f440da148:docs/knowledge/HANDOFF.md`); what it taught is in `DECISIONS.md`, `facts.jsonl` and the
+[history review](research/2026-12-27-history-review.md).
 
-## Read first (in this order, only as far as the task needs)
-1. `CLAUDE.md`: check commands, traps in the code, decisions, working style (end runs with **Blocked on owner /
-   Changed / Found**).
-2. `docs/knowledge/STATE.md`: what's live, scores, open owner actions, known trade-offs.
-3. `docs/STRATEGY.md` (roadmap; done items are ticked) and `docs/NEWS-AND-MONETIZATION.md` (news block and
-   monetization plan, gated on owner decisions in §9).
-4. `docs/knowledge/DECISIONS.md` before changing anything that touches SEO, content, data, analytics or design;
-   `PLAYBOOK.md` for how changes are made and checked.
-5. `docs/knowledge/CLAUDE-OPUS-5-5.md`: effort levels and keeping Pro plan usage low.
+## Read first (only as far as the task needs)
+1. `CLAUDE.md`: checks, traps in the code, decisions, working style.
+2. [STATE.md](STATE.md): what's live, measurements, open owner actions, known trade-offs.
+3. [../QUEUE.md](../QUEUE.md): what to build next, ranked. `../STRATEGY.md` holds the longer roadmap.
+4. [DECISIONS.md](DECISIONS.md) before changing SEO, content, data, analytics or design; [PLAYBOOK.md](PLAYBOOK.md) for how.
+5. [CLAUDE-MODEL.md](CLAUDE-MODEL.md) for effort and prompting; [CLAUDE-CODE-WORKFLOW.md](CLAUDE-CODE-WORKFLOW.md) for sessions and shipping.
 
-## What the owner wants (standing instructions from the Nov 1–4 sessions)
-- **Approval to publish:** the owner has approved committing and publishing finished, QA-passed work ("I approve
-  all commits and live publishes"). Ship with the `ship` skill: local QA → push branch → preview QA →
-  fast-forward `main` → production check → IndexNow → update STATE/DECISIONS. Still ask before anything
-  destructive or outside the repo (account, Cloudflare or Google settings, deleting data, force-push).
-- **Direction:** keep optimizing speed, SEO and AI-answer visibility; add features that attract attention; keep
-  the neon brand consistent; run QA passes (alignment, borders, readability, mobile) and fix what they find.
-  The owner tests on Android Chrome (phone and "desktop site" mode) and sends screenshots.
-- **Research-backed work:** the owner asks for "deep research" before strategy; cite sources and put plans in
-  `docs/` so other sessions can build on them.
-- **Measure before building:** several ideas were dropped after measuring (see "Decided against" below).
+## What the owner wants
+- **Real features for visitors,** and visibility in search. Original ideas over copies of what the big price sites have.
+- **Ship what passes.** For site changes the owner asked for, "put it live if it passes" is the usual rule (said again on 20 and 26 Dec).
+  Still ask, naming the action, for: Terms and Privacy wording, a new look, public posts and listings, anything that costs money,
+  Cloudflare or GitHub settings, deleting data, force-pushing.
+- **Look:** exactly three themes (Light with the site's brand, Kali style, Parrot style), teal, clean, no purple as a main colour. Show
+  visual changes as previews with real site data first.
+- **Phones first.** The owner checks on Android Chrome, in phone and "desktop site" mode, and sends screenshots.
+- **Few owner steps.** Prefer work that needs none. Bundle the ones that are needed at the end, each with the exact clicks, and check
+  first that it isn't already done. Prefer free, one-click tools.
+- **Check which tools work before starting** (connectors, browser, network), and measure before building.
+- **"Wait" stops the work,** including anything queued behind it.
+- **Research-backed plans** with sources, saved in `docs/` so later sessions can build on them.
 
-## Where things stand (2026-11-04)
-- `main` = live site, last release `c2ffd44`. Every check green: local and preview QA PASSED (134-page crawl,
-  0 errors/CSP issues; axe 0 violations across 13 page types × 2 themes), 19/19 live checks, Site checks on `main`.
-- Shipped Nov 1–4 (PRs #1–#9, then direct fast-forwards):
-  - Brand: neon logo set, animated mark, `/brand/` kit, Neon theme as default, branded Light theme, coin logos
-    (98 of 114, `scripts/build-coin-icons.mjs`, licences in `coin-icons/LICENSES.md`).
-  - Speed: content-hashed `/assets/` cached 1 year, inlined theme script (CSP hash kept in sync by the build),
-    speculation-rules prerender, bfcache-safe feeds, view transitions, play-once logo animation.
-  - SEO/content: dated key-facts line under each coin's price, best/worst month and 90-day correlation with BTC
-    on coin pages, honest sitemap `lastmod`, robots.txt welcoming search, AI-search and AI-training crawlers
-    (owner's choice, for reach), `/accessibility/` statement, `llms.txt` refresh.
-  - Features: pop-out live ticker (Document Picture-in-Picture, Chrome/Edge desktop), `theme=auto` widgets,
-    sticky header fixed (it never stuck before; see DECISIONS), phone header that tucks on scroll.
-  - Analytics: Google Tag Manager `GTM-PD9TXJX` and GA4 `G-DF18LSQFVW` load from `assets/consent.js` behind a
-    Consent Mode v2 banner (cookies only after "Accept", ads signals always denied, never inside widgets).
-    **Don't add a GA4 tag for the same ID inside GTM** (double counting). GTM Custom HTML tags can't run
-    (strict CSP).
+## Where things stand (27 Dec 2026)
+- **Live:** 154 URLs. What's on the site: STATE.md.
+- **Weekly data refresh:** Mondays, due 05:23 UTC but often 8 to 17 hours late. The 14 Dec run published and then failed its own check of the live
+  site (fixed by PR 89); the 21 Dec run was refused because `scripts/classify-change.mjs` didn't know the redesign's `week-fact` block (fixed by
+  PR 98, 27 Dec, which also added a test that simulates a refresh). Don't merge to `main` while it runs (~15 minutes), or it can't publish. If the data date
+  in `content/coin-stats.json` is more than 9 days old, look at this workflow's last run first.
+- **Being merged by other threads** on the owner's "Put all four live" (26 Dec): PR 59 then 67 (price alerts with the site closed, alert receipts). PR 96
+  (sector intros), PR 97 (/mcp 0.3.0), PR 98 (refresh) and PR 100 (old coin links redirect) are in.
+- **Waiting on the owner:** PR 82 (Terms and Privacy wording), PR 65 (private-repo claims).
+- **Close PR 73** (two-theme revamp): the redesign replaced it, and its three facts are now in `facts.jsonl`.
+- **Indexing** is still the main limit on growth: Google has read almost none of the site's pages, no technical block was found
+  (21 Dec), and the open steps are the owner's in Search Console (`docs/INDEXING-PLAN.md`).
 
-## Latest work
-- **Dec 2:** keyword research (Google autocomplete, Trends, 4 competitor sets) → `research/reports/Keyword targets vs
-  competitors.md`; applied to every page type (titles, H1s, headings, descriptions); four data features queued
-  (all-time high, compare overlay chart, $1,000 line, 4-coin table). DECISIONS 2026-12-02 ("Today" in titles).
-- **Dec 1:** pending-items pass (PR #56): daily build/SEO tasks found blocked (no repo access since mid-Nov; owner
-  fix at the top of QUEUE "Waiting on the owner"); "Prices by" badge on /widgets/; queue cleaned (weekly report
-  done); core-update facts refreshed. Merged the same day: #47, #52, #53 (liquidations fix), #54 (GitHub links back
-  to usaflees/cpt). Still open: #16 (held, INDEXING-PLAN §E), #33 (its fact correction is carried in #56).
-- **Nov 30:** backlink audit from the owner's Ubersuggest export: `docs/BACKLINKS.md` (groups A–D, disavow draft for
-  manual actions only); 301s for the old backlinked `/en/crypto-news/*`, `/market-movers` and `/icos`; summary in CLAUDE.md.
-- **Nov 30:** tools/connectors review and readiness for a site-wide upgrade: `research/2026-11-30-tools-and-readiness.md`
-  (baseline QA PASSED on 42128eaf; 7 assets at budget; decisions to settle first).
-- **Live Nov 24 (`7704765f`):** eight queue features in one release (fiat currencies, holdings P&L, columns,
-  watchlist order, 7-day movers, exchange price gaps, Market TV, Time Machine, stream overlay). Local + preview QA
-  PASSED, 43/43 live checks, Lighthouse home 93–95. Details: QUEUE "Done", DECISIONS 2026-11-24.
-- **Live Nov 23 (`d42b7f1`, PR #17):** access lock-down. New [ACCESS.md](ACCESS.md): every
-  way the site can change, what the repo enforces, the settings only the owner can change, public vs private.
-  `data-refresh.yml` is now two jobs (read-only `refresh` makes a patch; `publish`, the only job with a write token,
-  re-checks it with `main`'s scripts and pushes); seo-lint section 3c lints every workflow; `classify-change` compares
-  `assets/coins.js` as text; `check-refresh` restricts what the stats file may contain; `.github/CODEOWNERS`.
-  Bell Brief links limited to each agency's own https site, BTC prices must be numbers. Local and preview QA PASSED,
-  40/40 live checks; the two-job refresh passed a GitHub dry run (Nov 16). Owner settings still open: ACCESS.md §3.
-- **Nov 16 (PR #15):** knowledge store `docs/knowledge/facts.jsonl` (98 sourced, dated facts; `node scripts/kb.mjs`
-  digest at the start of every session, `--check` in QA, readable view FACTS.md); `scripts/seo-audit.mjs` (what
-  crawlers see on every page); research `research/2026-11-16-seo-ai-search-and-claude.md`. Google AI Mode called the
-  site "offline or defunct": home, /about/#history-h, /trust/, llms.txt and JSON-LD now say it is live, relaunched
-  Oct 2026 by the original owner, privacy-first; /trust/ no longer says "new domain owner". Preferred Sources finds
-  nothing for the domain, so its dead links were removed. Coin pages: converter moved below "About".
-- **Nov 15 (PR #15, cleanup pass):** coin logos visible on every theme (`mono` marks, see DECISIONS), dialogs keep
-  focus inside, sector tables don't break names mid-word on 360–412 px phones, `app.css` 74.6 KB (64 overridden
-  declarations removed), CSV without the invented liquidity column, pinned tab title waits for a live price, service
-  worker prunes old `?v=` assets, home FAQ wording matches the UI, converter amounts below 1,000 show 6 significant digits.
-- **Nov 12:** first Search Console exports analysed: only the home page is indexed, the rest is "Discovered –
-  currently not indexed" → `docs/INDEXING-PLAN.md` (owner's daily Request-indexing list, first links, hold on new URL
-  families). AdSense site verification is live (`ads.txt` + home-page meta tag, publisher `ca-pub-3149203932367096`);
-  **no ad code runs until Google approves the site** (next steps in `docs/QUEUE.md` → Waiting on the owner). Usage:
-  work now flows through `docs/QUEUE.md` and two daily scheduled tasks (`docs/DAILY-TASKS.md`); one chat at a time.
-  Open PRs from other chats: #14 and #15 are queued for the daily build, #16 waits on owner decisions.
-- **Nov 11:** GTM container now loads only after "Accept" (empty container cost 451 KiB / ~200 ms TBT per first
-  visit); GA4 unchanged. Live Nov 12: Lighthouse mobile home 87 → 91–94, TBT 510 → 300–380 ms, Google tags
-  451 → 168 KiB. Repeated full QA runs used to get Kraken WebSocket 429s; since Nov 16 the crawl opens only 12 real Kraken sockets.
-- **Nov 10–11:** home table top 25 (+ starred coins); `/race/` Coin Race live. Next Feature Lab picks (artifact "CPT
-  Feature Lab"): Exchange Gap Radar (/spreads/), Time Machine, Market TV.
-- **Live Nov 10 (`29fb398`, PR #13):** the repo's working files (`/scripts`, `/docs`, `/content`, `/tests`, `/.claude`,
-  `/.github`, `CLAUDE.md`, `README.md`, `SECURITY.md`, `.gitignore`) are no longer served: `functions/_middleware.js` returns
-  404, limited by `_routes.json`; `seo-lint` checks both lists match, `check-live` requests each path. Owner wants the
-  source private: **still open** are making the GitHub repo private (owner, GitHub settings), rewording the remaining
-  "public on GitHub" claims and the GitHub Issues links (trust, about, footers, README, llms.txt, JSON-LD `sameAs`,
-  security.txt) at the same moment, and the owner's choice to obfuscate the shipped JS/CSS (not started; adds a build step).
-  Gotcha: plain `/assets/app.js` is cached for a year at the edge and can be stale; only the `?v=` URL is current.
-- **Nov 9 (this session):** `.github/workflows/data-refresh.yml` refreshes data weekly without a Claude session
-  (gates: data-only, `check-refresh.mjs`, full QA; pushes to `main`, checks production, IndexNow). Run it by hand
-  from Actions → "Weekly data refresh" (untick publish for a dry run). "Open source" → "public source code"
-  until the owner adds a LICENSE. Research: `research/2026-11-09-ai-search-updates.md`.
-- **Live Nov 9 (`8b2325f`, PR #12):** audit fixes: GitHub Actions pinned to commit SHAs + Dependabot (monthly), job-level
-  permissions, `pages.dev` host `noindex` (checked by `check-live`), `.gitignore`, `SECURITY.md`. Audit notes and the open
-  owner decisions (empty GTM container ~280 KiB/page, no LICENSE behind "open source", `www` has no DNS) are in
-  `research/2026-11-08-repo-audit.md`. `app.css` is at 79.7 KB of its 80 KB budget.
-- **Live Nov 9 (`48da614`):** motion pass (DECISIONS 2026-11-09): rolling-digit prices on coin pages and the
-  pop-out, gliding table rows, spring quick view and popover, scroll-driven section rise, spinning logo ring, market
-  mood glow on the home hero. Mockups: claude.ai artifact "CPT Motion Lab". Local + preview QA PASSED.
-- **Live Nov 9 (`62320c3`):** widget builder "Copy link" for Notion / Google Sites (A5 snippets done). Another
-  session shipped the Newsflash and move alerts on Nov 8 (`5cf8510`, `assets/flash.js`). A5 left: measure embed
-  domains. Next buildable: A2 SharedWorker (low value at today's traffic), D3 citation baseline (needs
-  `usaflees/cpt-telemetry`).
-- **Nov 8:** shipped the leftover PR #11 (app-icon alert badge, `Content-Signal` in robots.txt, Binance preconnect
-  as an Early Hint) and the overdue data refresh (stats as of 7 Nov; the weekly task still can't push, see below).
-  ScamAdviser rescanned ~2 Nov: still 0 ("Very Likely Unsafe"), now mainly for domain age; the rescan email draft
-  in the owner's Gmail was not sent yet.
-- **Live Nov 6 (`b5bd446`):** `/trust/` page and "Open source, hosted on Cloudflare Pages" + Trust & safety link in every
-  footer; Organization `sameAs` GitHub; security.txt Policy. Why: ScamAdviser scores the domain 0/100 from its earlier
-  registration (re-registered 22 Oct 2026). Local + preview QA PASSED, 19/19 live, Site checks green, IndexNow 200.
-- **Live Nov 5 (`495543c`, PR #10):** largest fall, 1-year sector rank, sector-hub medians, Organization
-  `ImageObject`, Google preferred-sources link, research `research/2026-11-04-search-updates.md`. Merged with `main`
-  after another session shipped overlapping B1/B2 work; `main`'s versions were kept where both did the same thing.
-  Production: 19/19 live checks, Site checks green on `main`, IndexNow 200 for 120 URLs.
-- Two sessions worked the same roadmap items on Nov 4. Before starting a roadmap item, `git fetch origin main` and
-  check STRATEGY.md / this file for work already shipped.
+## Scheduled jobs
+| Job | State on 27 Dec |
+| --- | --- |
+| Weekly data refresh (GitHub Actions, Mondays) | Working again: run by hand on 27 Dec after PR 98, published (data to 26 Dec) |
+| Live check (GitHub Actions, daily) | Green, but it doesn't check how old the data is |
+| Outreach watch (GitHub Actions, Mondays) | Green; output only in the run summary |
+| Public mirror (GitHub Actions) | Green 77 times, published nothing: no deploy key |
+| Crawler report (Mondays), coin identity check (Tuesdays), AI-answer watch (monthly) | Claude scheduled tasks, read-only, working |
+| Daily build, daily SEO, AI-plan builder, weekly knowledge roll-up | Claude scheduled tasks that need the repo attached: blocked or switched off |
 
-## Blocked on the owner (the most important open items)
-0. **Reputation fixes outside the repo** (STATE.md "Owner actions" item 0): ScamAdviser rescan + Gmail draft,
-   Gridinsoft claim, duplicate DMARC record, `www` custom domain.
-1. **Search Console**: Domain property, submit `sitemap.xml`, request indexing for key pages. Google hasn't
-   indexed the site yet; this is the biggest lever. Then Bing Webmaster Tools (import from Search Console).
-2. **Scheduled tasks:** the old weekly task was switched off on 12 Nov. **CPT daily build** (Sonnet, 1:13 am CT) still
-   and **CPT daily SEO** (Sonnet, 3:47 am CT) need `usaflees/cpt` attached (claude.ai/code → Scheduled tasks → the task →
-   Edit → Advanced settings → Repository) and a model set. **CPT daily check** (Haiku, 12:07 pm CT) runs. See `docs/DAILY-TASKS.md`.
-3. Cloudflare Web Analytics on (real-visitor speed data); Apps Script telemetry (`scripts/telemetry/README.md`).
-4. News/monetization decisions (`docs/NEWS-AND-MONETIZATION.md` §9): editor of record, licensed headline source
-   and budget, adding a Cloudflare Worker, sponsor-first vs ads, whether crypto sponsors may be shown to UK/EU
-   visitors (FCA/MiCA: get legal advice). Nothing paid ships before that; the "no ads" wording must change first.
-5. Launch posts in the owner's own words (`docs/LAUNCH-KIT.md`); GitHub repo description and topics.
-
-## Next work (from STRATEGY.md, in order)
-1. D2: weekly CrUX field data in the telemetry digest (useful once traffic exists).
-2. D3: monthly AI-citation prompt check (baseline).
-3. A2: one set of exchange sockets shared across tabs (SharedWorker).
-4. News block phase 0–1 once the owner decides (§8 of NEWS-AND-MONETIZATION.md): masthead page,
-   `scripts/build-news.mjs` daily data briefs, `/news/` hub, NewsArticle markup, news sitemap.
+## Blocked on the owner
+The full list with details is in STATE.md, "Owner actions still open". The four that matter most:
+1. **Search Console:** check Manual actions and Security, submit the current sitemaps, request indexing 10 pages a day.
+2. **Bing Webmaster Tools:** import from Search Console.
+3. **Read PR 82** (Terms and Privacy).
+4. **Coinbase and Kraken permission requests** (`research/2026-12-10-data-rights.md`): they block paid tools and some data features.
 
 ## Decided against (measured; don't redo without new evidence)
-- Worker-thread feeds (C1): JS is ~4 ms/s of the home page's ~110–130 ms/s main thread.
-- Opacity-overlay price flash: measured worse (layer churn). Flashes (~30 ms/s) are the feature; leave them.
-- Rolling digits in the home table: measured ~115 → ~320 ms/s main thread.
-- Fading scroll reveals (axe contrast failures) and `@property`-animated gradients for anything that runs
-  forever (~30 ms/s main thread).
+- Worker-thread feeds: JavaScript is ~4 ms/s of the home page's ~110–130 ms/s main thread.
+- Opacity-overlay price flash: measured worse. Rolling digits in the home table: ~115 → ~320 ms/s main thread.
+- Fading scroll reveals (contrast failures) and `@property`-animated gradients that run forever (~30 ms/s).
 - Logos inside converter `<select>`s: ~20 KB extra HTML per coin page for a Chromium-only effect.
-- Minify/bundle step, JS framework, FAQ/Dataset markup, price-prediction pages, per-currency pages.
-- Mobile 7-day sparkline under 480 px: truncated 22 coin names at 412 px (1 without it).
+- JS framework, bundler, FAQ or Dataset markup, price-prediction pages, per-currency pages. (Script minification was on this list until PR 49
+  and PR 80 measured a 9.4 KB gzip saving on `app.js` alone; it's live.)
+- 7-day sparkline under 480 px: it cut off 22 coin names at 412 px.
+- GitHub's cron for anything timed: runs start hours late or not at all.
 
-## Tooling notes for a fresh cloud session
+## Tooling notes
 - QA: `bash tests/run.sh [preview-url]`. For the accessibility step install axe-core once:
   `npm i --no-save --prefix /tmp/cpt-axe axe-core@4.10.2`, then
   `AXE=/tmp/cpt-axe/node_modules/axe-core/axe.min.js bash tests/run.sh`.
