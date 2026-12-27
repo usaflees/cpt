@@ -32,8 +32,8 @@ history (`git show f440da148:docs/knowledge/HANDOFF.md`); what it taught is in `
   site (fixed by PR 89); the 21 Dec run was refused because `scripts/classify-change.mjs` didn't know the redesign's `week-fact` block (fixed by
   PR 98, 27 Dec, which also added a test that simulates a refresh). Don't merge to `main` while it runs (~15 minutes), or it can't publish. If the data date
   in `content/coin-stats.json` is more than 9 days old, look at this workflow's last run first.
-- **Being merged by other threads** on the owner's "Put all four live" (26 Dec): PR 97 (/mcp 0.3.0), PR 59 then 67 (price alerts with the site closed, alert
-  receipts). PR 96 (sector intros) and PR 98 (refresh) are in.
+- **Being merged by other threads** on the owner's "Put all four live" (26 Dec): PR 59 then 67 (price alerts with the site closed, alert receipts). PR 96
+  (sector intros), PR 97 (/mcp 0.3.0) and PR 98 (refresh) are in.
 - **Waiting on the owner:** PR 100 (SEO round 2), PR 82 (Terms and Privacy wording), PR 65 (private-repo claims).
 - **Close PR 73** (two-theme revamp): the redesign replaced it, and its three facts are now in `facts.jsonl`.
 - **Indexing** is still the main limit on growth: Google has read almost none of the site's pages, no technical block was found

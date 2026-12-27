@@ -4,8 +4,8 @@ What's live now. Update it in the same pull request as the change (one line is e
 
 ## Pages
 - **154 URLs in the sitemap:** home, /heatmap/, /race/, /convert/, /market/ (weekly report with an Atom feed), /compare/ and 20 comparison
-  pages, 9 sector hubs, 114 coin pages, /widgets/, /about/, /trust/, /brand/, /accessibility/. Last release: PR 96 (dated answer as the first
-  line of each sector hub).
+  pages, 9 sector hubs, 114 coin pages, /widgets/, /about/, /trust/, /brand/, /accessibility/. Last releases (27 Dec): PR 96 (dated answer as the first
+  line of each sector hub) and PR 97 (/mcp 0.3.0).
 - **Also served, not in the sitemap:** /embed/ (widget, `noindex, indexifembedded`), 404.html, `/mcp`, `/bell`, `updates.xml` (an Atom feed of
   pages changed in the last 30 days, read by search engines as a sitemap), the AI discovery files under `/.well-known/` and `llms.txt`.
 - **Not served:** the repo's working files (404 through `functions/_middleware.js`).
@@ -25,7 +25,7 @@ What's live now. Update it in the same pull request as the change (one line is e
   it works" background on 71 coins, related coins. The seven lower boxes load on scroll (`assets/lazy.js`).
 - **Widgets:** three layouts, three site themes plus "Auto", stream overlay (`/embed/?overlay=1`), a "Prices by" badge.
 - **For AI:** `/mcp` (MCP 2026-07-28 and older handshakes; every answer carries a page link and date; "answer like an auditor" skill;
-  `check_price_claim`), an AI Catalog and server cards, WebMCP tools and on-device answers in supporting browsers. The MCP Registry listing is
+  `check_price_claim`; since 0.3.0 also a coin's move against the market, any two dates, rankings and correlation), an AI Catalog and server cards, WebMCP tools and on-device answers in supporting browsers. The MCP Registry listing is
   still 0.1.0; a new one needs the owner's yes.
 - **Look (since 17 Dec):** three themes, Light (default on light devices), Kali style (default on dark devices and in widgets) and Parrot style;
   plain grounds, one action colour each, a navy tile with a gold arrow as the mark, text that follows the phone's text size. `/brand/`
