@@ -4,7 +4,7 @@
  * streams (assets/app.js exposes them as window.CPT). No headlines, no AI text, no server: every flash
  * is a measured fact with its time, so nothing here can be wrong in a way the numbers don't show.
  *
- *   home  Newsflash list (#flashList), move-alert settings (#moveAlertForm) and alert history (#alertLog);
+ *   home  Newsflash list (#flashList), and in the Alerts section the move-alert settings (#moveAlertForm) and history (#alertLog);
  *         Coinbase listings: at most every 6 h this browser fetches Coinbase Exchange's public product list
  *         (~25 KB) and compares its USD markets with the copy saved last time (new, delisted, launching)
  *   coin  Flashes for the page's coin plus a "versus the market" line (#flashMarket) from Binance's
@@ -158,7 +158,7 @@
       rule = { pct: +form.elements.maPct.value || 0, mins: +form.elements.maMins.value || 15, scope: form.elements.maScope.value === "all" ? "all" : "watch" };
       store.set("cpt_movealert", rule);
       const st = $("moveAlertStatus");
-      if (st) st.textContent = rule.pct ? `On: ${rule.pct}% within ${rule.mins} min, ${rule.scope === "all" ? "every coin" : "your watchlist"}. Works while this site is open in a tab or the pop-out.` : "Off.";
+      if (st) st.textContent = rule.pct ? `On: ${rule.pct}% within ${rule.mins} min, ${rule.scope === "all" ? "every coin" : "your watchlist"}. Works while the home page is open in a tab or the pop-out.` : "Off. Pick a percentage to turn it on.";
       if (rule.pct && "Notification" in window && Notification.permission === "default") Notification.requestPermission().catch(() => {});
     });
     form.dispatchEvent(new Event("change"));
@@ -197,7 +197,7 @@
     if (!el) return;
     const t = bagTotal();
     const when = [bagRule.above && `above ${usd(bagRule.above)}`, bagRule.below && `below ${usd(bagRule.below)}`].filter(Boolean).join(" or ");
-    el.textContent = !when ? "Off." : `On: ${when}. ${t !== null ? `Now ${usd(t)}.` : Object.values(state.bag || {}).some(q => q > 0) ? "Waiting for your holdings' live prices." : "Enter what you hold in the table's Holdings column."}`;
+    el.textContent = !when ? "Off. Type an amount to turn it on." : `On: ${when}. ${t !== null ? `Now ${usd(t)}.` : Object.values(state.bag || {}).some(q => q > 0) ? "Waiting for your holdings' live prices." : "First type what you hold under My holdings, above the price table."}`;
   }
   function checkBagAlert() {
     if (MODE !== "home" || (!bagRule.above && !bagRule.below)) return;

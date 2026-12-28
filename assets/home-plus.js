@@ -110,7 +110,7 @@
     tv.setAttribute("aria-label", "Market TV: live prices for your watchlist");
     const coins = tvCoins();
     tv.innerHTML = `<div class="tv-top"><span class="tv-brand">CryptoPriceTicker · live</span><span class="tv-clock" id="tvClock"></span>
-        <button type="button" class="action-btn" id="tvFull">⛶ Full screen</button><button type="button" class="action-btn" id="tvExit">Exit TV (Esc)</button></div>
+        <button type="button" class="action-btn" id="tvFull">Full screen</button><button type="button" class="action-btn" id="tvExit">Exit TV (Esc)</button></div>
       <div class="tv-grid tv-n${Math.min(coins.length, 9)}">${coins.map(tile).join("")}</div>
       <p class="tv-tape" id="tvTape" aria-hidden="true">Connecting to the exchanges…</p>`;
     document.body.appendChild(tv);
@@ -180,10 +180,10 @@
   if (syncBtn) syncBtn.addEventListener("click", () => {
     if (!$("syncModal")) document.body.insertAdjacentHTML("beforeend", `<div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
         <div class="modal-card">
-          <div class="modal-head"><h2 id="syncTitle">💾 Sync watchlist &amp; bag (no account)</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+          <div class="modal-head"><h2 id="syncTitle">Copy my list to another device</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
           <p style="color:var(--text-secondary);font-size:.7813rem">Open this link on another device to copy your watchlist, bag quantities and buy prices there. They sit after the # sign, which browsers don't send to any website. Anyone with the link can see them, so keep it private.</p>
           <input type="text" class="sync-input" id="syncUrlInput" readonly aria-label="Sync link" />
-          <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="action-btn btn-accent" data-action="copy" data-target="syncUrlInput" data-msg="📋 Sync link copied.">📋 Copy sync link</button></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="action-btn btn-accent" data-action="copy" data-target="syncUrlInput" data-msg="Link copied.">Copy the link</button></div>
         </div>
       </div>`);
     const bag = Object.entries(state.bag).map(([k, v]) => `${k}:${v}${state.cost[k] ? ":" + state.cost[k] : ""}`);

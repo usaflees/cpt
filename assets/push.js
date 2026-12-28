@@ -84,12 +84,12 @@
         el.append(btn);
       } else if (Notification.permission === "denied") {
         el.textContent = "Your browser blocks notifications from this site, so alerts only beep and show on the page while it is open. Allow them in the browser's site settings.";
-      } else if (CPT.state.alerts[sym]) {
+      } else if (sym ? CPT.state.alerts[sym] : Object.keys(CPT.state.alerts).length) { // no coin: the home page's list
         el.textContent = "";
         btn.textContent = "📱 Also alert me when this site is closed";
         btn.addEventListener("click", turnOn);
         el.append(btn, " Sends this browser's alerts (coin and price) to our server, which checks prices every minute. No account, no email.");
-      } else el.textContent = "Kept in this browser. Works while the home page or this coin's page is open.";
+      } else el.textContent = "Kept in this browser. Works while the home page or the coin's page is open.";
     });
   }
 

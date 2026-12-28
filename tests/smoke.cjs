@@ -54,8 +54,10 @@ const B = process.argv[2] || 'http://localhost:8788';
   await p.click('[data-sector="ALL"]');
   await p.focus('th[data-sort="change7d"] button'); await p.keyboard.press('Enter'); await p.waitForTimeout(400);
   console.log('sort by 7d:', await p.getAttribute('th[data-sort="change7d"]', 'aria-sort'));
-  await p.click('.menu-pop summary'); await p.click('.menu-list [data-action="open-widget"]'); await p.waitForTimeout(500);
-  const snip = await p.inputValue('#wgEmbedCode'); console.log('widget builder:', snip.match(/>([^<]+)<\/a>/)[1], '| menu closed:', !(await p.evaluate(() => document.querySelector('.menu-pop').open)));
+  await p.click('.menu-pop summary'); await p.click('#densityBtn'); // choosing a menu item closes the menu
+  const closed = !(await p.evaluate(() => document.querySelector('.menu-pop').open)); if (!closed) issues.push('home: the menu stayed open after a choice');
+  await p.click('#row-BTC .more-btn'); await p.click('#coinModal [data-action="open-widget"]'); await p.waitForTimeout(500);
+  const snip = await p.inputValue('#wgEmbedCode'); console.log('widget builder:', snip.match(/>([^<]+)<\/a>/)[1], '| menu closed:', closed);
   await p.keyboard.press('Escape');
   await p.goto(B + '/?sector=AI'); await p.waitForTimeout(1500);
   console.log('?sector=AI preselect:', await p.evaluate(() => document.querySelector('.chip.active').dataset.sector), await p.evaluate(() => document.querySelectorAll('#tableBody tr[data-sym]').length), 'rows');

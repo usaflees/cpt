@@ -1,5 +1,6 @@
-// CryptoPriceTicker.com: alert receipts and the "Send me a test alert" self-test, in the home page's "Move alerts &
-// alert history" box and in each coin page's alert box. assets/flash.js loads this file the first time that box opens.
+// CryptoPriceTicker.com: alert receipts and the "Send me a test alert" self-test, in the home page's Alerts section
+// (#alerts, loaded by assets/lazy.js) and in each coin page's alert box (loaded by assets/flash.js the first time the
+// box opens). On the home page it also runs the coin and price form and the list of saved alerts.
 //
 // Every alert in the history keeps a receipt (assets/flash.js logAlert; assets/push.js for alerts sent while the site
 // was closed): the feed the price came from (f), the exchange's or our server's time for that price (x), when this page
@@ -44,6 +45,37 @@
       : `<li class="muted">No alerts yet. Alerts that fire are listed here, each with a receipt.</li>`;
   };
   api.renderLog();
+
+  /* ---------------- Home page: pick any coin, and see every saved alert in one list ---------------- */
+  const pick = $("alCoin"), list = $("alertList");
+  if (pick && list) {
+    const { state, esc } = api, save = $("alSave"), price = $("al-alert"), now = $("alNow");
+    const usd = v => api.fmtPrice(v, "USD"), name = c => (c.name === c.sym ? c.sym : `${c.name} (${c.sym})`);
+    pick.innerHTML = [...state.coins.values()].filter(c => c.hasPage).sort((a, b) => a.rank - b.rank)
+      .map(c => `<option value="${esc(c.sym)}">${esc(name(c))}</option>`).join("");
+    const showNow = () => {
+      const c = state.coins.get(pick.value), set = state.alerts[c.sym];
+      now.textContent = `${c.sym} ${c.live ? `is at ${usd(c.price)} now.` : "is waiting for its live price."}${set ? ` A new alert replaces the one at ${usd(set)}.` : ""}`;
+    };
+    pick.addEventListener("change", () => {
+      save.dataset.sym = pick.value;
+      price.placeholder = `e.g. ${(state.coins.get(pick.value).price * 1.05).toPrecision(5)}`;
+      showNow();
+    });
+    pick.dispatchEvent(new Event("change"));
+    setInterval(() => { if (!document.hidden) showNow(); }, 3000);
+    // assets/app.js calls this after any alert is saved, cleared or sent.
+    api.renderAlerts = () => {
+      const all = Object.entries(state.alerts);
+      list.innerHTML = all.length ? all.map(([sym, t]) => {
+        const c = state.coins.get(sym);
+        return `<li><span><strong>${esc(c ? name(c) : sym)}</strong> at ${usd(t)}</span><button type="button" class="action-btn" data-action="clear-alert" data-sym="${esc(sym)}" aria-label="Remove the ${esc(sym)} alert">Remove</button></li>`;
+      }).join("") : `<li class="muted">None yet. The alerts you save are listed here.</li>`;
+      if (+price.value === +state.alerts[pick.value]) price.value = "";
+      showNow();
+    };
+    api.renderAlerts();
+  }
   if (!btn || !out) return;
 
   /* ---------------- Self-test: sound, notification permission, then the server's push (if turned on here) ---------------- */
@@ -82,7 +114,7 @@
       return done();
     }
     if (api.store.get("cpt_push") !== "1") {
-      line("ℹ️ Alerts with the site closed: off in this browser. To turn them on, save a price alert on a coin's page and press “Also alert me when this site is closed”.");
+      line("ℹ️ Alerts with the site closed: off in this browser. To turn them on, save a price alert and press “Also alert me when this site is closed”.");
       return done();
     }
     const li = line("⏳ Alerts with the site closed: asking our server for a test alert…");

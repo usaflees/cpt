@@ -1131,17 +1131,21 @@
         <div class="metric-box"><div class="metric-label">Cross-exchange spread</div><div class="metric-val" id="${p}-spread" style="color:var(--accent)">—</div></div>
         <div class="metric-box"><div class="metric-label">24h volume / market cap</div><div class="metric-val" id="${p}-turnover">—</div></div>
         <div class="metric-box"><div class="metric-label">Order-book depth ±2%</div><div id="${p}-depth" class="metric-val${c.feeds.includes("BN") ? `" title="Measured from the Binance order book">…` : ` metric-note">Not on Binance`}</div></div>
-      </div>${p === "cp" ? "" : `
-      <div style="background:var(--bg-primary);border:1px solid var(--border);padding:10px;border-radius:6px">
-        <label class="metric-label" for="${p}-alert" style="display:block;margin-bottom:6px">🔔 Price alert (USD)</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <input type="number" step="any" min="0" id="${p}-alert" class="bag-input" style="flex:1;min-width:140px;text-align:left;padding:6px 8px"
-            placeholder="e.g. ${(c.price * 1.05).toPrecision(5)}" value="${state.alerts[sym] || ""}" />
-          <button type="button" class="action-btn" data-action="save-alert" data-sym="${s}" data-input="${p}-alert">Save alert</button>
-          <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="${p}-clear" ${state.alerts[sym] ? "" : "hidden"}>Clear</button>
+      </div>` + (queueMicrotask(pushAlerts), "");
+  }
+  // Quick view: the price alert, above everything else you can do there. Coin pages have their own box (#price-alert).
+  function alertBoxHtml(sym) {
+    const c = state.coins.get(sym), s = esc(sym);
+    return `
+      <div class="qv-hold">
+        <label class="metric-label" for="md-alert">${ico("bell")}Alert me when ${s} reaches this price in USD</label>
+        <div class="alert-row">
+          <input type="number" step="any" min="0" id="md-alert" class="bag-input" inputmode="decimal" placeholder="e.g. ${(c.price * 1.05).toPrecision(5)}" value="${state.alerts[sym] || ""}" />
+          <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="${s}" data-input="md-alert">Save alert</button>
+          <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="md-clear" ${state.alerts[sym] ? "" : "hidden"}>Clear</button>
         </div>
-        <div class="push-line metric-label" id="${p}-push" data-sym="${s}" style="margin-top:6px">Kept in this browser. Works while the home page or this coin's page is open.</div>
-      </div>`}` + (queueMicrotask(pushAlerts), "");
+        <div class="push-line metric-label" id="md-push" data-sym="${s}">Kept in this browser. Works while the home page or the coin's page is open.</div>
+      </div>`;
   }
 
   function updateCoinDetail(sym, p) {
@@ -1185,7 +1189,7 @@
       </div>
       <div class="modal-backdrop" id="widgetModal" role="dialog" aria-modal="true" aria-labelledby="widgetTitle">
         <div class="modal-card modal-wide">
-          <div class="modal-head"><h2 id="widgetTitle">🧩 Free live crypto ticker widget</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+          <div class="modal-head"><h2 id="widgetTitle">Free live crypto ticker widget</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
           <p style="color:var(--text-secondary);font-size:.7813rem;margin-bottom:12px">Add a live, ad-free price ticker to your blog, docs or portal. Pick a layout, coins and theme, then paste the snippet into your HTML.</p>
           <div class="form-grid">
             <div class="form-group"><label for="wgLayout">1. Layout</label>
@@ -1203,10 +1207,10 @@
               <input type="text" id="wgCoins" class="form-input" value="${DEFAULT_WIDGET_COINS}" />
               <div class="preset-chips">
                 <button type="button" class="preset-chip" data-action="wg-preset" data-preset="BTC,ETH,SOL,XRP,BNB,DOGE,ADA,HYPE">Majors</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="RENDER,TAO,HNT,FIL,AKT,AR,THETA,IOTX">📡 DePIN</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="TAO,FET,NEAR,RENDER,ICP,VIRTUAL,WLD,ARKM">🧠 AI</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="XMR,ZEC,DASH,ROSE,ZEN">🛡️ Privacy</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="WATCHLIST">❤️ My watchlist</button>
+                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="RENDER,TAO,HNT,FIL,AKT,AR,THETA,IOTX">DePIN</button>
+                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="TAO,FET,NEAR,RENDER,ICP,VIRTUAL,WLD,ARKM">AI</button>
+                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="XMR,ZEC,DASH,ROSE,ZEN">Privacy</button>
+                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="WATCHLIST">My watchlist</button>
               </div></div>
             <div class="form-group"><label for="wgCurr">4. Currency &amp; credit link</label>
               <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:6px">
@@ -1226,8 +1230,8 @@
             <span style="font-size:.6875rem;color:var(--text-muted);font-family:var(--font-mono)"><img src="/brand/mark.svg" width="14" height="14" alt="" style="vertical-align:-3px;margin-right:4px;border-radius:3px" />No scripts on your page • lazy-loaded iframe • free</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <a class="action-btn" id="wgOpenStandalone" href="/embed/" target="_blank" rel="noopener">↗ Open widget</a>
-              <button type="button" class="action-btn btn-accent" data-action="copy" data-target="wgEmbedCode" data-msg="📋 Widget snippet copied.">📋 Copy HTML</button>
-              <button type="button" class="action-btn" data-action="copy" data-target="wgEmbedUrl" data-msg="🔗 Widget link copied.">🔗 Copy link</button>
+              <button type="button" class="action-btn btn-accent" data-action="copy" data-target="wgEmbedCode" data-msg="Widget snippet copied.">${ico("copy")}Copy HTML</button>
+              <button type="button" class="action-btn" data-action="copy" data-target="wgEmbedUrl" data-msg="Widget link copied.">${ico("link")}Copy link</button>
             </div>
           </div>
         </div>
@@ -1280,9 +1284,9 @@
         <span id="md-chg">${chgPill(c)}</span>
         <span class="muted">#${c.rank}</span>
       </div>
-      <div class="qv-actions" id="md-actions">${quickActions(sym)}</div>
+      <div class="qv-actions" id="md-actions">${quickActions(sym)}</div>${alertBoxHtml(sym)}
       <div class="qv-hold">
-        <label class="metric-label" for="md-hold">💼 How much ${esc(sym)} do you hold? <span class="muted">(saved only in this browser)</span></label>
+        <label class="metric-label" for="md-hold">${ico("bag")}How much ${esc(sym)} do you hold? <span class="muted">(saved only in this browser)</span></label>
         <div class="qv-hold-row">
           <input type="number" step="any" min="0" id="md-hold" class="bag-input" data-sym="${esc(sym)}" placeholder="0" value="${state.bag[sym] || ""}" />
           <span class="muted" id="md-holdval">${state.bag[sym] > 0 ? "= " + fmtPrice(state.bag[sym] * c.price) : ""}</span>
@@ -1295,7 +1299,7 @@
       </div>` + coinDetailHtml(sym, "md") + `
       <div class="qv-foot">
         ${c.hasPage ? `<a class="action-btn btn-accent" ${hrefAttr(coinUrl(sym))}>Full ${esc(sym)} page: chart &amp; history →</a>` : ""}
-        <button type="button" class="action-btn" data-action="open-widget" data-sym="${esc(sym)}">🧩 Put ${esc(sym)} on your website</button>
+        <button type="button" class="action-btn" data-action="open-widget" data-sym="${esc(sym)}">${ico("widget")}Put ${esc(sym)} on your website</button>
       </div>`;
     updateCoinDetail(sym, "md");
     loadDepth(sym, "md");
@@ -1305,8 +1309,8 @@
 
   function quickActions(sym) {
     const fav = state.watchlist.has(sym), pin = state.pinnedSym === sym;
-    return `<button type="button" class="action-btn${fav ? " btn-accent" : ""}" data-action="toggle-fav" data-sym="${esc(sym)}" aria-pressed="${fav}">${fav ? "★ In watchlist" : "☆ Add to watchlist"}</button>
-        ${MODE === "home" ? `<button type="button" class="action-btn${pin ? " btn-accent" : ""}" data-action="toggle-pin" data-sym="${esc(sym)}" aria-pressed="${pin}">${pin ? "📌 Pinned to tab" : "📌 Show price in tab title"}</button>` : ""}`;
+    return `<button type="button" class="action-btn${fav ? " btn-accent" : ""}" data-action="toggle-fav" data-sym="${esc(sym)}" aria-pressed="${fav}">${ico("star")}${fav ? "In watchlist" : "Add to watchlist"}</button>
+        ${MODE === "home" ? `<button type="button" class="action-btn${pin ? " btn-accent" : ""}" data-action="toggle-pin" data-sym="${esc(sym)}" aria-pressed="${pin}">${ico("pin")}${pin ? "Pinned to tab" : "Show price in tab title"}</button>` : ""}`;
   }
   const refreshQuickActions = () => { if (state.activeModalSym && $("md-actions")) $("md-actions").innerHTML = quickActions(state.activeModalSym); };
 
@@ -1339,6 +1343,7 @@
       if (input && document.activeElement !== input) input.value = t || "";
     });
     if (MODE === "home") renderTable();
+    window.CPT?.renderAlerts?.();
     pushAlerts(1);
   }
 
@@ -1585,7 +1590,7 @@
     if (!btn) return;
     const fav = state.watchlist.has(state.coinPageSym);
     btn.setAttribute("aria-pressed", fav);
-    btn.textContent = fav ? "♥ In watchlist" : "♡ Add to watchlist";
+    btn.lastChild.textContent = fav ? "In watchlist" : "Add to watchlist";
   }
 
   /* ------------------------------------------------------------------
@@ -1777,21 +1782,15 @@
     });
   }
 
+  const curSelect = document.querySelector(".cur-select");
   function applyCurrency(curr) {
     state.currency = curr;
     if (!IS_EMBED) store.set("cpt_curr", curr);
-    document.querySelectorAll("[data-curr]").forEach(b => {
-      const on = b.getAttribute("data-curr") === curr;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-pressed", on);
-    });
-    document.querySelectorAll(".fiat-select").forEach(sel => { sel.value = FIAT_SIGN[curr] ? curr : ""; sel.classList.toggle("active", Boolean(FIAT_SIGN[curr])); });
+    if (curSelect) curSelect.value = curr;
     // Fiat needs the exchange rates: prices show "—" until they arrive, then everything re-renders.
     if (FIAT_SIGN[curr] && !fx[curr]) loadFx().then(() => { if (state.currency === curr) deferRender(rerender); });
   }
-  document.querySelectorAll(".fiat-select").forEach(sel => sel.addEventListener("change", () => {
-    applyCurrency(sel.value || "USD"); deferRender(rerender);
-  }));
+  if (curSelect) curSelect.addEventListener("change", () => { applyCurrency(curSelect.value); deferRender(rerender); });
 
   function rerender() {
     if (MODE === "home") renderTable();
@@ -1911,6 +1910,10 @@
     (window.dataLayer = window.dataLayer || []).push({ event: "cpt_pip_open", coins: syms.length });
   }
 
+  // One icon set (assets/icons.svg, scripts/lib/nav.mjs): its address, with the build's hash, comes from the header.
+  const icons = document.querySelector(".mainnav use")?.getAttribute("href").split("#")[0];
+  const ico = name => icons ? `<svg class="ico" aria-hidden="true"><use href="${icons}#${name}"/></svg>` : "";
+  const pickList = key => document.querySelector(`[data-sector="${key}"]`).click();
   const actions = {
     pip(el) { if (PIP_OK) openPip(el.dataset.sym).catch(() => showToast("The pop-out ticker couldn't open in this browser window.")); },
     "toggle-index"(el) {
@@ -1952,7 +1955,8 @@
     "clear-alert": el => setAlert(el.dataset.sym),
     "show-alert"() { $("price-alert").open = true; },
     theme: el => applyTheme(el.getAttribute("data-theme-val")),
-    curr(el) { applyCurrency(el.getAttribute("data-curr")); deferRender(rerender); },
+    "nav-prices": () => pickList("ALL"),
+    "nav-watch": () => pickList("WATCH"),
     sector(el) {
       state.sector = el.dataset.sector;
       document.querySelectorAll("[data-action=sector]").forEach(p => {
@@ -2058,15 +2062,15 @@
     const c = state.coins.get(sym);
     if ($("md-holdval") && state.activeModalSym === sym) $("md-holdval").textContent = qty > 0 ? "= " + fmtPrice(qty * c.price) : "";
     if ($("md-pnl") && state.activeModalSym === sym) { $("md-pnl").textContent = pnlText(pnlOf(c)); $("md-pnl").className = pnlClass(pnlOf(c)); }
-    if (kept && qty > 0 && input.id === "md-hold") showToast(`💼 Saved: ${qty} ${sym}. See it under “My bag”.`);
+    if (kept && qty > 0 && input.id === "md-hold") showToast(`💼 Saved: ${qty} ${sym}. See it under “My holdings”.`);
   });
 
   document.addEventListener("keydown", e => {
     const search = $("searchInput") || $("quickSearch");
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-    if (e.key === "Enter" && /^(md|cp)-alert$/.test(e.target.id)) {
+    if (e.key === "Enter" && /^(md|cp|al)-alert$/.test(e.target.id)) {
       e.preventDefault();
-      actions["save-alert"](e.target.parentElement.querySelector("[data-action=save-alert]"));
+      actions["save-alert"](e.target.closest("div").querySelector("[data-action=save-alert]"));
     } else if (e.key === "/" && search && !typing) {
       e.preventDefault();
       search.focus();
@@ -2113,7 +2117,7 @@
     syncMoversTf();
     if (state.moverTf === "7d") loadOpen7();
     // Sector hub pages link here as /?sector=AI etc.
-    const pre = params.get("sector");
+    const pre = location.hash === "#watchlist" ? "WATCH" : params.get("sector");
     const chip = pre && document.querySelector(`[data-action=sector][data-sector="${CSS.escape(pre)}"]`);
     if (chip) actions.sector(chip); else renderTable();
   } else if (MODE === "coin") {
@@ -2179,21 +2183,21 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "menu-item install-item";
-      btn.textContent = label;
+      btn.innerHTML = ico("phone") + label;
       btn.addEventListener("click", onClick);
-      menu.insertBefore(btn, menu.querySelector(".menu-item"));
+      menu.querySelector(".menu-grid").append(btn);
     });
   }
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
     installPrompt = e;
-    addInstallItem("📲 Install as an app", async () => {
+    addInstallItem("Install as an app", async () => {
       installPrompt.prompt();
       const choice = await installPrompt.userChoice;
       if (choice.outcome === "accepted") document.querySelectorAll(".install-item").forEach(b => b.remove());
     });
   });
   if (isIOS && !standalone && MODE !== "embed") {
-    addInstallItem("📲 Add to Home Screen", () => showToast("In Safari, tap the Share button, then “Add to Home Screen”."));
+    addInstallItem("Add to Home Screen", () => showToast("In Safari, tap the Share button, then “Add to Home Screen”."));
   }
 })();

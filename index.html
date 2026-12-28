@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="cpt-agent" content="/assets/agent.min.js?v=528d1a7801" />
-  <meta name="cpt-push" content="/assets/push.min.js?v=ef6ea25e0a" />
+  <meta name="cpt-push" content="/assets/push.min.js?v=32e60c9323" />
   <meta name="cpt-screener" content="/assets/screener.min.js?v=0813ff3a6d" />
   <meta name="color-scheme" content="dark light" />
 
@@ -23,7 +23,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Cloudflare Pages turns preload/preconnect links into 103 Early Hints automatically -->
-  <link rel="preload" href="/assets/app.min.css?v=cc47fea86f" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=38f24fd7ea" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -96,12 +96,12 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=cc47fea86f" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=38f24fd7ea" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
   <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=aac01c8988" defer></script>
-  <script src="/assets/flash.min.js?v=28dd227543" defer></script>
-  <script src="/assets/home-plus.min.js?v=252df57e50" defer></script>
+  <script src="/assets/app.min.js?v=c836853a64" defer></script>
+  <script src="/assets/flash.min.js?v=4e39d61218" defer></script>
+  <script src="/assets/home-plus.min.js?v=ec3536d3d4" defer></script>
   <script src="/assets/liq.min.js?v=b404b18f31" defer></script>
   <script src="/assets/bell.min.js?v=89b68a69b7" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
@@ -116,59 +116,68 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
   <div id="appShell">
     <header class="topbar">
-      <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input type="search" id="searchInput" placeholder="Search or filter coins…" aria-label="Search coins by name, ticker or sector, or filter them in plain words" autocomplete="off" />
-        <kbd class="search-kbd" aria-hidden="true">/</kbd>
-      </div>
-      <div class="topbar-actions">
-        <details class="pop live-pop">
-          <summary aria-label="Live feed status"><span class="pulse-dot" aria-hidden="true"></span><span class="hide-mobile">Live</span></summary>
-          <div class="pop-panel" role="group" aria-label="Exchange feeds">
-            <p class="pop-title">Streaming from the exchanges</p>
-            <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
-            <p><span class="feed-badge" id="badgeBN">BN: INIT</span> Binance</p>
-            <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
-            <p class="pop-note"><strong id="tickCounter">0</strong> price updates • <strong id="assetCountTop">0</strong> coins • data stays in your browser</p>
+    <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="#prices" aria-current="page" data-action="nav-prices"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg><span>Prices</span></a>
+      <a href="#watchlist" data-action="nav-watch"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Watchlist</span></a>
+      <a href="#alerts"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Alerts</span></a>
+      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>Tools</span></a>
+      <details class="pop menu-pop">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#menu"/></svg><span>Menu</span></summary>
+        <div class="pop-panel menu-list">
+          <p class="menu-title">Go to</p>
+          <div class="menu-grid">
+            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a>
+            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg>Weekly report</a>
+            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg>Compare coins</a>
+            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg>Coin Race</a>
+            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg>Website widget</a>
+            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#info"/></svg>About and data</a>
+            <a class="menu-item" href="#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#help"/></svg>Help and questions</a>
           </div>
-        </details>
-        <div class="btn-group" role="group" aria-label="Price currency">
-          <button type="button" class="btn-toggle" data-action="curr" data-curr="USD">$</button>
-          <button type="button" class="btn-toggle" data-action="curr" data-curr="BTC">₿</button>
-          <button type="button" class="btn-toggle" data-action="curr" data-curr="ETH">Ξ</button>
-          <button type="button" class="btn-toggle" data-action="curr" data-curr="SOL">◎</button>
+          <p class="menu-title">Your data, saved in this browser</p>
+          <div class="menu-grid">
+            <button type="button" class="menu-item" id="syncBtn"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#copy"/></svg>Copy to another device</button>
+            <button type="button" class="menu-item" id="backupExport"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#download"/></svg>Back up to a file</button>
+            <button type="button" class="menu-item" id="backupImport"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#upload"/></svg>Restore a backup</button>
+            <button type="button" class="menu-item" data-action="csv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#table"/></svg>Download table (CSV)</button>
+          </div>
+          <p class="menu-title">Price table</p>
+          <div class="menu-grid">
+            <button type="button" class="menu-item" id="densityBtn" data-action="density" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#rows"/></svg>Compact rows</button>
+            <button type="button" class="menu-item" id="tvBtn"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tv"/></svg>Market TV (full screen)</button>
+          </div>
+          <fieldset class="col-picks"><legend>Columns</legend>
+            <label><input type="checkbox" data-col="c7" checked /> 7-day change</label>
+            <label><input type="checkbox" data-col="spark" checked /> 7-day chart</label>
+            <label><input type="checkbox" data-col="mcap" checked /> Market cap</label>
+            <label><input type="checkbox" data-col="vol" checked /> Volume</label>
+          </fieldset>
+          <p class="menu-title">Theme</p>
+          <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" aria-pressed="false"><span class="swatch sw-light" aria-hidden="true"></span>Light</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" aria-pressed="false"><span class="swatch sw-kali" aria-hidden="true"></span>Kali style</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" aria-pressed="false"><span class="swatch sw-parrot" aria-hidden="true"></span>Parrot style</button></div>
         </div>
-        <select class="fiat-select" aria-label="Prices in another currency"><option value="">Fiat</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option></select>
-        <details class="pop menu-pop">
-          <summary aria-label="Menu">☰</summary>
-          <div class="pop-panel menu-list">
-            <p class="pop-title">Theme</p>
-            <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
-            <button type="button" class="menu-item" data-action="open-widget">🧩 Get a free website widget</button>
-            <button type="button" class="menu-item" id="syncBtn">💾 Copy my list to another device</button>
-            <button type="button" class="menu-item" data-action="csv">📥 Download table (CSV)</button>
-            <button type="button" class="menu-item" id="backupExport">🗄️ Back up my data (file)</button>
-            <button type="button" class="menu-item" id="backupImport">♻️ Restore from a backup file</button>
-            <button type="button" class="menu-item" id="tvBtn">📺 Market TV (full screen)</button>
-            <button type="button" class="menu-item" id="densityBtn" data-action="density" aria-pressed="false">📐 Compact rows</button>
-            <fieldset class="col-picks"><legend class="pop-title">Table columns</legend>
-              <label><input type="checkbox" data-col="c7" checked /> 7-day change</label>
-              <label><input type="checkbox" data-col="spark" checked /> 7-day chart</label>
-              <label><input type="checkbox" data-col="mcap" checked /> Market cap</label>
-              <label><input type="checkbox" data-col="vol" checked /> Volume</label>
-            </fieldset>
-            <a class="menu-item" href="/#tools">✨ Tools most sites don't have</a>
-            <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
-            <a class="menu-item" href="/market/">📰 Weekly market report</a>
-            <a class="menu-item" href="/compare/">⚖️ Compare coins</a>
-            <a class="menu-item" href="/race/">🏁 Coin Race</a>
-            <a class="menu-item" href="/convert/">🔁 Crypto converter</a>
-            <a class="menu-item" href="/about/">ℹ️ About &amp; data sources</a>
-          </div>
-        </details>
-      </div>
-    </header>
+      </details>
+    </nav>
+    <div class="search-box">
+      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span>
+      <input type="search" id="searchInput" placeholder="Search or filter coins…" aria-label="Search coins by name, ticker or sector, or filter them in plain words" autocomplete="off" />
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div class="topbar-actions">
+      <details class="pop live-pop">
+        <summary aria-label="Live feed status"><span class="pulse-dot" aria-hidden="true"></span><span>Live</span></summary>
+        <div class="pop-panel" role="group" aria-label="Exchange feeds">
+          <p class="pop-title">Streaming from the exchanges</p>
+          <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
+          <p><span class="feed-badge" id="badgeBN">BN: INIT</span> Binance</p>
+          <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
+          <p class="pop-note"><strong id="tickCounter">0</strong> price updates • <strong id="assetCountTop">0</strong> coins • data stays in your browser</p>
+        </div>
+      </details>
+      <select class="cur-select" aria-label="Show prices in"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option><option value="BTC">₿ BTC</option><option value="ETH">Ξ ETH</option><option value="SOL">◎ SOL</option></select>
+    </div>
+  </header>
 
     <div class="ticker-tape-wrap" aria-hidden="true">
       <div class="ticker-tape" id="tickerTape"></div>
@@ -181,7 +190,6 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <!-- week-fact:start (generated by scripts/build-coin-pages.mjs from content/coin-stats.json — do not edit by hand) -->
         <p class="hero-fact">In the week to <time datetime="2026-12-26">December 26, 2026</time>, 2 of the 10 largest coins (stablecoins aside) fell. <a href="/coin/strk/">Starknet</a> did best of the 110 tracked here, up 37.45%. <a href="/market/">Weekly report</a></p>
         <!-- week-fact:end -->
-        <p class="hero-links"><a href="/heatmap/">🟩 Market heatmap</a><a href="/market/">📰 Weekly report</a><a href="/compare/">⚖️ Compare</a><a href="/race/">🏁 Coin Race</a><a href="/convert/">🔁 Converter</a><a href="/widgets/">🧩 Free widget</a><a href="#bell-brief">🔔 Bell Brief</a><button type="button" data-action="pip">⧉ Pop-out ticker</button></p>
         <div class="hero-stats">
           <div class="stat"><span class="stat-label">Market cap</span><span class="stat-val" id="globalMcap">—</span></div>
           <div class="stat"><span class="stat-label" title="Spot USD and USDT markets on Coinbase and Binance, and on Kraken for coins Binance doesn't list">24h volume<span class="hide-mobile"> (CB+BN)</span></span><span class="stat-val" id="globalVol">—</span></div>
@@ -190,24 +198,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </div>
       </section>
 
-      <section class="feats" id="tools" aria-labelledby="feats-h">
-        <div class="feats-head"><h2 id="feats-h">Tools most price sites don't have</h2><p>Free, no login, live from the exchanges.</p></div>
-        <ul class="feat-grid">
-          <li style="--i:0"><a class="feat" href="#liqBox"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><strong>Live liquidations</strong><span class="feat-txt">Forced futures closes as the exchanges publish them, scored on a Rekt scale.</span><span class="feat-tag">On this page</span></a></li>
-          <li style="--i:1"><a class="feat" href="#gaps-h"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h15M15 3l4 4-4 4M20 17H5M9 13l-4 4 4 4"/></svg></span><strong>Exchange price gaps</strong><span class="feat-txt">Where the same coin costs more on Coinbase, Binance or Kraken right now.</span><span class="feat-tag">On this page</span></a></li>
-          <li style="--i:2"><a class="feat" href="#bell-brief"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a2 2 0 0 0 3.4 0"/></svg></span><strong>Bell Brief</strong><span class="feat-txt">The federal releases most likely to move crypto, at each NYSE bell.</span><span class="feat-tag">On this page</span></a></li>
-          <li style="--i:3"><a class="feat" href="#claim"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>Fact-check a price claim</strong><span class="feat-txt">True, False or Depends, read from stored daily closes.</span><span class="feat-tag">On this page</span></a></li>
-          <li style="--i:4"><a class="feat" href="/coin/btc/#spikes-h"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><strong>Spike check</strong><span class="feat-txt">Did a sudden jump happen on every exchange, or on just one?</span><span class="feat-tag">On every coin page</span></a></li>
-          <li style="--i:5"><a class="feat" href="/coin/btc/#moment-h"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><strong>Price at any minute</strong><span class="feat-txt">Each exchange's one-minute candle for the minute you pick.</span><span class="feat-tag">On every coin page</span></a></li>
-          <li style="--i:6"><a class="feat" href="/coin/btc/#depth-h"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 9 4 4 3-3 6 6"/></svg></span><strong>Slippage check</strong><span class="feat-txt">What a big order would really cost on each order book.</span><span class="feat-tag">On every coin page</span></a></li>
-          <li style="--i:7"><a class="feat" href="/coin/btc/#walls-h"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V11M10 20V5M15 20v-6M20 20V8"/></svg></span><strong>Order book walls</strong><span class="feat-txt">Where the big buy and sell orders are waiting.</span><span class="feat-tag">On every coin page</span></a></li>
-        </ul>
-      </section>
-
-      <div class="chips" role="group" aria-label="Filter coins">
+      <p class="table-hint">Tap <span aria-hidden="true">☆</span><span class="sr-only">the star</span> to watch a coin, its name for charts and tools, or <span aria-hidden="true">⋯</span><span class="sr-only">the more button</span> to set an alert or type what you hold.</p>
+      <div class="chips" id="watchlist" role="group" aria-label="Filter coins">
         <button type="button" class="chip active" data-action="sector" data-sector="ALL" aria-pressed="true">All <span class="count" id="cnt-ALL">0</span></button>
-        <button type="button" class="chip" data-action="sector" data-sector="WATCH" aria-pressed="false">★ Watchlist <span class="count" id="cnt-WATCH">0</span></button>
-        <button type="button" class="chip" data-action="sector" data-sector="BAG" aria-pressed="false">💼 My bag <span class="count" id="cnt-BAG">0</span></button>
+        <button type="button" class="chip" data-action="sector" data-sector="WATCH" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg>Watchlist <span class="count" id="cnt-WATCH">0</span></button>
+        <button type="button" class="chip" data-action="sector" data-sector="BAG" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bag"/></svg>My holdings <span class="count" id="cnt-BAG">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="L1" aria-pressed="false">Layer 1 <span class="count" id="cnt-L1">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="AI" aria-pressed="false">AI <span class="count" id="cnt-AI">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="DePIN" aria-pressed="false">DePIN <span class="count" id="cnt-DePIN">0</span></button>
@@ -277,7 +272,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </div>
 
       <div class="table-footer">
-        <span class="muted">Showing <strong id="showingCount">0</strong> coins. Tap a coin for its full page, or <span aria-hidden="true">⋯</span> for alerts, holdings and exchange prices.</span>
+        <span class="muted">Showing <strong id="showingCount">0</strong> coins</span>
         <span class="table-footer-actions">
           <button type="button" class="action-btn btn-accent" id="showAllBtn" data-action="show-all" hidden>Show all coins</button>
           <button type="button" class="action-btn" data-action="expand">+ Show ~100 more Binance pairs</button>
@@ -297,6 +292,58 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </div>
         </div>
         <div class="mover-cards" id="moversList"><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div></div>
+      </section>
+
+      <section class="page-section alerts" id="alerts" aria-labelledby="alerts-h" data-lazy-script="/assets/receipts.min.js?v=c1e91c866c">
+        <h2 id="alerts-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg>Price alerts</h2>
+        <p>Pick a coin and a price. You get a beep and a notification when the coin crosses it. No account needed.</p>
+        <div class="alert-grid">
+          <div>
+            <div class="alert-row" role="group" aria-label="New price alert">
+              <label for="alCoin">Coin<select id="alCoin" class="form-select"><option value="BTC">Bitcoin (BTC)</option></select></label>
+              <label for="al-alert">Price in USD<input type="number" step="any" min="0" inputmode="decimal" id="al-alert" class="bag-input" /></label>
+              <button type="button" class="action-btn btn-accent" id="alSave" data-action="save-alert" data-sym="BTC" data-input="al-alert">Save alert</button>
+            </div>
+            <p class="muted" id="alNow">&nbsp;</p>
+            <h3>Your alerts</h3>
+            <ul class="alert-list" id="alertList"><li class="muted">None yet. The alerts you save are listed here.</li></ul>
+            <p class="push-line">Kept in this browser. Works while the home page or the coin's page is open.</p>
+          </div>
+          <div>
+            <h3>How it works</h3>
+            <ol class="alert-steps">
+              <li>Pick a coin, type a price above or below the one now, then tap <strong>Save alert</strong>.</li>
+              <li>If your browser asks, allow notifications.</li>
+              <li>To get it with this site closed too, tap <strong>Also alert me when this site is closed</strong> after you save.</li>
+            </ol>
+            <p>On an iPhone or iPad, first add this site to your Home Screen and open it from there. In a browser tab you get only the beep and a message on the page.</p>
+            <p><button type="button" class="action-btn" id="alertTest">Send me a test alert</button></p>
+            <ol class="alert-log" id="alertTestOut" aria-live="polite" hidden></ol>
+          </div>
+          <div>
+            <h3>Alerts for big moves</h3>
+            <form id="moveAlertForm" class="move-alert-form" data-lazy-skip>
+              <label>Alert me when a coin moves
+                <select name="maPct" class="form-select"><option value="0">off</option><option value="2">2%</option><option value="3">3%</option><option value="5">5%</option><option value="10">10%</option></select></label>
+              <label>within
+                <select name="maMins" class="form-select"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option></select></label>
+              <label>for
+                <select name="maScope" class="form-select"><option value="watch">my watchlist</option><option value="all">every coin</option></select></label>
+            </form>
+            <p class="muted" id="moveAlertStatus">Off. Pick a percentage to turn it on.</p>
+            <h3>Alerts for what I hold</h3>
+            <form id="bagAlertForm" class="move-alert-form" data-lazy-skip>
+              <label>Alert me when my total rises above $<input name="above" type="number" min="0" step="any" inputmode="decimal" class="form-input" placeholder="amount" /></label>
+              <label>or falls below $<input name="below" type="number" min="0" step="any" inputmode="decimal" class="form-input" placeholder="amount" /></label>
+            </form>
+            <p class="muted" id="bagAlertStatus">Off. Type an amount to turn it on.</p>
+          </div>
+          <div>
+            <h3>Alert history <span class="muted">· this browser only</span></h3>
+            <ol class="alert-log" id="alertLog"></ol>
+            <label class="keep-alerts"><input type="checkbox" id="keepAlerts" /> Keep price alerts after they fire (each re-arms once the price is 0.5% away from it)</label>
+          </div>
+        </div>
       </section>
 
       <section class="gaps" aria-labelledby="gaps-h">
@@ -322,7 +369,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <link rel="stylesheet" href="/assets/bell.min.css?v=c67587b596" />
       <section class="bell-box" id="bell-brief" aria-labelledby="bell-h" data-cutoff="2026-12-24T18:05:00.000Z" data-btc="49238.7" data-next='[{&quot;edition&quot;:&quot;open&quot;,&quot;at&quot;:&quot;2026-12-28T14:25:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;close&quot;,&quot;at&quot;:&quot;2026-12-28T21:05:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;open&quot;,&quot;at&quot;:&quot;2026-12-29T14:25:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;close&quot;,&quot;at&quot;:&quot;2026-12-29T21:05:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;open&quot;,&quot;at&quot;:&quot;2026-12-30T14:25:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;close&quot;,&quot;at&quot;:&quot;2026-12-30T21:05:00.000Z&quot;,&quot;early&quot;:false}]'>
         <div class="bell-head">
-          <h2 id="bell-h"><span class="bell-icon" aria-hidden="true">🔔</span>Bell Brief <span class="muted bell-ed">Early closing bell, Thu, Dec 24</span></h2>
+          <h2 id="bell-h"><span class="bell-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#landmark"/></svg></span>Bell Brief <span class="muted bell-ed">Early closing bell, Thu, Dec 24</span></h2>
           <p class="bell-clock"><span id="bellNext">Next: opening bell, Dec 28, 9:25 am ET</span><span class="bell-bar" aria-hidden="true"><span id="bellBar"></span></span></p>
         </div>
         <p class="bell-lede">Up to three official releases most likely to move crypto, published 5 minutes before the NYSE opening bell and 5 minutes after the close (this edition: Dec 24, 1:05 pm ET).</p>
@@ -359,28 +406,6 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <h2 id="flash-h">Newsflash <span class="muted">· live, from exchange prices</span></h2>
         </div>
         <ol class="flash-list" id="flashList" aria-live="polite"><li class="flash-empty">Watching every coin for sharp moves against the market and new 24-hour highs or lows.</li></ol>
-        <details class="flash-tools" data-src="/assets/receipts.min.js?v=b7d0e1c4c6">
-          <summary>Move alerts &amp; alert history</summary>
-          <form id="moveAlertForm" class="move-alert-form">
-            <label>Alert me when a coin moves
-              <select name="maPct" class="form-select"><option value="0">off</option><option value="2">2%</option><option value="3">3%</option><option value="5">5%</option><option value="10">10%</option></select></label>
-            <label>within
-              <select name="maMins" class="form-select"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option></select></label>
-            <label>for
-              <select name="maScope" class="form-select"><option value="watch">my watchlist</option><option value="all">every coin</option></select></label>
-          </form>
-          <p class="muted" id="moveAlertStatus">Off.</p>
-          <form id="bagAlertForm" class="move-alert-form">
-            <label>Alert me when my holdings total rises above $<input name="above" type="number" min="0" step="any" inputmode="decimal" class="form-input" placeholder="amount" /></label>
-            <label>or falls below $<input name="below" type="number" min="0" step="any" inputmode="decimal" class="form-input" placeholder="amount" /></label>
-          </form>
-          <p class="muted" id="bagAlertStatus">Off. Enter what you hold in the table's Holdings column first.</p>
-          <label class="keep-alerts"><input type="checkbox" id="keepAlerts" /> Keep price alerts after they fire (each re-arms once the price is 0.5% away from it)</label>
-          <h3>Alert history <span class="muted">· this browser only</span></h3>
-          <p><button type="button" class="action-btn" id="alertTest">Send me a test alert</button> <span class="muted">Checks the sound, notifications and, if you turned them on, alerts with the site closed.</span></p>
-          <ol class="alert-log" id="alertTestOut" aria-live="polite" hidden></ol>
-          <ol class="alert-log" id="alertLog"></ol>
-        </details>
         <p class="disclaimer">Newsflash lines are computed automatically from live Coinbase, Binance and Kraken prices while this page is open, and from Coinbase's public market list (checked at most every 6 hours): measured facts, not news reports or advice.</p>
       </section>
 
@@ -406,29 +431,66 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
       <!-- claim-check:end -->
 
+      <!-- tools:start (generated by scripts/build-coin-pages.mjs from scripts/lib/nav.mjs, do not edit by hand) -->
+      <section class="feats" id="tools" aria-labelledby="feats-h">
+        <h2 id="feats-h">Free crypto tools, and how to use each one</h2>
+        <h3>Market pages <span class="muted">also in the menu</span></h3>
+        <ul class="feat-grid">
+          <li><a class="feat" href="/heatmap/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg></span><strong>Market heatmap</strong><span class="feat-txt">The whole market at a glance. Bigger box, bigger coin; green is up. Tap a box to open the coin.</span></a></li>
+          <li><a class="feat" href="/market/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg></span><strong>Weekly report</strong><span class="feat-txt">What rose, what fell and which sectors led, every Monday. Follow it by feed.</span></a></li>
+          <li><a class="feat" href="/compare/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg></span><strong>Compare coins</strong><span class="feat-txt">Two coins side by side: returns, size and how widely each one swings.</span></a></li>
+          <li><a class="feat" href="/race/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg></span><strong>Coin Race</strong><span class="feat-txt">Pick up to six coins and a start time, then watch who gains most. Share the link.</span></a></li>
+          <li><a class="feat" href="/convert/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg></span><strong>Converter</strong><span class="feat-txt">Any coin to any coin or 20 currencies. Type on either side.</span></a></li>
+          <li><a class="feat" href="/widgets/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg></span><strong>Website widget</strong><span class="feat-txt">Put live prices on your own site: pick coins, copy one line of HTML.</span></a></li>
+        </ul>
+        <h3>Live on this page <span class="muted">scroll up, or tap one</span></h3>
+        <ul class="feat-grid">
+          <li><a class="feat" href="#gaps-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#gap"/></svg></span><strong>Exchange price gaps</strong><span class="feat-txt">Where the same coin costs more on one exchange than another, live.</span></a></li>
+          <li><a class="feat" href="#liqBox"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bolt"/></svg></span><strong>Live liquidations</strong><span class="feat-txt">Futures bets closed by force, as exchanges publish them. A higher Rekt score is a bigger minute.</span></a></li>
+          <li><a class="feat" href="#bell-brief"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#landmark"/></svg></span><strong>Bell Brief</strong><span class="feat-txt">The official US releases most likely to move crypto, before the NYSE opens and after it closes.</span></a></li>
+          <li><a class="feat" href="#flash-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#flash"/></svg></span><strong>Newsflash</strong><span class="feat-txt">Sharp moves and new 24-hour highs or lows, listed as they happen.</span></a></li>
+          <li><a class="feat" href="#claim"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#check"/></svg></span><strong>Fact-check a claim</strong><span class="feat-txt">Type “SOL is up 300% this year” and get True, False or Depends.</span></a></li>
+          <li><a class="feat" href="#prices"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span><strong>Search in plain words</strong><span class="feat-txt">Type “AI coins up 5% today” in the search box and the table shows only those.</span></a></li>
+          <li><button type="button" class="feat" data-action="pip"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#popout"/></svg></span><strong>Pop-out ticker</strong><span class="feat-txt">A small window of live prices that stays on top of your other windows (Chrome or Edge on a computer).</span></button></li>
+        </ul>
+        <h3>On every coin's page <span class="muted">tap one to see it on Bitcoin's</span></h3>
+        <ul class="feat-grid">
+          <li><a class="feat" href="/coin/btc/#price-alert"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg></span><strong>Price alert</strong><span class="feat-txt">Under the coin's price: type a price, save, and get told when it is reached.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#ex-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#exchange"/></svg></span><strong>Exchange prices</strong><span class="feat-txt">The coin's price on Coinbase, Binance and Kraken, and the gap between them.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#spikes-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#spike"/></svg></span><strong>Spike check</strong><span class="feat-txt">Did a sudden jump happen on every exchange, or on just one?</span></a></li>
+          <li><a class="feat" href="/coin/btc/#flow-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#flow"/></svg></span><strong>Buyers vs sellers</strong><span class="feat-txt">Live trades, split into bought and sold. Above 50% means buyers took more.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#depth-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#cost"/></svg></span><strong>Big-order cost</strong><span class="feat-txt">Type an order size to see how far it would push the price (slippage).</span></a></li>
+          <li><a class="feat" href="/coin/btc/#walls-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#walls"/></svg></span><strong>Order book walls</strong><span class="feat-txt">Where the biggest buy and sell orders are waiting right now.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#moves-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#calendar"/></svg></span><strong>Busy hours</strong><span class="feat-txt">The hours of the day when the coin usually moves most, in your time zone.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#moment-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#clock"/></svg></span><strong>Price at any minute</strong><span class="feat-txt">Pick a past date and minute to see what each exchange traded at.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#tm-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#back"/></svg></span><strong>What if I’d bought</strong><span class="feat-txt">Pick an amount and a past date to see what it would be worth now.</span></a></li>
+        </ul>
+      </section>
+      <!-- tools:end -->
+
       <section class="page-section prose" aria-labelledby="how-h">
         <h2 id="how-h">How CryptoPriceTicker.com works</h2>
         <div class="methodology-grid">
           <div>
-            <h3>⚡ Straight from the exchanges</h3>
+            <h3>Straight from the exchanges</h3>
             <p>Your browser opens WebSocket connections to <strong>Coinbase</strong>, <strong>Binance</strong> and <strong>Kraken</strong> and shows new prices as they arrive: about once a second from Binance, every five seconds from Coinbase, and trade by trade from Kraken. The small CB/BN/KR badge on every row shows which exchange sent the latest price.</p>
           </div>
           <div>
-            <h3>📊 Market cap, volume &amp; depth</h3>
+            <h3>Market cap, volume &amp; depth</h3>
             <p>Market cap is the live price × circulating supply (supply data last refreshed <span id="registryDate">recently</span>). Volume is the 24h total of the coin's USD/USDT markets on Coinbase and Binance; Kraken counts for coins Binance doesn't list. Each coin's details panel and page show real order-book depth within ±2% of the price, measured live from Binance.</p>
           </div>
           <div>
-            <h3>🔒 Privacy-first by design</h3>
-            <p>No account and no ads. Your watchlist, bag quantities and alerts are saved only in this browser, unless you turn on alerts with the site closed: then each alert's coin and price is kept on our server until it is sent. A sync link copies your watchlist and quantities to another device, and anyone with that link can see them.</p>
+            <h3>Privacy-first by design</h3>
+            <p>No account and no ads. Your watchlist, holdings and alerts are saved only in this browser, unless you turn on alerts with the site closed: then each alert's coin and price is kept on our server until it is sent. A sync link copies your watchlist and quantities to another device, and anyone with that link can see them.</p>
           </div>
           <div id="history">
-            <h3>📅 Back and live since October 2026</h3>
+            <h3>Back and live since October 2026</h3>
             <p>The original CryptoPriceTicker.com went offline in 2022. Its owner relaunched it on October 23, 2026 as a new, privacy-first live price site with <a href="https://github.com/usaflees/cpt">public source code</a>. It is maintained and updated every week; see the <a href="/about/#history-h">history</a>.</p>
           </div>
         </div>
       </section>
 
-      <section class="page-section prose faq" aria-labelledby="faq-h">
+      <section class="page-section prose faq" id="faq" aria-labelledby="faq-h">
         <h2 id="faq-h">Frequently asked questions</h2>
         <details>
           <summary>Are these prices real-time?</summary>
@@ -440,19 +502,19 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </details>
         <details>
           <summary>How do price alerts work?</summary>
-          <p>Open a coin's page, tap the price alert button under its price, type a price in USD and save. You hear a beep and get a notification when the live price crosses it while the home page or that coin's page is open. To get it with the site closed too, tap <strong>Also alert me when this site is closed</strong> after you save: our server then checks prices about once a minute. On an iPhone or iPad, first add this site to your Home Screen and open it from there: a browser tab only beeps and shows a message.</p>
+          <p>Tap <a href="#alerts">Alerts</a>, pick a coin, type a price in USD and save. Each coin's page has the same button under its price. You hear a beep and get a notification when the live price crosses it while the home page or that coin's page is open. To get it with the site closed too, tap <strong>Also alert me when this site is closed</strong> after you save: our server then checks prices about once a minute. On an iPhone or iPad, first add this site to your Home Screen and open it from there: a browser tab only beeps and shows a message.</p>
         </details>
         <details>
           <summary>Can I add a live crypto ticker to my own website?</summary>
-          <p>Yes, for free. Open the menu (☰) and choose <strong>Get a free website widget</strong>, or go to the <a href="/widgets/">widgets page</a>, to pick a scrolling bar, a card grid or a single-coin card, then paste the HTML snippet into your page. The widget runs in its own frame, so it adds no scripts to your site.</p>
+          <p>Yes, for free. Open <strong>Menu</strong> and choose <a href="/widgets/">Website widget</a> to pick a scrolling bar, a card grid or a single-coin card, then paste the HTML snippet into your page. The widget runs in its own frame, so it adds no scripts to your site.</p>
         </details>
         <details>
           <summary>Can I keep a crypto ticker on my desktop?</summary>
-          <p>Yes, with nothing to install. In Chrome or Edge on a computer, click <strong>⧉ Pop-out ticker</strong> near the top of this page: up to 8 coins from your watchlist (or the top 8 coins) open in a small window that stays on top of your other windows and keeps updating live. Other browsers don't support it yet; there, keep this page open in its own window.</p>
+          <p>Yes, with nothing to install. In Chrome or Edge on a computer, click <strong>Pop-out ticker</strong> under <a href="#tools">Tools</a> on this page: up to 8 coins from your watchlist (or the top 8 coins) open in a small window that stays on top of your other windows and keeps updating live. Other browsers don't support it yet; there, keep this page open in its own window.</p>
         </details>
         <details>
           <summary>Can I see crypto prices in EUR, GBP, INR and more?</summary>
-          <p>Yes. Pick a currency in the <strong>Fiat</strong> menu at the top: EUR, GBP, CAD, AUD, JPY, INR, BRL or KRW. Prices are still streamed in US dollars and converted at Coinbase's public reference rates, fetched when the page loads. The <a href="/convert/">crypto converter</a> covers 20 currencies.</p>
+          <p>Yes. Pick a currency from the list at the top: EUR, GBP, CAD, AUD, JPY, INR, BRL or KRW, or BTC, ETH and SOL. Prices are still streamed in US dollars and converted at Coinbase's public reference rates, fetched when the page loads. The <a href="/convert/">crypto converter</a> covers 20 currencies.</p>
         </details>
         <details>
           <summary>Is this investment advice?</summary>
@@ -632,7 +694,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <footer class="container site-footer" style="padding-top:0">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
         <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" />CryptoPriceTicker.com — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Crypto converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
-        <span class="kbd-hint">Shortcuts: <kbd>/</kbd> search • 📌 pin a price to the tab title • 🧩 embed a widget</span>
+        <span class="kbd-hint">Shortcut: press <kbd>/</kbd> to search</span>
       </div>
       <p class="disclaimer">Not financial advice. Prices come from Coinbase, Binance and Kraken public market-data feeds and may be delayed or inaccurate.</p>
     </footer>

@@ -3,6 +3,7 @@
 // which assets/bell.js swaps in when a newer edition exists than the static page shows. Keep the "How the Bell
 // Brief is chosen" text in step with the scoring rule in scripts/lib/bell-core.mjs. Plain JavaScript only (Intl).
 import { esc, usd, pctText, pctClass } from "./format.mjs";
+import { ico } from "./nav.mjs";
 
 export const etTime = iso => new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).replace(" AM", " am").replace(" PM", " pm") + " ET";
 export const etDay = iso => new Date(iso).toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" });
@@ -23,7 +24,7 @@ export function bellSection(bell) {
   const first = !ed ? `<li class="bell-quiet">The first edition arrives with the next bell${next[0] ? `: ${etTime(next[0].at)}` : ""}.</li>` : "";
   return `<section class="bell-box" id="bell-brief" aria-labelledby="bell-h"${ed ? ` data-cutoff="${ed.cutoff}" data-btc="${ed.btcAtCutoff ?? ""}"` : ""} data-next='${esc(JSON.stringify(next.map(({ edition, at, early }) => ({ edition, at, early }))))}'>
         <div class="bell-head">
-          <h2 id="bell-h"><span class="bell-icon" aria-hidden="true">🔔</span>Bell Brief${ed ? ` <span class="muted bell-ed">${bellName(ed.edition, ed.earlyClose)}, ${etDay(ed.cutoff)}</span>` : ""}</h2>
+          <h2 id="bell-h"><span class="bell-icon" aria-hidden="true">${ico("landmark")}</span>Bell Brief${ed ? ` <span class="muted bell-ed">${bellName(ed.edition, ed.earlyClose)}, ${etDay(ed.cutoff)}</span>` : ""}</h2>
           <p class="bell-clock"><span id="bellNext">${esc(nextText)}</span><span class="bell-bar" aria-hidden="true"><span id="bellBar"></span></span></p>
         </div>
         <p class="bell-lede">Up to three official releases most likely to move crypto, published 5 minutes before the NYSE opening bell and 5 minutes after the close${ed ? ` (this edition: ${etTime(ed.cutoff)})` : ""}.</p>

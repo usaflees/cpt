@@ -9,7 +9,7 @@
   <meta name="description" content="Solana vs Sui: two fast chains that have both stopped more than once. How SOL and SUI differ in design and supply, and which did better over 1 year." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/compare/sol-vs-sui/" />
-  <link rel="preload" href="/assets/app.min.css?v=cc47fea86f" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=38f24fd7ea" as="style" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -44,39 +44,44 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=cc47fea86f" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=38f24fd7ea" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
   <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=aac01c8988" defer></script>
+  <script src="/assets/app.min.js?v=c836853a64" defer></script>
 </head>
 <body data-page="compare">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
-    <a class="topbar-link" href="/">← All prices</a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg><span>Prices</span></a>
+      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Watchlist</span></a>
+      <a href="/#alerts"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Alerts</span></a>
+      <a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>Tools</span></a>
+      <details class="pop menu-pop">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#menu"/></svg><span>Menu</span></summary>
+        <div class="pop-panel menu-list">
+          <p class="menu-title">Go to</p>
+          <div class="menu-grid">
+            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a>
+            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg>Weekly report</a>
+            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg>Compare coins</a>
+            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg>Coin Race</a>
+            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg>Website widget</a>
+            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#info"/></svg>About and data</a>
+            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#help"/></svg>Help and questions</a>
+          </div>
+          <p class="menu-title">Theme</p>
+          <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" aria-pressed="false"><span class="swatch sw-light" aria-hidden="true"></span>Light</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" aria-pressed="false"><span class="swatch sw-kali" aria-hidden="true"></span>Kali style</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" aria-pressed="false"><span class="swatch sw-parrot" aria-hidden="true"></span>Parrot style</button></div>
+        </div>
+      </details>
+    </nav>
     <div class="search-box quick-search">
-      <span class="search-icon" aria-hidden="true">🔍</span>
+      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span>
       <input type="search" id="quickSearch" placeholder="Search coins…" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
-    </div>
-    <div class="topbar-actions">
-      <details class="pop menu-pop">
-        <summary aria-label="Menu">☰</summary>
-        <div class="pop-panel menu-list">
-          <p class="pop-title">Theme</p>
-          <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
-          <button type="button" class="menu-item" data-action="open-widget">🧩 Get a free website widget</button>
-          <a class="menu-item" href="/widgets/">📐 Widget gallery &amp; docs</a>
-          <a class="menu-item" href="/#tools">✨ Tools most sites don't have</a>
-          <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
-          <a class="menu-item" href="/market/">📰 Weekly market report</a>
-          <a class="menu-item" href="/compare/">⚖️ Compare coins</a>
-          <a class="menu-item" href="/race/">🏁 Coin Race</a>
-          <a class="menu-item" href="/convert/">🔁 Crypto converter</a>
-          <a class="menu-item" href="/about/">ℹ️ About &amp; data sources</a>
-        </div>
-      </details>
     </div>
   </header>
 
@@ -85,7 +90,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="hero" aria-labelledby="cmp-h">
       <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sol.svg" alt="" width="20" height="20" decoding="async" /></span><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sui.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="cmp-h" class="hero-title">Solana vs Sui (SOL vs SUI)</h1></div>
       <p class="hero-facts">As of <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close): Solana closed at $59.98 and Sui at $0.5707, so 1 SOL = 105.1 SUI.</p>
-      <p class="hero-actions"><a class="action-btn btn-accent" href="/coin/sol/">⚡ Live SOL price</a> <a class="action-btn btn-accent" href="/coin/sui/">⚡ Live SUI price</a> <a class="action-btn" href="/convert/?from=sol&amp;to=sui">🔁 Convert SOL to SUI</a></p>
+      <p class="hero-actions"><a class="action-btn btn-accent" href="/coin/sol/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg>Live SOL price</a> <a class="action-btn btn-accent" href="/coin/sui/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg>Live SUI price</a> <a class="action-btn" href="/convert/?from=sol&amp;to=sui"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Convert SOL to SUI</a></p>
     </section>
 
 

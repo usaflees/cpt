@@ -35,17 +35,18 @@ Backlinks: none was earned by today's site. Never buy links, answer the spam sit
 - Scripts reject unknown flags; read a script's header comment instead of trying `--help`.
 
 ## Where the code misleads
-- Generated: `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, `market/`, the sitemaps, `updates.xml`, `_redirects`, the `weekly-moves` block in
+- Generated: `coin/`, `sector/`, `compare/`, `convert/`, `heatmap/`, `market/`, the sitemaps, `updates.xml`, `_redirects`, the header and menu of every page (from `scripts/lib/nav.mjs`), the `weekly-moves` block in
   `race/index.html`, and in `index.html` the `tableBody` rows and every block between `<name>:start` and `<name>:end` comments (`coin-index`, `sector-index`, `compare-index`, `bell-brief`, `claim-check`,
-  `week-fact`). Edit `scripts/build-coin-pages.mjs`, `scripts/lib/` or `content/*.json`, then rebuild.
+  `week-fact`, `tools`). Edit `scripts/build-coin-pages.mjs`, `scripts/lib/` or `content/*.json`, then rebuild.
 - Adding or renaming a generated file or block: `scripts/classify-change.mjs` must know it, or the weekly data refresh stops. The
   workflow guide lists the other files that read it.
 - `assets/app.css` is layered: later sections override earlier ones. Add changes in the matching late section and check all three
   themes (Light, Kali style, Parrot style) at 320 and 375 px first, then desktop.
 - Strict CSP: no `on*` attributes and no inline scripts except the theme script the build inlines (allowed by its hash).
   Wire UI through `data-action` and the `actions` map in `assets/app.js`.
+- Icons: `ico("name")` from `assets/icons.svg`, always with a visible label, no emoji in buttons, menus or headings. One icon, one meaning.
 - Pages load generated `*.min.css` and `*.min.js` with a content hash (`?v=…`): edit the normal file in `assets/`, then rebuild. seo-lint
-  enforces size budgets (1.5 KB left in app.js, 2 KB in app.css) and a CSP origin allowlist.
+  enforces size budgets (0.8 KB left in app.js, 0.3 KB in app.css) and a CSP origin allowlist.
 - Widgets (`/embed/`) run in narrow iframes: phone-width rules for the site must be scoped to `body:not(.is-embed)`.
 - Prices start as a build-time snapshot (`is-stale`) and go live in the browser. Don't put opacity on the largest
   element, and reserve space for anything JavaScript fills in (layout shift).
