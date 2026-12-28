@@ -10,7 +10,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/market/" />
   <link rel="alternate" type="application/atom+xml" title="CryptoPriceTicker weekly market report" href="/market/feed.xml" />
-  <link rel="preload" href="/assets/app.min.css?v=3c46c423fc" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=fbd333f322" as="style" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -44,10 +44,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=fbd333f322" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
   <script src="/assets/coins.min.js?v=c48e65aa6c" defer></script>
-  <script src="/assets/app.min.js?v=ce0e1d06db" defer></script>
+  <script src="/assets/app.min.js?v=db4178c597" defer></script>
 </head>
 <body data-page="market">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -219,7 +219,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section prose" aria-labelledby="year-h" id="year">
       <h2 id="year-h">Where each coin stands over the year</h2>
-      <p>Rankings from daily closes to December 26, 2026. The 52-week tables cover the 108 coins with a full year of data; the correlation and volatility tables cover every coin with those figures; stablecoins are listed separately. Each coin's own page has the full figures and dates. A fall of 50% needs a 100% rise to get back to where it started, so the last column shows the rise each coin would need to regain its 52-week high.</p>
+      <p>Rankings from daily closes to December 26, 2026. The 52-week tables cover the 108 coins with a full year of data. The correlation and volatility tables cover every coin with those figures, and stablecoins are listed separately. A fall of 50% needs a 100% rise to get back to where it started, so the last column of the first table shows the rise each coin would need to regain its 52-week high.</p>
     </section>
 
     <section class="page-section" aria-labelledby="farthest-from-high-h" id="farthest-from-high">
@@ -293,7 +293,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section" aria-labelledby="least-tied-to-bitcoin-h" id="least-tied-to-bitcoin">
       <h3 id="least-tied-to-bitcoin-h"><a href="#least-tied-to-bitcoin">Least tied to Bitcoin</a></h3>
-      <p class="prose">Correlation of each coin's daily moves with Bitcoin's over the last 90 days: 1 means moving in lockstep, 0 means no relation. The median across the 109 coins is 0.62; these are the lowest.</p>
+      <p class="prose">Correlation of each coin's daily moves with Bitcoin's over the last 90 days: 1 means moving in step, 0 means no link. The median of the 109 coins is 0.62. These are the lowest.</p>
       <div class="table-wrap">
         <table class="history-table sector-table" id="least-tied-to-bitcoin-table">
           <caption class="sr-only">Coins whose daily moves had the lowest 90-day correlation with Bitcoin</caption>
@@ -316,7 +316,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section" aria-labelledby="calmest-h" id="calmest">
       <h3 id="calmest-h"><a href="#calmest">Calmest and wildest over 30 days</a></h3>
-      <p class="prose">Annualized volatility of daily moves over the last 30 days across 110 coins: lower means steadier prices. The calmest ten first, then the wildest ten.</p>
+      <p class="prose">Volatility shows how widely a price swings: lower means steadier. These are the daily moves of 110 coins over the last 30 days, scaled to a full year. The calmest ten come first, then the wildest ten.</p>
       <div class="table-wrap">
         <table class="history-table sector-table" id="calmest-table">
           <caption class="sr-only">The ten coins with the lowest 30-day volatility</caption>

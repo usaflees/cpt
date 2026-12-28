@@ -23,7 +23,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Cloudflare Pages turns preload/preconnect links into 103 Early Hints automatically -->
-  <link rel="preload" href="/assets/app.min.css?v=3c46c423fc" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=fbd333f322" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -96,10 +96,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=fbd333f322" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
   <script src="/assets/coins.min.js?v=c48e65aa6c" defer></script>
-  <script src="/assets/app.min.js?v=ce0e1d06db" defer></script>
+  <script src="/assets/app.min.js?v=db4178c597" defer></script>
   <script src="/assets/flash.min.js?v=3ae53dacef" defer></script>
   <script src="/assets/home-plus.min.js?v=252df57e50" defer></script>
   <script src="/assets/liq.min.js?v=b404b18f31" defer></script>
@@ -419,11 +419,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </div>
           <div>
             <h3>🔒 Privacy-first by design</h3>
-            <p>No account and no ads. Your watchlist, bag quantities and alerts are saved only in this browser (localStorage), unless you turn on alerts with the site closed: then each alert's coin and price is kept on our server until it is sent. A sync link copies them to another device; anyone with the link can see them.</p>
+            <p>No account and no ads. Your watchlist, bag quantities and alerts are saved only in this browser, unless you turn on alerts with the site closed: then each alert's coin and price is kept on our server until it is sent. A sync link copies your watchlist and quantities to another device, and anyone with that link can see them.</p>
           </div>
           <div id="history">
             <h3>📅 Back and live since October 2026</h3>
-            <p>The original CryptoPriceTicker.com went offline in 2022. Its owner relaunched it on 23 October 2026 as a new, privacy-first live price site with <a href="https://github.com/usaflees/cpt">public source code</a>. It is maintained and updated every week; see the <a href="/about/#history-h">history</a>.</p>
+            <p>The original CryptoPriceTicker.com went offline in 2022. Its owner relaunched it on October 23, 2026 as a new, privacy-first live price site with <a href="https://github.com/usaflees/cpt">public source code</a>. It is maintained and updated every week; see the <a href="/about/#history-h">history</a>.</p>
           </div>
         </div>
       </section>
@@ -444,7 +444,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </details>
         <details>
           <summary>Can I add a live crypto ticker to my own website?</summary>
-          <p>Yes, for free. Open the menu (☰) and choose <strong>Get a free website widget</strong>, or go to the <a href="/widgets/">widgets page</a>, to pick a scrolling bar, a card grid or a single-coin card, then paste the HTML snippet into your page. The widget runs in a lazy-loaded iframe, so it adds no scripts to your site.</p>
+          <p>Yes, for free. Open the menu (☰) and choose <strong>Get a free website widget</strong>, or go to the <a href="/widgets/">widgets page</a>, to pick a scrolling bar, a card grid or a single-coin card, then paste the HTML snippet into your page. The widget runs in its own frame, so it adds no scripts to your site.</p>
         </details>
         <details>
           <summary>Can I keep a crypto ticker on my desktop?</summary>
@@ -533,7 +533,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/sui/">Sui (SUI)</a>
           <a href="/coin/tao/">Bittensor (TAO)</a>
           <a href="/coin/hbar/">Hedera (HBAR)</a>
-          <a href="/coin/gram/">Gram (formerly Toncoin) (GRAM)</a>
+          <a href="/coin/gram/">Gram (GRAM, formerly Toncoin)</a>
           <a href="/coin/shib/">Shiba Inu (SHIB)</a>
           <a href="/coin/ena/">Ethena (ENA)</a>
           <a href="/coin/okb/">OKB</a>
@@ -541,7 +541,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/pepe/">Pepe (PEPE)</a>
           <a href="/coin/aave/">Aave (AAVE)</a>
           <a href="/coin/qnt/">Quant (QNT)</a>
-          <a href="/coin/sky/">Sky (formerly Maker) (SKY)</a>
+          <a href="/coin/sky/">Sky (SKY, formerly Maker)</a>
           <a href="/coin/algo/">Algorand (ALGO)</a>
           <a href="/coin/wld/">World (WLD)</a>
           <a href="/coin/dot/">Polkadot (DOT)</a>
@@ -558,12 +558,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/render/">Render (RENDER)</a>
           <a href="/coin/morpho/">Morpho (MORPHO)</a>
           <a href="/coin/atom/">Cosmos (ATOM)</a>
-          <a href="/coin/cake/">Pancake (formerly PancakeSwap) (CAKE)</a>
+          <a href="/coin/cake/">Pancake (CAKE, formerly PancakeSwap)</a>
           <a href="/coin/strk/">Starknet (STRK)</a>
           <a href="/coin/fil/">Filecoin (FIL)</a>
           <a href="/coin/dash/">Dash (DASH)</a>
           <a href="/coin/vet/">VeChain (VET)</a>
-          <a href="/coin/aero/">Aero (formerly Aerodrome) (AERO)</a>
+          <a href="/coin/aero/">Aero (AERO, formerly Aerodrome)</a>
           <a href="/coin/ray/">Raydium (RAY)</a>
           <a href="/coin/stx/">Stacks (STX)</a>
           <a href="/coin/pyth/">Pyth Network (PYTH)</a>

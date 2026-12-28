@@ -73,16 +73,13 @@ checks that would have caught our past failures, then features people search for
   touch alerts and must merge `main` first.
 - [x] **2. Sync link: carry the portfolio after `#`.** Live 28 Dec (PR 102), in `assets/home-plus.js` with `tests/synclink.cjs`. Asks before replacing
   saved holdings; old `?w=&b=` links still work.
-- [ ] **3. Checks that notice stale data and jobs that did nothing.** What: `scripts/check-live.mjs` fails when the live coin pages' data date is more than 9 days
-  old (the 21 Dec refresh was refused, and every check stayed green); the mirror and IndexNow jobs end with a warning when they publish or confirm
-  nothing. Done when: a fixture with an old date fails, today's data passes.
-- [ ] **4. Layout-shift and phone checks in the QA run.** What: a test loads home, five coin pages with the longest names, a hub, a compare page and /market/ at 375 px and
-  fails above 0.05 layout shift; `tests/axe.cjs` also runs at 375 px. Shift of 0.12 to 0.18 went unseen for weeks. Done when: both run in
-  "Full QA" and pass on `main`.
-- [ ] **5. Make room in `app.min.js` and `app.min.css`.** What: 1.7 KB and 0.5 KB are left, so most new features can't land. Move the heatmap code (about 5 KB
-  minified) out of `app.js` into a file only `/heatmap/` loads, and page-only styles (heatmap, Market TV) out of `app.css`; no behaviour change. Done when: at least 4 KB of
-  `app.min.js` is free, budgets are lowered to match, QA passes.
-- [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** Built: PR 67, after PR 59; the owner said to put both live (26 Dec). What: every alert that fires leaves a receipt
+- [x] **3. Checks that notice stale data and jobs that did nothing.** Built 28 Dec. The Live check fails when the first coin page's data date is more than 9 days
+  old (PR 107; the Bell Brief run skips it); the mirror and IndexNow jobs warn when they publish or confirm nothing (PR 108).
+- [x] **4. Layout-shift and phone checks in the QA run.** Built 28 Dec. `tests/layout-shift.cjs` loads ten pages at 375 px with a slow phone's processor and network,
+  scrolls to the end and fails above 0.05, naming what moved; `tests/axe.cjs` also scans every page type at 375 px.
+- [x] **5. Make room in `app.min.js` and `app.min.css`.** Built 28 Dec. The heatmap is in `assets/heatmap.js` and `assets/heatmap.css`, which only `/heatmap/` loads: 6.4 KB off the script and
+  2.6 KB off the styles of every other page, budgets lowered to 88 and 79 KB. Market TV's styles (1.7 KB) stay in `app.css`: the home page uses them.
+- [x] **Alert receipts and a delivery self-test (owner, Dec 2).** Live 28 Dec with phone alerts (PR 67, which includes PR 59), on the owner's "Put all four live" (26 Dec). What: every alert that fires leaves a receipt
   (when the price crossed, when the alert was shown, which feed, the delay between them) in the alert history, and a
   "Send me a test alert" button checks sound, notification permission and, once PR #59 is live, push delivery, then
   says which step failed. Needs: build on PR #59 (alerts engine) after it merges; don't duplicate its push code.
@@ -100,9 +97,12 @@ checks that would have caught our past failures, then features people search for
   labelled with its basis ("highest daily close on <exchange> since <first date>"), "—" where history is too short.
   "<coin> all time high" and "drawdown from ath" are the strongest phrases the pages lack; Coinbase, Binance and
   CoinDesk all show it. Done when: BTC, ETH and two small coins show a verified figure, seo-lint and full QA pass.
+- [ ] **Did the new titles and descriptions take? (28 Dec wording pass).** What: after 25 Jan 2027, read in Search Console which pages are indexed
+  and which title and description Google shows for them, against `docs/knowledge/research/2026-12-28-titles-readability.md`. Keep figures out of this
+  repo. Done when: the research note says kept, changed or too early for each page type. Needs: the owner's Search Console view.
 - [ ] **1-year overlay chart on compare pages (keyword research, 1 Dec).** What: an SVG drawn at build time from the
-  stored daily closes, both coins rebased to 100, space reserved; then switch compare titles from "Price & Performance"
-  to "Chart & Performance" and the index title to "Coin vs Coin Charts & Performance". "<a> vs <b> chart" and "chart
+  stored daily closes, both coins rebased to 100, space reserved; then switch compare titles from "Differences & Performance"
+  to "Differences & Chart" and the index title to "Coin vs Coin Charts & Performance". "<a> vs <b> chart" and "chart
   overlay" are the top modifiers after every pair. Done when: 20 pages show the chart in all three themes at 375 px, no
   layout shift, budgets hold, QA passes.
 - [x] **Server-rendered "$1,000 a year ago" line in the Time Machine (keyword research, 1 Dec).** Built 21 Dec (SEO plan step 11). What: one sentence
@@ -182,6 +182,7 @@ Offered in earlier sessions and never picked. Kept so nobody re-invents or re-of
   "ad-free" argument under Binance's terms).
 
 ## Done
+- [x] 2026-12-28 **Live check fails on stale data** (half of Ready item 3). `scripts/check-live.mjs` reads the first coin page's "As of" date and fails when it is more than 9 days old (`scripts/lib/data-age.mjs`, fixtures in `tests/data-age.mjs`, a step in `tests/run.sh`). Freshness matters more from the January 2027 core update on.
 - [x] 2026-12-28 **`nofollow` on widget and badge credit links** (owner: "Yes, add the tag"). The builder's snippet, the two on /widgets/ and the links inside the widget; seo-lint checks them.
 - [x] 2026-12-28 **Year-to-date section on /market/** (growth research, 28 Dec). The calendar year so far from the previous year's last daily close (the full year through January): Bitcoin and Ethereum, how many coins rose, the median coin, best and worst five, Bitcoin's highest and lowest close of the year, best and worst sector median. HTML budget for /market/ raised to 64 KB.
 - [x] 2026-12-06 **Price at any moment, list mode** (PR #62, owner said merge all that pass). A closed panel in the Time Machine box: up to 50 pasted dates or date-times, each line's price or "—" with the reason, and a CSV made on the device (`assets/pricelist.js`, `tests/pricelist.cjs`). Left for later: a local-time option in the single-minute "Link to a moment" box (UTC only there).

@@ -8,7 +8,7 @@
   <meta name="description" content="Free live crypto price widget for any website: an HTML ticker bar, coin cards or one coin. Works in WordPress, Notion and as an OBS stream overlay. No ads." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/widgets/" />
-  <link rel="preload" href="/assets/app.min.css?v=3c46c423fc" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=fbd333f322" as="style" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -61,10 +61,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=fbd333f322" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
   <script src="/assets/coins.min.js?v=c48e65aa6c" defer></script>
-  <script src="/assets/app.min.js?v=ce0e1d06db" defer></script>
+  <script src="/assets/app.min.js?v=db4178c597" defer></script>
 </head>
 <body data-page="widgets">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -141,7 +141,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <tbody>
             <tr><td class="col-left"><code>layout</code></td><td class="col-left"><code>marquee</code>, <code>grid</code>, <code>single</code></td><td class="col-left">Scrolling ticker bar (54 px tall), coin cards (225 px) or one coin in detail (180 px). Default: <code>marquee</code>.</td></tr>
             <tr><td class="col-left"><code>coins</code></td><td class="col-left">Tickers separated by commas, up to 24</td><td class="col-left">Which coins to show, in that order. <code>grid</code> shows the first eight and <code>single</code> the first one. Old tickers of renamed coins still work.</td></tr>
-            <tr><td class="col-left"><code>theme</code></td><td class="col-left"><code>light</code>, <code>kali</code>, <code>parrot</code>, <code>auto</code></td><td class="col-left">Colours. <code>auto</code> follows each visitor's light or dark setting. Default: <code>kali</code> (dark).</td></tr>
+            <tr><td class="col-left"><code>theme</code></td><td class="col-left"><code>light</code>, <code>kali</code>, <code>parrot</code>, <code>auto</code></td><td class="col-left">Colors. <code>auto</code> follows each visitor's light or dark setting. Default: <code>kali</code> (dark).</td></tr>
             <tr><td class="col-left"><code>curr</code></td><td class="col-left"><code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>CAD</code>, <code>AUD</code>, <code>JPY</code>, <code>INR</code>, <code>BRL</code>, <code>KRW</code>, or <code>BTC</code>, <code>ETH</code>, <code>SOL</code></td><td class="col-left">Currency the prices are shown in. Default: <code>USD</code>.</td></tr>
             <tr><td class="col-left"><code>overlay</code></td><td class="col-left"><code>1</code></td><td class="col-left">Transparent background and larger type for streams (see below).</td></tr>
           </tbody>
@@ -152,9 +152,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section prose" aria-labelledby="obs-h">
       <h2 id="obs-h">Crypto price overlay for OBS streams</h2>
-      <p>Add <code>&amp;overlay=1</code> to any widget link and use it as a <em>Browser source</em> in OBS, Streamlabs or a similar app: the background turns transparent, the type gets larger and prices keep a soft shadow so they stay readable over video. For a ticker bar across the bottom of a 1920 × 1080 scene, set the source to 1920 × 200 and use:</p>
+      <p>Add <code>&amp;overlay=1</code> to any widget link and use it as a <em>Browser source</em> in OBS, Streamlabs or a similar app. The background turns transparent, the type gets larger and prices keep a soft shadow, so they stay readable over video. For a ticker bar across the bottom of a 1920 × 1080 scene, set the source to 1920 × 200 and use:</p>
       <p><code class="code-inline">https://cryptopriceticker.com/embed/?layout=marquee&amp;coins=BTC,ETH,SOL,XRP&amp;overlay=1</code></p>
-      <p>The widget lives in a lazy-loaded iframe, so it adds no JavaScript to your page and doesn't slow down your first paint. It works on phones and in dark or light designs (pick the matching theme).</p>
+      <p>The widget runs in its own frame (an iframe) that loads only when it is about to scroll into view. It adds no scripts to your page and doesn't slow down how fast it first appears. It works on phones and in dark or light designs (pick the matching theme).</p>
     </section>
 
     <section class="page-section prose" aria-labelledby="badge-h">

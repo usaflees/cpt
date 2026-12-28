@@ -87,6 +87,9 @@ jobs:
 
       - name: Production check
         if: steps.publish.outcome == 'success'
+        env:
+          # Stale weekly data is the Live check's alarm (scripts/lib/data-age.mjs); it must not stop this edition's IndexNow ping.
+          CHECK_LIVE_SKIP_DATA_AGE: "1"
         run: |
           bash tests/wait-deploy.sh https://cryptopriceticker.com 600
           # wait-deploy skips HTML, and an edition changes only index.html and bell.json (the sitemap often stays the

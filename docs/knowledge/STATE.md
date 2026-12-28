@@ -13,7 +13,7 @@ What's live now. Update it in the same pull request as the change (one line is e
 
 ## Features
 - **Home:** live table (top 25 plus starred coins, "Show all"), movers over 24 h and 7 days, sector filters, plain-words filter, watchlist with
-  its own order, holdings with profit and loss, price, move and portfolio alerts (while a tab is open), quick view, column choice, prices in 9
+  its own order, holdings with profit and loss, price, move and portfolio alerts (while a tab is open; price alerts can also reach the device with the site closed, opt-in, since 28 Dec: `functions/push.js` and the `cpt-alerts` cron Worker, `scripts/alerts-worker/`), alert receipts and a test-alert button, quick view, column choice, prices in 9
   currencies or in BTC, ETH and SOL, CSV, backup and restore, sync link, pop-out ticker, Market TV (`/?tv=1`), exchange price gaps, live liquidations, newsflash. A
   "Tools most price sites don't have" grid sits under the heading, and one dated sentence covers the week's largest coins.
 - **Bell Brief (home):** up to three official U.S. releases before the New York open and after the close, with Bitcoin's move since each.
@@ -25,9 +25,11 @@ What's live now. Update it in the same pull request as the change (one line is e
   sourced background on all 114 coins (how it works, supply, key dates, sources) above the tools, related coins. The seven lower boxes load on scroll (`assets/lazy.js`).
 - **Sector hubs:** dated lead, summary against Bitcoin, table, a written guide (how the coins differ, how the list is chosen), month by month, and one
   line per coin on what it does. **Comparison pages:** a written "What is the difference" section above the figures.
+- **Titles and descriptions:** patterns in `scripts/build-coin-pages.mjs` and `scripts/lib/compare-pages.mjs`. Each coin's description ends with its own line
+  (`content/coin-lines.json`, also at the top of its page), each comparison has a hand-written one (`content/compare-notes.json`), sector titles are in `content/sectors.json`.
 - **Widgets:** three layouts, three site themes plus "Auto", stream overlay (`/embed/?overlay=1`), a "Prices by" badge; every credit link is `nofollow`.
 - **For AI:** `/mcp` (MCP 2026-07-28 and older handshakes; every answer carries a page link and date; "answer like an auditor" skill;
-  `check_price_claim`; since 0.3.0 also a coin's move against the market, any two dates, rankings and correlation; 0.4.0 adds CME Bitcoin and Ether futures positioning from the CFTC), an AI Catalog and server cards, WebMCP tools and on-device answers in supporting browsers. The MCP Registry listing is
+  `check_price_claim`; since 0.3.0 also a coin's move against the market, any two dates, rankings and correlation; 0.4.0 adds CME Bitcoin and Ether futures positioning from the CFTC; a per-tool call count once the owner adds the `MCP_USAGE` Analytics Engine binding, read with `scripts/mcp-usage.mjs`), an AI Catalog and server cards, WebMCP tools and on-device answers in supporting browsers. The MCP Registry listing is
   still 0.1.0; a new one needs the owner's yes.
 - **Look (since 17 Dec):** three themes, Light (default on light devices), Kali style (default on dark devices and in widgets) and Parrot style;
   plain grounds, one action colour each, a navy tile with a gold arrow as the mark, text that follows the phone's text size. `/brand/`
@@ -66,14 +68,14 @@ Speed hasn't been measured since the redesign (PRs 91 and 93): cloud sessions ca
 | Site checks "Full QA" on the redesign (17 Dec) | `QA PASSED`: axe 0 violations on 19 pages × 3 themes, text at 130% and 200% on 10 pages, crawl of 158 pages with 0 problems |
 | seo-lint (27 Dec) | 154 pages, 0 errors, 6 warnings (files close to their size budget) |
 | Internal links (27 Dec) | 11,821 links in 156 files, 0 problems |
-| Size budgets (28 Dec) | `app.min.js` 90,281 of 92,000 bytes, `app.min.css` 79,499 of 80,000: make room before adding to either |
+| Size budgets (28 Dec) | `app.min.js` 83,925 of 88,000 bytes, `app.min.css` 76,907 of 79,000; the heatmap has its own `heatmap.min.js` and `heatmap.min.css` |
 | Live check (27 Dec) | 58 checks passed on production, 0 problems |
 | Lighthouse mobile, production, home (30 Nov) | 87; largest paint 2.1 s, blocking 470 ms, of which Google's tag is 313 ms |
 | Lighthouse mobile, production, home (24 Nov) | 93–95 performance, 100 for accessibility, best practices and SEO |
 | Lighthouse mobile, production, Bitcoin page (30 Nov) | 98 |
 | Script size after minifying and lazy loading (PR 80, 13 Dec) | `app.js` 38.8 → 29.4 KB gzip; about 26 KB less per coin page |
 | Home main thread, steady state | ~110–130 ms per second, mostly price-flash paint; JavaScript ~4 ms/s |
-| Layout shift | Home 0.003; coin pages at phone width 0.12–0.18 before PR 46 (28 Nov), 0.004 after. No QA check covers it |
+| Layout shift | Home 0.003; coin pages at phone width 0.12–0.18 before PR 46 (28 Nov), 0.004 after. QA fails above 0.05 at 375 px on ten pages since 28 Dec (`tests/layout-shift.cjs`) |
 | seo-audit (27 Dec) | One page flagged as template-heavy (Lido DAO); coin pages average 1,441 visible words, sector hubs 1,262 |
 
 ## Owner actions still open

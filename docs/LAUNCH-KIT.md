@@ -57,9 +57,9 @@ r/webdev both remove AI-written posts, and honest, specific writing performs bet
 - Title: `Show HN: Live crypto prices streamed from exchange WebSockets, no login or ads`
 - First comment: why you built it (your words); how it works — the browser connects straight to Coinbase,
   Binance and Kraken public WebSockets, static files on Cloudflare Pages, no framework; what to try — sector
-  filters, coin pages with 7-day to 1-year performance, private portfolio and alerts stored only in the browser,
-  price in the tab title, the free widget; the repo link; honest limitations (114 coins; alerts only fire while
-  the page is open; Binance may be unreachable in some regions); one or two specific questions for feedback.
+  filters, coin pages with 7-day to 1-year performance, private portfolio stored only in the browser, price alerts that can reach your phone with the site closed (opt-in),
+  price in the tab title, the free widget; the repo link; honest limitations (114 coins; phone alerts are checked once a minute;
+  Binance may be unreachable in some regions); one or two specific questions for feedback.
 
 **B. r/SideProject** — `CryptoPriceTicker - live crypto prices from exchange WebSockets, no ads, no login, open source`
 - What it is · why you built it · what's in it · how it's built · the repo · two feedback questions · a GIF of
@@ -70,7 +70,7 @@ r/webdev both remove AI-written posts, and honest, specific writing performs bet
 - Tagline: `Live crypto prices, no ads, no login`
 - Description: "Free live crypto prices streamed directly from Coinbase, Binance and Kraken into your browser.
   No account and no ads. Filter by sector, open per-coin pages with 7-day to 1-year performance, keep a private
-  portfolio and price alerts stored only in your browser, pin a price to your tab, or embed a free live ticker on
+  portfolio in your browser, set price alerts that can reach your phone with the site closed, pin a price to your tab, or embed a free live ticker on
   your site. Open source."
 - First comment: who you are, why you made it, what's different, the repo, and a question ("Which coins or
   sectors should I add next?").
