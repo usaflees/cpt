@@ -27,6 +27,7 @@ import { esc, usd, pctText, pctClass } from "./lib/format.mjs";
 import { minifyCss } from "./lib/minify-css.mjs";
 import { minifyJs } from "./lib/minify-js.mjs";
 import { bellSection } from "./lib/bell-html.mjs";
+import { ico, siteHeader, coinToolBar, toolsSection } from "./lib/nav.mjs";
 import { historySections } from "./lib/history-sections.mjs";
 if (process.argv.length > 2) { console.error("Unknown argument(s): " + process.argv.slice(2).join(" ") + "\nUsage: node scripts/build-coin-pages.mjs   (no options; regenerates pages, sitemap, _redirects, hashes)"); process.exit(1); }
 
@@ -232,14 +233,11 @@ const avatarHtml = (c, eager = false) => c.logo
   ? `<span class="coin-avatar has-logo" aria-hidden="true"><img${c.mono ? ` class="mono-${c.mono}"` : ""} src="${eager ? `/coin-icons/${slug(c.sym)}.svg` : `${SPRITE}#c-${slug(c.sym)}`}" alt="" width="20" height="20"${eager ? "" : ' loading="lazy"'} decoding="async" /></span>`
   : `<span class="coin-avatar" aria-hidden="true">${esc(c.sym.slice(0, 4))}</span>`;
 
-// Three themes since Nov 28 (theme-init.js maps the old names). The build syncs these buttons into hand-written pages too.
-const THEMES = [["light", "Light (brand)"], ["kali", "Kali style (dark blue)"], ["parrot", "Parrot style (dark teal)"]];
+// Three themes since Nov 28 (theme-init.js maps the old names). The menu (scripts/lib/nav.mjs) shows them by name.
+const THEMES = [["light", "Light"], ["kali", "Kali style"], ["parrot", "Parrot style"]];
 // Browser toolbar colour on dark devices: the Kali style background, which those devices get by default.
 const DARK_BAR = "#0b0f17";
-const themeButtons = THEMES.map(([t, label]) => `<button type="button" class="theme-btn" data-action="theme" data-theme-val="${t}" title="${label}" aria-label="Theme: ${label}"><span class="swatch sw-${t}"></span></button>`).join("");
-const currencyButtons = [["USD", "$"], ["BTC", "₿"], ["ETH", "Ξ"], ["SOL", "◎"]]
-  .map(([c, s]) => `<button type="button" class="btn-toggle" data-action="curr" data-curr="${c}" aria-label="Prices in ${c}">${s}</button>`).join("");
-const fiatSelect = `<select class="fiat-select" aria-label="Prices in another currency"><option value="">Fiat</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option></select>`;
+const themeButtons = THEMES.map(([t, label]) => `<button type="button" class="theme-btn" data-action="theme" data-theme-val="${t}" aria-pressed="false"><span class="swatch sw-${t}" aria-hidden="true"></span>${label}</button>`).join("");
 
 // Sector hubs (content/sectors.json) — a coin's breadcrumb points to the hub of its first sector.
 const sectors = JSON.parse(readFileSync(ROOT + "content/sectors.json", "utf8"));
@@ -250,55 +248,11 @@ const ogImage = file => existsSync(ROOT + file)
   ? `<meta property="og:image" content="${SITE}/${file}" />\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />`
   : `<meta property="og:image" content="${SITE}/og-image.jpg" />`;
 
-// Same header as index.html: brand, link home, live-feed status, currency and menu.
-// Coin pages: a bar of links to the page's tools (sticky on wider screens). Every coin page has all of them.
-// #price-alert opens the alert box (assets/app.js initCoinPage).
-const TOOL_LINKS = [["price-alert", "Price alert"], ["ex-h", "Exchanges"], ["about-h", "About"], ["spikes-h", "Spike check"], ["flow-h", "Buy vs sell"], ["depth-h", "Slippage"], ["walls-h", "Order book"],
-  ["moves-h", "By hour"], ["moment-h", "Any minute"], ["tm-h", "What if"], ["claim-h", "Fact-check"], ["conv-h", "Convert"]]
-  .map(([id, label]) => `<a href="#${id}"${id === "price-alert" ? ' data-action="show-alert"' : ""}>${label}</a>`).join("");
+// The header and menu of every page come from scripts/lib/nav.mjs.
+const topbar = (feeds, currency = feeds, page = "") => siteHeader({ feeds, currency, page, themeButtons });
 
-function topbar(withFeeds, withCurrency = withFeeds) {
-  return `<header class="topbar">
-    <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
-    <a class="topbar-link" href="/">← All prices</a>
-    <div class="search-box quick-search">
-      <span class="search-icon" aria-hidden="true">🔍</span>
-      <input type="search" id="quickSearch" placeholder="Search coins…" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
-      <kbd class="search-kbd" aria-hidden="true">/</kbd>
-      <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
-    </div>
-    <div class="topbar-actions">${withFeeds ? `
-      <details class="pop live-pop">
-        <summary aria-label="Live feed status"><span class="pulse-dot" aria-hidden="true"></span><span class="hide-mobile">Live</span></summary>
-        <div class="pop-panel" role="group" aria-label="Exchange feeds">
-          <p class="pop-title">Streaming from the exchanges</p>
-          <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
-          <p><span class="feed-badge" id="badgeBN">BN: INIT</span> Binance</p>
-          <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
-        </div>
-      </details>
-` : ""}${withCurrency ? `
-      <div class="btn-group" role="group" aria-label="Price currency">${currencyButtons}</div>
-      ${fiatSelect}` : ""}
-      <details class="pop menu-pop">
-        <summary aria-label="Menu">☰</summary>
-        <div class="pop-panel menu-list">
-          <p class="pop-title">Theme</p>
-          <div class="theme-switcher" role="group" aria-label="Colour theme">${themeButtons}</div>
-          <button type="button" class="menu-item" data-action="open-widget">🧩 Get a free website widget</button>
-          <a class="menu-item" href="/widgets/">📐 Widget gallery &amp; docs</a>
-          <a class="menu-item" href="/#tools">✨ Tools most sites don't have</a>
-          <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
-          <a class="menu-item" href="/market/">📰 Weekly market report</a>
-          <a class="menu-item" href="/compare/">⚖️ Compare coins</a>
-          <a class="menu-item" href="/race/">🏁 Coin Race</a>
-          <a class="menu-item" href="/convert/">🔁 Crypto converter</a>
-          <a class="menu-item" href="/about/">ℹ️ About &amp; data sources</a>
-        </div>
-      </details>
-    </div>
-  </header>`;
-}
+// One line of help under each tool's heading: how to use a form, or how to read a live box.
+const how = (verb, text) => `<p class="tool-how"><strong>How to ${verb} it:</strong> ${text}</p>`;
 
 const shortName = c => c.name.replace(/\s*\(formerly [^)]+\)/, "");
 const firstFit = (options, max) => options.find(o => o.length <= max) || options[options.length - 1];
@@ -427,7 +381,7 @@ function statsSection(c, st) {
         </table>
       </div>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from ${st.source}, as of ${longDate(st.asOf)}. Updated weekly.${c.sectors.includes("Stable") ? ` Every stablecoin's 52-week range is compared in the <a href="/market/#stablecoin-pegs">stablecoin peg check</a>.` : st.historyDays >= 365 ? ` See how ${s} ranks against every other coin in the <a href="/market/#year">year rankings</a>.` : ""}</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">${esc(`CryptoPriceTicker.com, "${nameSym(shortName(c), c.sym)} price statistics", daily closes to ${longDate(st.asOf)}, ${SITE}/coin/${slug(c.sym)}/`)}</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="📋 Citation copied.">📋 Copy citation</button></p>
+      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">${esc(`CryptoPriceTicker.com, "${nameSym(shortName(c), c.sym)} price statistics", daily closes to ${longDate(st.asOf)}, ${SITE}/coin/${slug(c.sym)}/`)}</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied.">${ico("copy")}Copy citation</button></p>
     </section>`;
 }
 
@@ -540,7 +494,7 @@ function priceList(c) {
           <button type="submit" class="action-btn btn-accent">Look up</button>
         </form>
         <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute ${s} price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
-        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">⬇ Download CSV</button></p>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">${ico("download")}Download CSV</button></p>
       </details>`;
 }
 
@@ -652,7 +606,7 @@ function coinPage(c) {
 </head>
 <body data-page="coin" data-sym="${s}">
   <a class="skip-link" href="#main">Skip to content</a>
-  ${topbar(true)}
+  ${topbar(true, true, "coin")}
 
   <main class="container" id="main">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › ${hub ? `<a href="/sector/${hub.slug}/">${esc(hub.name)}</a> › ` : ""}<span aria-current="page">${esc(n)}</span></nav>
@@ -669,7 +623,7 @@ function coinPage(c) {
         </div>
         <dl class="ex-strip">${["CB", "BN", "KR"].map(f => `<div><dt>${EXCHANGES[f]}</dt><dd id="cpEx-${f}"${c.feeds.includes(f) ? ">—" : ` class="is-unlisted">Not listed`}</dd></div>`).join("")}</dl>
         <details class="alert-box" id="price-alert" data-src="/assets/receipts.js">
-          <summary class="action-btn btn-accent"><span aria-hidden="true">🔔</span> <span id="cpAlertBtn">Set a ${s} price alert</span></summary>
+          <summary class="action-btn btn-accent">${ico("bell")}<span id="cpAlertBtn">Set a ${s} price alert</span></summary>
           <div class="alert-panel">
             <label for="cp-alert">Alert me when ${s} reaches this price in USD</label>
             <div class="alert-row">
@@ -677,7 +631,7 @@ function coinPage(c) {
               <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="${s}" data-input="cp-alert">Save alert</button>
               <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="cp-clear" hidden>Clear</button>
             </div>
-            <p class="push-line" id="cp-push" data-sym="${s}">Kept in this browser. Works while the home page or this coin's page is open.</p>
+            <p class="push-line" id="cp-push" data-sym="${s}">Kept in this browser. Works while the home page or the coin's page is open.</p>
             <p class="alert-h">How it works</p>
             <ol class="alert-steps">
               <li>Type a price above or below the one now, then tap <strong>Save alert</strong>.</li>
@@ -689,8 +643,14 @@ function coinPage(c) {
             <ol class="alert-log" id="alertTestOut" aria-live="polite" hidden></ol>
             <p class="alert-h">Your alert history <span class="muted">· this browser only</span></p>
             <ol class="alert-log" id="alertLog"></ol>
+            <p><a href="/#alerts">See the alerts on all your coins</a></p>
           </div>
         </details>
+        <div class="hero-actions">
+          <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="${s}" aria-pressed="false">${ico("star")}<span>Add to watchlist</span></button>
+          <button type="button" class="action-btn" data-action="open-widget" data-sym="${s}">${ico("widget")}<span>${s} widget</span></button>
+          <button type="button" class="action-btn" data-action="pip" data-sym="${s}">${ico("popout")}<span>Pop-out ticker</span></button>
+        </div>
       </div>
       <div class="hero-chart">
         <div class="seg chart-ranges" role="group" aria-label="Chart range">
@@ -703,12 +663,6 @@ function coinPage(c) {
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">${s}/USD</span></div>
       </div>
       ${keyFacts(c, st, rankOf.get(c.sym), coins.length)}
-      <div class="hero-actions">
-        <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="${s}" aria-pressed="false">♡ Add to watchlist</button>
-        <button type="button" class="action-btn" data-action="open-widget" data-sym="${s}">🧩 Embed ${s} widget</button>
-        <button type="button" class="action-btn" data-action="pip" data-sym="${s}">⧉ Pop out</button>
-        <a class="action-btn" href="/">All prices →</a>
-      </div>
     </section>
 
     <div class="stat-grid">
@@ -722,7 +676,7 @@ function coinPage(c) {
       </div>
     </div>
 
-    <nav class="tool-nav" id="tools" aria-label="Tools on this page"><span class="tool-nav-label" aria-hidden="true">Jump to</span>${TOOL_LINKS}</nav>
+    ${coinToolBar(s)}
 
     <section class="flash-box" aria-labelledby="flash-h">
       <h2 id="flash-h">${s} newsflash <span class="muted">· live, from exchange prices</span></h2>
@@ -735,7 +689,8 @@ function coinPage(c) {
 
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">${esc(n)} price on ${list(exNames)}</h2>
-      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+${c.feeds.length > 1 ? `      ${how("read", "the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.")}
+` : ""}      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
     <section class="page-section prose" id="about" aria-labelledby="about-h">
@@ -749,20 +704,23 @@ function coinPage(c) {
 
     <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.js">
       <h2 id="spikes-h">Did that ${s} spike happen on every exchange?</h2>
-${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
+${c.feeds.length > 1 ? `      ${how("use", "pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.")}
+      <form class="tm-form" id="spikesForm">
         <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
         <button type="submit" class="action-btn">Check again</button>
       </form>
-` : ""}      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">${c.feeds.length > 1 ? `Compares ${s}'s price on ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")}, minute by minute, over the last 12 hours. A jump on one exchange only is likely a glitch, not a real move.` : `${s} trades on one exchange this site reads, so there is no second exchange to compare a spike with.`}</p></div>
+` : ""}      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">${c.feeds.length > 1 ? `Compares ${s}'s price on ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")}, minute by minute, over the last 12 hours.` : `${s} trades on one exchange this site reads, so there is no second exchange to compare a spike with.`}</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.js" data-lazy-hash="#from-alert">
       <h2 id="flow-h">${s} buy and sell pressure: who's buying right now?</h2>
+      ${how("read", "above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.")}
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live ${s} trades load here.</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.js">
       <h2 id="depth-h">${s} slippage: what would a big order cost?</h2>
+      ${how("use", "type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.")}
       <form class="tm-form" id="depthForm">
         <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
         <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
@@ -773,36 +731,40 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
 
     <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.js">
       <h2 id="walls-h">${s} order book: where are the big orders waiting?</h2>
+      ${how("read", "these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.")}
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live ${s} order books load here.</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.js">
       <h2 id="moves-h">${s} price by hour: when does it usually move?</h2>
+      ${how("read", `taller bars are hours when ${s} has moved more in recent weeks. The hours are in your time zone.`)}
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">${s}'s hourly moves load here.</p></div>
     </section>
 
     <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.js" data-lazy-hash="#at=">
       <h2 id="moment-h">What did ${s} trade at in a given minute?</h2>
+      ${how("use", `pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.${c.feeds.join() === "KR" ? " Kraken keeps minute prices for 12 hours only, so pick a recent one." : ""}`)}
       <form class="tm-form" id="momentForm">
         <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="${new Date(Date.parse(updated) - 86400e3).toISOString().slice(0, 10)}T12:00" required /></label>
         <button type="submit" class="action-btn btn-accent">Show</button>
       </form>
-      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Pick a minute in UTC to see ${s}'s open, high, low, close and volume on each exchange in that minute. You also get a link to the answer.</p></div>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows ${s}'s open, high, low, close and volume on each exchange in that minute.</p></div>
       <div class="tm-form" id="momentShare" hidden>
         <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
-        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="🔗 Link to this moment copied.">🔗 Copy link</button>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied.">${ico("link")}<span>Copy link</span></button>
       </div>
     </section>
 
     <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.js">
       <h2 id="tm-h">${stable ? `What would past ${s} purchases be worth now?` : `If you had invested in ${esc(n)}: what would it be worth now?`}</h2>
+      ${how("use", "type an amount, pick a past date and tap <strong>Calculate</strong>.")}
       ${yearAgoLine(st, n)}
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
         <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
         <button type="submit" class="action-btn btn-accent">Calculate</button>
       </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date to see what it would be worth at today's live price. You also see its lowest and highest points along the way.</p></div>${priceList(c)}
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>${priceList(c)}
     </section>
 ${stable ? claimBox(`${s} is down 1% this year`, `${s} never fell 2% in the last 90 days`, c.sym) : claimBox(`${s} is up 50% this year`, `${s} never fell 30% in the last 90 days`, c.sym)}
 
@@ -992,7 +954,7 @@ function sectorPage(x) {
       <h1 id="sector-h" class="hero-title">${esc(x.h1)}</h1>
       ${sectorLead(x, members, totalCap)}
       <p class="hero-sub">${esc(x.intro)}</p>
-      <p class="hero-actions"><a class="action-btn btn-accent" href="/?sector=${x.keys[0]}">⚡ Watch these ${members.length} coins live</a></p>
+      <p class="hero-actions"><a class="action-btn btn-accent" href="/?sector=${x.keys[0]}">${ico("prices")}Watch these ${members.length} coins live</a></p>
     </section>
 
     <section class="page-section" aria-labelledby="perf-h">
@@ -1291,7 +1253,20 @@ writeFileSync(ROOT + "heatmap/index.html", heatmapPage());
   if (a < 0 || b < 0) throw new Error("weekly-moves markers not found in race/index.html");
   writeFileSync(racePath, rh.slice(0, rh.indexOf("\n", a) + 1) + "    " + weeklyMovesHtml("moves-h") + history.monthlyWinners() + "\n    " + rh.slice(b));
 }
+// The header and menu of the hand-written pages, and the home page's tools section, are written in from
+// scripts/lib/nav.mjs, so edit them there.
+const headerRe = /<header class="topbar">[\s\S]*?<\/header>/;
+const putBlock = (file, re, html) => {
+  const before = readFileSync(ROOT + file, "utf8");
+  if (!re.test(before)) throw new Error(`${file}: no place for ${html.slice(0, 40)}`);
+  const after = before.replace(re, () => html);
+  if (after !== before) writeFileSync(ROOT + file, after);
+};
 const STATIC_PAGES = { "/about/": "about/index.html", "/widgets/": "widgets/index.html", "/brand/": "brand/index.html", "/accessibility/": "accessibility/index.html", "/trust/": "trust/index.html", "/race/": "race/index.html" };
+for (const file of Object.values(STATIC_PAGES)) putBlock(file, headerRe, topbar(false));
+putBlock("404.html", headerRe, topbar(false, false, "bare"));
+putBlock("index.html", headerRe, topbar(true, true, "home"));
+putBlock("index.html", /(?<=<!-- tools:start[^\n]*\n)[\s\S]*?(?=\n[ \t]*<!-- tools:end -->)/, "      " + toolsSection());
 const pageDatesPath = ROOT + "content/page-dates.json";
 const pageDates = existsSync(pageDatesPath) ? JSON.parse(readFileSync(pageDatesPath, "utf8")) : {};
 const today = new Date().toISOString().slice(0, 10);
@@ -1299,8 +1274,8 @@ for (const [path, file] of Object.entries(STATIC_PAGES)) {
   if (!existsSync(ROOT + file)) continue;
   // Asset names and script order are not content: the build links minified copies (.min.css, .min.js) and moves
   // consent.js among the scripts, so both are left out of the hash. The theme buttons, toolbar colour and default
-  // theme are chrome the build syncs, so they are left out too, as is the text-scale tag the build adds to every page, and the menu's link to the home tools showcase.
-  const norm = readFileSync(ROOT + file, "utf8").replace(/\?v=[0-9a-f]+/g, "").replace(/\.min\.(css|js)/g, ".$1").replace(/\n[ \t]*<script src="\/assets\/consent\.js" defer><\/script>/g, "").replace(/\n[ \t]*<meta name="text-scale"[^>]*>/g, "").replace(/\n[ \t]*<a class="menu-item" href="\/#tools">[^<]*<\/a>/g, "").replace(/<script>\/\*theme\*\/[\s\S]*?<\/script>|<script src="\/assets\/theme-init\.js"><\/script>|<footer[\s\S]*?<\/footer>|<div class="theme-switcher"[\s\S]*?<\/div>|<meta name="theme-color"[^>]*>| data-theme="[a-z]+"/g, "");
+  // theme are chrome the build syncs, so they are left out too, as are the text-scale tag the build adds to every page and the header with its menu.
+  const norm = readFileSync(ROOT + file, "utf8").replace(/\?v=[0-9a-f]+/g, "").replace(/\.min\.(css|js)/g, ".$1").replace(/\n[ \t]*<script src="\/assets\/consent\.js" defer><\/script>/g, "").replace(/\n[ \t]*<meta name="text-scale"[^>]*>/g, "").replace(headerRe, "").replace(/<script>\/\*theme\*\/[\s\S]*?<\/script>|<script src="\/assets\/theme-init\.js"><\/script>|<footer[\s\S]*?<\/footer>|<meta name="theme-color"[^>]*>| data-theme="[a-z]+"/g, "");
   const hash = createHash("sha256").update(norm).digest("hex").slice(0, 16);
   if (!pageDates[path] || pageDates[path].hash !== hash) pageDates[path] = { hash, date: today };
 }
@@ -1535,9 +1510,9 @@ for (const [src, min] of Object.entries(MIN)) {
   const out = src.endsWith(".css") ? minifyCss(text) : minifyJs(text);
   if (!existsSync(ROOT + "assets/" + min) || readFileSync(ROOT + "assets/" + min, "utf8") !== out) writeFileSync(ROOT + "assets/" + min, out);
 }
-const ASSETS = ["theme-init.js", ...Object.values(MIN)];
+const ASSETS = ["theme-init.js", "icons.svg", ...Object.values(MIN)];
 const ver = Object.fromEntries(ASSETS.map(f => [f, createHash("sha256").update(readFileSync(ROOT + "assets/" + f)).digest("hex").slice(0, 10)]));
-const assetRe = new RegExp(String.raw`\/assets\/((?:app|bell|race|liq|heatmap)(?:\.min)?\.css|theme-init\.js|(?:${JS.join("|")})(?:\.min)?\.js)(\?v=[0-9a-f]+)?`, "g");
+const assetRe = new RegExp(String.raw`\/assets\/((?:app|bell|race|liq|heatmap)(?:\.min)?\.css|theme-init\.js|icons\.svg|(?:${JS.join("|")})(?:\.min)?\.js)(\?v=[0-9a-f]+)?`, "g");
 const htmlFiles = [];
 const walk = dir => readdirSync(ROOT + dir, { withFileTypes: true }).forEach(d => {
   if (d.name.startsWith(".") || d.name === "node_modules") return;
@@ -1552,7 +1527,6 @@ const themeJs = "/*theme*/" + readFileSync(ROOT + "assets/theme-init.js", "utf8"
 const themeHash = "'sha256-" + createHash("sha256").update(themeJs).digest("base64") + "'";
 const themeTag = `<script>${themeJs}</script>`;
 const themeRe = /<script>\/\*theme\*\/[\s\S]*?<\/script>|<script src="\/assets\/theme-init\.js(\?v=[0-9a-f]+)?"><\/script>/g;
-const switcherRe = /(<div class="theme-switcher" role="group" aria-label="Colour theme">)[\s\S]*?(<\/div>)/g;
 const darkColorRe = /<meta name="theme-color" content="#[0-9a-f]{6}" media="\(prefers-color-scheme: dark\)" \/>/g;
 const lightColorRe = /<meta name="theme-color" content="#[0-9a-f]{6}" media="\(prefers-color-scheme: light\)" \/>/g;
 const LIGHT_BAR = "#ffffff";
@@ -1576,7 +1550,6 @@ function textScale(f, html) {
 for (const f of [...htmlFiles, "sw.js"]) {
   const before = readFileSync(ROOT + f, "utf8");
   const after = consentFirst(before.replace(assetRe, (_, name) => { const n = MIN[name.replace(".min.", ".")] || name; return `/assets/${n}?v=${ver[n]}`; }).replace(themeRe, () => themeTag)
-    .replace(switcherRe, (_, open, close) => open + themeButtons + close)
     .replace(darkColorRe, `<meta name="theme-color" content="${DARK_BAR}" media="(prefers-color-scheme: dark)" />`)
     .replace(lightColorRe, `<meta name="theme-color" content="${LIGHT_BAR}" media="(prefers-color-scheme: light)" />`));
   const scaled = f.endsWith(".html") ? textScale(f, after) : after;

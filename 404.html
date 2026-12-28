@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="text-scale" content="scale" />
-  <link rel="preload" href="/assets/app.min.css?v=cc47fea86f" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=94a12561ad" as="style" />
   <title>Page not found | CryptoPriceTicker.com</title>
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
@@ -28,19 +28,40 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=cc47fea86f" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=94a12561ad" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
 </head>
 <body data-page="404">
   <header class="topbar">
     <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
-    <a class="topbar-link" href="/">← All prices</a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg><span>Prices</span></a>
+      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Watchlist</span></a>
+      <a href="/#alerts"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Alerts</span></a>
+      <a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>Tools</span></a>
+      <details class="pop menu-pop">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#menu"/></svg><span>Menu</span></summary>
+        <div class="pop-panel menu-list">
+          <p class="menu-title">Go to</p>
+          <div class="menu-grid">
+            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a>
+            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg>Weekly report</a>
+            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg>Compare coins</a>
+            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg>Coin Race</a>
+            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg>Website widget</a>
+            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#info"/></svg>About and data</a>
+            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#help"/></svg>Help and questions</a>
+          </div>
+        </div>
+      </details>
+    </nav>
   </header>
   <main class="container notfound">
     <img class="notfound-mark" src="/brand/mark.svg" width="112" height="112" alt="" />
     <h1>404 — page not found</h1>
     <p>This page doesn't exist (or a coin was renamed). Live prices for 110+ coins are on the home page.</p>
-    <p class="hero-actions" style="justify-content:center"><a class="action-btn btn-accent" href="/">⚡ Live crypto prices</a><a class="action-btn" href="/heatmap/">🟩 Market heatmap</a><a class="action-btn" href="/convert/">🔁 Converter</a></p>
+    <p class="hero-actions" style="justify-content:center"><a class="action-btn btn-accent" href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg>Live crypto prices</a><a class="action-btn" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a><a class="action-btn" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a></p>
     <p class="coin-index" style="justify-content:center">
       <a href="/coin/btc/">Bitcoin</a><a href="/coin/eth/">Ethereum</a><a href="/coin/sol/">Solana</a>
       <a href="/coin/xrp/">XRP</a><a href="/coin/hype/">Hyperliquid</a><a href="/coin/gram/">Gram (Toncoin)</a>

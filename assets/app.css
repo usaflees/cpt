@@ -241,29 +241,6 @@ body.is-embed #embedShell { display: block !important; }
   background: var(--bg-tertiary);
 }
 
-.btn-group {
-  display: inline-flex;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-.btn-toggle {
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  padding: 6px 10px;
-  font-family: var(--font-mono);
-  font-size: .7188rem;
-  font-weight: 600;
-  cursor: pointer;
-  border-right: 1px solid var(--border);
-}
-.btn-toggle:last-child { border-right: none; }
-.btn-toggle.active, .btn-toggle:hover {
-  background: var(--accent-glow);
-  color: var(--accent);
-}
 
 .action-btn {
   background: var(--bg-secondary);
@@ -865,14 +842,12 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .topbar .search-box input, .topbar .search-box input:focus { width: 100%; height: 40px; border-radius: 12px; font-size: .875rem; padding-left: 36px; background: var(--bg-secondary); }
 .topbar .search-icon { left: 12px; }
 .topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.topbar .btn-group { border-radius: 10px; }
-.topbar .btn-toggle { padding: 8px 11px; font-size: .8125rem; }
 
 /* Popovers built on <details> */
 .pop { position: relative; }
 .pop > summary {
   list-style: none; cursor: pointer; user-select: none;
-  display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px;
+  display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 12px;
   border: 1px solid var(--border); border-radius: 10px; background: var(--bg-secondary);
   color: var(--text-primary); font-weight: 600; font-size: .8125rem;
 }
@@ -890,8 +865,6 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
   background: none; border: 0; color: var(--text-primary); font-size: .8438rem; cursor: pointer; text-decoration: none;
 }
 .menu-item:hover, .menu-item[aria-pressed="true"] { background: var(--bg-hover); color: var(--accent); }
-.menu-list .theme-switcher { gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
-.menu-list .theme-btn { padding: 4px; border-radius: 50%; }
 .swatch { display: block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.15); }
 .sw-light { background: linear-gradient(135deg, #ffffff 50%, #0f766e 50%); box-shadow: 0 0 0 1px #6b7686; }
 .sw-kali { background: linear-gradient(135deg, #0b0f17 50%, #367bf0 50%); }
@@ -978,7 +951,7 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .col-spark svg { display: block; margin: 0 auto; }
 .col-bag { display: none; }
 .show-bag .col-bag { display: table-cell; }
-.empty-row { padding: 28px !important; color: var(--text-muted); font-family: var(--font-sans) !important; white-space: normal !important; }
+#cryptoTable .empty-row { grid-column: 1 / -1; padding: 28px !important; color: var(--text-muted); font-family: var(--font-sans); text-align: center; white-space: normal; }
 .table-footer { border: 0; background: none; padding: 12px 2px; }
 @media (max-width: 1100px) { .hide-tablet { display: none; } }
 
@@ -986,7 +959,6 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 @media (max-width: 640px) {
   .topbar { gap: 8px; padding: 8px 12px; }
   .brand-word { display: none; }
-  .topbar .btn-toggle { padding: 8px 8px; }
   .pop > summary { padding: 0 10px; }
   .hero { padding-top: 16px; }
   .stat { min-width: 0; flex: 1 1 40%; padding: 8px 12px; }
@@ -1046,15 +1018,12 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 }
 
 /* Sub-page header link, hero actions, sector tables, widget demos */
-.topbar-link { color: var(--text-secondary); text-decoration: none; font-weight: 600; font-size: .8438rem; padding: 8px 10px; border-radius: 8px; }
-.topbar-link:hover { color: var(--accent); background: var(--bg-hover); }
 .hero-actions { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
 .sector-table .coin-cell .coin-name { font-size: .8438rem; }
 .sector-table td, .sector-table th { padding: 9px 12px; }
 .widget-demo { width: 100%; border: 0; display: block; border-radius: 10px; margin: 8px 0 14px; background: var(--bg-primary); }
 .steps { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 .steps ul { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
-@media (max-width: 640px) { .topbar-link { display: none; } }
 
 .coin-title { display: flex; align-items: center; gap: 10px; }
 
@@ -1100,12 +1069,6 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 }
 @media (prefers-reduced-motion: reduce) { .conv-swap, .conv-swap:hover { transition: none; } }
 
-.hero-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 0; }
-.hero-links a {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: .8125rem; font-weight: 600;
-  color: var(--text-secondary); text-decoration: none; background: var(--bg-secondary); border: 1px solid var(--border);
-}
-.hero-links a:hover { color: var(--text-primary); border-color: var(--accent); }
 
 /* ---------- Readability pass: one type scale, larger small text, roomier touch targets ---------- */
 .page-section h2 { font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 12px; }
@@ -1134,7 +1097,6 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
   body:not(.is-embed) .bento-metrics .metric-label { margin: 0; }
   body:not(.is-embed) .bento-metrics .metric-val { text-align: right; overflow-wrap: anywhere; }
   /* Touch targets ≥ 38px */
-  .topbar .btn-toggle { min-width: 34px; height: 38px; padding: 0 6px; }
   .pop > summary { min-width: 38px; justify-content: center; }
   .seg-btn { min-height: 38px; }
   .conv-field select { max-width: 52%; font-size: .8125rem; padding: 0 6px; }
@@ -1163,9 +1125,6 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 /* Coin hero: the "last tick" line always has its own row, before and after live data */
 #cpSource { flex-basis: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 640px) {
-  /* Header: logo + controls on the first row, full-width search on the second */
-  .topbar { flex-wrap: wrap; row-gap: 8px; }
-  .topbar .search-box { order: 10; flex: 1 0 100%; max-width: none; }
   .search-kbd { display: none; }
 }
 /* Hold the table's space until its rows render, so the sections below don't jump */
@@ -1327,9 +1286,10 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
 
 /* ---------- Phone polish ---------- */
 @media (max-width: 640px) {
-  /* The two-row header slides away while scrolling down and returns on any scroll up (app.js). */
-  .topbar { transition: transform .22s ease; will-change: transform; }
-  .topbar.is-tucked { transform: translateY(-100%); }
+  /* The header slides away while scrolling down and returns on any scroll up (app.js). It moves with top, not
+     transform: a transform would carry the bottom bar inside it off the screen too. */
+  .topbar { transition: top .22s ease; }
+  .topbar.is-tucked { top: -5rem; }
 
   /* Price flash: a padded pill that lines up with the change pill under it, not a box hugging the digits. */
   #cryptoTable td.col-price { padding: 1px 6px !important; border-radius: 4px; justify-self: end; }
@@ -1383,9 +1343,6 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
 .hero-facts time { color: var(--text-primary); font-weight: 600; }
 
 /* Pop-out ticker: the button reuses the hero link chips; the window is a compact live list */
-.hero-links button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font: inherit; font-size: .8125rem; font-weight: 600;
-  color: var(--text-secondary); background: var(--bg-secondary); border: 1px solid var(--border); cursor: pointer; }
-.hero-links button:hover { color: var(--accent); border-color: var(--accent); }
 .pip-body { margin: 0; padding: 10px 12px; background: var(--page-bg); background-color: var(--bg-primary); color: var(--text-primary); font-family: var(--font-sans); }
 .pip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .pip-row { display: grid; grid-template-columns: 22px 1fr auto auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: var(--bg-secondary); border: 1px solid var(--border); }
@@ -1405,11 +1362,8 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
 .flash-high .flash-tag, .flash-move .flash-tag { color: var(--accent); }
 .flash-empty { font-size: .875rem; color: var(--text-muted); }
 .flash-market { font-size: .875rem; margin: 0 0 8px; min-height: 1.45em; }
-.flash-tools { margin-top: 10px; font-size: .875rem; }
-.flash-tools summary { cursor: pointer; color: var(--accent); min-height: 24px; }
 .move-alert-form { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0 4px; }
 .move-alert-form label { display: flex; gap: 6px; align-items: center; }
-.flash-tools h3 { font-size: .875rem; margin: 12px 0 6px; }
 .alert-log { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .alert-log time { font-family: var(--font-mono); font-size: .75rem; }
 .alert-log li.muted { list-style: none; margin-left: -18px; }
@@ -1532,10 +1486,6 @@ p.prose { max-width: 75ch; }
 .pair-links span{white-space:normal;overflow:visible}
 .metric-note{font-size: .75rem;font-weight:500;line-height:1.35;color:var(--text-muted)}
 
-/* Fiat display currency picker (topbar, next to $ ₿ Ξ ◎) */
-.fiat-select { height: 36px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-secondary); font: 600 .8125rem var(--font-mono); cursor: pointer; }
-.fiat-select.active { color: var(--accent); border-color: var(--accent); }
-@media (max-width: 640px) { body:not(.is-embed) .fiat-select { height: 34px; padding: 0 4px; font-size: .75rem; max-width: 64px; } }
 
 /* Holdings profit and loss: average buy price input and the live result (My bag, quick view) */
 .cost-input { width: 82px; background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary); font: .7188rem var(--font-mono); padding: 3px 6px; border-radius: 4px; text-align: right; }
@@ -1550,7 +1500,8 @@ p.prose { max-width: 75ch; }
 #cryptoTable.no-c7 [data-sort="change7d"], #cryptoTable.no-c7 td[id^="chg7-"],
 #cryptoTable.no-spark .col-spark, #cryptoTable.no-mcap [data-sort="mcap"], #cryptoTable.no-mcap td[id^="mcap-"],
 #cryptoTable.no-vol [data-sort="vol24h"], #cryptoTable.no-vol td[id^="vol-"] { display: none; }
-.col-picks { border: 0; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
+.col-picks { border: 0; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+@media (max-width: 768px) { .col-picks { display: none; } } /* phones never show those columns */
 .col-picks label { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: .875rem; color: var(--text-primary); cursor: pointer; }
 .col-picks input { width: 18px; height: 18px; accent-color: var(--accent); }
 .ord-btns { display: inline-flex; flex-direction: column; vertical-align: middle; margin-right: 2px; }
@@ -1667,11 +1618,6 @@ main :not(pre) > code { overflow-wrap: anywhere; }
   .pairs-table tr { display: grid; grid-template-columns: 1fr 1fr; } .pairs-table thead th:first-child { display: none; } .pairs-table thead th { grid-column: 1 / -1; text-align: left; }
   .pairs-table td.col-left { grid-column: 1 / -1; white-space: normal; padding-bottom: 2px; } .pairs-table td { text-align: left; } }
 @media (pointer: coarse) { .site-footer { line-height: 2; } }
-@media (max-width: 640px) {
-  body:not(.is-embed) .hero-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 28px 4px 4px; margin-left: -4px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-  .hero-links::-webkit-scrollbar { display: none; }
-  .hero-links > * { flex: none; }
-}
 
 /* ---------- Quality pass (Nov 28): stale prices readable, coin hero steady on phones ---------- */
 /* A dimmed (opacity) snapshot price failed contrast on the Light theme whenever live feeds were slow or blocked. */
@@ -1831,11 +1777,8 @@ html:has(body.is-embed) { font-size: 16px; }
    reduced-motion rule near the top of this file switches all of it off. */
 :root { --ease-out: cubic-bezier(.165, .84, .44, 1); }
 
-/* Home: "Tools most price sites don't have" (index.html #tools). A grid on wide screens, a swipeable row on phones. */
+/* Home: every feature once, grouped (#tools, scripts/lib/nav.mjs). A grid on wide screens, one short row each on phones. */
 .feats { margin: 18px 0 6px; }
-.feats-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 10px; }
-.feats-head h2 { margin: 0; font-size: 1.0625rem; }
-.feats-head p { margin: 0; font-size: .8125rem; color: var(--text-muted); }
 .feat-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 10px; }
 .feat {
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 2px 12px; height: 100%;
@@ -1845,19 +1788,11 @@ html:has(body.is-embed) { font-size: 16px; }
 }
 .feat::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--border-accent); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-out); }
 .feat-ico { grid-row: span 3; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: var(--accent); background: color-mix(in oklch, var(--border-accent) 14%, transparent); transition: transform .5s var(--spring), background-color .2s ease, color .2s ease; }
-.feat-ico svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .feat strong { font-size: .9375rem; line-height: 1.3; }
 .feat-txt { font-size: .8125rem; line-height: 1.45; color: var(--text-secondary); text-wrap: pretty; }
-.feat-tag { margin-top: 4px; font-size: .75rem; font-weight: 600; color: var(--accent); }
 .feat:hover, .feat:focus-visible { border-color: color-mix(in oklch, var(--border-accent) 65%, var(--border)); box-shadow: 0 10px 24px -14px color-mix(in oklch, var(--border-accent) 70%, transparent); }
 .feat:hover::before, .feat:focus-visible::before { transform: scaleX(1); }
 .feat:hover .feat-ico, .feat:focus-visible .feat-ico { background: var(--cta-bg); color: var(--cta-text); }
-@media (max-width: 640px) {
-  .feat-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(80%, 16.5rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 28px 6px 4px;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-  .feat-grid::-webkit-scrollbar { display: none; }
-  .feat-grid > li { scroll-snap-align: start; }
-}
 
 /* Coin pages: the price alert, right under the price. The button is the box's own <summary>, so it opens without a script. */
 .alert-box { margin-top: 12px; max-width: 520px; }
@@ -1872,26 +1807,9 @@ html:has(body.is-embed) { font-size: 16px; }
 .alert-steps { padding-left: 1.3em; }
 .push-line .action-btn { display: block; width: 100%; margin-bottom: 6px; min-height: 44px; }
 
-/* Coin pages: "Jump to" bar of the page's tools, sticky under the header on wider screens. No scroll-target-group here: with the
-   sections' content-visibility it crashed every coin page in Chrome 147 (150 and 153 are fine), and it lit up the wrong link. */
-.tool-nav {
-  display: flex; align-items: center; gap: 4px; margin: 14px 0 2px; padding: 5px; overflow-x: auto; scrollbar-width: none;
-  border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
-  -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px);
-}
-.tool-nav::-webkit-scrollbar { display: none; }
-.tool-nav-label { flex: none; padding: 0 6px 0 9px; font-size: .75rem; font-weight: 600; color: var(--text-muted); }
-.tool-nav a { flex: none; padding: 6px 12px; border-radius: 999px; font-size: .8125rem; font-weight: 600; color: var(--text-secondary); text-decoration: none; transition: background-color .15s ease, color .15s ease; }
-.tool-nav a:hover { color: var(--text-primary); background: var(--bg-hover); }
-/* In-page links land below the sticky header (and the jump bar on coin pages); phones tuck the header away. */
+/* In-page links land below the sticky header, which comes back when a link jumps up the page. */
 html { scroll-padding-top: 76px; }
 .screen-note { scroll-margin-top: 8px; }
-@media (min-width: 641px) {
-  .tool-nav { position: sticky; top: calc(max(61px, 2.5rem + 21px) + 5px); z-index: 50; }
-  html:has(body[data-page="coin"]) { scroll-padding-top: calc(5rem + 52px); }
-}
-@media (max-width: 640px) { html { scroll-padding-top: 12px; } }
-@media (max-width: 640px) { .tool-nav { border-radius: 14px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); padding-right: 24px; } }
 
 /* Live dot: a ring that ripples out from a steady dot (it used to blink). */
 .pulse-dot { position: relative; animation: none; box-shadow: none; }
@@ -1904,14 +1822,12 @@ html { scroll-padding-top: 76px; }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Tactile press on every button and chip; colour changes ease instead of snapping. */
-  .action-btn, .chip, .seg-btn, .btn-toggle, .theme-btn, .hero-links a, .hero-links button {
+  .action-btn, .chip, .seg-btn, .theme-btn {
     transition-property: color, background-color, border-color, box-shadow, transform; transition-duration: .15s; transition-timing-function: ease;
   }
-  .action-btn:active, .chip:active, .seg-btn:active, .btn-toggle:active, .theme-btn:active, .hero-links a:active, .hero-links button:active, .tool-nav a:active { transform: scale(.96); transition-duration: .06s; }
+  .action-btn:active, .chip:active, .seg-btn:active, .theme-btn:active { transform: scale(.96); transition-duration: .06s; }
 
-  /* Feature tiles rise in one after another on load, lift on hover and give on press. */
-  .feat-grid > li { animation: feat-in .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms + 60ms); }
-  @keyframes feat-in { from { transform: translateY(14px) scale(.97); } }
+  /* Feature tiles lift on hover and give on press. */
   @media (hover: hover) {
     .feat:hover { transform: translateY(-3px); }
     .feat:hover .feat-ico { transform: rotate(-8deg) scale(1.1); }
@@ -1920,10 +1836,10 @@ html { scroll-padding-top: 76px; }
 
   /* Answers, the Bell Brief method and the alert tools open smoothly instead of jumping (Chrome 131+; elsewhere they snap). */
   :root { interpolate-size: allow-keywords; }
-  .faq details::details-content, .bell-how::details-content, .flash-tools::details-content, .alert-box::details-content {
+  .faq details::details-content, .bell-how::details-content, .alert-box::details-content {
     block-size: 0; overflow-y: clip; transition: block-size .32s var(--ease-out), content-visibility .32s allow-discrete;
   }
-  .faq details[open]::details-content, .bell-how[open]::details-content, .flash-tools[open]::details-content, .alert-box[open]::details-content { block-size: auto; }
+  .faq details[open]::details-content, .bell-how[open]::details-content, .alert-box[open]::details-content { block-size: auto; }
   .faq summary::after { transition: transform .3s var(--spring); }
   .faq details[open] summary::after { transform: rotate(180deg); }
 
@@ -1935,4 +1851,109 @@ html { scroll-padding-top: 76px; }
     }
     @keyframes read-bar { from { transform: scaleX(0); } }
   }
+}
+
+/* ---------- One layout (Dec 28): five places on every page, one icon set ----------
+   Header, menu and lists come from scripts/lib/nav.mjs, icons from assets/icons.svg. Phones and small tablets get the
+   five places as a bar at the bottom of the screen; --bar is its height, so nothing fixed or last on the page hides under it. */
+.ico { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.action-btn, .menu-item { display: inline-flex; align-items: center; gap: 8px; }
+.action-btn[hidden] { display: none; }
+.metric-label .ico, .alerts h2 .ico { vertical-align: -.25em; margin-right: 6px; }
+.search-icon { display: flex; font-size: .9375rem; }
+.mainnav { display: flex; align-items: center; gap: 2px; }
+.mainnav > a, .menu-pop > summary {
+  display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 11px; border: 0; border-radius: 10px; background: none;
+  color: var(--text-secondary); font-size: .8438rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.mainnav > a:hover, .menu-pop > summary:hover, .menu-pop[open] > summary { color: var(--text-primary); background: var(--bg-hover); }
+.mainnav > a[aria-current="page"] { color: var(--accent); }
+.topbar .search-box { min-width: 0; }
+.cur-select { height: 38px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary); font: 600 .8125rem var(--font-sans); cursor: pointer; }
+.menu-list { width: 25rem; max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; }
+.pop:not([open]) > .pop-panel { display: none; }
+body:has(.menu-pop[open]) .consent-bar { visibility: hidden; } /* it would cover the end of the menu; it comes back after */
+.menu-title { margin: 4px 0 0; font-size: .75rem; font-weight: 700; color: var(--text-muted) !important; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: 2px 8px; }
+.menu-item { padding: 8px; min-height: 42px; line-height: 1.25; }
+.menu-item .ico { color: var(--accent); }
+.menu-list .theme-switcher { gap: 8px; }
+.menu-list .theme-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px; padding: 4px; border-radius: 10px; font: 600 .8125rem var(--font-sans); }
+@media (min-width: 861px) and (max-width: 1180px) { .mainnav ~ .search-box, .topbar .search-box { flex: 1 1 120px; } .topbar .brand-word { display: none; } }
+@media (max-width: 860px) {
+  html { scroll-padding-bottom: 4rem; }
+  body:not(.is-embed, .pip-body) { --bar: calc(3.5rem + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--bar); }
+  /* No filter or transform on the header here: either one would make the bar below stick to it, not to the screen. */
+  .topbar { background: var(--bg-primary); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .mainnav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+    height: var(--bar); padding: 0 4px env(safe-area-inset-bottom, 0px); background: var(--bg-secondary); border-top: 1px solid var(--border);
+  }
+  .mainnav > a, .menu-pop > summary { flex-direction: column; justify-content: center; gap: 3px; width: 100%; height: 3.5rem; padding: 0; font-size: min(.6875rem, 3.3vw); border-radius: 0; } /* capped: five labels share the width, also with large text */
+  .mainnav .ico { width: 1.375rem; height: 1.375rem; }
+  .mainnav .menu-item .ico { width: 1.25em; height: 1.25em; }
+  .menu-pop { position: static; }
+  .menu-pop > .pop-panel { position: fixed; top: auto; left: 8px; right: 8px; bottom: calc(var(--bar) + 8px); width: auto; max-height: calc(100dvh - var(--bar) - 5rem); }
+  .toast-container { bottom: calc(var(--bar) + 12px); }
+  .consent-bar { bottom: calc(var(--bar) + 8px); }
+}
+
+/* Small phones: the search box gets its own row, and prices shrink rather than being cut off. */
+@media (max-width: 350px) { .topbar:has(.topbar-actions) { flex-wrap: wrap; } .topbar:has(.topbar-actions) .search-box { order: 9; flex: 1 0 100%; } .topbar.is-tucked { top: -7rem; } html { scroll-padding-top: 7rem; } }
+@media (max-width: 360px) { .stat { padding: 8px; } .stat-label { letter-spacing: -.02em; } .ex-strip > div { padding: 8px 6px !important; } .ex-strip dd { font-size: .75rem !important; } }
+.topbar:not(:has(.search-box)) .brand-word { display: inline; }
+
+/* Coin pages: what you can do with the coin (hero) and its tools, as labelled tiles */
+.hero-head .hero-actions { margin-top: 8px; gap: 8px; max-width: 520px; }
+.hero-head .hero-actions .action-btn { flex: 1 1 auto; justify-content: center; min-height: 42px; }
+#cpFav[aria-pressed="true"] .ico, .qv-actions [aria-pressed="true"] .ico { fill: currentColor; }
+.tool-nav { margin: 16px 0 2px; }
+.tool-nav h2 { margin: 0 0 8px; font-size: 1.0625rem; }
+.tool-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.tool-grid a { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); font-size: .8125rem; font-weight: 600; line-height: 1.25; text-decoration: none; }
+.tool-grid a:hover { border-color: var(--accent); }
+.tool-grid .ico { width: 1.375rem; height: 1.375rem; color: var(--accent); }
+.alert-row + .push-line { margin-top: 8px; }
+.tool-how { margin: 0 0 12px; font-size: .875rem; line-height: 1.5; color: var(--text-secondary); max-width: 72ch; }
+.tool-how strong:first-child { color: var(--text-primary); }
+@media (max-width: 1100px) { .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tool-grid a { flex-direction: column; justify-content: center; gap: 5px; min-height: 68px; padding: 8px 4px; font-size: .75rem; text-align: center; }
+  .hero-head .hero-actions .action-btn { padding: 0 6px; } /* both buttons on one row */
+  .ex-strip > div { padding: 8px; }
+  .ex-strip dd { font-size: .875rem; letter-spacing: -.01em; }
+}
+
+/* Home: alerts and the list of every feature */
+.table-hint { margin: 14px 0 -6px; font-size: .8125rem; color: var(--text-secondary); }
+.chip .ico { width: 1.1em; height: 1.1em; }
+.alert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; font-size: .875rem; line-height: 1.5; }
+.alerts h3 { margin: 14px 0 6px; font-size: .9375rem; }
+.alerts p { margin: 8px 0 0; font-size: .875rem; line-height: 1.5; }
+.alert-row > label { flex: 1 1 140px; min-width: 0; display: grid; gap: 4px; font-size: .8125rem; font-weight: 600; }
+.alert-row > label > * { width: 100%; min-height: 44px; font-size: 1rem; font-weight: 400; }
+.alert-row > .action-btn { min-height: 44px; align-self: end; }
+.alert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.alert-list li:not(.muted) { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 6px 6px 12px; border: 1px solid var(--border); border-radius: 10px; }
+.alert-fold { margin-top: 6px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; }
+.alert-fold[open] { padding-bottom: 12px; }
+.alert-fold > summary { padding: 11px 0; font-weight: 600; cursor: pointer; }
+.feats h2 { margin: 0; font-size: 1.125rem; }
+.feats h3 { margin: 16px 0 8px; font-size: .9375rem; }
+button.feat { width: 100%; font: inherit; text-align: left; cursor: pointer; }
+.feat-ico { font-size: 1rem; }
+@media (max-width: 640px) {
+  .alert-grid { grid-template-columns: minmax(0, 1fr); }
+  .alert-row > .action-btn { flex: 1 1 auto; justify-content: center; }
+  html [data-action="pip"], [data-action="toggle-pin"] { display: none; } /* both need a computer */
+  .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .feat { align-items: center; padding: 10px; gap: 4px 7px; }
+  .feat-ico { grid-row: auto; width: 20px; height: 20px; background: none; font-size: 1.125rem; }
+  .feat strong { font-size: .8125rem; }
+  .feat-txt { grid-column: 1 / -1; font-size: .75rem; line-height: 1.35; }
+  .topbar .search-box input, .topbar .search-box input:focus { padding: 7px 6px 7px 34px; font-size: 1rem; } /* under 16px an iPhone zooms the page in */
+  .topbar .search-box input::placeholder { font-size: .875rem; }
+  .search-box input:placeholder-shown::-webkit-search-cancel-button { display: none; } /* it keeps its room even when empty */
+  .live-pop > summary { padding: 0 7px; }
 }

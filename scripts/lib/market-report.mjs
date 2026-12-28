@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { ROOT } from "./registry.mjs";
 import { median } from "./median.mjs";
+import { ico } from "./nav.mjs";
 
 const KEEP = 12;
 // Google's public WebSub hub. The feed names it, and scripts/indexnow.mjs pings it after a deploy that changed the
@@ -340,12 +341,12 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
       <h1 id="market-h" class="hero-title">Weekly crypto market report: gainers and losers this week</h1>
       <p class="disclaimer">Week to <time datetime="${w.week}">${longDate(w.week)}</time> · Compiled by CryptoPriceTicker.com from exchange daily closes · <a href="/about/">How the data is collected</a></p>
       <p class="hero-sub">${summary(w, true)}</p>
-      <p class="hero-actions"><a class="action-btn btn-accent" href="/">⚡ Live prices</a> <a class="action-btn" href="#year">📊 Year rankings</a></p>
+      <p class="hero-actions"><a class="action-btn btn-accent" href="/">${ico("prices")}Live prices</a> <a class="action-btn" href="#year">${ico("report")}Year rankings</a></p>
       <details class="feed-sub">
-        <summary class="action-btn">🔔 Get this report every week</summary>
+        <summary class="action-btn">${ico("report")}Get this report every week</summary>
         <div style="margin-top:10px;max-width:560px;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-secondary);color:var(--text-secondary);display:grid;gap:10px">
           <p>A new report comes out every Monday. Paste this feed address into a feed reader app (Feedly, Inoreader, NetNewsWire or any other) and each week's report shows up there.</p>
-          <p style="display:flex;gap:8px"><input type="text" class="sync-input" style="flex:1;min-width:0;margin:0" id="feedUrl" readonly aria-label="Feed address" value="${feedUrl}" /><button type="button" class="action-btn btn-accent" data-action="copy" data-target="feedUrl" data-msg="📋 Feed address copied.">📋 Copy</button></p>
+          <p style="display:flex;gap:8px"><input type="text" class="sync-input" style="flex:1;min-width:0;margin:0" id="feedUrl" readonly aria-label="Feed address" value="${feedUrl}" /><button type="button" class="action-btn btn-accent" data-action="copy" data-target="feedUrl" data-msg="Feed address copied.">${ico("copy")}Copy</button></p>
           <p>Or add it in one tap: <a href="https://feedly.com/i/subscription/feed%2F${encodeURIComponent(feedUrl)}" rel="noopener">Feedly</a> · <a href="https://www.inoreader.com/?add_feed=${encodeURIComponent(feedUrl)}" rel="noopener">Inoreader</a></p>
         </div>
       </details>
@@ -387,7 +388,7 @@ ${archive ? `
       <h2 id="how-h">How this report is made</h2>
       <p>Every Monday the site's data refresh downloads up to two years of daily closing prices (UTC) for each coin from Binance, Kraken or Coinbase and rebuilds this page from them. Weekly changes compare the latest daily close with the close seven days earlier; the year section compares it with the last close of the previous year. Each week normally runs to Sunday's daily close, which ends at 00:00 UTC on Monday. Stablecoins are left out of the counts, the medians and the tables because they barely move. The report contains only these measured figures: no headlines, forecasts or opinions. Sources and methods are on the <a href="/about/">About page</a>; the <a href="/heatmap/">heatmap</a> shows the market live.</p>
       <p>Quoting a figure from this page? Please link to it and give the date; each table above has its own link (click its heading).</p>
-      <p style="display:flex;gap:8px;max-width:640px"><input type="text" class="sync-input" style="flex:1;min-width:0;margin:0" id="citeText" readonly aria-label="Citation for this report" value="${esc(`CryptoPriceTicker.com, "Weekly crypto market report", daily closes to ${longDate(w.week)}, ${pageUrl}`)}" /><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="📋 Citation copied.">📋 Copy citation</button></p>
+      <p style="display:flex;gap:8px;max-width:640px"><input type="text" class="sync-input" style="flex:1;min-width:0;margin:0" id="citeText" readonly aria-label="Citation for this report" value="${esc(`CryptoPriceTicker.com, "Weekly crypto market report", daily closes to ${longDate(w.week)}, ${pageUrl}`)}" /><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied.">${ico("copy")}Copy citation</button></p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
     </section>
   </main>

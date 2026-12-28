@@ -11,11 +11,9 @@
 @keyframes bell-sweep { to { transform: translateX(100%); } }
 .bell-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 16px; }
 .bell-head h2 { font-size: 1.125rem; margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.bell-icon { display: inline-block; transform-origin: 50% 8%; }
+.bell-icon { display: inline-flex; }
 @media (min-width: 641px) { .bell-ed::before { content: "· "; } }
 @media (max-width: 640px) { .bell-ed { flex-basis: 100%; font-size: .875rem; } }
-.bell-box.ring .bell-icon { animation: bell-ring 1.2s var(--spring) 1; }
-@keyframes bell-ring { 0% { transform: rotate(0); } 15% { transform: rotate(18deg); } 30% { transform: rotate(-15deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
 .bell-clock { margin: 2px 0 0; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: .8125rem; color: var(--text-secondary); min-height: 2.6em; text-align: right; }
 /* The countdown text is replaced by bell.js: reserve its final size (2 lines on phones) so nothing below moves. */
 #bellNext { display: block; min-width: min(30em, 100%); min-height: 1.45em; }

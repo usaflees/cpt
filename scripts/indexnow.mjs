@@ -32,8 +32,8 @@ if (!arg || args.length > (dry ? 2 : 1) || (arg.startsWith("--") && arg !== "--a
   console.error("usage: node scripts/indexnow.mjs <git-ref> [--dry] | --all"); process.exit(1);
 }
 const git = cmd => execSync(cmd, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 << 20 });
-// Same normalisation as the sitemap lastmod logic in build-coin-pages.mjs.
-const norm = html => html.replace(/\?v=[0-9a-f]+/g, "").replace(/<script>\/\*theme\*\/[\s\S]*?<\/script>/g, "");
+// Same normalisation as the sitemap lastmod logic in build-coin-pages.mjs: the header and menu are not page content.
+const norm = html => html.replace(/<header class="topbar">[\s\S]*?<\/header>/, "").replace(/\?v=[0-9a-f]+/g, "").replace(/<script>\/\*theme\*\/[\s\S]*?<\/script>/g, "");
 let urls;
 if (arg === "--all") {
   urls = [...readFileSync(ROOT + "sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);

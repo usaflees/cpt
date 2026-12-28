@@ -14,12 +14,12 @@
   <meta name="color-scheme" content="dark light" />
   <meta name="cpt-agent" content="/assets/agent.min.js?v=528d1a7801" />
   <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3cf78e391f" />
-  <meta name="cpt-push" content="/assets/push.min.js?v=ef6ea25e0a" />
+  <meta name="cpt-push" content="/assets/push.min.js?v=39b4cef58e" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=cc47fea86f" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=94a12561ad" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -51,12 +51,12 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=cc47fea86f" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=94a12561ad" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
   <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=aac01c8988" defer></script>
+  <script src="/assets/app.min.js?v=cf1821af03" defer></script>
   <script src="/assets/chart.min.js?v=4230111a27" defer></script>
-  <script src="/assets/flash.min.js?v=28dd227543" defer></script>
+  <script src="/assets/flash.min.js?v=483472fdfe" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
@@ -64,16 +64,39 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
-    <a class="topbar-link" href="/">← All prices</a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg><span>Prices</span></a>
+      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Watchlist</span></a>
+      <a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Alerts</span></a>
+      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>Tools</span></a>
+      <details class="pop menu-pop">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#menu"/></svg><span>Menu</span></summary>
+        <div class="pop-panel menu-list">
+          <p class="menu-title">Go to</p>
+          <div class="menu-grid">
+            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a>
+            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg>Weekly report</a>
+            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg>Compare coins</a>
+            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg>Coin Race</a>
+            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg>Website widget</a>
+            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#info"/></svg>About and data</a>
+            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#help"/></svg>Help and questions</a>
+          </div>
+          <p class="menu-title">Theme</p>
+          <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" aria-pressed="false"><span class="swatch sw-light" aria-hidden="true"></span>Light</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" aria-pressed="false"><span class="swatch sw-kali" aria-hidden="true"></span>Kali style</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" aria-pressed="false"><span class="swatch sw-parrot" aria-hidden="true"></span>Parrot style</button></div>
+        </div>
+      </details>
+    </nav>
     <div class="search-box quick-search">
-      <span class="search-icon" aria-hidden="true">🔍</span>
-      <input type="search" id="quickSearch" placeholder="Search coins…" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
+      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span>
+      <input type="search" id="quickSearch" placeholder="Search coins" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
     </div>
     <div class="topbar-actions">
       <details class="pop live-pop">
-        <summary aria-label="Live feed status"><span class="pulse-dot" aria-hidden="true"></span><span class="hide-mobile">Live</span></summary>
+        <summary aria-label="Live feed status"><span class="pulse-dot" aria-hidden="true"></span><span>Live</span></summary>
         <div class="pop-panel" role="group" aria-label="Exchange feeds">
           <p class="pop-title">Streaming from the exchanges</p>
           <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
@@ -81,25 +104,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
         </div>
       </details>
-
-      <div class="btn-group" role="group" aria-label="Price currency"><button type="button" class="btn-toggle" data-action="curr" data-curr="USD" aria-label="Prices in USD">$</button><button type="button" class="btn-toggle" data-action="curr" data-curr="BTC" aria-label="Prices in BTC">₿</button><button type="button" class="btn-toggle" data-action="curr" data-curr="ETH" aria-label="Prices in ETH">Ξ</button><button type="button" class="btn-toggle" data-action="curr" data-curr="SOL" aria-label="Prices in SOL">◎</button></div>
-      <select class="fiat-select" aria-label="Prices in another currency"><option value="">Fiat</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option></select>
-      <details class="pop menu-pop">
-        <summary aria-label="Menu">☰</summary>
-        <div class="pop-panel menu-list">
-          <p class="pop-title">Theme</p>
-          <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
-          <button type="button" class="menu-item" data-action="open-widget">🧩 Get a free website widget</button>
-          <a class="menu-item" href="/widgets/">📐 Widget gallery &amp; docs</a>
-          <a class="menu-item" href="/#tools">✨ Tools most sites don't have</a>
-          <a class="menu-item" href="/heatmap/">🟩 Market heatmap</a>
-          <a class="menu-item" href="/market/">📰 Weekly market report</a>
-          <a class="menu-item" href="/compare/">⚖️ Compare coins</a>
-          <a class="menu-item" href="/race/">🏁 Coin Race</a>
-          <a class="menu-item" href="/convert/">🔁 Crypto converter</a>
-          <a class="menu-item" href="/about/">ℹ️ About &amp; data sources</a>
-        </div>
-      </details>
+      <select class="cur-select" aria-label="Show prices in"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option><option value="BTC">₿ BTC</option><option value="ETH">Ξ ETH</option><option value="SOL">◎ SOL</option></select>
     </div>
   </header>
 
@@ -117,8 +122,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
         </div>
         <dl class="ex-strip"><div><dt>Coinbase</dt><dd id="cpEx-CB">—</dd></div><div><dt>Binance</dt><dd id="cpEx-BN">—</dd></div><div><dt>Kraken</dt><dd id="cpEx-KR">—</dd></div></dl>
-        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=b7d0e1c4c6">
-          <summary class="action-btn btn-accent"><span aria-hidden="true">🔔</span> <span id="cpAlertBtn">Set a QNT price alert</span></summary>
+        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=74604eb979">
+          <summary class="action-btn btn-accent"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span id="cpAlertBtn">Set a QNT price alert</span></summary>
           <div class="alert-panel">
             <label for="cp-alert">Alert me when QNT reaches this price in USD</label>
             <div class="alert-row">
@@ -126,7 +131,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
               <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="QNT" data-input="cp-alert">Save alert</button>
               <button type="button" class="action-btn" data-action="clear-alert" data-sym="QNT" id="cp-clear" hidden>Clear</button>
             </div>
-            <p class="push-line" id="cp-push" data-sym="QNT">Kept in this browser. Works while the home page or this coin's page is open.</p>
+            <p class="push-line" id="cp-push" data-sym="QNT">Kept in this browser. Works while the home page or the coin's page is open.</p>
             <p class="alert-h">How it works</p>
             <ol class="alert-steps">
               <li>Type a price above or below the one now, then tap <strong>Save alert</strong>.</li>
@@ -138,8 +143,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
             <ol class="alert-log" id="alertTestOut" aria-live="polite" hidden></ol>
             <p class="alert-h">Your alert history <span class="muted">· this browser only</span></p>
             <ol class="alert-log" id="alertLog"></ol>
+            <p><a href="/#alerts">See the alerts on all your coins</a></p>
           </div>
         </details>
+        <div class="hero-actions">
+          <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="QNT" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Add to watchlist</span></button>
+          <button type="button" class="action-btn" data-action="open-widget" data-sym="QNT"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg><span>QNT widget</span></button>
+          <button type="button" class="action-btn" data-action="pip" data-sym="QNT"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#popout"/></svg><span>Pop-out ticker</span></button>
+        </div>
       </div>
       <div class="hero-chart">
         <div class="seg chart-ranges" role="group" aria-label="Chart range">
@@ -152,12 +163,6 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">QNT/USD</span></div>
       </div>
       <p class="hero-facts">Quant closed at $119.15 on <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close). That is 64.9% higher than a year earlier and 58.5% below its 52-week high of $287.15. It ranks #32 by market cap of the 114 coins tracked here. <strong>QNT in short:</strong> The fixed-supply token of Quant, a London firm linking banks to blockchains.</p>
-      <div class="hero-actions">
-        <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="QNT" aria-pressed="false">♡ Add to watchlist</button>
-        <button type="button" class="action-btn" data-action="open-widget" data-sym="QNT">🧩 Embed QNT widget</button>
-        <button type="button" class="action-btn" data-action="pip" data-sym="QNT">⧉ Pop out</button>
-        <a class="action-btn" href="/">All prices →</a>
-      </div>
     </section>
 
     <div class="stat-grid">
@@ -171,7 +176,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </div>
     </div>
 
-    <nav class="tool-nav" id="tools" aria-label="Tools on this page"><span class="tool-nav-label" aria-hidden="true">Jump to</span><a href="#price-alert" data-action="show-alert">Price alert</a><a href="#ex-h">Exchanges</a><a href="#about-h">About</a><a href="#spikes-h">Spike check</a><a href="#flow-h">Buy vs sell</a><a href="#depth-h">Slippage</a><a href="#walls-h">Order book</a><a href="#moves-h">By hour</a><a href="#moment-h">Any minute</a><a href="#tm-h">What if</a><a href="#claim-h">Fact-check</a><a href="#conv-h">Convert</a></nav>
+    <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
+      <h2 id="tools-h">QNT tools <span class="muted">· tap one to go to it</span></h2>
+      <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>All site tools</span></a></div>
+    </nav>
 
     <section class="flash-box" aria-labelledby="flash-h">
       <h2 id="flash-h">QNT newsflash <span class="muted">· live, from exchange prices</span></h2>
@@ -216,7 +224,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </table>
       </div>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Binance, as of December 26, 2026. Updated weekly. See how QNT ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Quant (QNT) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/qnt/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="📋 Citation copied.">📋 Copy citation</button></p>
+      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Quant (QNT) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/qnt/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#copy"/></svg>Copy citation</button></p>
     </section>
     <section class="page-section" aria-labelledby="peers-h">
       <h2 id="peers-h">How QNT compares with other DeFi and RWA tokens</h2>
@@ -240,6 +248,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">Quant price on Coinbase, Binance and Kraken</h2>
+      <p class="tool-how"><strong>How to read it:</strong> the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.</p>
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
@@ -282,20 +291,23 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
       <h2 id="spikes-h">Did that QNT spike happen on every exchange?</h2>
+      <p class="tool-how"><strong>How to use it:</strong> pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.</p>
       <form class="tm-form" id="spikesForm">
         <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
         <button type="submit" class="action-btn">Check again</button>
       </form>
-      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares QNT's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours. A jump on one exchange only is likely a glitch, not a real move.</p></div>
+      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares QNT's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours.</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=2a086d77b1" data-lazy-hash="#from-alert">
       <h2 id="flow-h">QNT buy and sell pressure: who's buying right now?</h2>
+      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live QNT trades load here.</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=d014dbecd9">
       <h2 id="depth-h">QNT slippage: what would a big order cost?</h2>
+      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
       <form class="tm-form" id="depthForm">
         <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
         <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
@@ -306,36 +318,40 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=83ec1161fe">
       <h2 id="walls-h">QNT order book: where are the big orders waiting?</h2>
+      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live QNT order books load here.</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
       <h2 id="moves-h">QNT price by hour: when does it usually move?</h2>
+      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when QNT has moved more in recent weeks. The hours are in your time zone.</p>
       <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">QNT's hourly moves load here.</p></div>
     </section>
 
     <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
       <h2 id="moment-h">What did QNT trade at in a given minute?</h2>
+      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.</p>
       <form class="tm-form" id="momentForm">
         <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
         <button type="submit" class="action-btn btn-accent">Show</button>
       </form>
-      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Pick a minute in UTC to see QNT's open, high, low, close and volume on each exchange in that minute. You also get a link to the answer.</p></div>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows QNT's open, high, low, close and volume on each exchange in that minute.</p></div>
       <div class="tm-form" id="momentShare" hidden>
         <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
-        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="🔗 Link to this moment copied.">🔗 Copy link</button>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#link"/></svg><span>Copy link</span></button>
       </div>
     </section>
 
     <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
       <h2 id="tm-h">If you had invested in Quant: what would it be worth now?</h2>
+      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
       <p class="tm-year">$1,000 of Quant bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $1,648.90 at the <time datetime="2026-12-26">December 26, 2026</time> close (+64.89%, Binance daily closes).</p>
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
         <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
         <button type="submit" class="action-btn btn-accent">Calculate</button>
       </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date to see what it would be worth at today's live price. You also see its lowest and highest points along the way.</p></div>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
       <details class="plist" id="plist">
         <summary>Prices for a list of dates and times (CSV for your records)</summary>
         <form class="tm-form" id="plistForm" data-lazy-skip>
@@ -346,7 +362,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <button type="submit" class="action-btn btn-accent">Look up</button>
         </form>
         <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute QNT price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
-        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">⬇ Download CSV</button></p>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#download"/></svg>Download CSV</button></p>
       </details>
     </section>
     <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="QNT">

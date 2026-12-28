@@ -50,6 +50,8 @@
       if (!ed || !(Date.parse(ed.cutoff) > (cutoff || 0)) || typeof j.html !== "string") return;
       const t = document.createElement("template");
       t.innerHTML = j.html;
+      const icon = t.content.querySelector(".bell-icon"); // the Worker's own copy may still have the old one
+      if (icon) icon.innerHTML = box.querySelector(".bell-icon")?.innerHTML || "";
       const el = t.content.getElementById("bell-brief");
       if (!el) return;
       el.classList.add("is-in");
