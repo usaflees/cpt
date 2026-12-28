@@ -16,6 +16,7 @@ const SIZES = [{ name: 'desktop', width: 1280, height: 720 }, { name: '375 px', 
     const ctx = await b.newContext({ bypassCSP: true, viewport: { width: size.width, height: size.height } });
     try {
       const p = await ctx.newPage();
+      await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {}); // Kraken limits connections per address; the page crawl needs them
       await p.addInitScript(t => { try { localStorage.setItem('cpt_theme', t); } catch (_) {} }, theme);
       await p.goto(BASE + path); await p.waitForTimeout(3500);
       await p.addScriptTag({ content: axe });

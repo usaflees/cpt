@@ -13,6 +13,7 @@ const issues = []; const seen = [];
     const ctx = await br.newContext({ viewport: { width: 375, height: 812 } });
     await ctx.addInitScript(t => { try { localStorage.setItem('cpt_theme', t); } catch {} }, theme);
     const p = await ctx.newPage();
+    await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {}); // Kraken limits connections per address; the page crawl needs them
     p.on('pageerror', e => issues.push(`pageerror: ${e.message}`));
     for (const u of PAGES) {
       await p.goto(B + u); await p.waitForTimeout(500);

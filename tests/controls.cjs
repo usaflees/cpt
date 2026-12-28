@@ -43,7 +43,7 @@ const audit = theme => {
 (async () => {
   const b = await chromium.launch();
   for (const path of PAGES) {
-    const p = await b.newPage(VIEW);
+    const p = await b.newPage(VIEW); await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {}); // Kraken limits connections per address; the page crawl needs them
     p.on('pageerror', e => issues.push(`${path}: pageerror: ${e.message}`));
     await p.goto(B + path); await p.waitForTimeout(1500);
     const all = async where => { for (const theme of ['light', 'kali', 'parrot']) for (const x of await p.evaluate(audit, theme)) issues.push(`${where} ${theme}: ${x}`); };
@@ -69,7 +69,7 @@ const audit = theme => {
     await p.close();
   }
   { // Home rows on a small phone
-    const ctx = await b.newContext({ viewport: { width: 320, height: 800 }, hasTouch: true, isMobile: true, locale: 'en-US' }), p = await ctx.newPage();
+    const ctx = await b.newContext({ viewport: { width: 320, height: 800 }, hasTouch: true, isMobile: true, locale: 'en-US' }), p = await ctx.newPage(); await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {});
     await p.goto(B + '/'); await p.waitForFunction(() => document.querySelectorAll('#tableBody tr[data-sym]').length >= 25);
     const no = p.locator('.consent-bar [data-consent="denied"]'); if (await no.isVisible().catch(() => false)) await no.click();
     const star = p.locator('#row-ETH .star-btn'); await star.scrollIntoViewIfNeeded();
@@ -80,7 +80,7 @@ const audit = theme => {
     await ctx.close();
   }
   { // Under a mouse
-    const p = await b.newPage({ viewport: { width: 1366, height: 900 }, locale: 'en-US', reducedMotion: 'reduce' });
+    const p = await b.newPage({ viewport: { width: 1366, height: 900 }, locale: 'en-US', reducedMotion: 'reduce' }); await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {});
     await p.goto(B + '/coin/btc/'); await p.locator('.alert-box > summary').hover();
     const same = await p.evaluate(() => { const e = document.querySelector('.alert-box > summary'), t = document.createElement('i'); t.style.color = 'var(--border-accent)'; document.body.append(t);
       return e.matches(':hover') && getComputedStyle(e).backgroundColor === getComputedStyle(t).color; });
