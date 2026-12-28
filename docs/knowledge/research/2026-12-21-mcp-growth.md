@@ -48,7 +48,7 @@ Built on the owner's yes ("1, 2, 3 and 4", item 4). `get_futures_positioning` re
 Futures report (futures only, Public Reporting dataset gpe5-46if) for CME Bitcoin (code 133741) and CME Ether cash
 settled (146021): open interest and long, short and net contracts of dealers, asset managers, leveraged funds, other
 reportables and small traders, with up to 26 past reports. Public domain (CFTC web policy: "appropriate
-acknowledgement" requested), so it is the first /mcp data that could later be sold. The CFTC moved to twice-weekly
-reports in December 2026 (dates 8, 14, 16 and 21 Dec in the fixture). One upstream request per call, edge-cached 6 h,
+acknowledgement" requested), so it is the first /mcp data that could later be sold. Report dates in the fixture: 8, 14, 16 and 21 Dec 2026 (one third-party site says the CFTC moved to twice-weekly
+reports in December 2026; not confirmed on the CFTC's own pages, so the tool doesn't claim a schedule). One upstream request per call, edge-cached 6 h,
 counted in the same 20-a-minute bucket as get_live_price. Not checked: the live Socrata endpoint from Cloudflare (this
 workspace can't reach publicreporting.cftc.gov; the fixture came through a web fetch on 28 Dec).

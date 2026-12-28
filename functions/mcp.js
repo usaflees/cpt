@@ -154,8 +154,8 @@ const RANK_METRICS = {
 
 // ---------- CFTC Commitments of Traders (get_futures_positioning) ----------
 // Traders in Financial Futures, futures only (CFTC Public Reporting dataset gpe5-46if), for CME Bitcoin (5 BTC a
-// contract) and CME Ether cash settled. US government data, public domain; the CFTC asks to be credited. Twice-weekly
-// reports since Dec 2026. One upstream request per call at most, edge-cached for 6 hours.
+// contract) and CME Ether cash settled. US government data, public domain; the CFTC asks to be credited. One upstream
+// request per call at most, edge-cached for 6 hours.
 const CFTC_DATASET = "https://publicreporting.cftc.gov/resource/gpe5-46if.json";
 const CFTC_PAGE = "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm";
 const CFTC_MARKET = { BTC: "133741", ETH: "146021" };
@@ -175,12 +175,14 @@ async function cftcRows(code, n) {
     res = await fetch(req, { signal: AbortSignal.timeout(5000) });
     if (!res.ok) return null;
     res = new Response(res.body, res); res.headers.set("cache-control", "public, max-age=21600");
-    if (edge) await edge.put(req, res.clone());
+    res.headers.delete("set-cookie"); res.headers.delete("vary");
+    // A cache refusal must not turn a good answer into an error.
+    if (edge) { try { await edge.put(req, res.clone()); } catch { /* answer uncached */ } }
   }
   const rows = await res.json();
   return Array.isArray(rows) ? rows.filter(r => r && r.cftc_contract_market_code === code) : null;
 }
-const int = v => { const n = Number(v); return Number.isFinite(n) ? Math.round(n) : null; };
+const int = v => { if (v === null || v === undefined || v === "") return null; const n = Number(v); return Number.isFinite(n) ? Math.round(n) : null; };
 function cotView(r) {
   const oi = int(r.open_interest_all), share = v => (oi && v !== null ? Math.round((v / oi) * 1000) / 10 : null), groups = {};
   for (const [name, l, s, cl, cs] of CFTC_GROUPS) {
@@ -441,7 +443,7 @@ const TOOLS = [
   {
     name: "get_futures_positioning",
     title: "Futures positioning (CFTC)",
-    description: "How traders are positioned in CME Bitcoin or Ether futures, from the US CFTC's Commitments of Traders report (Traders in Financial Futures, futures only): open interest and the long, short and net contracts of dealers, asset managers, leveraged funds, other reportable traders and small traders, with each side's share of open interest and its change since the previous report, plus up to 26 past reports of the net positions. Positions as of each report date (twice-weekly reports since Dec 2026); public US government data. Says who holds what, not why, and makes no forecast.",
+    description: "How traders are positioned in CME Bitcoin or Ether futures, from the US CFTC's Commitments of Traders report (Traders in Financial Futures, futures only): open interest and the long, short and net contracts of dealers, asset managers, leveraged funds, other reportable traders and small traders, with each side's share of open interest and its change since the previous report, plus up to 26 past reports of the net positions. Positions as of each report date; public US government data. Says who holds what, not why, and makes no forecast.",
     inputSchema: { type: "object", properties: { asset: { type: "string", enum: ["BTC", "ETH"], description: "BTC (CME Bitcoin, 5 BTC a contract) or ETH (CME Ether cash settled)" }, reports: { type: "integer", minimum: 1, maximum: 26, default: 1, description: "How many reports to include, newest first (default 1)" } }, required: ["asset"] },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     run: async (d, { asset, reports }) => {
@@ -461,7 +463,7 @@ const TOOLS = [
         latest,
         history: n > 1 ? views.map(v => ({ date: v.date, open_interest: v.open_interest, asset_managers_net: v.groups.asset_managers.net, leveraged_funds_net: v.groups.leveraged_funds.net, dealers_net: v.groups.dealers.net })) : undefined,
         reading: `On ${latest.date}, open interest in ${market || sym + " futures"} was ${latest.open_interest?.toLocaleString("en-US") ?? "not reported"} contracts; leveraged funds ${side(lev)} and asset managers ${side(am)}.`,
-        note: "Positions are as of each report date (a Tuesday or the CFTC's twice-weekly date), published a few days later. The report covers CME futures only, not crypto exchanges.",
+        note: "Positions are as of each report date, published a few days later. The report covers CME futures only, not crypto exchanges.",
         source: "CFTC Commitments of Traders, Traders in Financial Futures, futures only (public domain)",
         cite: cftcCite(latest.date, `${sym} CME futures positioning`)
       };
