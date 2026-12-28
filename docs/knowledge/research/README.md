@@ -5,7 +5,7 @@ Each file is a dated, sourced snapshot of web research done for this site. Facts
 
 | File | Topic | Key takeaways |
 | --- | --- | --- |
-| [2026-12-28-failed-checks.md](2026-12-28-failed-checks.md) | All 39 failed checks since 30 Oct with a cause for each, and Opus 5.6's official guides read again | 14 were real problems; the most re-run check was right; QA in three parts; `high` effort for a flaky test |
+| [2026-12-28-failed-checks.md](2026-12-28-failed-checks.md) | All 43 failed checks since 30 Oct with a cause for each, and Opus 5.6's official guides read again | 16 were real problems; the most re-run check was right; eight checks hung on any error; QA in three parts; `high` effort for a flaky test |
 | [2026-12-28-titles-readability.md](2026-12-28-titles-readability.md) | Titles, descriptions, keywords and reading level of all 154 pages, with old and new wording | Fix titles with a clear fault and leave the rest; a description per page; old coin names in titles; "Differences" on comparisons; plain words for median, volatility and correlation |
 | [2026-12-28-pr-analysis.md](2026-12-28-pr-analysis.md) | Every pull request checked for errors and missed chances | 20 ranked errors with the smallest fix each, five unused chances, what the open pull requests still need |
 | [2026-12-28-directories.md](2026-12-28-directories.md) | Where to list the site and /mcp next: about 20 AI, MCP and API directories checked | Already in the MCP Registry, Glama (unclaimed), AI-Powered, AI Gate; next: Bing import, Glama claim, GitHub About, two GitHub-list PRs; skip link-back and paid listings |

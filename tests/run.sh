@@ -33,10 +33,13 @@ annotate() {
   msg="$(tail -25 "$1" | tail -c 1800 | iconv -c -f UTF-8 -t UTF-8 | tr -d '\r' | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
   echo "::error title=QA%3A $title::$msg"
 }
+# No check takes longer than about two minutes; one that hangs is stopped and named here, not by the job's own limit.
+LIMIT=""; command -v timeout >/dev/null && LIMIT="timeout -k 10 300"
 run() {
   [ -z "$ONLY" ] || [ "$ONLY" = "$PART" ] || return 0
   N=$((N + 1)); local f="$LOG/$N.log"
-  if [ "$VERBOSE" = 1 ]; then echo; echo "== $LABEL"; "$@" 2>&1 | tee "$f"; local rc=${PIPESTATUS[0]}; else "$@" >"$f" 2>&1; local rc=$?; fi
+  if [ "$VERBOSE" = 1 ]; then echo; echo "== $LABEL"; $LIMIT "$@" 2>&1 | tee "$f"; local rc=${PIPESTATUS[0]}; else $LIMIT "$@" >"$f" 2>&1; local rc=$?; fi
+  [ "$rc" != 124 ] || echo "stopped after 300 s: still running" >>"$f"
   local last; last="$(grep -E 'ISSUES|passed|problem|minify:|axe:|crawl:|seo-lint:|links:|kb:|Built ' "$f" | tail -1)"
   if [ "$rc" = 0 ] && grep -q ': skipped' "$f"; then SKIP="${SKIP:+$SKIP, }$LABEL"; echo "SKIP  $LABEL${last:+ — $last}"
   elif [ "$rc" = 0 ]; then echo "ok    $LABEL${last:+ — $last}"; else FAIL=1; echo "FAIL  $LABEL"; [ "$VERBOSE" = 1 ] || tail -25 "$f" | sed 's/^/      /'; annotate "$f"; fi

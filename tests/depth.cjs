@@ -38,4 +38,4 @@ const B = process.argv[2] || 'http://localhost:8788';
   await m.waitForSelector('#depthOut table', { timeout: 20000 }).catch(() => {});
   check(await m.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'sideways scroll at 375 px with the order-cost table');
   console.log('ISSUES (' + issues.length + ')', issues.join('\n'), '|', seen.join(' | ')); process.exitCode = issues.length ? 1 : 0; await br.close();
-})().catch(e => { console.error(e); process.exitCode = 1; });
+})().catch(e => { console.error(e); process.exit(1); }); // exit: an open browser would keep a failed check running

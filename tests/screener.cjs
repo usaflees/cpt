@@ -112,4 +112,4 @@ const rows = p => p.$$eval('#tableBody tr[data-sym]', l => l.map(r => r.dataset.
   check(await mp.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'sideways scroll at 375 px with the filter line');
 
   console.log('ISSUES (' + issues.length + ')', issues.join('\n')); process.exitCode = issues.length ? 1 : 0; await b.close();
-})().catch(e => { console.error(e); process.exitCode = 1; });
+})().catch(e => { console.error(e); process.exit(1); }); // exit: an open browser would keep a failed check running

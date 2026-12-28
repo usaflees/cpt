@@ -61,12 +61,13 @@ skill called `ship`, `ship-local` or `steward`. Why the Duet thread didn't list 
    what's real, list the rest in the PR.
 10. **Stay in the turn until Site checks answers.** A PR with no checks is untested, usually because it conflicts with
     `main`. One based on another PR's branch is only tested against that branch: point it at `main` before going live.
-    - **Red?** Read the reason without the log: `gh api repos/usaflees/cpt/check-runs/<job id>/annotations`. Then run
+    - **Red?** For a QA part, `gh api repos/usaflees/cpt/check-runs/<job id>/annotations` gives the reason without the log. Then run
       `node scripts/ci-history.mjs`. A first failure with an outside cause (an exchange, Google) may be re-run once, with its failing
       line in the PR. A check that has failed before gets its cause found, not a re-run: the home-table filter check
-      failed seven times and was re-run until green four times, and the cause was a 24 h change that really flipped between exchanges on the page.
+      failed eight times and was re-run until green four times, and the cause was a 24 h change that really flipped between exchanges on the page.
     - **A new or changed test:** use made-up prices (`tests/fixtures/fake-feeds.cjs`), print what it saw when it fails, and expect
-      what CI's browser does: it denies notifications, and Playwright can't stand in for requests a service worker answers.
+      what CI's browser does: it denies notifications, and Playwright can't stand in for requests a service worker answers. An error must end the check
+      (`process.exit(1)`): an open browser keeps it running.
 11. **Going live** follows [`go-live`](../../.claude/skills/go-live/SKILL.md). The same PR carries its one line in `STATE.md`, its `QUEUE.md`
     tick and any `DECISIONS.md` row: notes left for later weren't written for 15 releases in a row.
 
