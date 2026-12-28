@@ -5,7 +5,7 @@
 import { esc, usd, pctText, pctClass } from "./format.mjs";
 import { ico } from "./nav.mjs";
 
-export const etTime = iso => new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).replace(" AM", " am").replace(" PM", " pm") + " ET";
+export const etTime = iso => new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET";
 export const etDay = iso => new Date(iso).toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" });
 export const bellName = (e, early) => (e === "open" ? "Opening bell" : early ? "Early closing bell" : "Closing bell");
 export function bellSection(bell) {

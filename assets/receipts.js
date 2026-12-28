@@ -12,7 +12,7 @@
   const log = $("alertLog"), btn = $("alertTest"), out = $("alertTestOut");
   if (!api || !log) return;
   const FEED = { BN: "Binance", CB: "Coinbase", KR: "Kraken" };
-  const clock = t => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", fractionalSecondDigits: 1 });
+  const clock = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit", fractionalSecondDigits: 1 });
   const secs = ms => (ms < 10e3 ? (ms / 1000).toFixed(1) : Math.round(ms / 1000)) + " s";
   const lag = d => (d > -1000 && d < 6 * 3600e3 ? (d < 0 ? "under a second later (the two clocks differ slightly)" : secs(d) + " later") : "");
 
@@ -40,7 +40,7 @@
     log.innerHTML = list.length
       ? list.slice(0, 8).map(e => {
         const r = receipt(e);
-        return `<li><time datetime="${new Date(e.t).toISOString()}">${new Date(e.t).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time> ${api.esc(e.msg)}${r ? ` <span class="muted">${api.esc(r)}</span>` : ""}</li>`;
+        return `<li><time datetime="${new Date(e.t).toISOString()}">${new Date(e.t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" })}</time> ${api.esc(e.msg)}${r ? ` <span class="muted">${api.esc(r)}</span>` : ""}</li>`;
       }).join("")
       : `<li class="muted">No alerts yet. Alerts that fire are listed here, each with a receipt.</li>`;
   };

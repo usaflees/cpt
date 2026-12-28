@@ -12,14 +12,14 @@
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="cpt-agent" content="/assets/agent.min.js?v=528d1a7801" />
+  <meta name="cpt-agent" content="/assets/agent.min.js?v=9069d99bdd" />
   <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3cf78e391f" />
   <meta name="cpt-push" content="/assets/push.min.js?v=32e60c9323" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=879717a935" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=b0005a1f0f" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -51,12 +51,12 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=879717a935" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=b0005a1f0f" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
-  <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=9c620ef1d0" defer></script>
+  <script src="/assets/coins.min.js?v=67624e244b" defer></script>
+  <script src="/assets/app.min.js?v=a12885bba7" defer></script>
   <script src="/assets/chart.min.js?v=4230111a27" defer></script>
-  <script src="/assets/flash.min.js?v=bce6337060" defer></script>
+  <script src="/assets/flash.min.js?v=c173c76498" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
@@ -122,7 +122,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
         </div>
         <dl class="ex-strip"><div><dt>Coinbase</dt><dd id="cpEx-CB">—</dd></div><div><dt>Binance</dt><dd id="cpEx-BN">—</dd></div><div><dt>Kraken</dt><dd id="cpEx-KR">—</dd></div></dl>
-        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=74604eb979">
+        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=56f6db0801">
           <summary class="action-btn btn-accent"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span id="cpAlertBtn">Set a RAY price alert</span></summary>
           <div class="alert-panel">
             <label for="cp-alert">Alert me when RAY reaches this price in USD</label>
@@ -192,11 +192,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section" aria-labelledby="perf-h">
       <h2 id="perf-h">RAY price performance and 52-week range</h2>
       <p class="prose">Raydium's 52-week high is $2.468, set on October 7, 2026, and its 52-week low is $0.5580, set on June 6, 2026 (daily closes). Its change over one year ranks 1st of the 23 <a href="/sector/defi/">DeFi and RWA tokens</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 109.1% when scaled to a full year.</p>
-      <p class="prose">In the last 12 months Raydium's best full month was Sep 2026 (+144.15%) and its worst was Feb 2026 (-20.21%). Over the last 90 days its daily moves were loosely tied to Bitcoin's (correlation 0.59, where 1 means moving in step). Its largest fall within the year (drawdown) was 57.4%, from the close on October 7, 2026 to the one on December 15, 2026.</p>
+      <p class="prose">In the last 12 months Raydium's best full month was Sep 2026 (+144.15%) and its worst was Feb 2026 (−20.21%). Over the last 90 days its daily moves were loosely tied to Bitcoin's (correlation 0.59, where 1 means moving in step). Its largest fall within the year (drawdown) was 57.4%, from the close on October 7, 2026 to the one on December 15, 2026.</p>
       <div class="stat-grid">
         <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+2.93%</span></div></div>
         <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-up">+2.42%</span></div></div>
-        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">-38.78%</span></div></div>
+        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">−38.78%</span></div></div>
         <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-up">+47.42%</span></div></div>
         <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$2.468</div><div class="metric-label">October 7, 2026</div></div>
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.5580</div><div class="metric-label">June 6, 2026</div></div>
@@ -208,18 +208,18 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <caption class="sr-only">Raydium month-end closing price in USD and monthly change</caption>
           <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
           <tbody>
-          <tr><td class="col-left">Nov 2026</td><td>$1.347</td><td><span class="chg-pill chg-down">-18.26%</span></td></tr>
-          <tr><td class="col-left">Oct 2026</td><td>$1.648</td><td><span class="chg-pill chg-down">-15.30%</span></td></tr>
+          <tr><td class="col-left">Nov 2026</td><td>$1.347</td><td><span class="chg-pill chg-down">−18.26%</span></td></tr>
+          <tr><td class="col-left">Oct 2026</td><td>$1.648</td><td><span class="chg-pill chg-down">−15.30%</span></td></tr>
           <tr><td class="col-left">Sep 2026</td><td>$1.946</td><td><span class="chg-pill chg-up">+144.15%</span></td></tr>
           <tr><td class="col-left">Aug 2026</td><td>$0.7969</td><td><span class="chg-pill chg-up">+32.55%</span></td></tr>
           <tr><td class="col-left">Jul 2026</td><td>$0.6012</td><td><span class="chg-pill chg-up">+0.40%</span></td></tr>
-          <tr><td class="col-left">Jun 2026</td><td>$0.5988</td><td><span class="chg-pill chg-down">-16.37%</span></td></tr>
-          <tr><td class="col-left">May 2026</td><td>$0.7160</td><td><span class="chg-pill chg-down">-11.60%</span></td></tr>
+          <tr><td class="col-left">Jun 2026</td><td>$0.5988</td><td><span class="chg-pill chg-down">−16.37%</span></td></tr>
+          <tr><td class="col-left">May 2026</td><td>$0.7160</td><td><span class="chg-pill chg-down">−11.60%</span></td></tr>
           <tr><td class="col-left">Apr 2026</td><td>$0.8100</td><td><span class="chg-pill chg-up">+28.98%</span></td></tr>
           <tr><td class="col-left">Mar 2026</td><td>$0.6280</td><td><span class="chg-pill chg-up">+3.29%</span></td></tr>
-          <tr><td class="col-left">Feb 2026</td><td>$0.6080</td><td><span class="chg-pill chg-down">-20.21%</span></td></tr>
-          <tr><td class="col-left">Jan 2026</td><td>$0.7620</td><td><span class="chg-pill chg-down">-14.00%</span></td></tr>
-          <tr><td class="col-left">Dec 2025</td><td>$0.8860</td><td><span class="chg-pill chg-down">-17.35%</span></td></tr>
+          <tr><td class="col-left">Feb 2026</td><td>$0.6080</td><td><span class="chg-pill chg-down">−20.21%</span></td></tr>
+          <tr><td class="col-left">Jan 2026</td><td>$0.7620</td><td><span class="chg-pill chg-down">−14.00%</span></td></tr>
+          <tr><td class="col-left">Dec 2025</td><td>$0.8860</td><td><span class="chg-pill chg-down">−17.35%</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -228,22 +228,22 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
     <section class="page-section" aria-labelledby="peers-h">
       <h2 id="peers-h">How RAY compares with other DeFi and RWA tokens</h2>
-      <p class="prose">Over one year Raydium did better than the typical DeFi and RWA token: +47.42% against a median of -36.94%. It also did better than the median of all 110 coins tracked here except stablecoins (-55.66%). $1,000 of Raydium bought at the daily close one year earlier was worth about $1,474 at the December 26, 2026 close, before fees.</p>
+      <p class="prose">Over one year Raydium did better than the typical DeFi and RWA token: +47.42% against a median of −36.94%. It also did better than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of Raydium bought at the daily close one year earlier was worth about $1,474 at the December 26, 2026 close, before fees.</p>
       <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">
           <caption class="sr-only">Raydium next to the median DeFi and RWA token and the median of all coins except stablecoins</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">RAY</th><th scope="col">DeFi &amp; real-world assets median</th><th scope="col">All-coin median</th></tr></thead>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">RAY</th><th scope="col">DeFi &amp; real-world assets</th><th scope="col">All coins</th></tr></thead>
           <tbody>
-          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-up">+2.42%</span></td><td><span class="chg-pill chg-down">-14.26%</span></td><td><span class="chg-pill chg-down">-15.37%</span></td></tr>
-          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">-38.78%</span></td><td><span class="chg-pill chg-down">-49.91%</span></td><td><span class="chg-pill chg-down">-50.99%</span></td></tr>
-          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-up">+47.42%</span></td><td><span class="chg-pill chg-down">-36.94%</span></td><td><span class="chg-pill chg-down">-55.66%</span></td></tr>
-          <tr><th scope="row" class="col-left">30-day volatility (scaled to a year)</th><td>109.1%</td><td>98.0%</td><td>92.7%</td></tr>
-          <tr><th scope="row" class="col-left">Largest fall within the year</th><td>57.4%</td><td>63.6%</td><td>69.8%</td></tr>
-          <tr><th scope="row" class="col-left">Months that closed higher</th><td>5 of 12 (42%)</td><td>33%</td><td>33%</td></tr>
+          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-up">+2.42%</span></td><td><span class="chg-pill chg-down">−14.26%</span></td><td><span class="chg-pill chg-down">−15.37%</span></td></tr>
+          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">−38.78%</span></td><td><span class="chg-pill chg-down">−49.91%</span></td><td><span class="chg-pill chg-down">−51.00%</span></td></tr>
+          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-up">+47.42%</span></td><td><span class="chg-pill chg-down">−36.94%</span></td><td><span class="chg-pill chg-down">−55.66%</span></td></tr>
+          <tr><th scope="row" class="col-left">Volatility, 30 days</th><td>109.1%</td><td>98.0%</td><td>92.7%</td></tr>
+          <tr><th scope="row" class="col-left">Largest fall, 1 year</th><td>57.4%</td><td>63.6%</td><td>69.8%</td></tr>
+          <tr><th scope="row" class="col-left">Months up</th><td>42%</td><td>33%</td><td>33%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">Medians of the 29 coins on the <a href="/sector/defi/">DeFi &amp; real-world assets page</a> and of all 110 coins here except stablecoins; daily closes (UTC) to December 26, 2026.</p>
+      <p class="disclaimer" style="margin-top:8px">DeFi &amp; real-world assets and All coins show the middle value (the median) of the 29 coins on the <a href="/sector/defi/">DeFi &amp; real-world assets page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (RAY: 5 of 12). Daily closes (UTC) to December 26, 2026.</p>
     </section>
     <section class="page-section" aria-labelledby="chain-h">
       <h2 id="chain-h">RAY on-chain activity</h2>
@@ -309,13 +309,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares RAY's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=2a086d77b1" data-lazy-hash="#from-alert">
+    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=f324887406" data-lazy-hash="#from-alert">
       <h2 id="flow-h">RAY buy and sell pressure: who's buying right now?</h2>
       <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live RAY trades load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=d014dbecd9">
+    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=11855f022b">
       <h2 id="depth-h">RAY slippage: what would a big order cost?</h2>
       <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
       <form class="tm-form" id="depthForm">
@@ -326,7 +326,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=83ec1161fe">
+    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=bcb63fec6c">
       <h2 id="walls-h">RAY order book: where are the big orders waiting?</h2>
       <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live RAY order books load here.</p></div>

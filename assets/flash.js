@@ -30,7 +30,7 @@
   const PAGE_SYM = MODE === "coin" ? state.coinPageSym : null;
   const usd = v => api.fmtPrice(v, "USD");
   const pct = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`;
-  const clock = t => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const clock = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const isStable = c => (c.sectors || []).includes("Stable");
 
   const samples = new Map(); // sym → [[time, price], …], oldest first

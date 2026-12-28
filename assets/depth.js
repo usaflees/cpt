@@ -80,7 +80,7 @@
       if (r.slip === null) return `<tr><th scope="row" class="col-left">${B.name}</th><td colspan="3" class="muted">Only ${money(r.f.cost, B.quote)} on the ${r.f.n} price levels the exchange returned: the book can't fill this order.</td><td>${money(r.near, B.quote)}</td></tr>`;
       return `<tr><th scope="row" class="col-left">${B.name}${best}</th><td>${price(r.f.avg, B.quote)}</td><td>${pct(r.slip)}</td><td>${r.f.n}</td><td>${money(r.near, B.quote)}</td></tr>`;
     }).join("");
-    const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const t = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
     out.innerHTML = `<div class="depth-scroll"><table class="history-table depth-table">
         <caption>A market ${buy ? "buy" : "sell"} of ${money(usd, "USD")} of ${esc(c.sym)}, order books read at ${esc(t)}</caption>
         <thead><tr><th scope="col" class="col-left">Exchange</th><th scope="col">Average fill</th><th scope="col">Cost vs mid price</th><th scope="col">Price levels</th><th scope="col">${buy ? "Asks" : "Bids"} within 2%</th></tr></thead>

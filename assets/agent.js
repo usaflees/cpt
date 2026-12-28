@@ -28,8 +28,8 @@
   const round = (v, sig = 6) => (v > 0 && isFinite(v) ? Number(v.toPrecision(sig)) : null);
   const pct = v => (isFinite(v) ? Math.round(v * 100) / 100 : null);
   // "Load more pairs" coins (hasPage false) have guessed market caps and no page, so agents never see them.
-  const coins = () => Array.from(state.coins.values()).filter(c => c.hasPage !== false && !c.estimated);
-  const bySym = s => { const c = state.coins.get(String(s || "").trim().toUpperCase()); return c && c.hasPage !== false && !c.estimated ? c : undefined; };
+  const coins = () => Array.from(state.coins.values()).filter(c => c.hasPage !== false);
+  const bySym = s => { const c = state.coins.get(String(s || "").trim().toUpperCase()); return c && c.hasPage !== false ? c : undefined; };
   const asOf = () => new Date().toISOString();
   const err = message => ({ error: message });
 

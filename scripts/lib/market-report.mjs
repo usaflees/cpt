@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { ROOT } from "./registry.mjs";
 import { median } from "./median.mjs";
 import { ico } from "./nav.mjs";
+import { corrText } from "./format.mjs";
 
 const KEEP = 12;
 // Google's public WebSub hub. The feed names it, and scripts/indexnow.mjs pings it after a deploy that changed the
@@ -223,7 +224,7 @@ export function buildMarketReport(h) {
 
   // Year rankings (see computeBoards). Each table has its own id so people can link straight to it.
   const b = computeBoards({ coins, stats, week: w.week });
-  const pct1 = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`;
+  const pct1 = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
   // Plain links, no logos: seven tables of logo cells would push the page past its HTML budget.
   const coinCell = c => `<td class="col-left"><a href="/coin/${slug(c.sym)}/">${esc(name(c.sym))}</a> <span class="muted">${esc(c.sym)}</span></td>`;
   const board = (id, caption, heads, arr, cells) => `<div class="table-wrap">
@@ -259,12 +260,12 @@ ${boardSection("nearest-high", "Closest to their 52-week high", "The coins whose
 ${b.fall.length ? boardSection("largest-fall", "Largest fall within the year", "The biggest drop from one daily close to a later, lower daily close within the past 52 weeks, and when it happened.",
   board("largest-fall", "Coins with the largest fall between daily closes within the year", [["Largest fall"], ["From", true], ["To", true]], b.fall,
     r => [[pill(r.st.maxDrawdown1y)], [longDate(r.st.maxDrawdownFrom), true], [longDate(r.st.maxDrawdownTo), true]])) : ""}
-${b.independent.length ? boardSection("least-tied-to-bitcoin", "Least tied to Bitcoin", `Correlation of each coin's daily moves with Bitcoin's over the last 90 days: 1 means moving in step, 0 means no link. The median of the ${b.corrCount} coins is ${b.medCorr.toFixed(2)}. These are the lowest.`,
+${b.independent.length ? boardSection("least-tied-to-bitcoin", "Least tied to Bitcoin", `Correlation of each coin's daily moves with Bitcoin's over the last 90 days: 1 means moving in step, 0 means no link. The median of the ${b.corrCount} coins is ${corrText(b.medCorr)}. These are the lowest.`,
   board("least-tied-to-bitcoin", "Coins whose daily moves had the lowest 90-day correlation with Bitcoin", [["Correlation"], ["30d", true]], b.independent,
-    r => [[r.st.corrBtc90d.toFixed(2)], [pill(r.st.change30d), true]])) : ""}
+    r => [[corrText(r.st.corrBtc90d)], [pill(r.st.change30d), true]])) : ""}
 ${b.calm.length ? boardSection("calmest", "Calmest and wildest over 30 days", `Volatility shows how widely a price swings: lower means steadier. These are the daily moves of ${b.volCount} coins over the last 30 days, scaled to a full year. The calmest ten come first, then the wildest ten.`,
-  board("calmest", "The ten coins with the lowest 30-day volatility", [["Volatility"], ["30d", true]], b.calm, r => [[`${r.st.volatility30d}%`], [pill(r.st.change30d), true]]) + "\n      " +
-  board("wildest", "The ten coins with the highest 30-day volatility", [["Volatility"], ["30d", true]], b.wild, r => [[`${r.st.volatility30d}%`], [pill(r.st.change30d), true]])) : ""}
+  board("calmest", "The ten coins with the lowest 30-day volatility", [["Volatility"], ["30d", true]], b.calm, r => [[`${r.st.volatility30d.toFixed(1)}%`], [pill(r.st.change30d), true]]) + "\n      " +
+  board("wildest", "The ten coins with the highest 30-day volatility", [["Volatility"], ["30d", true]], b.wild, r => [[`${r.st.volatility30d.toFixed(1)}%`], [pill(r.st.change30d), true]])) : ""}
 ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How far each US-dollar stablecoin's daily close strayed from $1.00 over the past 52 weeks, widest first.",
   board("stablecoin-pegs", "Lowest and highest daily close of each stablecoin over 52 weeks and the widest move away from one dollar", [["Lowest close"], ["Highest close"], ["Widest from $1"]], b.stable,
     r => [[`${usd(r.st.low52w)}<br><span class="muted">${shortDate(r.st.low52wDate)}</span>`], [`${usd(r.st.high52w)}<br><span class="muted">${shortDate(r.st.high52wDate)}</span>`], [`${r.dev.toFixed(2)}%`]])) : ""}`;

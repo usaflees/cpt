@@ -6,6 +6,7 @@
 // (content/compare-notes.json, checked against content/coin-profiles.json); a pair without notes just skips it.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { ico } from "./nav.mjs";
+import { corrText } from "./format.mjs";
 import { ROOT } from "./registry.mjs";
 
 const MAX_PAIRS = 20; // docs/STRATEGY.md B6: curated, high-demand pairs only
@@ -92,7 +93,7 @@ export function comparePages(pairs, h) {
     out.push(size);
     const risk = [];
     const [hi, lo] = sa.volatility30d >= sb.volatility30d ? [[na, sa], [nb, sb]] : [[nb, sb], [na, sa]];
-    risk.push(`${hi[0]}'s price swung more over the last 30 days: its volatility, scaled to a full year, was ${hi[1].volatility30d}% against ${lo[1].volatility30d}% for ${lo[0]}.`);
+    risk.push(`${hi[0]}'s price swung more over the last 30 days: its volatility, scaled to a full year, was ${hi[1].volatility30d.toFixed(1)}% against ${lo[1].volatility30d.toFixed(1)}% for ${lo[0]}.`);
     if (typeof sa.maxDrawdown1y === "number" && typeof sb.maxDrawdown1y === "number")
       risk.push(`The largest fall within the year was ${pts(sa.maxDrawdown1y)}% for ${na} and ${pts(sb.maxDrawdown1y)}% for ${nb}.`);
     const fromHigh = s => ((s.close - s.high52w) / s.high52w) * 100;
@@ -106,10 +107,10 @@ export function comparePages(pairs, h) {
     if (a.sym === "BTC" || b.sym === "BTC") {
       const [o, so] = a.sym === "BTC" ? [b, sb] : [a, sa];
       const r = corr(o, so);
-      if (r !== null) risk.push(`Over the last 90 days ${esc(shortName(o))}'s daily moves ${corrPhrase(r)} (correlation ${r.toFixed(2)}, where 1 means moving in step).`);
+      if (r !== null) risk.push(`Over the last 90 days ${esc(shortName(o))}'s daily moves ${corrPhrase(r)} (correlation ${corrText(r)}, where 1 means moving in step).`);
     } else {
       const ra = corr(a, sa), rb = corr(b, sb);
-      if (ra !== null && rb !== null) risk.push(`Measured against Bitcoin's daily moves over 90 days, ${na} had a correlation of ${ra.toFixed(2)} and ${nb} ${rb.toFixed(2)}, where 1 means moving in step.`);
+      if (ra !== null && rb !== null) risk.push(`Measured against Bitcoin's daily moves over 90 days, ${na} had a correlation of ${corrText(ra)} and ${nb} ${corrText(rb)}, where 1 means moving in step.`);
     }
     return `${out.join(" ")}</p>\n      <p class="prose">${risk.join(" ")}`;
   }
@@ -218,7 +219,7 @@ ${body}
     const pill = v => `<span class="chg-pill ${pctClass(v)}">${pctText(v)}</span>`;
     const num = (s, k, f) => (s && typeof s[k] === "number" ? f(s[k]) : "—");
     const supplyText = c => (c.supply >= 1000 ? compact(c.supply * 1e6, "") : (c.supply * 1e6).toLocaleString("en-US", { maximumFractionDigits: 0 })) + " " + esc(c.sym);
-    const corrCell = (c, s) => (c.sym === "BTC" ? "1.00 (itself)" : num(s, "corrBtc90d", v => v.toFixed(2)));
+    const corrCell = (c, s) => (c.sym === "BTC" ? "1.00 (itself)" : num(s, "corrBtc90d", corrText));
     const fromHigh = s => (s ? `${pts(((s.close - s.high52w) / s.high52w) * 100)}%` : "—");
     const sectorText = c => c.sectors.map(k => esc(sectorNames[k] || k)).join(", ");
     const rows = [
@@ -237,7 +238,7 @@ ${body}
       row("52-week low", sa ? `${usd(sa.low52w)}<br><span class="muted">${longDate(sa.low52wDate)}</span>` : "—", sb ? `${usd(sb.low52w)}<br><span class="muted">${longDate(sb.low52wDate)}</span>` : "—"),
       row("Below 52-week high", fromHigh(sa), fromHigh(sb), lead(offHigh(sa), offHigh(sb))),
       group("Risk"),
-      row("30-day volatility (scaled to a year)", num(sa, "volatility30d", v => v + "%"), num(sb, "volatility30d", v => v + "%"), lead(sa?.volatility30d, sb?.volatility30d, false)),
+      row("30-day volatility (scaled to a year)", num(sa, "volatility30d", v => v.toFixed(1) + "%"), num(sb, "volatility30d", v => v.toFixed(1) + "%"), lead(sa?.volatility30d, sb?.volatility30d, false)),
       row("Largest fall within the year", num(sa, "maxDrawdown1y", v => pts(v) + "%"), num(sb, "maxDrawdown1y", v => pts(v) + "%"), lead(sa?.maxDrawdown1y, sb?.maxDrawdown1y)),
       row("Correlation with BTC (90 days)", corrCell(a, sa), corrCell(b, sb)),
       row("Sector", sectorText(a), sectorText(b))

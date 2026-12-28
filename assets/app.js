@@ -79,7 +79,7 @@
   // Pages with many logos draw them from one sprite (one request instead of one per coin; the hash is
   // stamped by scripts/build-coin-pages.mjs). Widgets and coin pages show only a few, so they use the
   // per-coin files (~1 KB each) instead of the ~50 KB (compressed) sprite.
-  const LOGO_SPRITE = "/coin-icons/sprite.svg?v=e4ff608e95";
+  const LOGO_SPRITE = "/coin-icons/sprite.svg?v=0ccc1c05c1";
   const FEW_LOGOS = IS_EMBED || PAGE === "coin";
   const logoSrc = sym => FEW_LOGOS ? `/coin-icons/${sym.toLowerCase()}.svg` : `${LOGO_SPRITE}#c-${sym.toLowerCase()}`;
   const logoImg = (sym, size, cls, lazy) => {
@@ -117,6 +117,8 @@
       coins: (params.get("coins") || DEFAULT_WIDGET_COINS).split(",").map(s => renamed(s.trim().toUpperCase())).filter(Boolean).slice(0, 24)
     }
   };
+
+  const allCoins = () => Array.from(state.coins.values());
 
   // What the visitor saved, by storage key: [name in state, how it is read]. Every open tab shares it, so an edit starts
   // from what is stored now: an older tab used to write its whole copy over what a newer one had just saved.
@@ -246,8 +248,10 @@
     return sym + val.toFixed(2);
   }
 
-  const fmtChange = c => (c.live ? `${c.change24h >= 0 ? "+" : ""}${c.change24h.toFixed(2)}%` : "—");
-  const chgClass = c => (!c.live ? "" : c.change24h >= 0 ? "chg-up" : "chg-down");
+  // "+1.23%", "−1.23%" with a real minus sign, and "0.00%" without a sign (pctText in scripts/lib/format.mjs).
+  const pct = v => { const n = Math.abs(v).toFixed(2); return (+n ? (v > 0 ? "+" : "−") : "") + n + "%"; };
+  const fmtChange = c => (c.live ? pct(c.change24h) : "—");
+  const chgClass = c => (!c.live || Math.abs(c.change24h) < .005 ? "" : c.change24h > 0 ? "chg-up" : "chg-down");
   const chgPill = (c, style = "") => `<span class="chg-pill ${chgClass(c)}"${style ? ` style="${style}"` : ""}>${fmtChange(c)}</span>`;
   const rangePct = c => Math.max(2, Math.min(98, ((c.price - c.low24h) / ((c.high24h - c.low24h) || 1)) * 100));
 
@@ -258,9 +262,11 @@
     if (!history || history.length < 2) {
       return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="var(--border)" stroke-dasharray="3 3"/></svg>`;
     }
-    const min = Math.min(...history);
+    let min = Math.min(...history);
     const max = Math.max(...history);
-    const span = max - min || 1;
+    // 7-day lines fill their height only from a 2% range up, so a stablecoin looks flat next to Bitcoin.
+    const span = opts.flat ? Math.max(max - min, max * .02) : max - min || 1;
+    min -= (span - max + min) / 2;
     const pts = history.map((v, i) => {
       const x = ((i / (history.length - 1)) * w).toFixed(1);
       const y = (h - 3 - ((v - min) / span) * (h - 6)).toFixed(1);
@@ -270,6 +276,9 @@
     const size = opts.fluid ? `preserveAspectRatio="none"` : `width="${w}" height="${h}"`;
     return `<svg ${size} viewBox="0 0 ${w} ${h}" ${opts.label ? `role="img" aria-label="${esc(opts.label)}"` : `aria-hidden="true"`}><polyline fill="none" stroke="${stroke}" stroke-width="${opts.fluid ? 1.5 : 1.75}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
   }
+
+  // Widgets: the last 7 days, coloured by their own change, or a neutral placeholder for a coin without Binance candles.
+  const spark7wg = (c, w, h) => (c.spark7 ? `<small class="muted">7d</small> ${buildSparkline(c.spark7.concat(c.price), (change7d(c) || 0) >= 0, w, h, { flat: true })}` : buildSparkline([], true, w, h));
 
   /* ------------------------------------------------------------------
    * Embed widget markup (used by /embed/ and the live preview)
@@ -315,7 +324,7 @@
                 </div>
               </div>
             </div>
-            <div data-wg-spark="${esc(c.sym)}">${buildSparkline(liveTicks(c), c.change24h >= 0, 120, 34)}</div>
+            <div data-wg-spark="${esc(c.sym)}">${spark7wg(c, 120, 34)}</div>
           </div>
           <div class="bento-metrics embed-metrics">
             <div class="metric-box"><div class="metric-label">Market Cap</div><div class="metric-val" style="font-size:12px" data-wg-cap="${esc(c.sym)}">${fmtCompact(c.mcap, curr)}</div></div>
@@ -337,7 +346,7 @@
           <div class="${stale(c)}" style="font-family:var(--font-mono);font-size:14px;font-weight:800" data-wg-price="${esc(c.sym)}">${fmtPrice(c.price, curr)}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px">
             <span style="font-size:12px;color:var(--text-muted)">MCap <span data-wg-cap="${esc(c.sym)}">${fmtCompact(c.mcap, curr)}</span></span>
-            <span data-wg-spark="${esc(c.sym)}">${buildSparkline(liveTicks(c), c.change24h >= 0, 56, 18)}</span>
+            <span data-wg-spark="${esc(c.sym)}">${spark7wg(c, 44, 18)}</span>
           </div>
         </a>`).join("");
     return `<div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg-primary)">
@@ -349,9 +358,12 @@
       </div>`;
   }
 
+  // The scrolling bar has no chart; the single card shows one coin and the grid up to eight.
+  const loadWidgetSparks = (layout, coins) => coins.slice(0, { marquee: 0, single: 1 }[layout] ?? 8).forEach(queueSpark);
   function renderEmbed() {
     const root = $("embedWidgetRoot");
     if (root) root.innerHTML = buildWidgetMarkup({ layout: state.embed.layout, coins: state.embed.coins, curr: state.currency });
+    loadWidgetSparks(state.embed.layout, state.embed.coins);
   }
 
   // Patch live values inside a rendered widget (embed page and builder preview).
@@ -369,8 +381,10 @@
     });
     each("chg", el => { el.innerHTML = chgPill(c, el.firstElementChild?.getAttribute("style") || ""); });
     each("spark", el => {
-      const svg = el.querySelector("svg");
-      el.innerHTML = buildSparkline(liveTicks(c), c.change24h >= 0, +svg.getAttribute("width"), +svg.getAttribute("height"));
+      const svg = el.querySelector("svg"), at = c.spark7 && Math.floor(Date.now() / 1e4); // a 7-day line barely moves: every 10 s
+      if (el._at === at) return;
+      el._at = at;
+      el.innerHTML = spark7wg(c, +svg.getAttribute("width"), +svg.getAttribute("height"));
     });
   }
 
@@ -381,7 +395,7 @@
   const inSector = (c, sector) => c.sectors.includes(sector) || (sector === "DeFi" && c.sectors.includes("RWA"));
 
   function recomputeRanks() {
-    const all = Array.from(state.coins.values()).sort((a, b) => b.mcap - a.mcap);
+    const all = allCoins().sort((a, b) => b.mcap - a.mcap);
     all.forEach((c, i) => { c.rank = i + 1; });
     return all;
   }
@@ -415,7 +429,9 @@
       rank: c => c.rank, price: c => c.price, change24h: c => c.change24h, change7d: c => change7d(c) ?? -1e9,
       mcap: c => c.mcap, vol24h: c => c.vol24h, bagVal: c => (state.bag[c.sym] || 0) * c.price
     }[sortBy] || (c => c.rank);
-    list.sort((a, b) => (sortBy === "name" ? a.name.localeCompare(b.name) : key(a) - key(b)) * dir);
+    // Coins without a market cap come last in both directions.
+    const noCap = c => /^(rank|mcap)$/.test(sortBy) && !c.mcap;
+    list.sort((a, b) => noCap(a) - noCap(b) || (sortBy === "name" ? a.name.localeCompare(b.name) : key(a) - key(b)) * dir);
     if (scr?.limit) list.length = Math.min(list.length, scr.limit);
     // Watchlist in the default sort: the visitor's own order first (▲▼ buttons), the rest by rank.
     if (!scr && state.sector === "WATCH" && state.sortBy === "rank" && state.sortAsc) {
@@ -440,7 +456,7 @@
       : `<button type="button" class="coin-cell" data-action="open-coin" data-sym="${s}">${ident}</button>`;
     return `<tr id="row-${s}" data-sym="${s}" style="--vtn:r-${s}">
           <td class="col-center col-star"><button type="button" class="star-btn${isFav ? " on" : ""}" data-action="toggle-fav" data-sym="${s}" aria-pressed="${isFav}" aria-label="${isFav ? "Remove" : "Add"} ${s} ${isFav ? "from" : "to"} watchlist">${isFav ? "★" : "☆"}</button></td>
-          <td class="col-center col-rank">${c.rank}</td>
+          <td class="col-center col-rank">${c.mcap ? c.rank : "—"}</td>
           <td class="col-left col-coin">${coinCell}</td>
           <td id="price-${s}" class="col-price${c.live ? "" : " is-stale"}">${fmtPrice(c.price)}</td>
           <td id="chg-${s}" class="col-chg">${chgPill(c)}</td>
@@ -474,10 +490,10 @@
   const change7d = c => (c.open7 > 0 ? ((c.price - c.open7) / c.open7) * 100 : c.spark7 && c.spark7[0] > 0 ? ((c.price - c.spark7[0]) / c.spark7[0]) * 100 : null);
   const pct7 = c => {
     const v = change7d(c);
-    return v === null ? `<span class="muted">—</span>` : `<span class="${v >= 0 ? "txt-up" : "txt-down"}">${v >= 0 ? "+" : ""}${v.toFixed(2)}%</span>`;
+    return v === null ? `<span class="muted">—</span>` : `<span class="${v >= 0 ? "txt-up" : "txt-down"}">${pct(v)}</span>`;
   };
   const spark7 = c => (c.spark7
-    ? buildSparkline(c.spark7.concat(c.price), (change7d(c) || 0) >= 0, 110, 32, { label: `${c.sym} last 7 days` })
+    ? buildSparkline(c.spark7.concat(c.price), (change7d(c) || 0) >= 0, 110, 32, { flat: true, label: `${c.sym} last 7 days` })
     : buildSparkline([], true, 110, 32)); // no 7-day candles (yet): neutral placeholder, never a few live ticks
   let sparkObserver = null;
   const sparkQueue = [];
@@ -507,7 +523,7 @@
       sparkActive++;
       fetch(`${BINANCE_REST}/uiKlines?symbol=${tickerOf(c, "BN")}USDT&interval=4h&limit=43`)
         .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then(k => { c.spark7 = k.slice(0, -1).map(x => +x[4]); c.sparkDrawn = undefined; state.dirty.add(c.sym); state.moversDirty = true; })
+        .then(k => { c.spark7 = k.slice(0, -1).map(x => +x[4]); c.sparkDrawn = undefined; state.dirty.add(c.sym); })
         .catch(() => { c.sparkLoading = false; })
         .finally(() => { sparkActive--; pumpSparks(); });
     }
@@ -539,11 +555,11 @@
     renderTape();
   }
 
-  let lastMovers = 0, lastMood = 0, shownMood = 0.5;
+  let lastMovers = 0;
   function updateSummary(force) {
     let mcap = 0, vol = 0, bagTotal = 0, bagPnl = 0, costPnl = 0, invested = 0;
     state.coins.forEach(c => {
-      if (c.estimated) return; // "Load more pairs" coins have guessed market caps
+      if (!c.hasPage) return; // the totals cover the coins tracked here, not the pairs added with "expand"
       mcap += c.mcap || 0;
       vol += c.vol24h || 0;
     });
@@ -563,10 +579,8 @@
     $("heroBag").hidden = !(bagTotal > 0);
     $("heroBagVal").textContent = fmtPrice(bagTotal);
     $("bagTotalVal").textContent = fmtPrice(bagTotal);
-    const pct = bagTotal > bagPnl ? (bagPnl / (bagTotal - bagPnl)) * 100 : 0;
-    const sign = bagPnl >= 0 ? "+" : "-";
     const pnlEl = $("bagPnlVal");
-    pnlEl.textContent = `${sign}${fmtPrice(Math.abs(bagPnl))} (${sign}${Math.abs(pct).toFixed(2)}%)`;
+    pnlEl.textContent = `${bagPnl >= 0 ? "+" : "−"}${fmtPrice(Math.abs(bagPnl))} (${pct(bagTotal > bagPnl ? (bagPnl / (bagTotal - bagPnl)) * 100 : 0)})`;
     pnlEl.style.color = bagPnl >= 0 ? "var(--up)" : "var(--down)";
     const costEl = $("bagCostPnlVal");
     if (costEl) {
@@ -575,27 +589,16 @@
     }
     $("watchlistCountVal").textContent = `${state.watchlist.size} / ${Object.keys(state.alerts).length}`;
 
-    // Market mood: the hero glow leans green or red with the share of live coins up over 24h
-    // (stablecoins excluded). At most every 30 s and only on a real change: it repaints the glow.
-    if (Date.now() - lastMood > 30000) {
-      const live = Array.from(state.coins.values()).filter(c => c.live && !c.estimated && !c.sectors.includes("Stable"));
-      if (live.length >= 20) {
-        const mood = live.filter(c => c.change24h >= 0).length / live.length;
-        if (Math.abs(mood - shownMood) >= 0.03) { document.documentElement.style.setProperty("--mood", mood.toFixed(2)); shownMood = mood; }
-        lastMood = Date.now();
-      }
-    }
-
     // Movers cards re-render at most every 3s so they don't jump around under the cursor.
     if (!force && Date.now() - lastMovers < 3000) return;
     lastMovers = Date.now();
     const wk = state.moverTf === "7d";
     const mv = c => (wk ? (c.open7 > 0 ? (c.price / c.open7 - 1) * 100 : null) : c.change24h);
-    const movers = Array.from(state.coins.values())
+    const movers = allCoins()
       .filter(c => c.live && c.hasPage && !c.sectors.includes("Stable") && mv(c) !== null)
       .sort((a, b) => (state.moverMode === "gainers" ? mv(b) - mv(a) : mv(a) - mv(b)))
       .slice(0, 6);
-    const pill7 = c => { const v = mv(c); return `<span class="chg-pill ${v >= 0 ? "chg-up" : "chg-down"}">${v >= 0 ? "+" : ""}${v.toFixed(2)}%</span>`; };
+    const pill7 = c => { const v = mv(c); return `<span class="chg-pill ${v >= 0 ? "chg-up" : "chg-down"}">${pct(v)}</span>`; };
     $("moversList").innerHTML = movers.length ? movers.map(m => `<a class="mover-card" ${hrefAttr(coinUrl(m.sym))}>
           <span class="mc-head">${avatar(m.sym, "sm")}<span><strong>${esc(m.sym)}</strong><span class="mc-name">${esc(m.name)}</span></span></span>
           <span class="mc-price">${fmtPrice(m.price)}</span>
@@ -606,7 +609,7 @@
   // The tape repeats the top coins twice for a seamless loop; it is decorative (the table has the same
   // data), so it is hidden from screen readers and its links are skipped by Tab.
   function renderTape() {
-    const top = Array.from(state.coins.values()).filter(c => c.hasPage).sort((a, b) => a.rank - b.rank).slice(0, 16);
+    const top = allCoins().filter(c => c.hasPage).sort((a, b) => a.rank - b.rank).slice(0, 16);
     const html = top.map(c => `<a class="tape-item" ${hrefAttr(coinUrl(c.sym))} tabindex="-1">
           ${HAS_LOGO.has(c.sym) ? logoImg(c.sym, 14, "tape-logo") : ""}<span class="tape-sym">${esc(c.sym)}</span>
           <span class="tape-price" data-tape="${esc(c.sym)}">${fmtPrice(c.price)}</span>
@@ -710,29 +713,14 @@
     el.classList.toggle("alt", alt);
   }
 
-  // The header logo breathes with the market: a short gold glow when BTC ticks up, magenta when it
-  // ticks down. At most once every 3 s, same restart-without-layout trick as flash().
-  let logoEl = null, lastPulse = 0;
-  function pulseLogo(dirty) {
-    const now = Date.now();
-    if (now - lastPulse < 3000 || !dirty.includes("BTC")) return;
-    const dir = state.coins.get("BTC")?.lastDir;
-    if (!dir) return;
-    logoEl = logoEl || document.querySelector(".topbar-brand .brand-logo");
-    if (!logoEl) return;
-    lastPulse = now;
-    const alt = !logoEl.classList.contains("alt");
-    logoEl.classList.remove("pulse-up", "pulse-down");
-    logoEl.classList.add(dir === "up" ? "pulse-up" : "pulse-down");
-    logoEl.classList.toggle("alt", alt);
-  }
-
   // Skip DOM writes that would not change anything (most ticks only move the price).
   const setText = (el, v) => { if (el && el.textContent !== v) el.textContent = v; };
   const setHtml = (el, v) => { if (el && el._html !== v) { el.innerHTML = v; el._html = v; } };
 
+  // A coin page redraws at most once a second, so a busy price can be read between two updates.
+  let coinDue = false, coinAt = 0;
   function flush() {
-    if (!state.dirty.size || (document.hidden && !pip.win)) return;
+    if ((!state.dirty.size && !coinDue) || (document.hidden && !pip.win)) return;
     const dirty = Array.from(state.dirty);
     state.dirty.clear();
     if (pip.win) updatePip(dirty);
@@ -742,10 +730,10 @@
       dirty.forEach(sym => patchWidget(document, sym, state.currency));
       return;
     }
-    pulseLogo(dirty);
 
     if (MODE === "coin") {
-      if (dirty.includes(state.coinPageSym) || dirty.some(s => RATE_COINS.includes(s))) updateCoinPage();
+      coinDue = coinDue || dirty.includes(state.coinPageSym) || dirty.some(s => RATE_COINS.includes(s));
+      if (coinDue && Date.now() - coinAt >= 1000) { coinDue = false; coinAt = Date.now(); updateCoinPage(); }
     }
     if (MODE === "heatmap" && window.CPT_HEAT) window.CPT_HEAT(dirty);
     if (MODE === "race" && window.CPT_RACE) window.CPT_RACE(dirty);
@@ -1165,7 +1153,7 @@
       $(`${p}-${ex}`).textContent = c.exPrices[ex] ? fmtPrice(c.exPrices[ex]) : c.feeds.includes(ex) ? "…" : "not listed";
     });
     const valid = Object.values(c.exPrices).filter(v => v > 0);
-    $(`${p}-spread`).textContent = valid.length >= 2 ? (((Math.max(...valid) - Math.min(...valid)) / Math.min(...valid)) * 100).toFixed(3) + "%" : "single feed";
+    $(`${p}-spread`).textContent = valid.length >= 2 ? (((Math.max(...valid) - Math.min(...valid)) / Math.min(...valid)) * 100).toFixed(2) + "%" : "single feed";
     $(`${p}-turnover`).textContent = c.mcap > 0 && c.vol24h > 0 ? ((c.vol24h / c.mcap) * 100).toFixed(2) + "%" : "—";
   }
 
@@ -1292,7 +1280,7 @@
       <div class="qv-head">
         <span class="qv-price" id="md-price">${fmtPrice(c.price)}</span>
         <span id="md-chg">${chgPill(c)}</span>
-        <span class="muted">#${c.rank}</span>
+        <span class="muted">${c.mcap ? "#" + c.rank : ""}</span>
       </div>
       <div class="qv-actions" id="md-actions">${quickActions(sym)}</div>${alertBoxHtml(sym)}
       <div class="qv-hold">
@@ -1474,6 +1462,7 @@
     const stage = $("wgPreviewStage");
     stage.setAttribute("data-theme", theme === "auto" ? (prefersLight() ? "light" : "kali") : theme);
     stage.innerHTML = buildWidgetMarkup({ layout, coins, curr });
+    loadWidgetSparks(layout, coins);
 
     // Cards wrap four to a row at about 700 px; narrower frames scroll (see #embedShell in app.css).
     const height = { marquee: 54, grid: coins.length > 4 ? 270 : 160, single: 220 }[layout];
@@ -1514,11 +1503,11 @@
         const price = +t.lastPrice;
         const vol = +t.quoteVolume;
         state.coins.set(sym, {
-          sym, name: `${sym} (Binance pair)`, supply: (vol * 14.5) / price, price,
+          sym, name: `${sym} (Binance pair)`, supply: 0, price, // supply unknown: no market cap, so listed last
           change24h: +t.priceChangePercent, low24h: +t.lowPrice || price, high24h: +t.highPrice || price,
-          mcap: vol * 14.5, vol24h: vol, exVol: { CB: 0, BN: vol, KR: 0 },
+          mcap: 0, vol24h: vol, exVol: { CB: 0, BN: vol, KR: 0 },
           sectors: [], feeds: ["BN"], tickers: {}, history: [price], rank: state.coins.size + 1,
-          exPrices: { CB: null, BN: price, KR: null }, lastSource: "BN", live: true, hasPage: false, estimated: true
+          exPrices: { CB: null, BN: price, KR: null }, lastSource: "BN", live: true, hasPage: false
         });
         exToSym.BN.set(sym, sym);
         extraBinanceStreams.push(sym.toLowerCase() + "usdt@miniTicker");
@@ -1543,7 +1532,7 @@
     try {
       const pairs = await addPairs();
       btn.textContent = `✅ Tracking ${state.coins.size} assets`;
-      showToast(`Added ${pairs.length} Binance pairs (market cap for these is a rough estimate).`);
+      showToast(`Added ${pairs.length} Binance pairs. Their market cap isn't known, so they come last.`);
     } catch (_) {
       btn.disabled = false;
       btn.textContent = "⚠️ Couldn't load pairs — retry";
@@ -1553,15 +1542,18 @@
   /* ------------------------------------------------------------------
    * Coin page (/coin/<sym>/)
    * ------------------------------------------------------------------ */
+  let coinShown = 0;
   function updateCoinPage() {
     const c = state.coins.get(state.coinPageSym);
     if (!c) return;
     const price = $("cpPrice");
     const pStr = fmtPrice(c.price);
-    if (price.textContent !== pStr) rollTo(price, pStr, c.live ? c.lastDir : null);
+    if (price.textContent !== pStr) rollTo(price, pStr, coinShown && (c.price > coinShown ? "up" : "down"));
+    coinShown = c.live && c.price; // digits roll towards the new price; the first live one just replaces the snapshot
     price.classList.toggle("is-stale", !c.live);
     $("cpChange").innerHTML = chgPill(c);
-    $("cpSource").textContent = c.live ? `Last tick: ${{ CB: "Coinbase", BN: "Binance", KR: "Kraken" }[c.lastSource]} · ${new Date().toLocaleTimeString()}` : "Connecting to exchanges…";
+    // The time belongs to the price shown (the exchange's own time where it sends one), so a quiet coin looks quiet.
+    $("cpSource").textContent = c.live ? `Latest price: ${{ CB: "Coinbase", BN: "Binance", KR: "Kraken" }[c.lastSource]}, ${new Date(c.evAt || c.exAt[c.lastSource]).toLocaleTimeString()}` : "Connecting to exchanges…";
     $("cpLow").textContent = fmtPrice(c.low24h);
     $("cpHigh").textContent = fmtPrice(c.high24h);
     $("cpMcap").textContent = fmtCompact(c.mcap);
@@ -1574,6 +1566,7 @@
       const el = $(`cpEx-${ex}`);
       if (el && c.feeds.includes(ex) && c.exPrices[ex]) el.textContent = fmtPrice(c.exPrices[ex]);
     });
+    document.querySelector(".ex-strip")?.classList.toggle("is-rows", pStr.length > 10); // a long price gets a row per exchange
     updateCoinDetail(c.sym, "cp");
   }
 
@@ -1616,7 +1609,9 @@
   };
   if (!isCode(conv.from)) conv.from = pageCoin || "BTC";
   if (!isCode(conv.to) || conv.to === conv.from) conv.to = conv.from === "USD" ? "BTC" : "USD";
-  if (!(conv.amount > 0)) conv.amount = 1;
+  // One unit of a very small coin is worth too little to read, so those start at a million.
+  const startAmount = code => (state.coins.get(code)?.price < 1e-4 ? 1e6 : 1);
+  if (!(conv.amount > 0)) conv.amount = startAmount(conv.from);
 
   async function loadFx() {
     try {
@@ -1654,8 +1649,8 @@
     const digits = v >= 100000 ? 0 : v >= 1000 ? 2 : Math.min(20, 5 - Math.floor(Math.log10(v || 1)));
     return v.toLocaleString("en-US", { maximumFractionDigits: digits }) + " " + code;
   }
-  // Plain number for an <input type="number"> (no grouping separators).
-  const inputValue = v => (v === null || !isFinite(v) ? "" : String(+v.toPrecision(v >= 1 ? 12 : 8)));
+  // Plain number for an <input type="number"> (no grouping separators, and never "5e-8").
+  const inputValue = v => (v === null || !isFinite(v) ? "" : v > 0 && v < 1e-6 ? v.toFixed(Math.min(20, 7 - Math.floor(Math.log10(v)))).replace(/0+$/, "") : String(+v.toPrecision(v >= 1 ? 12 : 8)));
 
   function updateConverter() {
     const box = $("converter");
@@ -1689,7 +1684,7 @@
   function syncConverterUrl() {
     if (MODE !== "convert") return;
     const q = new URLSearchParams({ from: conv.from.toLowerCase(), to: conv.to.toLowerCase() });
-    if (conv.amount !== 1 && conv.edited === "A") q.set("amount", String(+conv.amount.toPrecision(10)));
+    if (conv.amount !== startAmount(conv.from) && conv.edited === "A") q.set("amount", String(+conv.amount.toPrecision(10)));
     history.replaceState(null, "", `${location.pathname}?${q}`);
     document.title = `${conv.from} to ${conv.to} converter | CryptoPriceTicker`;
   }
@@ -1739,7 +1734,7 @@
       if (name.includes(q)) return 3;
       return 9;
     };
-    return Array.from(state.coins.values()).filter(c => c.hasPage)
+    return allCoins().filter(c => c.hasPage)
       .map(c => ({ c, s: score(c) })).filter(x => x.s < 9)
       .sort((a, b) => a.s - b.s || a.c.rank - b.c.rank).slice(0, limit).map(x => x.c);
   }
@@ -1840,7 +1835,7 @@
   function loadOpen7() {
     if (Date.now() - open7At < 10 * 60e3) return;
     open7At = Date.now();
-    const pairs = Array.from(state.coins.values()).filter(c => c.feeds.includes("BN")).map(c => [tickerOf(c, "BN") + "USDT", c]);
+    const pairs = allCoins().filter(c => c.feeds.includes("BN")).map(c => [tickerOf(c, "BN") + "USDT", c]);
     for (let i = 0; i < pairs.length; i += 100) {
       const chunk = pairs.slice(i, i + 100), bySym = new Map(chunk);
       fetch(`${BINANCE_REST}/ticker?windowSize=7d&type=MINI&symbols=${encodeURIComponent(JSON.stringify(chunk.map(p => p[0])))}`)
@@ -1881,7 +1876,7 @@
   function pipCoins(sym) {
     if (sym && state.coins.has(sym)) return [sym];
     const watch = Array.from(state.watchlist).filter(s => state.coins.has(s));
-    const list = watch.length ? watch : Array.from(state.coins.values()).filter(c => !c.estimated).sort((a, b) => a.rank - b.rank).map(c => c.sym);
+    const list = watch.length ? watch : allCoins().filter(c => c.hasPage).sort((a, b) => a.rank - b.rank).map(c => c.sym);
     return list.slice(0, 8);
   }
   function updatePip(syms) {
@@ -2025,7 +2020,7 @@
     csv() {
       const q = v => `"${String(v).replace(/"/g, '""')}"`;
       const rows = [["Rank", "Symbol", "Name", "Price_USD", "Change_24h_Pct", "Market_Cap_USD", "Volume_24h_USD", "Bag_Qty", "Avg_Buy_USD"]];
-      filteredSorted().forEach(c => rows.push([c.rank, q(c.sym), q(c.name), c.price, c.live ? c.change24h.toFixed(2) : "", Math.round(c.mcap), Math.round(c.vol24h), state.bag[c.sym] || 0, state.cost[c.sym] || ""]));
+      filteredSorted().forEach(c => rows.push([c.mcap ? c.rank : "", q(c.sym), q(c.name), c.price, c.live ? c.change24h.toFixed(2) : "", Math.round(c.mcap) || "", Math.round(c.vol24h), state.bag[c.sym] || 0, state.cost[c.sym] || ""]));
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" }));
       a.download = `cryptopriceticker-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -2099,7 +2094,7 @@
    * ------------------------------------------------------------------ */
   applyTheme(state.theme, false);
   applyCurrency(state.currency);
-  if ($("registryDate") && window.CPT_COINS_UPDATED) $("registryDate").textContent = "on " + window.CPT_COINS_UPDATED;
+  if ($("registryDate") && window.CPT_COINS_UPDATED) $("registryDate").textContent = "on " + new Date(window.CPT_COINS_UPDATED).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
 
   if (MODE === "embed") {
     recomputeRanks();

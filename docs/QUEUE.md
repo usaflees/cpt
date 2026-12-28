@@ -65,6 +65,10 @@ to build these is off (no repository access), so threads do, on `claude/ai-<YYYY
   requests. Halves: [x] Skill over MCP (8a), live 14 Dec (#86). [x] Claim Check (8b), live 14 Dec (#87).
 
 ## Ready
+**Design plan (owner, 28 Dec: "All seven, in order").** Seven batches, one draft pull request each, built by one thread; each goes live on its own yes.
+- [x] 1. Numbers you can trust (28 Dec). Decisions: `docs/knowledge/DECISIONS.md`; test: `tests/numbers.cjs`.
+- [ ] 2. Buttons that look like buttons. 3. Calmer motion with a pause button. 4. Shorter pages, answer first. 5. Text you can scan. 6. Graphics (heatmap, charts, share pictures). 7. Next steps on every page.
+
 Ranked 27 Dec 2026 after the history review (`docs/knowledge/research/2026-12-27-history-review.md`): wrong numbers and privacy first, then
 checks that would have caught our past failures, then features people search for.
 

@@ -12,14 +12,14 @@
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="cpt-agent" content="/assets/agent.min.js?v=528d1a7801" />
+  <meta name="cpt-agent" content="/assets/agent.min.js?v=9069d99bdd" />
   <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3cf78e391f" />
   <meta name="cpt-push" content="/assets/push.min.js?v=32e60c9323" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=879717a935" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=b0005a1f0f" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -51,12 +51,12 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=879717a935" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=b0005a1f0f" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
-  <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=9c620ef1d0" defer></script>
+  <script src="/assets/coins.min.js?v=67624e244b" defer></script>
+  <script src="/assets/app.min.js?v=a12885bba7" defer></script>
   <script src="/assets/chart.min.js?v=4230111a27" defer></script>
-  <script src="/assets/flash.min.js?v=bce6337060" defer></script>
+  <script src="/assets/flash.min.js?v=c173c76498" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
@@ -122,7 +122,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
         </div>
         <dl class="ex-strip"><div><dt>Coinbase</dt><dd id="cpEx-CB" class="is-unlisted">Not listed</dd></div><div><dt>Binance</dt><dd id="cpEx-BN">—</dd></div><div><dt>Kraken</dt><dd id="cpEx-KR" class="is-unlisted">Not listed</dd></div></dl>
-        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=74604eb979">
+        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=56f6db0801">
           <summary class="action-btn btn-accent"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span id="cpAlertBtn">Set a FDUSD price alert</span></summary>
           <div class="alert-panel">
             <label for="cp-alert">Alert me when FDUSD reaches this price in USD</label>
@@ -193,10 +193,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <h2 id="perf-h">FDUSD peg and 52-week price range</h2>
       <p class="prose">Over the past year, First Digital USD closed between $0.9923 and $1.004 per day, a range of 1.15% around its US-dollar peg.</p>
       <div class="stat-grid">
-        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-down">-0.03%</span></div></div>
+        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-down">−0.03%</span></div></div>
         <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-up">+0.23%</span></div></div>
-        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">-0.05%</span></div></div>
-        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">-0.05%</span></div></div>
+        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">−0.05%</span></div></div>
+        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">−0.05%</span></div></div>
         <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$1.004</div><div class="metric-label">January 14, 2026</div></div>
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.9923</div><div class="metric-label">December 2, 2026</div></div>
         
@@ -207,17 +207,17 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <caption class="sr-only">First Digital USD month-end closing price in USD and monthly change</caption>
           <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
           <tbody>
-          <tr><td class="col-left">Nov 2026</td><td>$0.9953</td><td><span class="chg-pill chg-down">-0.31%</span></td></tr>
-          <tr><td class="col-left">Oct 2026</td><td>$0.9984</td><td><span class="chg-pill chg-down">-0.08%</span></td></tr>
+          <tr><td class="col-left">Nov 2026</td><td>$0.9953</td><td><span class="chg-pill chg-down">−0.31%</span></td></tr>
+          <tr><td class="col-left">Oct 2026</td><td>$0.9984</td><td><span class="chg-pill chg-down">−0.08%</span></td></tr>
           <tr><td class="col-left">Sep 2026</td><td>$0.9992</td><td><span class="chg-pill chg-up">+0.06%</span></td></tr>
           <tr><td class="col-left">Aug 2026</td><td>$0.9986</td><td><span class="chg-pill chg-up">+0.04%</span></td></tr>
           <tr><td class="col-left">Jul 2026</td><td>$0.9982</td><td><span class="chg-pill chg-up">+0.05%</span></td></tr>
-          <tr><td class="col-left">Jun 2026</td><td>$0.9977</td><td><span class="chg-pill chg-down">-0.16%</span></td></tr>
+          <tr><td class="col-left">Jun 2026</td><td>$0.9977</td><td><span class="chg-pill chg-down">−0.16%</span></td></tr>
           <tr><td class="col-left">May 2026</td><td>$0.9993</td><td><span class="chg-pill chg-up">+0.02%</span></td></tr>
-          <tr><td class="col-left">Apr 2026</td><td>$0.9991</td><td><span class="chg-pill chg-down">-0.07%</span></td></tr>
-          <tr><td class="col-left">Mar 2026</td><td>$0.9998</td><td><span class="chg-pill chg-down">-0.06%</span></td></tr>
+          <tr><td class="col-left">Apr 2026</td><td>$0.9991</td><td><span class="chg-pill chg-down">−0.07%</span></td></tr>
+          <tr><td class="col-left">Mar 2026</td><td>$0.9998</td><td><span class="chg-pill chg-down">−0.06%</span></td></tr>
           <tr><td class="col-left">Feb 2026</td><td>$1.000</td><td><span class="chg-pill chg-up">+0.22%</span></td></tr>
-          <tr><td class="col-left">Jan 2026</td><td>$0.9982</td><td><span class="chg-pill chg-down">-0.12%</span></td></tr>
+          <tr><td class="col-left">Jan 2026</td><td>$0.9982</td><td><span class="chg-pill chg-down">−0.12%</span></td></tr>
           <tr><td class="col-left">Dec 2025</td><td>$0.9994</td><td><span class="chg-pill chg-up">+0.28%</span></td></tr>
           </tbody>
         </table>
@@ -272,13 +272,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">FDUSD trades on one exchange this site reads, so there is no second exchange to compare a spike with.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=2a086d77b1" data-lazy-hash="#from-alert">
+    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=f324887406" data-lazy-hash="#from-alert">
       <h2 id="flow-h">FDUSD buy and sell pressure: who's buying right now?</h2>
       <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live FDUSD trades load here.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=d014dbecd9">
+    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=11855f022b">
       <h2 id="depth-h">FDUSD slippage: what would a big order cost?</h2>
       <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
       <form class="tm-form" id="depthForm">
@@ -289,7 +289,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Binance order books. Exchange fees are not included.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=83ec1161fe">
+    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=bcb63fec6c">
       <h2 id="walls-h">FDUSD order book: where are the big orders waiting?</h2>
       <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live FDUSD order books load here.</p></div>
@@ -318,7 +318,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
       <h2 id="tm-h">What would past FDUSD purchases be worth now?</h2>
       <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
-      <p class="tm-year">$1,000 of First Digital USD bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $999.50 at the <time datetime="2026-12-26">December 26, 2026</time> close (-0.05%, Binance daily closes).</p>
+      <p class="tm-year">$1,000 of First Digital USD bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $999.50 at the <time datetime="2026-12-26">December 26, 2026</time> close (−0.05%, Binance daily closes).</p>
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
         <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>

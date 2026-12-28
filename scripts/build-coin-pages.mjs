@@ -23,7 +23,7 @@ import { loadComparePairs, comparePages, compareLinksHtml } from "./lib/compare-
 import { buildMarketReport, WEBSUB_HUB } from "./lib/market-report.mjs";
 import { median } from "./lib/median.mjs";
 import { buildSprite } from "./lib/sprite.mjs";
-import { esc, usd, pctText, pctClass } from "./lib/format.mjs";
+import { esc, usd, pctText, pctClass, corrText } from "./lib/format.mjs";
 import { minifyCss } from "./lib/minify-css.mjs";
 import { minifyJs } from "./lib/minify-js.mjs";
 import { bellSection } from "./lib/bell-html.mjs";
@@ -181,6 +181,7 @@ function coinAmount(v, sym) {
 // lean (coin pages): each select ships with only its selected option, and the full list sits once in a <template>
 // that app.js copies in. The same 58 options repeated on 114 coin pages were their largest block of shared text.
 function converterHtml(coinList, from, to, seedOut, lean = false) {
+  const amount = seedOut < 1e-4 ? 1e6 : 1; // startAmount() in app.js: one unit of a very small coin is worth too little to read
   const all = selected => `<optgroup label="Cryptocurrencies">${coinList.map(c => `<option value="${esc(c.sym)}"${c.sym === selected ? " selected" : ""}>${esc(c.sym)} · ${esc(shortName(c))}</option>`).join("")}</optgroup>` +
     `<optgroup label="Currencies">${FIATS.map(([f, n]) => `<option value="${f}"${f === selected ? " selected" : ""}>${f} · ${esc(n)}</option>`).join("")}</optgroup>`;
   const label = code => { const c = coinList.find(x => x.sym === code), f = FIATS.find(x => x[0] === code); return `${esc(code)} · ${esc(c ? shortName(c) : f ? f[1] : code)}`; };
@@ -189,13 +190,13 @@ function converterHtml(coinList, from, to, seedOut, lean = false) {
         ` : ""}<div class="converter is-stale" id="converter">
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
-          <div class="conv-field"><input id="cvA" type="number" inputmode="decimal" step="any" min="0" value="1" />
+          <div class="conv-field"><input id="cvA" type="number" inputmode="decimal" step="any" min="0" value="${amount}" />
           <select id="cvFrom"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert from">${options(from)}</select></div>
         </div>
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
-          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="${seedOut}" />
+          <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="${seedOut ? num(seedOut * amount) : seedOut}" />
           <select id="cvTo"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert to">${options(to)}</select></div>
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 ${esc(from)} = ${seedOut ? usd(seedOut) : "…"}</strong> <span id="cvInverse"></span></p>
@@ -272,11 +273,11 @@ function performanceSummary(c, st) {
       : `In the ${st.historyDays} days of data available on ${st.source}, ${n}'s highest daily close was ${usd(st.high52w)} on ${longDate(st.high52wDate)} and its lowest was ${usd(st.low52w)} on ${longDate(st.low52wDate)}.`);
     const sr = sectorRank(c);
     if (sr) parts.push(`Its change over one year ranks ${ordinal(sr.rank)} of the ${sr.total} <a href="/sector/${sr.hub.slug}/">${esc(sr.hub.noun)}</a> tracked here with a full year of data.`);
-    if (typeof st.volatility30d === "number") parts.push(`Its 30-day volatility, a measure of how widely the price swings, was ${st.volatility30d}% when scaled to a full year.`);
+    if (typeof st.volatility30d === "number") parts.push(`Its 30-day volatility, a measure of how widely the price swings, was ${st.volatility30d.toFixed(1)}% when scaled to a full year.`);
     // Second short paragraph: monthly extremes, ties to Bitcoin and the largest fall.
     const ext = monthExtremes(st);
     if (ext) more.push(`In the last 12 months its best full month was ${monthName(ext.best.month)} (${pctText(ext.best.change)}) and its worst was ${monthName(ext.worst.month)} (${pctText(ext.worst.change)}).`);
-    if (typeof st.corrBtc90d === "number") more.push(`Over the last 90 days its daily moves ${corrPhrase(st.corrBtc90d)} (correlation ${st.corrBtc90d.toFixed(2)}, where 1 means moving in step).`);
+    if (typeof st.corrBtc90d === "number") more.push(`Over the last 90 days its daily moves ${corrPhrase(st.corrBtc90d)} (correlation ${corrText(st.corrBtc90d)}, where 1 means moving in step).`);
     if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) more.push(`Its largest fall within the year (drawdown) was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from the close on ${longDate(st.maxDrawdownFrom)} to the one on ${longDate(st.maxDrawdownTo)}.`);
     // A new paragraph can't open on a bare "its": name the coin in its first sentence.
     if (more.length) more[0] = more[0].replace(/^Its /, `${n}'s `).replace(/^Over the last 90 days its /, `Over the last 90 days ${n}'s `).replace(/^In the last 12 months its /, `In the last 12 months ${n}'s `);
@@ -368,7 +369,7 @@ function statsSection(c, st) {
         ${cell("1 year", st.change1y)}
         <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">${usd(st.high52w)}</div><div class="metric-label">${longDate(st.high52wDate)}</div></div>
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">${usd(st.low52w)}</div><div class="metric-label">${longDate(st.low52wDate)}</div></div>
-        ${typeof st.corrBtc90d === "number" && !c.sectors.includes("Stable") ? `<div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">${st.corrBtc90d.toFixed(2)}</div><div class="metric-label">90 days, daily moves</div></div>` : ""}
+        ${typeof st.corrBtc90d === "number" && !c.sectors.includes("Stable") ? `<div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">${corrText(st.corrBtc90d)}</div><div class="metric-label">90 days, daily moves</div></div>` : ""}
       </div>
       <h3>${s} monthly returns and closing prices</h3>
       <div class="table-wrap">
@@ -621,7 +622,7 @@ function coinPage(c) {
           ${c.sectors.map(x => `<span class="tag-badge">${esc(x)}</span>`).join(" ")}
           <span id="cpSource">Snapshot from ${longDate(updated)} — connecting to live feeds…</span>
         </div>
-        <dl class="ex-strip">${["CB", "BN", "KR"].map(f => `<div><dt>${EXCHANGES[f]}</dt><dd id="cpEx-${f}"${c.feeds.includes(f) ? ">—" : ` class="is-unlisted">Not listed`}</dd></div>`).join("")}</dl>
+        <dl class="ex-strip${usd(c.price).length > 10 ? " is-rows" : ""}">${["CB", "BN", "KR"].map(f => `<div><dt>${EXCHANGES[f]}</dt><dd id="cpEx-${f}"${c.feeds.includes(f) ? ">—" : ` class="is-unlisted">Not listed`}</dd></div>`).join("")}</dl>
         <details class="alert-box" id="price-alert" data-src="/assets/receipts.js">
           <summary class="action-btn btn-accent">${ico("bell")}<span id="cpAlertBtn">Set a ${s} price alert</span></summary>
           <div class="alert-panel">
@@ -874,7 +875,7 @@ function sectorPage(x) {
   const summary = pegSummary || [
     m30 !== null ? `Over the last 30 days the typical coin on this list (the median) ${moved(m30)}${m1y !== null ? `. Over one year it ${moved(m1y)}` : ""}.${btcToo}` : "",
     by30.length > 1 ? `${esc(shortName(by30[0]))} did best over 30 days (${pctText(stats[by30[0].sym].change30d)}) and ${esc(shortName(by30[by30.length - 1]))} did worst (${pctText(stats[by30[by30.length - 1].sym].change30d)}).` : "",
-    risky.length >= 3 && mFall !== null ? `The typical coin's largest fall within the year was ${Math.abs(mFall).toFixed(1)}%.${mCorr !== null ? ` Over the last 90 days its daily moves ${corrPhrase(mCorr)} (median correlation ${mCorr.toFixed(2)}, where 1 means moving in step).` : ""}` : ""
+    risky.length >= 3 && mFall !== null ? `The typical coin's largest fall within the year was ${Math.abs(mFall).toFixed(1)}%.${mCorr !== null ? ` Over the last 90 days its daily moves ${corrPhrase(mCorr)} (median correlation ${corrText(mCorr)}, where 1 means moving in step).` : ""}` : ""
   ].filter(Boolean).join(" ");
   // Phones fit two number columns. Market cap is what the list is ranked by; next to it goes the 1-year return, or the
   // price where the peg is the story. The rest shows from 768 px up.

@@ -51,9 +51,9 @@ export function historySections(h) {
       metric("30 days", "change30d", pill),
       metric("90 days", "change90d", pill),
       st.historyDays >= 365 ? metric("1 year", "change1y", pill) : "",
-      metric("30-day volatility (scaled to a year)", "volatility30d", vol),
-      st.historyDays >= 365 ? metric("Largest fall within the year", "maxDrawdown1y", fall) : "",
-      mine && mine.n >= 6 ? `<tr><th scope="row" class="col-left">Months that closed higher</th><td>${mine.up} of ${mine.n} (${share(mine)}%)</td><td>${(v => (isNum(v) ? `${v}%` : "—"))(medUp(peers))}</td><td>${(v => (isNum(v) ? `${v}%` : "—"))(medUp(risky))}</td></tr>` : ""
+      metric("Volatility, 30 days", "volatility30d", vol),
+      st.historyDays >= 365 ? metric("Largest fall, 1 year", "maxDrawdown1y", fall) : "",
+      mine && mine.n >= 6 ? `<tr><th scope="row" class="col-left">Months up</th><td>${share(mine)}%</td><td>${(v => (isNum(v) ? `${v}%` : "—"))(medUp(peers))}</td><td>${(v => (isNum(v) ? `${v}%` : "—"))(medUp(risky))}</td></tr>` : ""
     ].join("\n          ");
     // One plain sentence on the year, with the dollar figure people ask for ("$1,000 a year ago").
     const lines = [];
@@ -72,13 +72,13 @@ export function historySections(h) {
       <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">
           <caption class="sr-only">${n} next to the median ${one} and the median of all coins except stablecoins</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">${s}</th><th scope="col">${hn} median</th><th scope="col">All-coin median</th></tr></thead>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">${s}</th><th scope="col">${hn}</th><th scope="col">All coins</th></tr></thead>
           <tbody>
           ${rows}
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">Medians of the ${peers.length} coins on the <a href="/sector/${hub.slug}/">${hn} page</a> and of all ${risky.length} coins here except stablecoins; daily closes (UTC) to ${longDate(st.asOf)}.</p>
+      <p class="disclaimer" style="margin-top:8px">${hn} and All coins show the middle value (the median) of the ${peers.length} coins on the <a href="/sector/${hub.slug}/">${hn} page</a> and of all ${risky.length} coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher${mine && mine.n >= 6 ? ` (${s}: ${mine.up} of ${mine.n})` : ""}. Daily closes (UTC) to ${longDate(st.asOf)}.</p>
     </section>`;
   }
 

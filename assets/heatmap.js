@@ -71,7 +71,7 @@
 
   function heatmapCoins() {
     const max = window.innerWidth < 640 ? 50 : 110;
-    return recomputeRanks().filter(c => c.mcap > 0 && !c.estimated && (hm.stables || !c.sectors.includes("Stable"))).slice(0, max);
+    return recomputeRanks().filter(c => c.mcap > 0 && (hm.stables || !c.sectors.includes("Stable"))).slice(0, max);
   }
 
   function renderHeatmap() {
@@ -134,7 +134,7 @@
     const weighted = live.reduce((t, c) => t + c.change24h * c.mcap, 0) / (cap || 1);
     const best = live.reduce((a, b) => (b.change24h > a.change24h ? b : a));
     const worst = live.reduce((a, b) => (b.change24h < a.change24h ? b : a));
-    $("hmSummary").innerHTML = `<strong>${up} of ${live.length}</strong> coins are up over 24 hours · market-cap-weighted move <strong class="${weighted >= 0 ? "chg-up" : "chg-down"}">${weighted >= 0 ? "+" : ""}${weighted.toFixed(2)}%</strong> · best <a ${hrefAttr(coinUrl(best.sym))}>${esc(best.sym)} ${fmtChange(best)}</a> · worst <a ${hrefAttr(coinUrl(worst.sym))}>${esc(worst.sym)} ${fmtChange(worst)}</a>`;
+    $("hmSummary").innerHTML = `<strong>${up} of ${live.length}</strong> coins are up over 24 hours · market-cap-weighted move <strong class="${weighted >= 0 ? "chg-up" : "chg-down"}">${weighted >= 0 ? "+" : "−"}${Math.abs(weighted).toFixed(2)}%</strong> · best <a ${hrefAttr(coinUrl(best.sym))}>${esc(best.sym)} ${fmtChange(best)}</a> · worst <a ${hrefAttr(coinUrl(worst.sym))}>${esc(worst.sym)} ${fmtChange(worst)}</a>`;
   }
 
   function updateHeatmap(dirty) {

@@ -62,13 +62,14 @@ const tryRead = (...cands) => { for (const [kind, f] of cands) if (f && existsSy
 
 // Chain logos that are the coin's own mark (same project, same artwork).
 const NETWORK = { HYPE: "hyper-evm", S: "sonic", WLD: "world", MANTA: "manta-pacific", ZK: "zksync", INJ: "injective",
-  ARB: "arbitrum-one", APT: "aptos", BEAM: "beam", GRAM: "ton" };
+  ARB: "arbitrum-one", APT: "aptos", GRAM: "ton" };
 // The token packs file a different project under these tickers (checked by eye on a contact
 // sheet), so the chain logo is used first.
-const NETWORK_FIRST = new Set(["ARB", "APT", "BEAM", "GRAM"]);
+const NETWORK_FIRST = new Set(["ARB", "APT", "GRAM"]);
 // No correct logo in any pack: the token art under these tickers belongs to another project
-// (Skycoin, not Sky/Maker; not Bittensor's tau). They keep the text badge.
-const EXCLUDE = new Set(["SKY", "TAO"]);
+// (Skycoin, not Sky/Maker; not Bittensor's tau; Beam the privacy coin, not the gaming network; Strike, not
+// Starknet; Stox, not Stacks). They keep the text badge.
+const EXCLUDE = new Set(["SKY", "TAO", "BEAM", "STRK", "STX"]);
 // Old ticker used by a pack for the same, rebranded project.
 const ALIAS = { RENDER: "RNDR" };
 

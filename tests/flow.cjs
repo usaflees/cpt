@@ -43,19 +43,19 @@ const seen = [];
 
   await p.locator('#flowOut').scrollIntoViewIfNeeded();
   // The 1-minute row fills once any exchange's trades cover a minute; 5 minutes needs one whose last 1,000 trades span that long.
-  await p.waitForFunction(() => /Last 1 minute[^]*\$[\d.]+/.test(document.querySelector('#flowOut tbody tr')?.textContent || ''), null, { timeout: 25000 })
+  await p.waitForFunction(() => /1 min[^]*\$[\d.]+/.test(document.querySelector('#flowOut tbody tr')?.textContent || ''), null, { timeout: 25000 })
     .catch(() => issues.push('buyers/sellers 1-minute row never filled in 25 s'));
   await p.waitForTimeout(2500);
   const flow = await p.evaluate(() => {
     const rows = [...document.querySelectorAll('#flowOut tbody tr')].map(r => r.textContent.replace(/\s+/g, ' ').trim());
     const shares = [...document.querySelectorAll('#flowOut .flow-bar')].map(e => e.getAttribute('aria-label'));
-    const bars = [...document.querySelectorAll('#flowOut tbody td:last-child')].map(td => [td.textContent.trim(), td.querySelector('i')?.style.width]);
+    const bars = [...document.querySelectorAll('#flowOut tbody td:nth-child(2)')].map(td => [td.textContent.trim(), td.querySelector('i')?.style.width]);
     return { rows, shares, bars, line: document.querySelector('#flowOut .tm-line')?.textContent || '' };
   });
   check(flow.rows.length === 3, `buyers/sellers rows: ${flow.rows.length}`);
-  check(/Last 1 minute.*\$[\d.]+[KMB]?.*%/.test(flow.rows[0] || ''), `1-minute row: ${flow.rows[0]}`);
-  check(flow.shares.every(s => /^(\d{1,3})% bought$|^No trades$/.test(s) && (!/\d/.test(s) || +s.match(/\d+/)[0] <= 100)), `shares: ${flow.shares.join(' | ')}`);
-  check(flow.bars.every(([t, w]) => w === undefined || (t.startsWith('—') ? w === '0%' : t.endsWith(w))), `bar width doesn't match the share: ${JSON.stringify(flow.bars)}`);
+  check(/^1 min.*%.*\$[\d.]+[KMB]?/.test(flow.rows[0] || ''), `1-minute row: ${flow.rows[0]}`);
+  check(flow.shares.every(s => /^(\d{1,3})% bought$/.test(s) && +s.match(/\d+/)[0] <= 100), `shares: ${flow.shares.join(' | ')}`);
+  check(flow.bars.every(([t, w]) => (w === undefined ? /^(No trades|Collecting: \d+ of \d+ min)$/.test(t) : t.endsWith(w))), `bar width doesn't match the share: ${JSON.stringify(flow.bars)}`);
   const exs = (flow.line.match(/(Coinbase|Kraken|Binance) \d+%/g) || []);
   check(!/over 5 minutes/.test(flow.line) || exs.length >= 1, `5-minute line names no exchange: ${flow.line}`);
   seen.push(`flow: ${flow.rows[0]} | ${exs.join(', ')}`);
