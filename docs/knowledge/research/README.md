@@ -5,6 +5,7 @@ Each file is a dated, sourced snapshot of web research done for this site. Facts
 
 | File | Topic | Key takeaways |
 | --- | --- | --- |
+| [2026-12-28-titles-readability.md](2026-12-28-titles-readability.md) | Titles, descriptions, keywords and reading level of all 154 pages, with old and new wording | Fix titles with a clear fault and leave the rest; a description per page; old coin names in titles; "Differences" on comparisons; plain words for median, volatility and correlation |
 | [2026-12-28-pr-analysis.md](2026-12-28-pr-analysis.md) | Every pull request checked for errors and missed chances | 20 ranked errors with the smallest fix each, five unused chances, what the open pull requests still need |
 | [2026-12-28-directories.md](2026-12-28-directories.md) | Where to list the site and /mcp next: about 20 AI, MCP and API directories checked | Already in the MCP Registry, Glama (unclaimed), AI-Powered, AI Gate; next: Bing import, Glama claim, GitHub About, two GitHub-list PRs; skip link-back and paid listings |
 | [2026-12-27-opus-5-6.md](2026-12-27-opus-5-6.md) | Opus 5.6, Claude Code 2.1.333–2.1.358 and Claude Duet: official changes and about 95 user reports | Start at `medium`; name one check instead of rituals; it can widen scope and overstate "done"; `ship` is a reserved skill name; Duet has a model and effort setting |

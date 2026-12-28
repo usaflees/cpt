@@ -105,7 +105,16 @@ function supplySource(c) {
 }
 // Verified entity links (Wikidata + English Wikipedia) for the JSON-LD "about" of coin pages; see the file's _note.
 // "XRP (XRP)" reads as a typo: when a coin is named exactly like its ticker, show the name once.
-const nameSym = (name, sym) => name === sym ? name : `${name} (${sym})`;
+// A renamed project reads "Gram (GRAM, formerly Toncoin)", not "Gram (formerly Toncoin) (GRAM)".
+const nameSym = (name, sym) => {
+  const was = name.match(/^(.*) \(formerly ([^)]+)\)$/);
+  return was ? `${was[1]} (${sym}, formerly ${was[2]})` : name === sym ? name : `${name} (${sym})`;
+};
+// Names people still search for (Google autocomplete, 28 Dec 2026) that the registry name doesn't carry: titles and H1s say both.
+const ALSO_KNOWN = { POL: "formerly MATIC", RENDER: "formerly RNDR", S: "formerly Fantom", WLD: "formerly Worldcoin", FET: "Fetch.ai" };
+// One line per coin on what it is, for its meta description and key-facts line (content/coin-lines.json, see its _note).
+const inShort = JSON.parse(readFileSync(ROOT + "content/coin-lines.json", "utf8")).coins;
+for (const [sym, line] of Object.entries(inShort)) if (!coins.some(c => c.sym === sym) || line.length > 90) throw new Error(`content/coin-lines.json: ${sym} is not a tracked coin or its line is over 90 characters`);
 const entities = JSON.parse(readFileSync(ROOT + "content/coin-entities.json", "utf8")).coins;
 // Per-coin performance figures from scripts/fetch-coin-stats.mjs (optional).
 const statsFile = existsSync(ROOT + "content/coin-stats.json") ? JSON.parse(readFileSync(ROOT + "content/coin-stats.json", "utf8")) : { coins: {} };
@@ -294,26 +303,28 @@ const shortName = c => c.name.replace(/\s*\(formerly [^)]+\)/, "");
 const firstFit = (options, max) => options.find(o => o.length <= max) || options[options.length - 1];
 const monthName = ym => new Date(ym + "-01T00:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
-// Plain, data-derived sentences (no generated prose): what the numbers say, with dates.
+// Plain, data-derived sentences (no generated prose): what the numbers say, with dates. The close and the change over the
+// year are in the key-facts line at the top of the page, so they aren't repeated here.
 function performanceSummary(c, st) {
-  const n = shortName(c);
+  const n = esc(shortName(c));
   const parts = [], more = [];
+  const fullYear = st.historyDays >= 365;
   if (c.sectors.includes("Stable")) {
-    parts.push(`Over the past ${st.historyDays >= 365 ? "year" : st.historyDays + " days"}, ${esc(n)} closed between ${usd(st.low52w)} and ${usd(st.high52w)} per day, a range of ${(((st.high52w - st.low52w) / st.low52w) * 100).toFixed(2)}% around its US-dollar peg.`);
+    parts.push(`Over the past ${fullYear ? "year" : st.historyDays + " days"}, ${n} closed between ${usd(st.low52w)} and ${usd(st.high52w)} per day, a range of ${(((st.high52w - st.low52w) / st.low52w) * 100).toFixed(2)}% around its US-dollar peg.`);
   } else {
-    if (st.change1y !== null) parts.push(`Over the past year, ${esc(n)} has ${st.change1y >= 0 ? "risen" : "fallen"} ${Math.abs(st.change1y).toFixed(1)}%.`);
-    parts.push(`${st.change1y !== null ? "Its" : `${esc(n)}'s`} daily closes ranged from ${usd(st.low52w)} (${longDate(st.low52wDate)}) to ${usd(st.high52w)} (${longDate(st.high52wDate)})${st.historyDays < 365 ? ` over the ${st.historyDays} days of data available on ${st.source}` : " over the last 52 weeks"}.`);
-    const fromHigh = ((st.close - st.high52w) / st.high52w) * 100;
-    parts.push(`On ${longDate(st.asOf)} it closed at ${usd(st.close)}, ${Math.abs(fromHigh) < 0.5 ? "at its 52-week high" : `${Math.abs(fromHigh).toFixed(1)}% below that high`}, with 30-day annualized volatility of ${st.volatility30d}%.`);
+    parts.push(fullYear
+      ? `${n}'s 52-week high is ${usd(st.high52w)}, set on ${longDate(st.high52wDate)}, and its 52-week low is ${usd(st.low52w)}, set on ${longDate(st.low52wDate)} (daily closes).`
+      : `In the ${st.historyDays} days of data available on ${st.source}, ${n}'s highest daily close was ${usd(st.high52w)} on ${longDate(st.high52wDate)} and its lowest was ${usd(st.low52w)} on ${longDate(st.low52wDate)}.`);
     const sr = sectorRank(c);
-    if (sr) parts.push(`Over one year it ranked ${ordinal(sr.rank)} of the ${sr.total} <a href="/sector/${sr.hub.slug}/">${esc(sr.hub.name)}</a> coins tracked here with a full year of data.`);
+    if (sr) parts.push(`Its change over one year ranks ${ordinal(sr.rank)} of the ${sr.total} <a href="/sector/${sr.hub.slug}/">${esc(sr.hub.noun)}</a> tracked here with a full year of data.`);
+    if (typeof st.volatility30d === "number") parts.push(`Its 30-day volatility, a measure of how widely the price swings, was ${st.volatility30d}% when scaled to a full year.`);
     // Second short paragraph: monthly extremes, ties to Bitcoin and the largest fall.
     const ext = monthExtremes(st);
     if (ext) more.push(`In the last 12 months its best full month was ${monthName(ext.best.month)} (${pctText(ext.best.change)}) and its worst was ${monthName(ext.worst.month)} (${pctText(ext.worst.change)}).`);
-    if (typeof st.corrBtc90d === "number") more.push(`Over the last 90 days its daily moves had a correlation of ${st.corrBtc90d.toFixed(2)} with Bitcoin's (${corrWord(st.corrBtc90d)}; 1 would mean moving in lockstep).`);
-    if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) more.push(`Its largest fall between daily closes within the year (drawdown) was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from ${longDate(st.maxDrawdownFrom)} to ${longDate(st.maxDrawdownTo)}.`);
+    if (typeof st.corrBtc90d === "number") more.push(`Over the last 90 days its daily moves ${corrPhrase(st.corrBtc90d)} (correlation ${st.corrBtc90d.toFixed(2)}, where 1 means moving in step).`);
+    if (typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1) more.push(`Its largest fall within the year (drawdown) was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%, from the close on ${longDate(st.maxDrawdownFrom)} to the one on ${longDate(st.maxDrawdownTo)}.`);
     // A new paragraph can't open on a bare "its": name the coin in its first sentence.
-    if (more.length) more[0] = more[0].replace(/^Its /, `${esc(n)}'s `).replace(/^Over the last 90 days its /, `Over the last 90 days ${esc(n)}'s `).replace(/^In the last 12 months its /, `In the last 12 months ${esc(n)}'s `);
+    if (more.length) more[0] = more[0].replace(/^Its /, `${n}'s `).replace(/^Over the last 90 days its /, `Over the last 90 days ${n}'s `).replace(/^In the last 12 months its /, `In the last 12 months ${n}'s `);
   }
   return parts.join(" ") + (more.length ? `</p>\n      <p class="prose">${more.join(" ")}` : "");
 }
@@ -329,12 +340,12 @@ function sectorRank(c) {
   return rank && peers.length >= 3 ? { hub, rank, total: peers.length } : null;
 }
 
-const corrWord = r => (r >= 0.8 ? "very closely tied" : r >= 0.6 ? "closely tied" : r >= 0.3 ? "loosely tied" : r > -0.3 ? "largely independent" : "tending to move the other way");
+const corrPhrase = r => (r >= 0.8 ? "were very closely tied to Bitcoin's" : r >= 0.6 ? "were closely tied to Bitcoin's" : r >= 0.3 ? "were loosely tied to Bitcoin's" : r > -0.3 ? "were largely independent of Bitcoin's" : "tended to go the opposite way to Bitcoin's");
 // Claim Check box (assets/claim-box.js, assets/claim.js; answers come from /mcp check_price_claim and the stored
 // daily closes). The same markup is hand-copied into index.html (home, no data-sym): keep the two alike.
 // Every answer row is in the HTML with "—" from the start, so an answer never moves the page.
 const claimBox = (ex1, ex2, sym) => `    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.js" data-core="/assets/claim.js"${sym ? ` data-sym="${sym}"` : ""}>
-      <h2 id="claim-h">Fact-check a ${sym ? esc(sym) + " " : "crypto "}price claim</h2>
+      <h2 id="claim-h">${sym ? `Fact-check a claim about the ${esc(sym)} price` : "Fact-check a crypto price claim"}</h2>
       <form class="tm-form claim-form" id="claimForm">
         <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="${esc(ex1)}" required /></label>
         <button type="submit" class="action-btn btn-accent">Check</button>
@@ -368,17 +379,21 @@ function monthExtremes(st) {
 function keyFacts(c, st, rank, total) {
   if (!st) return "";
   const when = `<time datetime="${st.asOf}">${longDate(st.asOf)}</time>`;
-  const rankText = `ranked #${rank} by market cap of the ${total} coins tracked here`;
+  const said = [`${esc(shortName(c))} closed at ${usd(st.close)} on ${when} (${esc(st.source)} daily close).`];
+  const span = st.historyDays >= 365 ? "year" : `${st.historyDays} days`;
   if (c.sectors.includes("Stable")) {
-    return `<p class="hero-facts">As of ${when} (${esc(st.source)} daily close): ${esc(shortName(c))} held between ${usd(st.low52w)} and ${usd(st.high52w)} over the past ${st.historyDays >= 365 ? "year" : st.historyDays + " days"}; ${rankText}.</p>`;
+    said.push(`Over the past ${span} its farthest daily close from $1.00 was ${(Math.max(Math.abs(st.low52w - 1), Math.abs(st.high52w - 1)) * 100).toFixed(2)}% away.`);
+  } else {
+    const fromHigh = ((st.close - st.high52w) / st.high52w) * 100;
+    const high = `${st.historyDays >= 365 ? "52-week" : `${st.historyDays}-day`} high`;
+    said.push(`That is ${[
+      st.change1y !== null && `${Math.abs(st.change1y).toFixed(1)}% ${st.change1y >= 0 ? "higher" : "lower"} than a year earlier`,
+      Math.abs(fromHigh) < 0.5 ? `at its ${high}` : `${Math.abs(fromHigh).toFixed(1)}% below its ${high} of ${usd(st.high52w)}`
+    ].filter(Boolean).join(" and ")}.`);
   }
-  const facts = [];
-  if (st.change1y !== null) facts.push(`${st.change1y >= 0 ? "up" : "down"} ${Math.abs(st.change1y).toFixed(1)}% over one year`);
-  const fromHigh = ((st.close - st.high52w) / st.high52w) * 100;
-  const span = st.historyDays >= 365 ? "52-week" : `${st.historyDays}-day`;
-  facts.push(Math.abs(fromHigh) < 0.5 ? `at its ${span} high` : `${Math.abs(fromHigh).toFixed(1)}% below its ${span} high of ${usd(st.high52w)}`);
-  facts.push(rankText);
-  return `<p class="hero-facts">As of ${when} (${esc(st.source)} daily close): ${esc(shortName(c))} closed at ${usd(st.close)}, ${facts.join(", ")}.</p>`;
+  said.push(`It ranks #${rank} by market cap of the ${total} coins tracked here.`);
+  if (inShort[c.sym]) said.push(`<strong>${esc(c.sym)} in short:</strong> ${esc(inShort[c.sym])}`);
+  return `<p class="hero-facts">${said.join(" ")}</p>`;
 }
 
 function statsSection(c, st) {
@@ -389,7 +404,7 @@ function statsSection(c, st) {
     `<tr><td class="col-left">${monthName(m.month)}</td><td>${usd(m.close)}</td><td><span class="chg-pill ${pctClass(m.change)}">${pctText(m.change)}</span></td></tr>`).join("\n          ");
   return `
     <section class="page-section" aria-labelledby="perf-h">
-      <h2 id="perf-h">${s} price performance and 52-week range</h2>
+      <h2 id="perf-h">${c.sectors.includes("Stable") ? `${s} peg and 52-week price range` : `${s} price performance and 52-week range`}</h2>
       <p class="prose">${performanceSummary(c, st)}</p>
       <div class="stat-grid">
         ${cell("7 days", st.change7d)}
@@ -416,7 +431,7 @@ function statsSection(c, st) {
 }
 
 // Where a coin's network goes by another name than the coin.
-const NETWORK_LABEL = { BNB: "BNB Chain", OKB: "X Layer", WLD: "World Chain", OP: "OP Mainnet" };
+const NETWORK_LABEL = { BNB: "BNB Chain", OKB: "X Layer", WLD: "World Chain", OP: "OP Mainnet", GRAM: "TON" };
 // $48.7 billion, $100.8 million, $512,000: the size of the number, not its last dollar.
 function bigUsd(v) {
   if (v >= 1e9) return `$${(v / 1e9).toFixed(v >= 1e11 ? 0 : 1)} billion`;
@@ -446,12 +461,12 @@ function onchainSection(c, oc) {
   if (oc.kind === "network") {
     const net = esc(NETWORK_LABEL[c.sym] || shortName(c));
     const moves = [isNum(oc.tvlChange30d) && updown(oc.tvlChange30d, "over 30 days"), isNum(oc.tvlChange1y) && updown(oc.tvlChange1y, "over a year")].filter(Boolean);
-    said.push(`As of ${when}, apps on the ${net} network held ${bigUsd(oc.tvl)} of users' deposits (total value locked, or TVL)${moves.length ? `, ${moves.join(" and ")}` : ""}.`);
+    said.push(`As of ${when}, apps on ${/network$/i.test(net) ? net : `the ${net} network`} held ${bigUsd(oc.tvl)} of users' deposits. That figure, called total value locked (TVL), is ${moves.length ? moves.join(" and ") : "measured by DefiLlama"}.`);
     if (isNum(oc.tvlChange30d)) cells.push(box("TVL, 30 days", pill(oc.tvlChange30d)));
     if (isNum(oc.tvlChange1y)) cells.push(box("TVL, 1 year", pill(oc.tvlChange1y)));
     if (isNum(oc.tvlAth) && isDay(oc.tvlAthDate)) {
       const below = ((oc.tvlAth - oc.tvl) / oc.tvlAth) * 100;
-      said.push(below < 0.5 ? "That is the highest DefiLlama has recorded for the network." : `The highest DefiLlama has recorded was ${bigUsd(oc.tvlAth)} on ${longDate(oc.tvlAthDate)}; TVL is ${below.toFixed(0)}% below that now.`);
+      said.push(below < 0.5 ? `The ${bigUsd(oc.tvl)} is the highest DefiLlama has recorded for the network.` : `It is ${below >= 99.5 ? "more than 99" : below.toFixed(0)}% below the highest DefiLlama has recorded, ${bigUsd(oc.tvlAth)} on ${longDate(oc.tvlAthDate)}.`);
       cells.push(box("Record TVL", bigUsd(oc.tvlAth), longDate(oc.tvlAthDate)));
     }
     if (big(oc.stablecoins)) {
@@ -541,19 +556,28 @@ function coinPage(c) {
   const hub = sectorOf(c.sectors[0]);
   const n = shortName(c);
   // Titles skip the brand suffix: Google shows the site name separately, and ≤60 chars avoids truncation.
-  const was = c.name.match(/\(formerly ([^)]+)\)/)?.[1]; // a renamed project keeps its old name in the title: people still search for it
+  // A renamed project keeps its old name in the title and H1. FET's full name leaves no room for Fetch.ai, the name
+  // people type, so its title says "ASI Alliance", the alliance's own short form.
+  const full = ALSO_KNOWN[c.sym] ? `${n} (${c.sym}, ${ALSO_KNOWN[c.sym]})` : nameSym(c.name, c.sym);
+  const short = c.sym === "FET" ? full.replace(n, "ASI Alliance") : full;
   const title = o.title || firstFit([
-    ...(was ? [`${n}, formerly ${was} (${c.sym}) Price Today in USD`, `${n}, formerly ${was} (${c.sym}) Price Today`] : []),
-    `${nameSym(n, c.sym)} Price Today in USD: Live Chart`,
-    `${nameSym(n, c.sym)} Price Today & Live Chart`,
-    `${nameSym(n, c.sym)} Price Today`
+    ...(stable ? [`${short} Price Today in USD: Live Chart & Peg`, `${short} Price Today: Live Chart & Peg`] : []),
+    `${short} Price Today in USD: Live Chart`,
+    ...(short === nameSym(n, c.sym) ? [`${short} Price Today & Live Chart`] : []),
+    `${short} Price Today in USD`,
+    `${short} Price Today`
   ], 60);
+  // Google asks for descriptions that describe the page, not one sentence with the name swapped, so each ends with what
+  // is true only of that coin.
+  const line = inShort[c.sym] || "";
+  const has = stable ? "chart, peg history and supply" : "chart, 52-week range and supply";
   const description = o.description || firstFit([
-    `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}: chart, market cap, 52-week range and monthly returns.`,
-    `${nameSym(n, c.sym)} price today in USD, live from ${list(exNames)}. Chart, market cap and 1-year performance.`,
-    `Live ${nameSym(n, c.sym)} price in USD with chart, market cap and 1-year performance.`
-  ], 160);
-  const h1 = o.h1 || `${nameSym(c.name, c.sym)} price today in USD`;
+    `${short} price today in USD, live from ${list(exNames)}: ${has}. ${line}`,
+    `${short} price today in USD: live ${has}. ${line}`,
+    `${short} price today in USD, with a live chart. ${line}`,
+    `${short} price today in USD. ${line}`
+  ].map(t => t.trim()), 160);
+  const h1 = o.h1 || `${full} price today in USD`;
   const supplyText = c.supply >= 1000 ? compact(c.supply * 1e6, "") : (c.supply * 1e6).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const relatedLinks = arr => arr.map(o => `<a href="/coin/${slug(o.sym)}/">${esc(o.sym)} <span>${esc(o.name)}</span></a>`).join("\n          ");
   const jsonLd = {
@@ -606,7 +630,7 @@ function coinPage(c) {
   <link rel="dns-prefetch" href="https://ws.kraken.com" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CryptoPriceTicker.com" />
-  <meta property="og:title" content="${esc(`${nameSym(c.name, c.sym)} live price`)}" />
+  <meta property="og:title" content="${esc(`${full} live price`)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${url(c.sym)}" />
   <meta property="og:image" content="${SITE}${existsSync(`${ROOT}og/${slug(c.sym)}.jpg`) ? `/og/${slug(c.sym)}.jpg` : "/og-image.jpg"}" />
@@ -629,7 +653,7 @@ function coinPage(c) {
   ${topbar(true)}
 
   <main class="container" id="main">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › ${hub ? `<a href="/sector/${hub.slug}/">${esc(hub.name)}</a> › ` : ""}<span aria-current="page">${name}</span></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › ${hub ? `<a href="/sector/${hub.slug}/">${esc(hub.name)}</a> › ` : ""}<span aria-current="page">${esc(n)}</span></nav>
 
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
@@ -704,7 +728,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
         <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
         <button type="submit" class="action-btn">Check again</button>
       </form>
-` : ""}      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">${c.feeds.length > 1 ? `Compares ${s}'s minute-by-minute prices on ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} over the last 12 hours, to tell a jump on one exchange only (likely a glitch) from a real move.` : `${s} trades on one exchange this site reads, so there is no second exchange to compare a spike with.`}</p></div>
+` : ""}      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">${c.feeds.length > 1 ? `Compares ${s}'s price on ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")}, minute by minute, over the last 12 hours. A jump on one exchange only is likely a glitch, not a real move.` : `${s} trades on one exchange this site reads, so there is no second exchange to compare a spike with.`}</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.js" data-lazy-hash="#from-alert">
@@ -738,7 +762,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
         <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="${new Date(Date.parse(updated) - 86400e3).toISOString().slice(0, 10)}T12:00" required /></label>
         <button type="submit" class="action-btn btn-accent">Show</button>
       </form>
-      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Pick a minute in UTC. The box fetches each exchange's one-minute candle for ${s} (open, high, low, close and volume) and gives you a link that opens this page on the same answer.</p></div>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Pick a minute in UTC to see ${s}'s open, high, low, close and volume on each exchange in that minute. You also get a link to the answer.</p></div>
       <div class="tm-form" id="momentShare" hidden>
         <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
         <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="🔗 Link to this moment copied.">🔗 Copy link</button>
@@ -753,7 +777,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
         <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
         <button type="submit" class="action-btn btn-accent">Calculate</button>
       </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date. The box fetches ${s}'s daily closes and shows what it would be worth at today's live price, and its low and high points along the way.</p></div>${priceList(c)}
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date to see what it would be worth at today's live price. You also see its lowest and highest points along the way.</p></div>${priceList(c)}
     </section>
 ${stable ? claimBox(`${s} is down 1% this year`, `${s} never fell 2% in the last 90 days`, c.sym) : claimBox(`${s} is up 50% this year`, `${s} never fell 30% in the last 90 days`, c.sym)}
 
@@ -815,7 +839,7 @@ function weeklyMovesHtml(headingId) {
   const up = moved.filter(c => stats[c.sym].change7d > 0).length;
   return `<section class="page-section" aria-labelledby="${headingId}">
       <h2 id="${headingId}">Biggest moves of the week</h2>
-      <p class="prose">From daily closes as of <time datetime="${asOf}">${longDate(asOf)}</time>: ${up} of the ${moved.length} non-stablecoins tracked here rose over 7 days. ${esc(shortName(moved[0]))} gained most (${pctText(stats[moved[0].sym].change7d)}) and ${esc(shortName(moved[moved.length - 1]))} fell most (${pctText(stats[moved[moved.length - 1].sym].change7d)}).</p>
+      <p class="prose">From daily closes as of <time datetime="${asOf}">${longDate(asOf)}</time>: ${up} of the ${moved.length} coins tracked here rose over 7 days (stablecoins left out). ${esc(shortName(moved[0]))} gained most (${pctText(stats[moved[0].sym].change7d)}) and ${esc(shortName(moved[moved.length - 1]))} fell most (${pctText(stats[moved[moved.length - 1].sym].change7d)}).</p>
       <div class="conv-tables">${table("Biggest 7-day risers", moved.slice(0, 5))}${table("Biggest 7-day fallers", moved.slice(-5).reverse())}</div>
       <p class="disclaimer">Updated weekly. Live 24-hour moves are on the page above once it connects to the exchanges.</p>
     </section>`;
@@ -840,10 +864,10 @@ function sectorPage(x) {
   // Lead with what people search for (keyword research, 1 Dec 2026): "<sector> list", ranked by market cap. The
   // stablecoin hub is about the peg, not performance.
   const ln = x.listNoun || x.noun;
-  const what = x.slug === "stablecoins" ? "live prices and how far each peg moved from $1.00 over the year" : "live prices, 7-day, 30-day and 1-year performance, sector median";
+  const what = x.slug === "stablecoins" ? "who issues each one, how it holds its peg, and how far it moved from $1.00 over the year" : "7-day, 30-day and 1-year returns, and what each coin does";
   const description = firstFit([
-    `${members.length} ${ln} ranked by market cap, including ${top(3)}: ${what}.`,
-    `${members.length} ${ln} ranked by market cap, including ${top(2)}: ${what}.`,
+    `${members.length} ${ln} ranked by market cap, led by ${top(3)}: ${what}.`,
+    `${members.length} ${ln} ranked by market cap, led by ${top(2)}: ${what}.`,
     `${members.length} ${ln} ranked by market cap: ${what}.`
   ], 160);
   // A stablecoin hub is about how well each peg held, not what the coins "gained": widest daily close away from $1.00.
@@ -851,29 +875,32 @@ function sectorPage(x) {
   const gap = c => { const st = stats[c.sym]; return Math.abs(st.low52w - 1) >= Math.abs(st.high52w - 1) ? { v: st.low52w, d: st.low52wDate } : { v: st.high52w, d: st.high52wDate }; };
   const byGap = allStable ? withStats.filter(c => stats[c.sym].low52w && stats[c.sym].high52w).sort((a, b) => Math.abs(gap(b).v - 1) - Math.abs(gap(a).v - 1)) : [];
   const pegSummary = byGap.length >= 2 ? [
-    `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
     `Over the past year the widest daily close away from $1.00 was ${esc(shortName(byGap[0]))}'s ${usd(gap(byGap[0]).v)} on ${longDate(gap(byGap[0]).d)}, ${(Math.abs(gap(byGap[0]).v - 1) * 100).toFixed(2)}% off the peg.`,
     `${esc(shortName(byGap[byGap.length - 1]))} held closest: its daily closes never strayed more than ${(Math.abs(gap(byGap[byGap.length - 1]).v - 1) * 100).toFixed(2)}% from $1.00.`,
     `The <a href="/market/#stablecoin-pegs">stablecoin peg check</a> ranks them all.`
   ].join(" ") : "";
+  // The hero already gives the count and combined size, so this starts with how the group has done.
+  const moved = v => `${v >= 0 ? "gained" : "lost"} ${Math.abs(v).toFixed(1)}%`;
   const btcSt = stats.BTC;
-  const vsBtc = btcSt && typeof btcSt.change30d === "number" ? ` Bitcoin ${btcSt.change30d >= 0 ? "gained" : "lost"} ${Math.abs(btcSt.change30d).toFixed(1)}% in the same 30 days${m1y !== null && typeof btcSt.change1y === "number" ? ` and ${btcSt.change1y >= 0 ? "gained" : "lost"} ${Math.abs(btcSt.change1y).toFixed(1)}% over the year` : ""}.` : "";
+  const btcToo = btcSt && typeof btcSt.change30d === "number" ? ` Bitcoin ${moved(btcSt.change30d)} in the same 30 days${m1y !== null && typeof btcSt.change1y === "number" ? ` and ${moved(btcSt.change1y)} over the year` : ""}.` : "";
   const summary = pegSummary || [
-    `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
-    m30 !== null ? `Over the last 30 days the median coin here ${m30 >= 0 ? "gained" : "lost"} ${Math.abs(m30).toFixed(1)}%${m1y !== null ? `, and over one year ${m1y >= 0 ? "gained" : "lost"} ${Math.abs(m1y).toFixed(1)}%` : ""}.${vsBtc}` : "",
-    by30.length > 1 ? `The best 30-day performer was ${esc(shortName(by30[0]))} (${pctText(stats[by30[0].sym].change30d)}) and the weakest was ${esc(shortName(by30[by30.length - 1]))} (${pctText(stats[by30[by30.length - 1].sym].change30d)}).` : "",
-    risky.length >= 3 && mFall !== null ? `Across these coins, the median largest fall within the year was ${Math.abs(mFall).toFixed(1)}%${mCorr !== null ? ` and the median 90-day correlation with Bitcoin's daily returns was ${mCorr.toFixed(2)}` : ""}.` : ""
+    m30 !== null ? `Over the last 30 days the typical coin on this list (the median) ${moved(m30)}${m1y !== null ? `. Over one year it ${moved(m1y)}` : ""}.${btcToo}` : "",
+    by30.length > 1 ? `${esc(shortName(by30[0]))} did best over 30 days (${pctText(stats[by30[0].sym].change30d)}) and ${esc(shortName(by30[by30.length - 1]))} did worst (${pctText(stats[by30[by30.length - 1].sym].change30d)}).` : "",
+    risky.length >= 3 && mFall !== null ? `The typical coin's largest fall within the year was ${Math.abs(mFall).toFixed(1)}%.${mCorr !== null ? ` Over the last 90 days its daily moves ${corrPhrase(mCorr)} (median correlation ${mCorr.toFixed(2)}, where 1 means moving in step).` : ""}` : ""
   ].filter(Boolean).join(" ");
+  // Phones fit two number columns. Market cap is what the list is ranked by; next to it goes the 1-year return, or the
+  // price where the peg is the story. The rest shows from 768 px up.
+  const wide = col => ((allStable ? ["price", "cap"] : ["1y", "cap"]).includes(col) ? "" : ' class="hide-mobile"');
   const rows = members.map((c, i) => {
     const st = stats[c.sym] || {};
     return `<tr>
             <td class="col-center muted">${i + 1}</td>
             <td class="col-left"><a class="coin-cell" href="/coin/${slug(c.sym)}/">${avatarHtml(c)}<span class="coin-main"><span class="coin-name">${esc(c.name)}</span><span class="coin-sym-row"><span class="coin-sym">${esc(c.sym)}</span></span></span></a></td>
-            <td>${st.close ? usd(st.close) : usd(c.price)}</td>
-            <td><span class="chg-pill ${pctClass(st.change7d)}">${pctText(st.change7d)}</span></td>
-            <td class="hide-mobile"><span class="chg-pill ${pctClass(st.change30d)}">${pctText(st.change30d)}</span></td>
-            <td class="hide-mobile"><span class="chg-pill ${pctClass(st.change1y)}">${pctText(st.change1y)}</span></td>
-            <td class="hide-mobile">${compact(c.price * c.supply * 1e6)}</td>
+            <td${wide("price")}>${st.close ? usd(st.close) : usd(c.price)}</td>
+            <td${wide("7d")}><span class="chg-pill ${pctClass(st.change7d)}">${pctText(st.change7d)}</span></td>
+            <td${wide("30d")}><span class="chg-pill ${pctClass(st.change30d)}">${pctText(st.change30d)}</span></td>
+            <td${wide("1y")}><span class="chg-pill ${pctClass(st.change1y)}">${pctText(st.change1y)}</span></td>
+            <td${wide("cap")}>${compact(c.price * c.supply * 1e6)}</td>
           </tr>`;
   }).join("\n          ");
   const others = sectors.filter(o => o !== x).map(o => `<a href="/sector/${o.slug}/">${esc(o.name)}</a>`).join("\n        ");
@@ -948,7 +975,7 @@ function sectorPage(x) {
       <div class="table-wrap" style="margin-top:12px">
         <table class="history-table sector-table">
           <caption class="sr-only">${esc(x.noun[0].toUpperCase() + x.noun.slice(1))} by market cap with daily-close performance</caption>
-          <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col">Price</th><th scope="col">7d</th><th scope="col" class="hide-mobile">30d</th><th scope="col" class="hide-mobile">1 year</th><th scope="col" class="hide-mobile">Market cap</th></tr></thead>
+          <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col"${wide("price")}>Price</th><th scope="col"${wide("7d")}>7d</th><th scope="col"${wide("30d")}>30d</th><th scope="col"${wide("1y")}>1 year</th><th scope="col"${wide("cap")}>Market cap</th></tr></thead>
           <tbody>
           ${rows}
           </tbody>
@@ -1000,7 +1027,7 @@ for (const x of sectors) {
 }
 
 // 1b2. Coin comparison pages (scripts/lib/compare-pages.mjs)
-const compare = comparePages(comparePairs, { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, ogImage, sectorNames: SECTOR_NAMES, profiles, later });
+const compare = comparePages(comparePairs, { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrPhrase, firstFit, ogImage, sectorNames: SECTOR_NAMES, profiles, later });
 const compareUrls = compare.write();
 
 // 1c. Converter page
@@ -1098,7 +1125,7 @@ function convertPage() {
     </section>
 
     <nav class="page-section" aria-labelledby="pop-h">
-      <h2 id="pop-h">Crypto to USD converters for every coin</h2>
+      <h2 id="pop-h">Crypto to USD converters for the 24 largest coins</h2>
       <div class="coin-index">
         ${top}
       </div>
@@ -1119,7 +1146,7 @@ writeFileSync(ROOT + "convert/index.html", convertPage());
 function heatmapPage() {
   const pageUrl = `${SITE}/heatmap/`;
   const title = "Crypto Heatmap Today: Live Market Cap Map of Top 100 Coins";
-  const description = "Live crypto heatmap of the top 100 coins: each tile sized by market cap and coloured by its 24-hour price change. Group by sector. Free, no sign-up.";
+  const description = "Live crypto heatmap of the top 100 coins: each tile sized by market cap and colored by its 24-hour price change. Group by sector. Free, no sign-up.";
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -1193,7 +1220,7 @@ function heatmapPage() {
       </div>
     </section>
     <p class="hm-summary" id="hmSummary" aria-live="polite">Connecting to the exchanges…</p>
-    <div class="hm-box" id="heatmap" role="group" aria-label="Crypto heatmap: coins sized by market cap and coloured by 24-hour change"></div>
+    <div class="hm-box" id="heatmap" role="group" aria-label="Crypto heatmap: coins sized by market cap and colored by 24-hour change"></div>
     <div class="hm-legend" aria-hidden="true"><span>−8%</span><span class="hm-scale"></span><span>+8%</span></div>
 
     ${weeklyMovesHtml("moves-h")}
@@ -1201,8 +1228,9 @@ ${history.sectorHeat()}
 
     <section class="page-section prose" aria-labelledby="read-h">
       <h2 id="read-h">How to read the crypto heat map</h2>
-      <p>Bigger boxes mean a larger market cap (live price × circulating supply). By default the map is “balanced”: box area follows the square root of market cap, with a minimum size so the smallest coins stay readable and easy to tap; the order is unchanged. Choose “True market cap” to make every area exactly proportional, which shows how much of the market Bitcoin really is. The colour shows the price change over the last 24 hours, from deep red at −8% or worse through grey to deep green at +8% or better. Stablecoins are hidden by default because they barely move; switch them on to see their share of the market.</p>
-      <p>“By sector” groups coins by their main category, which makes it easy to spot when a whole sector, such as AI tokens or memecoins, moves together. Tap any box for that coin's live price page.</p>
+      <p><strong>Size</strong> is market cap: the live price multiplied by the coins in circulation. The map opens in “Balanced” view, where a box's area follows the square root of market cap and has a minimum size. That keeps the order but leaves small coins big enough to read and tap. “True market cap” shows the real proportions, including how much of the market is Bitcoin.</p>
+      <p><strong>Color</strong> is the price change over the last 24 hours. It runs from deep red at −8% or worse, through gray, to deep green at +8% or better.</p>
+      <p><strong>“By sector”</strong> groups coins by their main category, so you can see when a whole group, such as AI tokens or meme coins, moves together. Stablecoins are hidden at first because they barely move; switch them on to see their share of the market. Tap any box for that coin's live price page.</p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
     </section>
 
