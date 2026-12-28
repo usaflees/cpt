@@ -61,6 +61,15 @@ for (const p of pages) {
   if (/\son[a-z]+="/i.test(h)) err(`${p}: inline event handler attribute (blocked by the CSP)`);
 }
 
+// ---------- 1b. Credit links we hand out carry rel=nofollow (Google lists links in distributed widgets as link spam) ----------
+for (const [tag] of read("widgets/index.html").matchAll(/&lt;a href="https:\/\/cryptopriceticker\.com.*?&gt;/g))
+  if (!/rel="[^"]*\bnofollow\b/.test(tag)) err("widgets/index.html: a copy-paste credit link has no rel=nofollow");
+{ const js = read("assets/app.js"), part = name => js.slice(js.indexOf(`function ${name}`), js.indexOf("\n  }\n", js.indexOf(`function ${name}`)));
+  for (const name of ["buildWidgetMarkup", "updateWidgetBuilder"]) {
+    const links = part(name).match(/<a \$\{hrefAttr[^>]*>/g) || [];
+    if (!links.length || links.some(a => !/rel="[^"]*\bnofollow\b/.test(a))) err(`assets/app.js ${name}: every link in a widget needs rel="noopener nofollow"`);
+  } }
+
 // ---------- 2. Internal links resolve ----------
 const redirects = existsSync(join(ROOT, "_redirects"))
   ? new Set(read("_redirects").split("\n").filter(l => l.trim() && !l.startsWith("#")).map(l => l.split(/\s+/)[0])) : new Set();
