@@ -139,7 +139,7 @@
 
   function updateHeatmap(dirty) {
     // Areas drift slowly with price, so re-lay out at most every 20 s; recolour on every flush.
-    if (Date.now() - hm.laidOut > 20000) return renderHeatmap();
+    if (Date.now() - hm.laidOut > 20000 && !$("heatmap").matches(":hover, :focus-within")) return renderHeatmap(); // no tile moves away under a finger
     dirty.forEach(sym => {
       const el = hm.tiles.get(sym), c = state.coins.get(sym);
       if (!el || !c) return;

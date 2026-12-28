@@ -102,7 +102,8 @@
       ? (read[ex] = now, get(ex).then(b => { if (g === gen) books[ex] = { ...b, t: Date.now() }; }, () => {})) : null));
     if (g !== gen) return;
     for (const ex in books) if (Date.now() - books[ex].t > MAXAGE) delete books[ex];
-    draw();
+    if (!api.still() || !box.querySelector("table")) draw();
+    else { prev = []; seenSince = {}; hist = []; } // what happened during the pause wasn't watched
     setTimeout(() => { if (g === gen) tick(g); }, 20e3);
   }
 
@@ -166,7 +167,10 @@
     tick(g);
   }
   function stop() { running = false; gen++; clearInterval(sampler); ctrls.forEach(x => x.abort()); }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (seen) start(); });
+  // Paused prices: a box that has its figures keeps them, and starts again on "Resume".
+  const back = () => { if (seen && !document.hidden && !(api.still() && box.querySelector("td"))) start(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else back(); });
+  document.addEventListener("cpt-still", back);
   const go = () => { seen = true; if (!document.hidden) start(); };
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "300px" });

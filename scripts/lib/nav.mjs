@@ -50,7 +50,9 @@ const FEEDS = `
           <p class="pop-title">Streaming from the exchanges</p>
           <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
           <p><span class="feed-badge" id="badgeBN">BN: INIT</span> Binance</p>
-          <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>{NOTE}
+          <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
+          <button type="button" class="action-btn" data-action="still">${ico("pause")}Pause live prices</button>
+          <p class="pop-note" id="stillNote" hidden></p>{NOTE}
         </div>
       </details>`;
 const HOME_NOTE = `
@@ -71,7 +73,7 @@ const SEARCH = `<div class="search-box quick-search">
 
 // page: "home" (own search, table settings, saved data), "coin" (own alert box and tools), "bare" (the 404 page: no
 // scripts, so no search or theme) or neither.
-// feeds, currency: the page streams prices.
+// feeds, currency: the page streams prices. "Pause live prices" (assets/app.js) is in the Live panel and in the menu.
 export function siteHeader({ page = "", feeds = false, currency = false, themeButtons }) {
   const home = page === "home", coin = page === "coin", bare = page === "bare";
   const own = home ? `
@@ -108,7 +110,9 @@ export function siteHeader({ page = "", feeds = false, currency = false, themeBu
             ${PAGES.map(([href, icon, label]) => item(href, icon, label)).join("\n            ")}
             ${item("/about/", "info", "About and data")}
             ${item(home ? "#faq" : "/#faq", "help", "Help and questions")}
-          </div>${own}${bare ? "" : `
+          </div>${feeds || page === "race" ? `
+          <p class="menu-title">Live prices</p>
+          ${act('data-action="still"', "pause", "Pause live prices")}` : ""}${own}${bare ? "" : `
           <p class="menu-title">Theme</p>
           ${themes(themeButtons)}`}
         </div>

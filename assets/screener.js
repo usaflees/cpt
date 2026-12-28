@@ -174,7 +174,7 @@
     }
     clearInterval(refresh);
     // Prices keep moving: re-check the filter every 30 s, unless the visitor is typing in the table.
-    if (f) refresh = setInterval(() => { if (!document.hidden && !wrap.contains(document.activeElement)) api.render(); }, 30e3);
+    if (f) refresh = setInterval(() => { if (!document.hidden && !api.still() && !wrap.contains(document.activeElement)) api.render(); }, 30e3);
   }
   function show(left) {
     if (!current) { note.hidden = !aiState; return; }

@@ -140,7 +140,13 @@ body.is-embed #embedShell { display: block !important; }
   animation: marquee 48s linear infinite;
   font-size: .7188rem;
 }
-.ticker-tape:hover { animation-play-state: paused; }
+.ticker-tape:hover, .is-still .ticker-tape { animation-play-state: paused; }
+.tape-again { display: contents; }
+@media (max-width: 640px) {
+  body:not(.is-embed) .ticker-tape-wrap { overflow-x: auto; scrollbar-width: none; }
+  body:not(.is-embed) .ticker-tape { animation: none; padding-right: 16px; }
+  body:not(.is-embed) .tape-again { display: none; }
+}
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -260,22 +266,14 @@ td {
 }
 .compact-mode td { padding: 4px 8px; font-size: .75rem; }
 
-/* Flash animations on live WebSocket ticks */
-@keyframes flashUp {
-  0% { background-color: rgba(16, 185, 129, 0.28); }
-  100% { background-color: transparent; }
-}
-@keyframes flashDown {
-  0% { background-color: rgba(244, 63, 94, 0.28); }
-  100% { background-color: transparent; }
-}
-/* Two copies of each animation: switching between them restarts the flash without a forced layout */
-@keyframes flashUp2 { 0% { background-color: rgba(16, 185, 129, 0.28); } 100% { background-color: transparent; } }
-@keyframes flashDown2 { 0% { background-color: rgba(244, 63, 94, 0.28); } 100% { background-color: transparent; } }
-.tick-up { animation: flashUp 0.7s ease-out; }
-.tick-down { animation: flashDown 0.7s ease-out; }
-.tick-up.alt { animation-name: flashUp2; }
-.tick-down.alt { animation-name: flashDown2; }
+/* A price that moved is tinted in the theme's own up or down colour. Two copies of the animation: switching between them
+   restarts it without a forced layout. The tint stays for people who turned motion off (nothing moves). */
+@keyframes tick { from { background-color: var(--tick-bg); color: var(--tick); } }
+@keyframes tick2 { from { background-color: var(--tick-bg); color: var(--tick); } }
+.tick-up { --tick: var(--up); --tick-bg: var(--up-bg); }
+.tick-down { --tick: var(--down); --tick-bg: var(--down-bg); }
+.tick-up, .tick-down { animation: tick .6s ease-out !important; }
+.tick-up.alt, .tick-down.alt { animation-name: tick2 !important; }
 
 /* Coin Identity Cell */
 .coin-cell {
@@ -696,11 +694,7 @@ body {
 .topbar-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--text-primary); text-decoration: none; flex-shrink: 0; }
 .topbar-brand .brand-logo { width: 34px; height: 34px; border-radius: 10px; font-size: 1.0625rem; }
 /* The brand mark is a self-contained SVG tile (its own dark background), so it reads the same on every theme. */
-img.brand-logo { display: block; background: none; border: 0; padding: 0; object-fit: contain; flex-shrink: 0;
-  transition: transform .25s cubic-bezier(.2,.8,.2,1.4), filter .25s ease; }
-.topbar-brand:hover img.brand-logo, .topbar-brand:focus-visible img.brand-logo {
-  transform: rotate(-6deg) scale(1.06); filter: drop-shadow(0 0 8px rgba(255, 198, 58, .45)); }
-@media (prefers-reduced-motion: reduce) { img.brand-logo { transition: none; } .topbar-brand:hover img.brand-logo { transform: none; } }
+img.brand-logo { display: block; background: none; border: 0; padding: 0; object-fit: contain; flex-shrink: 0; }
 .brand-word { font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
 .topbar .search-box { flex: 1; max-width: 560px; }
 .topbar .search-box input, .topbar .search-box input:focus { width: 100%; height: 44px; border-radius: 12px; font-size: 1rem; padding-left: 36px; background: var(--bg-secondary); }
@@ -765,7 +759,7 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .mc-name { display: block; font-size: .7188rem; color: var(--text-muted); max-width: 11ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mc-price { font-weight: 700; font-size: .9375rem; }
 .coin-avatar.sm { width: 26px; height: 26px; font-size: .5625rem; }
-.skeleton { background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
+.skeleton { background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%); background-size: 200% 100%; animation: shimmer 1.4s 6 linear; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
 /* Filter chips */
@@ -856,9 +850,8 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .qv-hold-row input { width: 160px; }
 @media (max-width: 640px) {
   .modal-backdrop { align-items: flex-end; padding: 0; }
-  .modal-card { border-radius: 20px 20px 0 0; max-height: 90vh; padding: 16px; animation: sheet-up 0.22s ease-out; }
+  .modal-card { border-radius: 20px 20px 0 0; max-height: 90vh; padding: 16px; }
 }
-@keyframes sheet-up { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
 
 /* Shared content blocks */
 .page-section { border-radius: var(--radius); padding: 18px 20px; }
@@ -1114,7 +1107,7 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
   .topbar { view-transition-name: topbar; }
   .coin-title .coin-avatar { view-transition-name: coin-logo; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
-  ::view-transition-group(coin-logo) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-group(coin-logo) { animation-duration: .26s; animation-timing-function: var(--ease-out); }
 }
 
 /* Rendering work: off-screen sections are skipped until they scroll near (sizes are remembered). */
@@ -1133,7 +1126,7 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
 @media (max-width: 640px) {
   /* The header slides away while scrolling down and returns on any scroll up (app.js). It moves with top, not
      transform: a transform would carry the bottom bar inside it off the screen too. */
-  .topbar { transition: top .22s ease; }
+  .topbar { transition: top .18s ease; }
   .topbar.is-tucked { top: -5rem; }
 
   /* Price flash: a padded pill that lines up with the change pill under it, not a box hugging the digits. */
@@ -1213,12 +1206,9 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
 .alert-log time { font-size: .75rem; }
 .alert-log li.muted { list-style: none; margin-left: -18px; }
 
-/* ---------- Motion (Nov 9): newest CSS only, each part degrades to "no animation" ---------- */
-:root {
-  /* Spring easing (overshoot, settle) as a linear() curve: no JavaScript physics. */
-  --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
-}
-
+/* ---------- Motion ----------
+   Three times: .06 s for a press, .18 s for menus and messages, .26 s for dialogs and rows, all without overshoot; a price's
+   tint takes .6 s. Nothing moves text while it is read. Each part degrades to "no animation". */
 /* Rolling digits (coin hero price, pop-out): only the digits that changed roll, up or down with the
    tick. Each character is its own clipped cell; the old digit rides along in ::after. The text
    content stays exactly the formatted price, so copy, screen readers and tests see the same string. */
@@ -1239,43 +1229,34 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
    Rows are named only while .vt-glide is on <html>; the page itself doesn't crossfade. */
 .vt-glide #cryptoTable tr.vt-on { view-transition-name: var(--vtn); }
 .vt-glide::view-transition-old(root), .vt-glide::view-transition-new(root) { animation: none; }
-.vt-glide::view-transition-group(*) { animation-duration: .42s; animation-timing-function: var(--spring); }
+.vt-glide::view-transition-group(*) { animation-duration: .26s; animation-timing-function: var(--ease-out); }
 .vt-glide::view-transition-group(topbar) { animation: none; }
 /* A moving row shows only its live new snapshot (no ghosted text); rows that join or leave fade. */
 .vt-glide::view-transition-old(*), .vt-glide::view-transition-new(*) { animation: none; }
 .vt-glide::view-transition-old(*) { opacity: 0; }
 .vt-glide::view-transition-old(*):only-child { opacity: 1; animation: vt-out .18s ease-in both; }
-.vt-glide::view-transition-new(*):only-child { animation: vt-in .3s ease-out .08s both; }
+.vt-glide::view-transition-new(*):only-child { animation: vt-in .18s ease-out both; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
 .vt-glide::view-transition { pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Spring quick view: the dialog springs in from its own entry state (@starting-style), so it
-     animates from display: none without JavaScript timing; the backdrop fades. */
-  .modal-backdrop.open { transition: opacity .2s ease-out; }
-  .modal-backdrop.open .modal-card { transition: transform .45s var(--spring), opacity .18s ease-out; }
+  /* Dialogs, menus and messages come in from their own entry state (@starting-style) and close at once. */
+  .modal-backdrop.open { transition: opacity .18s ease-out; }
+  .modal-backdrop.open .modal-card { transition: transform .26s var(--ease-out), opacity .18s ease-out; }
+  .pop[open] > .pop-panel, .toast { transition: transform .18s var(--ease-out), opacity .18s ease-out; }
   @starting-style {
     .modal-backdrop.open { opacity: 0; }
-    .modal-backdrop.open .modal-card { transform: translateY(18px) scale(.96); opacity: 0; }
+    .modal-backdrop.open .modal-card { transform: translateY(12px); opacity: 0; }
+    .pop[open] > .pop-panel { transform: translateY(-6px); opacity: 0; }
+    .toast { transform: translateY(12px); }
   }
   @media (max-width: 640px) {
-    .modal-backdrop.open .modal-card { animation: none; }
-    @starting-style { .modal-backdrop.open .modal-card { transform: translateY(70px); opacity: .6; } }
-  }
-  .pop[open] > .pop-panel { transition: transform .4s var(--spring), opacity .15s ease-out; transform-origin: top right; }
-  @starting-style { .pop[open] > .pop-panel { transform: translateY(-6px) scale(.95); opacity: 0; } }
-
-  /* Scroll-driven reveals: sections below the first rise into place as they enter the viewport,
-     on the compositor (no JavaScript, no IntersectionObserver). Never the first section (LCP), and
-     motion only: a fade would leave below-the-fold text at low contrast for crawlers and axe. */
-  @supports (animation-timeline: view()) {
-    body:not(.is-embed) .page-section ~ .page-section {
-      animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 180px;
+    @starting-style {
+      .modal-backdrop.open .modal-card { transform: translateY(100%); opacity: 1; }
+      .menu-pop[open] > .pop-panel { transform: translateY(12px); }
     }
-    @keyframes rise { from { transform: translateY(28px) scale(.985); } }
   }
-
 }
 
 .keep-alerts { display: flex; gap: 8px; align-items: center; margin: 8px 0 0; }
@@ -1315,6 +1296,7 @@ p.prose { max-width: 75ch; }
 .cx{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;gap:4px 8px;height:100%}
 .cx-up{color:var(--up)}.cx-down{color:var(--down)}
 .cx-plot{position:relative;min-height:0;touch-action:pan-y;cursor:crosshair}
+[aria-busy="true"] .cx-plot{opacity:.4;transition:opacity .15s .3s}
 .cx-plot line{stroke:var(--border);stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
 .cx-area{fill:currentColor;fill-opacity:.1}
 .cx-line{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -1630,9 +1612,8 @@ html:has(body.is-embed) { font-size: 16px; }
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 2px 12px; height: 100%;
   padding: 12px 14px; border-radius: var(--radius); background: var(--bg-secondary); border: 1px solid var(--border);
   color: var(--text-primary); text-decoration: none; overflow: hidden;
-  transition: transform .22s var(--ease-out), border-color .2s ease, box-shadow .2s ease;
 }
-.feat-ico { grid-row: span 3; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: var(--accent); background: color-mix(in oklch, var(--border-accent) 14%, transparent); transition: transform .5s var(--spring), background-color .2s ease, color .2s ease; }
+.feat-ico { grid-row: span 3; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: var(--accent); background: color-mix(in oklch, var(--border-accent) 14%, transparent); }
 .feat strong { font-size: .9375rem; line-height: 1.3; }
 .feat-txt { font-size: .8125rem; line-height: 1.45; color: var(--text-secondary); text-wrap: pretty; }
 
@@ -1655,8 +1636,9 @@ html { scroll-padding-top: 76px; }
 
 /* Live dot: a ring that ripples out from a steady dot (it used to blink). */
 .pulse-dot { position: relative; animation: none; box-shadow: none; }
-.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ripple 2s var(--ease-out) infinite; }
-.feeds-down .pulse-dot::after { display: none; }
+.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ripple 2s var(--ease-out) 2; }
+.feeds-down .pulse-dot::after, .is-still .live-pop .pulse-dot::after { display: none; }
+.is-still .live-pop .pulse-dot { background: var(--text-muted) !important; }
 @media (prefers-reduced-motion: reduce) { .pulse-dot::after { display: none; } }
 @keyframes ripple { from { transform: scale(1); opacity: .7; } to { transform: scale(3.2); opacity: 0; } }
 
@@ -1672,20 +1654,9 @@ html { scroll-padding-top: 76px; }
   /* Answers, the Bell Brief method and the alert tools open smoothly instead of jumping (Chrome 131+; elsewhere they snap). */
   :root { interpolate-size: allow-keywords; }
   .faq details::details-content, .bell-how::details-content, .alert-box::details-content {
-    block-size: 0; overflow-y: clip; transition: block-size .32s var(--ease-out), content-visibility .32s allow-discrete;
+    block-size: 0; overflow-y: clip; transition: block-size .18s var(--ease-out), content-visibility .18s allow-discrete;
   }
   .faq details[open]::details-content, .bell-how[open]::details-content, .alert-box[open]::details-content { block-size: auto; }
-  .faq summary::after { transition: transform .3s var(--spring); }
-  .faq details[open] summary::after { transform: rotate(180deg); }
-
-  /* Coin pages: a reading bar under the header fills as you scroll the page (scroll-driven, no script). */
-  @supports (animation-timeline: scroll()) {
-    [data-page="coin"] .topbar::before {
-      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 1; pointer-events: none;
-      background: var(--border-accent); transform-origin: 0 50%; animation: read-bar linear both; animation-timeline: scroll(root);
-    }
-    @keyframes read-bar { from { transform: scaleX(0); } }
-  }
 }
 
 /* ---------- One layout (Dec 28): five places on every page, one icon set ----------

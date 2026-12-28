@@ -24,7 +24,7 @@
 .race-bar { position: absolute; top: 4px; bottom: 4px; left: 50%; width: 0; border-radius: 6px; background: var(--text-muted); }
 .race-bar.up { background: var(--up); }
 .race-bar.down { background: var(--down); }
-@media (prefers-reduced-motion: no-preference) { .race-bar { transition: left .45s cubic-bezier(.2, .8, .2, 1), width .45s cubic-bezier(.2, .8, .2, 1); } }
+@media (prefers-reduced-motion: no-preference) { .race-bar { transition: left .26s var(--ease-out), width .26s var(--ease-out); } }
 .race-pct, .race-price { font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; text-align: right; font-variant-numeric: tabular-nums; }
 .race-pct.up { color: var(--up); }
 .race-pct.down { color: var(--down); }

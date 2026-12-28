@@ -121,9 +121,10 @@
   async function show(key) {
     want = key;
     if (group) group.querySelectorAll("[data-range]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.range === key)));
-    if (!cache.has(key)) note.textContent = "Loading chart…";
+    if (!cache.has(key)) { note.textContent = "Loading chart…"; box.ariaBusy = "true"; } // app.css dims the old line
     const d = await load(key);
     if (want !== key) return; // a newer choice arrived meanwhile
+    box.ariaBusy = null;
     if (!d) {
       coinChart.loaded = false; // app.js draws live ticks
       box.innerHTML = `<p class="chart-empty">Waiting for live prices…</p>`;
@@ -141,7 +142,7 @@
     if (b && RANGES[b.dataset.range]) show(b.dataset.range);
   });
   show("1d");
-  const again = () => { if (!document.hidden) show(want); };
+  const again = () => { if (!document.hidden && !window.CPT.still()) show(want); };
   setInterval(again, KEEP);
   document.addEventListener("visibilitychange", again);
 })();

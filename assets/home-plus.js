@@ -64,7 +64,7 @@
     return top.length;
   }
   // Every 10 s, so a row doesn't move away from a finger; every 2 s while the first quotes come in.
-  const loopGaps = () => setTimeout(loopGaps, drawGaps() < 5 || performance.now() < 15e3 ? 2000 : 10000);
+  const loopGaps = () => setTimeout(loopGaps, (api.still() && gapList.querySelectorAll("a").length >= 5) || gapList.matches(":hover, :focus-within") || drawGaps() < 5 || performance.now() < 15e3 ? 2000 : 10000);
   if (gapList) setTimeout(loopGaps, 1500);
 
   /* ---------------- Market TV ---------------- */
@@ -112,7 +112,7 @@
     tv.setAttribute("role", "region");
     tv.setAttribute("aria-label", "Market TV: live prices for your watchlist");
     const coins = tvCoins();
-    tv.innerHTML = `<div class="tv-top"><span class="tv-brand">CryptoPriceTicker · live</span><span class="tv-clock" id="tvClock"></span>
+    tv.innerHTML = `<div class="tv-top"><span class="tv-brand">CryptoPriceTicker · <span data-live>${document.documentElement.classList.contains("is-still") ? "paused" : "live"}</span></span><span class="tv-clock" id="tvClock"></span>
         <button type="button" class="action-btn" id="tvFull">Full screen</button><button type="button" class="action-btn" id="tvExit">Exit TV (Esc)</button></div>
       <div class="tv-grid tv-n${Math.min(coins.length, 9)}">${coins.map(tile).join("")}</div>
       <p class="tv-tape" id="tvTape" aria-hidden="true">Connecting to the exchanges…</p>`;

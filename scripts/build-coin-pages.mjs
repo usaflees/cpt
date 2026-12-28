@@ -1209,7 +1209,7 @@ function heatmapPage() {
         <button type="button" class="action-btn" data-action="hm-stables" aria-pressed="false">Include stablecoins</button>
       </div>
     </section>
-    <p class="hm-summary" id="hmSummary" aria-live="polite">Connecting to the exchanges…</p>
+    <p class="hm-summary" id="hmSummary">Connecting to the exchanges…</p>
     <div class="hm-box" id="heatmap" role="group" aria-label="Crypto heatmap: coins sized by market cap and colored by 24-hour change"></div>
     <div class="hm-legend" aria-hidden="true"><span>−8%</span><span class="hm-scale"></span><span>+8%</span></div>
 
@@ -1265,7 +1265,7 @@ const putBlock = (file, re, html) => {
   if (after !== before) writeFileSync(ROOT + file, after);
 };
 const STATIC_PAGES = { "/about/": "about/index.html", "/widgets/": "widgets/index.html", "/brand/": "brand/index.html", "/accessibility/": "accessibility/index.html", "/trust/": "trust/index.html", "/race/": "race/index.html" };
-for (const file of Object.values(STATIC_PAGES)) putBlock(file, headerRe, topbar(false));
+for (const file of Object.values(STATIC_PAGES)) putBlock(file, headerRe, topbar(false, false, file.startsWith("race/") ? "race" : ""));
 putBlock("404.html", headerRe, topbar(false, false, "bare"));
 putBlock("index.html", headerRe, topbar(true, true, "home"));
 putBlock("index.html", /(?<=<!-- tools:start[^\n]*\n)[\s\S]*?(?=\n[ \t]*<!-- tools:end -->)/, "      " + toolsSection());

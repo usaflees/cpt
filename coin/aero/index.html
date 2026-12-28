@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=570fd87aa9" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=1a7b6248aa" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -52,12 +52,12 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=570fd87aa9" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=1a7b6248aa" />
   <script src="/assets/consent.min.js?v=c0d34efffc" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=e4c457c046" defer></script>
-  <script src="/assets/chart.min.js?v=4230111a27" defer></script>
-  <script src="/assets/flash.min.js?v=ba5d8ff03c" defer></script>
+  <script src="/assets/app.min.js?v=ca36dbf8a7" defer></script>
+  <script src="/assets/chart.min.js?v=de8bd3041f" defer></script>
+  <script src="/assets/flash.min.js?v=5fa75ad435" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
@@ -66,31 +66,33 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <header class="topbar">
     <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
     <nav class="mainnav" aria-label="Main">
-      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg><span>Prices</span></a>
-      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Watchlist</span></a>
-      <a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Alerts</span></a>
-      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>Tools</span></a>
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><span>Prices</span></a>
+      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg><span>Watchlist</span></a>
+      <a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Alerts</span></a>
+      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>Tools</span></a>
       <details class="pop menu-pop">
-        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#menu"/></svg><span>Menu</span></summary>
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#menu"/></svg><span>Menu</span></summary>
         <div class="pop-panel menu-list">
           <p class="menu-title">Go to</p>
           <div class="menu-grid">
-            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a>
-            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg>Weekly report</a>
-            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg>Compare coins</a>
-            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg>Coin Race</a>
-            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a>
-            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg>Website widget</a>
-            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#info"/></svg>About and data</a>
-            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#help"/></svg>Help and questions</a>
+            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#heatmap"/></svg>Market heatmap</a>
+            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg>Weekly report</a>
+            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg>Compare coins</a>
+            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#race"/></svg>Coin Race</a>
+            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Converter</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg>Website widget</a>
+            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg>About and data</a>
+            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#help"/></svg>Help and questions</a>
           </div>
+          <p class="menu-title">Live prices</p>
+          <button type="button" class="menu-item" data-action="still"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#pause"/></svg>Pause live prices</button>
           <p class="menu-title">Theme</p>
           <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" aria-pressed="false"><span class="swatch sw-light" aria-hidden="true"></span>Light</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" aria-pressed="false"><span class="swatch sw-kali" aria-hidden="true"></span>Kali style</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" aria-pressed="false"><span class="swatch sw-parrot" aria-hidden="true"></span>Parrot style</button></div>
         </div>
       </details>
     </nav>
     <div class="search-box quick-search">
-      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span>
+      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#search"/></svg></span>
       <input type="search" id="quickSearch" placeholder="Search coins" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
@@ -103,6 +105,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
           <p><span class="feed-badge" id="badgeBN">BN: INIT</span> Binance</p>
           <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
+          <button type="button" class="action-btn" data-action="still"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#pause"/></svg>Pause live prices</button>
+          <p class="pop-note" id="stillNote" hidden></p>
         </div>
       </details>
       <select class="cur-select" aria-label="Show prices in"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option><option value="BTC">₿ BTC</option><option value="ETH">Ξ ETH</option><option value="SOL">◎ SOL</option></select>
@@ -123,8 +127,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
         </div>
         <dl class="ex-strip"><div><dt>Coinbase</dt><dd id="cpEx-CB">—</dd></div><div><dt>Binance</dt><dd id="cpEx-BN">—</dd></div><div><dt>Kraken</dt><dd id="cpEx-KR">—</dd></div></dl>
-        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=c119407305">
-          <summary class="action-btn btn-accent"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span id="cpAlertBtn">Set a AERO price alert</span></summary>
+        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=312b164476">
+          <summary class="action-btn btn-accent"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span id="cpAlertBtn">Set a AERO price alert</span></summary>
           <div class="alert-panel">
             <label for="cp-alert">Alert me when AERO reaches this price in USD</label>
             <div class="alert-row">
@@ -148,9 +152,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </div>
         </details>
         <div class="hero-actions">
-          <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="AERO" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Add to watchlist</span></button>
-          <button type="button" class="action-btn" data-action="open-widget" data-sym="AERO"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg><span>AERO widget</span></button>
-          <button type="button" class="action-btn" data-action="pip" data-sym="AERO"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#popout"/></svg><span>Pop-out ticker</span></button>
+          <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="AERO" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg><span>Add to watchlist</span></button>
+          <button type="button" class="action-btn" data-action="open-widget" data-sym="AERO"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg><span>AERO widget</span></button>
+          <button type="button" class="action-btn" data-action="pip" data-sym="AERO"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#popout"/></svg><span>Pop-out ticker</span></button>
         </div>
       </div>
       <div class="hero-chart">
@@ -179,7 +183,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
       <h2 id="tools-h">AERO tools <span class="muted">· tap one to go to it</span></h2>
-      <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>All site tools</span></a></div>
+      <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>All site tools</span></a></div>
     </nav>
 
     <section class="flash-box" aria-labelledby="flash-h">
@@ -225,7 +229,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </table>
       </div>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Kraken, as of December 26, 2026. Updated weekly. See how AERO ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Aero (AERO) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/aero/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#copy"/></svg>Copy citation</button></p>
+      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Aero (AERO) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/aero/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy citation</button></p>
     </section>
     <section class="page-section" aria-labelledby="peers-h">
       <h2 id="peers-h">How AERO compares with other DeFi and RWA tokens</h2>
@@ -310,7 +314,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares AERO's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=f324887406" data-lazy-hash="#from-alert">
+    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=318febba92" data-lazy-hash="#from-alert">
       <h2 id="flow-h">AERO buy and sell pressure: who's buying right now?</h2>
       <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
       <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live AERO trades load here.</p></div>
@@ -327,7 +331,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=62b06a2a78">
+    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=8ae776ba5c">
       <h2 id="walls-h">AERO order book: where are the big orders waiting?</h2>
       <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live AERO order books load here.</p></div>
@@ -349,7 +353,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows AERO's open, high, low, close and volume on each exchange in that minute.</p></div>
       <div class="tm-form" id="momentShare" hidden>
         <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
-        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#link"/></svg><span>Copy link</span></button>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><span>Copy link</span></button>
       </div>
     </section>
 
@@ -373,7 +377,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <button type="submit" class="action-btn">Look up</button>
         </form>
         <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute AERO price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
-        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#download"/></svg>Download CSV</button></p>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Download CSV</button></p>
       </details>
     </section>
     <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=b4f76386e4" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="AERO">

@@ -70,7 +70,8 @@ to build these is off (no repository access), so threads do, on `claude/ai-<YYYY
   redeploying the `cpt-bell` Worker from `main`: it bundles `scripts/lib/format.mjs` and `bell-html.mjs`, and would bring back "am ET" and hyphen minus signs.
   Open: right logos for BEAM, STRK and STX, and new share pictures for those three and the Gaming and Layer 2 pages (batch 6; until then they use the site-wide one).
 - [x] 2. Buttons that look like buttons (28 Dec). Test: `tests/controls.cjs`.
-- [ ] 3. Calmer motion with a pause button. 4. Shorter pages, answer first. 5. Text you can scan. 6. Graphics (heatmap, charts, share pictures). 7. Next steps on every page.
+- [x] 3. Calmer motion with a pause button (28 Dec). Test: `tests/motion.cjs`. Open: a pause button inside the scrolling widget.
+- [ ] 4. Shorter pages, answer first. 5. Text you can scan. 6. Graphics (heatmap, charts, share pictures). 7. Next steps on every page.
 
 Ranked 27 Dec 2026 after the history review (`docs/knowledge/research/2026-12-27-history-review.md`): wrong numbers and privacy first, then
 checks that would have caught our past failures, then features people search for.

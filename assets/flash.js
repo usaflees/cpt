@@ -56,6 +56,7 @@
 
   const TAGS = { move: "Move", market: "Market", high: "24h high", low: "24h low", snapshot: "Snapshot", listing: "Listing" };
   function render() {
+    if (api.still() && list.querySelector(".flash-item")) return; // paused: new lines wait for "Resume"
     const shown = PAGE_SYM ? items.filter(i => i.sym === PAGE_SYM || i.kind === "market") : items;
     if (!shown.length) {
       list.innerHTML = `<li class="flash-empty">${PAGE_SYM ? `Watching ${esc(PAGE_SYM)} for sharp moves and new 24-hour highs or lows while this page is open.` : "Watching every coin for sharp moves against the market and new 24-hour highs or lows. Nothing unusual yet."}</li>`;
@@ -197,6 +198,7 @@
     const el = $("bagAlertStatus");
     if (!el) return;
     const t = bagTotal();
+    if (api.still() && /Now /.test(el.textContent)) return;
     const when = [bagRule.above && `above ${usd(bagRule.above)}`, bagRule.below && `below ${usd(bagRule.below)}`].filter(Boolean).join(" or ");
     $("bagAlertOn").textContent = when ? "on" : "off";
     el.textContent = !when ? "Off. Type an amount to turn it on." : `On: ${when}. ${t !== null ? `Now ${usd(t)}.` : Object.values(state.bag || {}).some(q => q > 0) ? "Waiting for your holdings' live prices." : "First tap ⋯ next to a coin in the price table and type how much you hold."}`;
@@ -346,6 +348,7 @@
   render();
   setInterval(sample, SAMPLE_MS);
   setTimeout(sample, 5e3);
-  if (MODE === "coin") { setTimeout(marketLine, 2e3); setInterval(marketLine, 5 * 60e3); }
+  document.addEventListener("cpt-still", () => { if (!api.still()) render(); });
+  if (MODE === "coin") { setTimeout(marketLine, 2e3); setInterval(() => { if (!api.still()) marketLine(); }, 5 * 60e3); }
   if (MODE === "home") setTimeout(coinbaseListings, 8e3);
 })();

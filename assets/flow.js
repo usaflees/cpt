@@ -189,7 +189,8 @@
     trades = {}; ids = {}; cover = {}; socks = {};
     feeds.forEach(ex => { trades[ex] = []; ids[ex] = new Set(); cover[ex] = Infinity; stream(ex, true, g); });
     render();
-    timer = setInterval(render, 2000);
+    const t0 = Date.now(); // paused prices: the first answer still fills the box
+    timer = setInterval(() => { if (!api.still() || Date.now() - t0 < 8e3) render(); }, 2000);
   }
   function stop() {
     running = false;
@@ -197,7 +198,10 @@
     clearInterval(timer);
     Object.values(socks || {}).forEach(ws => { try { ws.close(); } catch (_) {} });
   }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (seen) start(); });
+  // Paused prices: a box that has its figures keeps them, and starts again on "Resume".
+  const back = () => { if (seen && !document.hidden && !(api.still() && box.querySelector("td"))) start(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else back(); });
+  document.addEventListener("cpt-still", back);
   let seen = false;
   const go = () => { seen = true; if (!document.hidden) start(); };
   if ("IntersectionObserver" in window) {

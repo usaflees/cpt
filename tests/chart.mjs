@@ -15,7 +15,7 @@ async function page(feeds, bnAge = 0) {
   let now = 1.8e12, every = null;
   const coin = { sym: "TST", name: "Test", feeds, tickers: {} };
   const ctx = {
-    window: { CPT: { MODE: "coin", coinChart: {}, state: { coinPageSym: "TST", coins: new Map([["TST", coin]]) }, tickerOf: c => c.sym, fmtPrice: v => "$" + v, esc: s => s } },
+    window: { CPT: { MODE: "coin", still: () => false, coinChart: {}, state: { coinPageSym: "TST", coins: new Map([["TST", coin]]) }, tickerOf: c => c.sym, fmtPrice: v => "$" + v, esc: s => s } },
     document: Object.assign(doc, { hidden: false, getElementById: id => els[id] || null, querySelector: () => group }),
     Date: class extends Date { static now() { return now; } }, Intl, Math, Map, URL, setInterval: f => { every = f; },
     fetch: async url => { asked.push(url); const t = Math.floor(now / 1e3); return { ok: true, json: async () => url.includes("coinbase") ? [2, 1, 0].map(i => [t - (2 - i) * 21600, 1, 2, 1, 1 + i / 10, 5]) : url.includes("kraken") ? { result: { TSTUSD: [2, 1, 0].map(i => [t - i * 14400, "1", "2", "1", String(1 + i / 10)]), last: 1 } } : [2, 1, 0].map(i => [now - bnAge - i * 144e5, "1", "2", "1", String(1 + i / 10)]) }; }

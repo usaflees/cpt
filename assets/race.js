@@ -63,6 +63,7 @@
     $("raceFromLabel").textContent = FROMS[from];
     syncUrl();
     renderLanes();
+    tickClock();
   }
   function startPrice(c) {
     if (!c.live) return null;
@@ -130,7 +131,7 @@
   function schedule() {
     if (queued) return;
     queued = true;
-    const wait = Math.max(0, 300 - (Date.now() - last));
+    const wait = Math.max(0, 1000 - (Date.now() - last));
     setTimeout(() => requestAnimationFrame(() => { queued = false; last = Date.now(); draw(); }), wait);
   }
   function tickClock() {
@@ -170,7 +171,7 @@
 
   // Live updates from app.js (flush passes the symbols that changed).
   window.CPT_RACE = dirty => { if (dirty.some(s => syms.includes(s))) schedule(); };
-  setInterval(tickClock, 1000);
+  setInterval(() => { if (!window.CPT.still()) tickClock(); }, 1000);
   setStart(from);
   tickClock();
 })();

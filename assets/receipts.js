@@ -63,7 +63,7 @@
       showNow();
     });
     pick.dispatchEvent(new Event("change"));
-    setInterval(() => { if (!document.hidden) showNow(); }, 3000);
+    setInterval(() => { if (!document.hidden && !api.still()) showNow(); }, 3000);
     // assets/app.js calls this after any alert is saved, cleared or sent.
     api.renderAlerts = () => {
       const all = Object.entries(state.alerts);

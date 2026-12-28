@@ -4,7 +4,7 @@
  * crawlers and visitors without JavaScript see it in full. This file adds only the live parts:
  *   - "Next edition in …" and a progress bar from this edition to the next bell (from data-next on #bell-brief)
  *   - Bitcoin's live move since this bell (data-btc), from the price app.js streams (window.CPT)
- *   - the reveal and the bell ring when the block scrolls into view, and again when a new bell passes
+ *   - one short ring of the bell when a new edition replaces the one shown
  *   - after a bell the page doesn't show yet, a newer edition from /bell (functions/bell.js, written by the
  *     Cloudflare cron Worker), swapped in without a reload; a 204 there means none, and the page stays as it is
  * Every element it fills has its text or space in the HTML already, so nothing shifts.
@@ -33,11 +33,7 @@
     box.classList.add("js-bell");
   }
 
-  function ring() {
-    if (reduce) return;
-    box.classList.remove("ring");
-    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("ring")));
-  }
+  const ring = () => { if (!reduce) box.querySelector(".bell-icon")?.animate({ rotate: ["0deg", "14deg", "-9deg", "0deg"] }, 500); };
 
   // Once a minute for up to 20 minutes after each bell; never again on this page after a 204 or 404 (no Worker edition).
   async function fresh(now) {
@@ -54,7 +50,6 @@
       if (icon) icon.innerHTML = box.querySelector(".bell-icon")?.innerHTML || "";
       const el = t.content.getElementById("bell-brief");
       if (!el) return;
-      el.classList.add("is-in");
       box.replaceWith(el);
       setup(el);
       ring(); tick(); live();
@@ -68,7 +63,7 @@
     if (passed && now - passed.t < 15 * 60e3) {
       // The next edition is being published; it appears here (or after a reload) once it is out.
       nextEl.textContent = `Publishing the ${name(passed)} edition: reload in a minute`;
-      if (lastPassed !== passed.t) { lastPassed = passed.t; tries = 0; ring(); }
+      if (lastPassed !== passed.t) { lastPassed = passed.t; tries = 0; }
     } else if (passed) {
       // Publishing can run late (scheduled jobs start late or are skipped), so don't claim a new edition exists.
       nextEl.textContent = `The ${name(passed)} edition was due at ${local(passed.t)} your time: reload to check for it`;
@@ -91,13 +86,8 @@
   }
 
   setup(box);
-  // Reveal once in view (transform only: content is never hidden or faded, so contrast checks and crawlers see it).
-  const show = () => { box.classList.add("is-in"); ring(); };
-  if (reduce || !("IntersectionObserver" in window)) box.classList.add("is-in");
-  else new IntersectionObserver((entries, obs) => { if (entries.some(e => e.isIntersecting)) { show(); obs.disconnect(); } }, { threshold: 0.25 }).observe(box);
-
   tick();
   live();
   setInterval(tick, 15e3);
-  setInterval(live, 5e3);
+  setInterval(() => { if (!window.CPT?.still?.() || !/live/.test(since?.textContent)) live(); }, 5e3); // paused: filled once
 })();
