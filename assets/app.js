@@ -1140,7 +1140,7 @@
           <button type="button" class="action-btn" data-action="save-alert" data-sym="${s}" data-input="${p}-alert">Save alert</button>
           <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="${p}-clear" ${state.alerts[sym] ? "" : "hidden"}>Clear</button>
         </div>
-        <div class="push-line metric-label" id="${p}-push" data-sym="${s}" style="margin-top:6px">Kept in this browser. Works while this site is open.</div>
+        <div class="push-line metric-label" id="${p}-push" data-sym="${s}" style="margin-top:6px">Kept in this browser. Works while the home page or this coin's page is open.</div>
       </div>`}` + (queueMicrotask(pushAlerts), "");
   }
 
@@ -1333,9 +1333,10 @@
     alertLabel();
     ["md", "cp"].forEach(p => {
       const clear = $(`${p}-clear`);
-      if (clear) clear.hidden = !state.alerts[sym];
+      const t = state.alerts[p === "cp" ? state.coinPageSym : sym]; // another coin's alert can fire on a coin page
+      if (clear) clear.hidden = !t;
       const input = $(`${p}-alert`);
-      if (input && document.activeElement !== input) input.value = state.alerts[sym] || "";
+      if (input && document.activeElement !== input) input.value = t || "";
     });
     if (MODE === "home") renderTable();
     pushAlerts(1);
@@ -1567,13 +1568,13 @@
     const c = state.coins.get(state.coinPageSym);
     if (!c) return;
     $("coinDetail").innerHTML = coinDetailHtml(c.sym, "cp");
-    const box = $("cp-alert"), openAlert = () => { if (location.hash === "#price-alert") $("price-alert").open = true; };
-    box.value = state.alerts[c.sym] || "";
-    box.placeholder = `e.g. ${(c.price * 1.05).toPrecision(5)}`;
-    $("cp-clear").hidden = !state.alerts[c.sym];
-    alertLabel();
-    openAlert();
-    addEventListener("hashchange", openAlert);
+    if ($("cp-alert")) { // an offline copy from before 28 Dec 2026 has no box up there
+      $("cp-alert").value = state.alerts[c.sym] || "";
+      $("cp-alert").placeholder = `e.g. ${(c.price * 1.05).toPrecision(5)}`;
+      $("cp-clear").hidden = !state.alerts[c.sym];
+      alertLabel();
+      if (location.hash === "#price-alert") actions["show-alert"]();
+    }
     syncFavButton();
     updateCoinPage();
     loadDepth(c.sym, "cp");
@@ -1949,6 +1950,7 @@
     "open-widget": el => openWidgetModal(el.dataset.sym),
     "save-alert": el => { saveAlert(el.dataset.sym, el.dataset.input); if (state.alerts[el.dataset.sym]) askNotifyPermission(); },
     "clear-alert": el => setAlert(el.dataset.sym),
+    "show-alert"() { $("price-alert").open = true; },
     theme: el => applyTheme(el.getAttribute("data-theme-val")),
     curr(el) { applyCurrency(el.getAttribute("data-curr")); deferRender(rerender); },
     sector(el) {

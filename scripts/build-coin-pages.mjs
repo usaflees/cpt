@@ -255,7 +255,7 @@ const ogImage = file => existsSync(ROOT + file)
 // #price-alert opens the alert box (assets/app.js initCoinPage).
 const TOOL_LINKS = [["price-alert", "Price alert"], ["ex-h", "Exchanges"], ["about-h", "About"], ["spikes-h", "Spike check"], ["flow-h", "Buy vs sell"], ["depth-h", "Slippage"], ["walls-h", "Order book"],
   ["moves-h", "By hour"], ["moment-h", "Any minute"], ["tm-h", "What if"], ["claim-h", "Fact-check"], ["conv-h", "Convert"]]
-  .map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
+  .map(([id, label]) => `<a href="#${id}"${id === "price-alert" ? ' data-action="show-alert"' : ""}>${label}</a>`).join("");
 
 function topbar(withFeeds, withCurrency = withFeeds) {
   return `<header class="topbar">
@@ -677,13 +677,14 @@ function coinPage(c) {
               <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="${s}" data-input="cp-alert">Save alert</button>
               <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="cp-clear" hidden>Clear</button>
             </div>
-            <p class="push-line" id="cp-push" data-sym="${s}">Kept in this browser. Works while this site is open.</p>
+            <p class="push-line" id="cp-push" data-sym="${s}">Kept in this browser. Works while the home page or this coin's page is open.</p>
             <p class="alert-h">How it works</p>
             <ol class="alert-steps">
               <li>Type a price above or below the one now, then tap <strong>Save alert</strong>.</li>
               <li>If your browser asks, allow notifications. You get a beep and a notification when ${s} crosses your price.</li>
-              <li>To get it with this site closed too, tap <strong>Also alert me when this site is closed</strong> after you save. On an iPhone or iPad, add this site to your Home Screen first.</li>
+              <li>To get it with this site closed too, tap <strong>Also alert me when this site is closed</strong> after you save.</li>
             </ol>
+            <p>On an iPhone or iPad, first add this site to your Home Screen and open it from there. In a browser tab you get only the beep and a message on the page.</p>
             <p><button type="button" class="action-btn" id="alertTest">Send me a test alert</button></p>
             <ol class="alert-log" id="alertTestOut" aria-live="polite" hidden></ol>
             <p class="alert-h">Your alert history <span class="muted">· this browser only</span></p>

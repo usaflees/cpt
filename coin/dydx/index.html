@@ -12,9 +12,9 @@
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="cpt-agent" content="/assets/agent.min.js?v=b07f285db4" />
+  <meta name="cpt-agent" content="/assets/agent.min.js?v=528d1a7801" />
   <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3cf78e391f" />
-  <meta name="cpt-push" content="/assets/push.min.js?v=2f0c77baab" />
+  <meta name="cpt-push" content="/assets/push.min.js?v=ef6ea25e0a" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -54,9 +54,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <link rel="stylesheet" href="/assets/app.min.css?v=cc47fea86f" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
   <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=0864a586b1" defer></script>
+  <script src="/assets/app.min.js?v=aac01c8988" defer></script>
   <script src="/assets/chart.min.js?v=4230111a27" defer></script>
-  <script src="/assets/flash.min.js?v=086ba2ff45" defer></script>
+  <script src="/assets/flash.min.js?v=28dd227543" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
@@ -117,7 +117,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
         </div>
         <dl class="ex-strip"><div><dt>Coinbase</dt><dd id="cpEx-CB" class="is-unlisted">Not listed</dd></div><div><dt>Binance</dt><dd id="cpEx-BN">—</dd></div><div><dt>Kraken</dt><dd id="cpEx-KR">—</dd></div></dl>
-        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=bee5d9e332">
+        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=b7d0e1c4c6">
           <summary class="action-btn btn-accent"><span aria-hidden="true">🔔</span> <span id="cpAlertBtn">Set a DYDX price alert</span></summary>
           <div class="alert-panel">
             <label for="cp-alert">Alert me when DYDX reaches this price in USD</label>
@@ -126,13 +126,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
               <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="DYDX" data-input="cp-alert">Save alert</button>
               <button type="button" class="action-btn" data-action="clear-alert" data-sym="DYDX" id="cp-clear" hidden>Clear</button>
             </div>
-            <p class="push-line" id="cp-push" data-sym="DYDX">Kept in this browser. Works while this site is open.</p>
+            <p class="push-line" id="cp-push" data-sym="DYDX">Kept in this browser. Works while the home page or this coin's page is open.</p>
             <p class="alert-h">How it works</p>
             <ol class="alert-steps">
               <li>Type a price above or below the one now, then tap <strong>Save alert</strong>.</li>
               <li>If your browser asks, allow notifications. You get a beep and a notification when DYDX crosses your price.</li>
-              <li>To get it with this site closed too, tap <strong>Also alert me when this site is closed</strong> after you save. On an iPhone or iPad, add this site to your Home Screen first.</li>
+              <li>To get it with this site closed too, tap <strong>Also alert me when this site is closed</strong> after you save.</li>
             </ol>
+            <p>On an iPhone or iPad, first add this site to your Home Screen and open it from there. In a browser tab you get only the beep and a message on the page.</p>
             <p><button type="button" class="action-btn" id="alertTest">Send me a test alert</button></p>
             <ol class="alert-log" id="alertTestOut" aria-live="polite" hidden></ol>
             <p class="alert-h">Your alert history <span class="muted">· this browser only</span></p>
@@ -170,7 +171,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </div>
     </div>
 
-    <nav class="tool-nav" id="tools" aria-label="Tools on this page"><span class="tool-nav-label" aria-hidden="true">Jump to</span><a href="#price-alert">Price alert</a><a href="#ex-h">Exchanges</a><a href="#about-h">About</a><a href="#spikes-h">Spike check</a><a href="#flow-h">Buy vs sell</a><a href="#depth-h">Slippage</a><a href="#walls-h">Order book</a><a href="#moves-h">By hour</a><a href="#moment-h">Any minute</a><a href="#tm-h">What if</a><a href="#claim-h">Fact-check</a><a href="#conv-h">Convert</a></nav>
+    <nav class="tool-nav" id="tools" aria-label="Tools on this page"><span class="tool-nav-label" aria-hidden="true">Jump to</span><a href="#price-alert" data-action="show-alert">Price alert</a><a href="#ex-h">Exchanges</a><a href="#about-h">About</a><a href="#spikes-h">Spike check</a><a href="#flow-h">Buy vs sell</a><a href="#depth-h">Slippage</a><a href="#walls-h">Order book</a><a href="#moves-h">By hour</a><a href="#moment-h">Any minute</a><a href="#tm-h">What if</a><a href="#claim-h">Fact-check</a><a href="#conv-h">Convert</a></nav>
 
     <section class="flash-box" aria-labelledby="flash-h">
       <h2 id="flash-h">DYDX newsflash <span class="muted">· live, from exchange prices</span></h2>

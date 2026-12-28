@@ -98,7 +98,7 @@
       };
     } else {
       li.textContent = status === 429 ? "⚠️ Alerts with the site closed: too many tests just now. Try again in a minute."
-        : `⚠️ Alerts with the site closed: couldn't reach our server just now${status ? ` (error ${status})` : ""}. Try again in a minute; your alerts still work while the site is open.`;
+        : `⚠️ Alerts with the site closed: couldn't reach our server just now${status ? ` (error ${status})` : ""}. Try again in a minute; your alerts still work while the home page or the coin's page is open.`;
       done();
     }
   }

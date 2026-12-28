@@ -262,7 +262,11 @@ async function decrypt(body, ua) {
   if (!/Set a BTC price alert/.test(await label())) issues.push('site: button text after Clear: ' + await label());
   await page.goto(B + '/coin/eth/#price-alert', { waitUntil: 'load' });
   await page.waitForFunction(() => document.getElementById('price-alert').open, null, { timeout: 5000 }).catch(() => issues.push('site: #price-alert did not open the box'));
+  await page.waitForFunction(() => window.CPT?.renderLog, null, { timeout: 5000 }).catch(() => issues.push('site: the test and history did not load in a box that was open before flash.js ran'));
   await page.goto(B + '/coin/btc/', { waitUntil: 'load' });
+  // Another coin's alert leaves this coin's box alone.
+  await page.evaluate(() => { CPT.setAlert('BTC', 60000); CPT.setAlert('ETH', 3000); CPT.setAlert('ETH', 0); });
+  if (await page.inputValue('#cp-alert') !== '60000' || await page.locator('#cp-clear').getAttribute('hidden') !== null) issues.push("site: another coin's alert emptied this coin's box");
   await page.click('.tool-nav a[href="#price-alert"]');
   await page.waitForFunction(() => document.getElementById('price-alert').open, null, { timeout: 5000 }).catch(() => issues.push('site: the Price alert link did not open the box'));
   await page.evaluate(() => document.querySelector('.toast')?.remove());
