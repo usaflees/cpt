@@ -6,6 +6,7 @@ What's live now. Update it in the same pull request as the change (one line is e
 - **154 URLs in the sitemap:** home, /heatmap/, /race/, /convert/, /market/ (weekly report with an Atom feed and a calendar-year section), /compare/ and 20 comparison
   pages, 9 sector hubs, 114 coin pages, /widgets/, /about/, /trust/, /brand/, /accessibility/. Last releases (27 Dec): PR 96 (dated answer as the first
   line of each sector hub), PR 97 (/mcp 0.3.0) and PR 100 (old deep coin addresses redirect to the coin page).
+- **Old addresses of the 2022 site** redirect only where a page here matches (coins under their 2022 names too, converter, contact, dated news); the rest stay 404 (`docs/BACKLINKS.md`).
 - **Also served, not in the sitemap:** /embed/ (widget, `noindex, indexifembedded`), 404.html, `/mcp`, `/bell`, `updates.xml` (an Atom feed of
   pages changed in the last 30 days, read by search engines as a sitemap), the AI discovery files under `/.well-known/` and `llms.txt`.
 - **Not served:** the repo's working files (404 through `functions/_middleware.js`).

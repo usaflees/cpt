@@ -47,6 +47,12 @@ await check("/en/crypto-news/57007/2-million-eth-stolen-opensea-users-latest-phi
 await check("/crypto-news/54316/bitcoin-price-may-plunge-to-38-000-what-lies-in-store-for-btc-in-coming-week", { status: 301, headers: { location: /\/market\/$/ } });
 await check("/ru/crypto-news/58759/bitfury-sets-bitcoin-mining-facility-canada", { status: 301, headers: { location: /\/market\/$/ } });
 await check("/market-movers", { status: 301, headers: { location: /\/market\/$/ } });
+// The rest of the 2022 site's address shapes (28 Dec 2026): a coin under its old name, the ":lang" pattern rules, and a name that was another coin then.
+await check("/en/currencies/synthetix-network-token", { status: 301, headers: { location: /\/coin\/snx\/$/ } });
+await check("/en/cryptocurrency-converter", { status: 301, headers: { location: /\/convert\/$/ } });
+await check("/en/archive-news/2022-02-11", { status: 301, headers: { location: /\/market\/$/ } });
+await check("/en/contact-us/", { status: 301, headers: { location: /\/about\/#contact-h$/ } });
+await check("/en/currencies/beam", { status: 404 });
 // Sitemap names Bingbot guesses (crawler report, 7 Dec 2026).
 for (const p of ["/sitemap_index.xml", "/sitemap.xml.gz", "/sitemaps.xml", "/sitemap.txt"]) await check(p, { status: 301, headers: { location: /\/sitemap\.xml$/ } });
 await check("/robots.txt", { body: /Sitemap:/ });

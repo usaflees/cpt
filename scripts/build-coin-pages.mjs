@@ -1328,7 +1328,11 @@ const redirects = coins.filter(c => c.formerly).flatMap(c => [
 const taken = new Set([...coins.map(c => slug(c.sym)), ...coins.filter(c => c.formerly).map(c => slug(c.formerly))]);
 const nameSlug = c => shortName(c).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 // Earlier names of renamed projects, so that addresses built from the old name keep working.
-const OLD_NAMES = { AERO: ["aerodrome-finance", "aerodrome"], CAKE: ["pancakeswap"], GRAM: ["toncoin"], SKY: ["maker"], S: ["fantom"] };
+// The second line on: the names coins had in 2022, which the previous site's coin addresses were built from.
+const OLD_NAMES = { AERO: ["aerodrome-finance", "aerodrome"], CAKE: ["pancakeswap"], GRAM: ["toncoin"], SKY: ["maker"], S: ["fantom"],
+  BNB: ["binance-coin"], CRV: ["curve-dao-token"], EGLD: ["elrond"], FET: ["fetch-ai", "fetchai"], FLOKI: ["floki-inu"], FLUX: ["zelcash"],
+  HBAR: ["hedera-hashgraph"], IMX: ["immutable-x"], INJ: ["injective-protocol"], METIS: ["metis-token"], POL: ["matic-network"],
+  RENDER: ["render-token"], ROSE: ["oasis-network"], SNX: ["synthetix-network-token"], STX: ["blockstack"], SUPER: ["superfarm"] };
 for (const c of coins) {
   const to = `/coin/${slug(c.sym)}/`;
   for (const ns of [nameSlug(c), ...(OLD_NAMES[c.sym] || [])]) if (ns && !taken.has(ns)) { taken.add(ns); redirects.push(`/coin/${ns} ${to} 301`, `/coin/${ns}/ ${to} 301`); }
@@ -1339,7 +1343,8 @@ const OLD_LANGS = ["de", "es", "et", "fr", "it", "ja", "ko", "pt", "ru", "tr", "
 // The domain's previous site (2020-2022) had coin pages at /en/currencies/<coin-name>, and Googlebot and old links
 // still ask for them: send each one we cover to our page for the same coin (the rest stay 404). Its language home
 // pages go home, and /rss (asked for daily by feed readers) goes to the site's feed.
-const legacy = new Set();
+// Beam and Jupiter are skipped: in 2022 those names were other coins (the Mimblewimble Beam, Ethereum's Jupiter).
+const legacy = new Set(["beam", "jupiter"]);
 for (const c of coins) for (const s of [nameSlug(c), slug(c.sym), ...(OLD_NAMES[c.sym] || [])]) {
   if (!s || legacy.has(s)) continue;
   legacy.add(s);
@@ -1351,7 +1356,7 @@ redirects.push("/en / 301", "/en/ / 301", "/rss /market/feed.xml 301", "/rss/ /m
 // which goes on to our coin page or a 404 for coins we don't cover. 12 splat rules instead of ~2,700 static ones
 // (Pages allows 2,000 static and 100 dynamic). Their language home pages go home.
 for (const l of OLD_LANGS) redirects.push(`/${l}/currencies/* /en/currencies/:splat 301`, `/${l} / 301`, `/${l}/ / 301`);
-redirects.push("/currencies/* /en/currencies/:splat 301");
+redirects.push("/currencies/* /en/currencies/:splat 301", "/currency/* /en/currencies/:splat 301");
 // Old addresses that external sites still link to (backlink audit, docs/BACKLINKS.md): the old news articles
 // (ground.news article pages link to /en/crypto-news/<id>/<slug>) and the old movers page go to the weekly
 // market report; the old ICO page goes home. Cloudflare folds the "//en/..." form those links use into "/en/...".
@@ -1360,7 +1365,14 @@ redirects.push("/market-movers /market/ 301", "/market-movers/ /market/ 301",
   "/icos / 301", "/icos/ / 301",
   // The same old articles without the /en/ prefix or under another language (crawlers fetch both, Cloudflare logs Dec 2026).
   "/crypto-news /market/ 301", "/crypto-news/ /market/ 301", "/crypto-news/* /market/ 301",
-  ...OLD_LANGS.map(l => `/${l}/crypto-news/* /market/ 301`));
+  ...OLD_LANGS.map(l => `/${l}/crypto-news/* /market/ 301`),
+  // Its dated news lists, converter and contact page, in every language (":lang" stands for /en/, /tr/ and so on). Its wallet,
+  // exchange, mining and terms pages have no counterpart here, so they stay 404: Google treats a redirect to an unrelated
+  // page as a missing page (docs/BACKLINKS.md).
+  "/:lang/archive-news/:date /market/ 301", "/:lang/crypto-coins-news-headlines /market/ 301", "/:lang/crypto-coins-news-headlines/ /market/ 301",
+  "/:lang/cryptocurrency-converter /convert/ 301", "/:lang/cryptocurrency-converter/ /convert/ 301",
+  "/:lang/contact-us /about/#contact-h 301", "/:lang/contact-us/ /about/#contact-h 301",
+  "/contact-us /about/#contact-h 301", "/contact-us/ /about/#contact-h 301");
 // Sitemap names crawlers guess when they lose track of the real one (Bingbot asks for these weekly; crawl-watch).
 redirects.push(...["/sitemap_index.xml", "/sitemap.xml.gz", "/sitemaps.xml", "/sitemap.txt"].map(p => `${p} /sitemap.xml 301`));
 redirects.push(...compare.redirects());
@@ -1368,6 +1380,9 @@ redirects.push(...compare.redirects());
 // 21 Dec 2026) go to the coin page; an unknown ticker then gets the normal 404. A placeholder needs a non-empty
 // segment, so /coin/<ticker>/ itself never matches.
 redirects.push("/coin/:sym/:rest /coin/:sym/ 301");
+// Cloudflare Pages ignores rules past these limits without an error.
+const dynamicRules = redirects.filter(r => /[*:]/.test(r.split(" ")[0])).length;
+if (redirects.length - dynamicRules > 1990 || dynamicRules > 100) throw new Error(`_redirects: ${redirects.length - dynamicRules} fixed and ${dynamicRules} pattern rules (Pages allows 2,000 and 100)`);
 writeFileSync(ROOT + "_redirects", `# Generated by scripts/build-coin-pages.mjs — renamed tickers keep their old links working.
 # Docs: https://developers.cloudflare.com/pages/configuration/redirects/
 /coin / 301

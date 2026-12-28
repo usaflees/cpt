@@ -23,6 +23,7 @@ function parseRules(file) {
   return rules;
 }
 const toRe = p => new RegExp("^" + p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$");
+const toPattern = p => new RegExp("^" + p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "(?<splat>.*)").replace(/:([a-z]\w*)/gi, "(?<$1>[^/]+)") + "$");
 const headerRules = parseRules(join(ROOT, "_headers")).map(r => ({ ...r, re: toRe(r.pattern) }));
 const redirects = existsSync(join(ROOT, "_redirects")) ? readFileSync(join(ROOT, "_redirects"), "utf8").split("\n").filter(l => l.trim() && !l.startsWith("#")).map(l => l.trim().split(/\s+/)) : [];
 
@@ -52,9 +53,14 @@ http.createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   if (FUNCTIONS[path]) return runFunction(FUNCTIONS[path], req, res).catch(e => { res.writeHead(500, { "Content-Type": "text/plain" }); res.end(String(e)); });
   if (privateRes.some(re => re.test(path))) { res.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "X-Robots-Tag": "noindex", "Cache-Control": "no-store" }); return res.end(readFileSync(join(ROOT, "404.html"))); }
-  // Exact rules first, then splats ("/en/crypto-news/* /market/ 301"), as Cloudflare Pages matches them.
-  const r = redirects.find(([from]) => from === path) || redirects.find(([from]) => from.endsWith("/*") && path.startsWith(from.slice(0, -1)));
-  if (r) { res.writeHead(+r[2] || 302, { Location: r[1] }); return res.end(); }
+  // Exact rules first, then patterns: a splat ("/en/crypto-news/* /market/ 301") takes the rest of the path, a placeholder
+  // ("/:lang/contact-us") one part of it, and the target can use both (":splat", ":sym"), as Cloudflare Pages does.
+  const r = redirects.find(([from]) => from === path) || redirects.find(r => (r.m ??= toPattern(r[0])).test(path));
+  if (r) {
+    const parts = r.m?.exec(path)?.groups || {};
+    res.writeHead(+r[2] || 302, { Location: r[1].replace(/:([a-z]\w*)/gi, (all, name) => parts[name] ?? all) });
+    return res.end();
+  }
   let file = join(ROOT, path);
   let status = 200;
   if (existsSync(file) && statSync(file).isDirectory()) {
