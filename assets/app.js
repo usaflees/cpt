@@ -1118,7 +1118,8 @@
   }
 
   /* ------------------------------------------------------------------
-   * Coin detail: exchange prices, spread, depth, alert (modal + coin page)
+   * Coin detail: exchange prices, spread, depth (modal + coin page). The modal adds the alert box; coin pages have it
+   * under the price (.alert-box in scripts/build-coin-pages.mjs, same ids with the prefix cp).
    * ------------------------------------------------------------------ */
   function coinDetailHtml(sym, p) {
     const c = state.coins.get(sym);
@@ -1130,7 +1131,7 @@
         <div class="metric-box"><div class="metric-label">Cross-exchange spread</div><div class="metric-val" id="${p}-spread" style="color:var(--accent)">—</div></div>
         <div class="metric-box"><div class="metric-label">24h volume / market cap</div><div class="metric-val" id="${p}-turnover">—</div></div>
         <div class="metric-box"><div class="metric-label">Order-book depth ±2%</div><div id="${p}-depth" class="metric-val${c.feeds.includes("BN") ? `" title="Measured from the Binance order book">…` : ` metric-note">Not on Binance`}</div></div>
-      </div>
+      </div>${p === "cp" ? "" : `
       <div style="background:var(--bg-primary);border:1px solid var(--border);padding:10px;border-radius:6px">
         <label class="metric-label" for="${p}-alert" style="display:block;margin-bottom:6px">🔔 Price alert (USD)</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1139,8 +1140,8 @@
           <button type="button" class="action-btn" data-action="save-alert" data-sym="${s}" data-input="${p}-alert">Save alert</button>
           <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="${p}-clear" ${state.alerts[sym] ? "" : "hidden"}>Clear</button>
         </div>
-        <div class="push-line metric-label" id="${p}-push" data-sym="${s}" style="margin-top:6px">Stored only in this browser; the page must stay open.</div>
-      </div>` + (queueMicrotask(pushAlerts), "");
+        <div class="push-line metric-label" id="${p}-push" data-sym="${s}" style="margin-top:6px">Kept in this browser. Works while the home page or this coin's page is open.</div>
+      </div>`}` + (queueMicrotask(pushAlerts), "");
   }
 
   function updateCoinDetail(sym, p) {
@@ -1323,12 +1324,19 @@
     saveEdit(() => { if (usd > 0) state.alerts[sym] = usd; else delete state.alerts[sym]; }, "cpt_alerts");
     refreshAlertUi(sym);
   }
+  // Coin pages: the button that opens the alert box shows the alert that is set.
+  function alertLabel() {
+    const el = $("cpAlertBtn"), t = state.alerts[state.coinPageSym];
+    if (el) el.textContent = t ? `${state.coinPageSym} alert set: ${fmtPrice(t, "USD")}` : `Set a ${state.coinPageSym} price alert`;
+  }
   function refreshAlertUi(sym) {
+    alertLabel();
     ["md", "cp"].forEach(p => {
       const clear = $(`${p}-clear`);
-      if (clear) clear.hidden = !state.alerts[sym];
+      const t = state.alerts[p === "cp" ? state.coinPageSym : sym]; // another coin's alert can fire on a coin page
+      if (clear) clear.hidden = !t;
       const input = $(`${p}-alert`);
-      if (input && document.activeElement !== input) input.value = state.alerts[sym] || "";
+      if (input && document.activeElement !== input) input.value = t || "";
     });
     if (MODE === "home") renderTable();
     pushAlerts(1);
@@ -1560,6 +1568,13 @@
     const c = state.coins.get(state.coinPageSym);
     if (!c) return;
     $("coinDetail").innerHTML = coinDetailHtml(c.sym, "cp");
+    if ($("cp-alert")) { // an offline copy from before 28 Dec 2026 has no box up there
+      $("cp-alert").value = state.alerts[c.sym] || "";
+      $("cp-alert").placeholder = `e.g. ${(c.price * 1.05).toPrecision(5)}`;
+      $("cp-clear").hidden = !state.alerts[c.sym];
+      alertLabel();
+      if (location.hash === "#price-alert") actions["show-alert"]();
+    }
     syncFavButton();
     updateCoinPage();
     loadDepth(c.sym, "cp");
@@ -1935,6 +1950,7 @@
     "open-widget": el => openWidgetModal(el.dataset.sym),
     "save-alert": el => { saveAlert(el.dataset.sym, el.dataset.input); if (state.alerts[el.dataset.sym]) askNotifyPermission(); },
     "clear-alert": el => setAlert(el.dataset.sym),
+    "show-alert"() { $("price-alert").open = true; },
     theme: el => applyTheme(el.getAttribute("data-theme-val")),
     curr(el) { applyCurrency(el.getAttribute("data-curr")); deferRender(rerender); },
     sector(el) {
@@ -2143,10 +2159,9 @@
   const odSrc = MODE === "coin" && meta("ondevice");
   if (odSrc && ("LanguageModel" in self || "Translator" in self)) addScript(odSrc);
 
-  // Phone alerts (assets/push.js), fetched once an alert exists; pushAsked keeps an early save.
+  // Phone alerts (assets/push.js), fetched once an alert exists.
   function pushAlerts(changed) {
     if (window.CPT?.pushUi) return window.CPT.pushUi(changed);
-    if (changed && window.CPT) CPT.pushAsked = 1;
     const src = window.CPT && meta("push");
     if (src && !pushAlerts.s && Object.keys(state.alerts).length && "PushManager" in window) pushAlerts.s = addScript(src);
   }

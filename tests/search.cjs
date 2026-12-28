@@ -42,6 +42,7 @@ const B = process.argv[2] || 'http://localhost:8788';
   const nc = await b.newContext({ permissions: ['notifications'] }); const np = await nc.newPage();
   await np.addInitScript(() => { window.__notes = []; const N = window.Notification; window.Notification = function (t, o) { window.__notes.push(t + ' | ' + o.body); }; window.Notification.permission = 'granted'; window.Notification.requestPermission = N.requestPermission.bind(N); Object.defineProperty(navigator, 'serviceWorker', { value: undefined }); });
   await np.goto(B + '/coin/btc/'); await np.waitForFunction(() => !document.getElementById('cpPrice').classList.contains('is-stale'), null, { timeout: 20000 });
+  await np.click('#price-alert > summary');
   // Alerts follow the leading exchange, so try just above, then just below, its price. The price on screen can come from
   // another exchange tens of dollars away, a gap the market may not cross in 80 s (failed that way on 28 Dec 2026).
   const nowPrice = () => np.evaluate(() => { const c = window.CPT.state.coins.get('BTC'); return c.leadPrice || c.price; });

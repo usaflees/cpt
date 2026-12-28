@@ -1,5 +1,5 @@
 // CryptoPriceTicker.com: alert receipts and the "Send me a test alert" self-test, in the home page's "Move alerts &
-// alert history" box. assets/flash.js loads this file the first time that box opens.
+// alert history" box and in each coin page's alert box. assets/flash.js loads this file the first time that box opens.
 //
 // Every alert in the history keeps a receipt (assets/flash.js logAlert; assets/push.js for alerts sent while the site
 // was closed): the feed the price came from (f), the exchange's or our server's time for that price (x), when this page
@@ -41,7 +41,7 @@
         const r = receipt(e);
         return `<li><time datetime="${new Date(e.t).toISOString()}">${new Date(e.t).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time> ${api.esc(e.msg)}${r ? ` <span class="muted">${api.esc(r)}</span>` : ""}</li>`;
       }).join("")
-      : `<li class="muted">No alerts yet. Price alerts (the ⋯ button on any coin) and move alerts are listed here, each with a receipt.</li>`;
+      : `<li class="muted">No alerts yet. Alerts that fire are listed here, each with a receipt.</li>`;
   };
   api.renderLog();
   if (!btn || !out) return;
@@ -82,7 +82,7 @@
       return done();
     }
     if (api.store.get("cpt_push") !== "1") {
-      line("ℹ️ Alerts with the site closed: off in this browser. To turn them on, save a price alert (the ⋯ button on any coin) and press “Also alert me when this site is closed”.");
+      line("ℹ️ Alerts with the site closed: off in this browser. To turn them on, save a price alert on a coin's page and press “Also alert me when this site is closed”.");
       return done();
     }
     const li = line("⏳ Alerts with the site closed: asking our server for a test alert…");
@@ -98,7 +98,7 @@
       };
     } else {
       li.textContent = status === 429 ? "⚠️ Alerts with the site closed: too many tests just now. Try again in a minute."
-        : `⚠️ Alerts with the site closed: couldn't reach our server just now${status ? ` (error ${status})` : ""}. Try again in a minute; your alerts still work while the site is open.`;
+        : `⚠️ Alerts with the site closed: couldn't reach our server just now${status ? ` (error ${status})` : ""}. Try again in a minute; your alerts still work while the home page or the coin's page is open.`;
       done();
     }
   }

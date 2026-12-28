@@ -244,11 +244,12 @@
     if (api.renderLog) api.renderLog();
   }
   api.logAlert = logAlert;
-  const tools = document.querySelector(".flash-tools[data-src]");
-  if (tools) tools.addEventListener("toggle", () => {
+  const tools = document.querySelector("details[data-src]");
+  const openTools = () => {
     if (!tools.open || api.renderLog || tools.querySelector("script")) return;
     tools.append(Object.assign(document.createElement("script"), { src: tools.dataset.src }));
-  });
+  };
+  if (tools) { tools.addEventListener("toggle", openTools); openTools(); } // it may have been opened before this script ran
 
   /* ---------------- Coin page: this coin versus the market over 24 hours ---------------- */
   async function marketLine() {

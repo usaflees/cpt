@@ -6,7 +6,8 @@
 //   3. scripts/alerts-worker/index.mjs: the first run only sets directions from its own prices; the next sends and
 //      deletes only crossed alerts, drops a push address that is gone, and prices Kraken-only coins one by one when
 //      Kraken refuses the combined call.
-//   4. The site: no offer while /push answers 204, nor by itself on page load; after saving an alert the offer sends
+//   4. The site: the alert button is on a phone's first screen, #price-alert opens its box, and the box is closed as a
+//      page loads (nothing moves); no offer while /push answers 204; for a saved alert the offer sends
 //      this browser's alerts to /push and the line says so; a changed alert is sent again; Turn off sends an empty list.
 // D1 is stood in for by node:sqlite with the real schema. Usage: node tests/push.cjs [base-url]
 const { chromium } = require('playwright');
@@ -250,7 +251,25 @@ async function decrypt(body, ua) {
   });
   await page.reload({ waitUntil: 'load' });
   await page.waitForTimeout(1500);
-  if (await page.locator('#cp-push button').count()) issues.push('site: offer shown by itself on page load (it moves the page)');
+  if (await page.locator('#price-alert[open]').count()) issues.push('site: the alert box opened by itself on page load (it moves the page)');
+  const label = () => page.locator('#cpAlertBtn').textContent();
+  if (!/BTC alert set: \$999,999/.test(await label())) issues.push('site: the button does not show the saved alert: ' + await label());
+  await page.setViewportSize({ width: 320, height: 640 });
+  const at = await page.locator('#price-alert > summary').boundingBox();
+  if (!at || at.y + at.height > 640 || at.height < 44) issues.push('site: alert button not on a small phone\'s first screen: ' + JSON.stringify(at));
+  await page.click('#price-alert > summary');
+  await page.click('#cp-clear');
+  if (!/Set a BTC price alert/.test(await label())) issues.push('site: button text after Clear: ' + await label());
+  await page.goto(B + '/coin/eth/#price-alert', { waitUntil: 'load' });
+  await page.waitForFunction(() => document.getElementById('price-alert').open, null, { timeout: 5000 }).catch(() => issues.push('site: #price-alert did not open the box'));
+  await page.waitForFunction(() => window.CPT?.renderLog, null, { timeout: 5000 }).catch(() => issues.push('site: the test and history did not load in a box that was open before flash.js ran'));
+  await page.goto(B + '/coin/btc/', { waitUntil: 'load' });
+  // Another coin's alert leaves this coin's box alone.
+  await page.evaluate(() => { CPT.setAlert('BTC', 60000); CPT.setAlert('ETH', 3000); CPT.setAlert('ETH', 0); });
+  if (await page.inputValue('#cp-alert') !== '60000' || await page.locator('#cp-clear').getAttribute('hidden') !== null) issues.push("site: another coin's alert emptied this coin's box");
+  await page.click('.tool-nav a[href="#price-alert"]');
+  await page.waitForFunction(() => document.getElementById('price-alert').open, null, { timeout: 5000 }).catch(() => issues.push('site: the Price alert link did not open the box'));
+  await page.evaluate(() => document.querySelector('.toast')?.remove());
   await page.fill('#cp-alert', '777777');
   await page.click('[data-action="save-alert"][data-input="cp-alert"]');
   const offer = page.locator('#cp-push button');
@@ -273,6 +292,9 @@ async function decrypt(body, ua) {
     await page.waitForTimeout(500);
     if (!posts.some(p => p.alerts.length === 0) || (await page.evaluate(() => localStorage.getItem('cpt_push'))) !== '0') issues.push('site: Turn off did not send an empty list');
   }
+
+  // The self-test and history sit in the coin page's alert box too.
+  if (!await page.locator('#price-alert #alertTest').isVisible() || !await page.evaluate(() => !!window.CPT.renderLog)) issues.push('site: no test button or history in the coin page alert box');
 
   // ---------- 5. Alert receipts and the self-test (home page, assets/receipts.js) ----------
   const t0 = Date.now() - 60e3;
