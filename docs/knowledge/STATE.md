@@ -25,7 +25,7 @@ What's live now. Update it in the same pull request as the change (one line is e
   it works" background on 71 coins, related coins. The seven lower boxes load on scroll (`assets/lazy.js`).
 - **Widgets:** three layouts, three site themes plus "Auto", stream overlay (`/embed/?overlay=1`), a "Prices by" badge.
 - **For AI:** `/mcp` (MCP 2026-07-28 and older handshakes; every answer carries a page link and date; "answer like an auditor" skill;
-  `check_price_claim`; since 0.3.0 also a coin's move against the market, any two dates, rankings and correlation), an AI Catalog and server cards, WebMCP tools and on-device answers in supporting browsers. The MCP Registry listing is
+  `check_price_claim`; since 0.3.0 also a coin's move against the market, any two dates, rankings and correlation; 0.4.0 adds CME Bitcoin and Ether futures positioning from the CFTC), an AI Catalog and server cards, WebMCP tools and on-device answers in supporting browsers. The MCP Registry listing is
   still 0.1.0; a new one needs the owner's yes.
 - **Look (since 17 Dec):** three themes, Light (default on light devices), Kali style (default on dark devices and in widgets) and Parrot style;
   plain grounds, one action colour each, a navy tile with a gold arrow as the mark, text that follows the phone's text size. `/brand/`

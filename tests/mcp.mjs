@@ -40,7 +40,7 @@ r = await legacy("initialize", { protocolVersion: V });
 check(r.json.result?.protocolVersion === "2025-11-25", "initialize must not negotiate 2026-07-28, which has no initialize");
 r = await legacy("tools/list");
 const tools = r.json.result?.tools || [];
-check(tools.length === 10, `expected 10 tools, got ${tools.length}`);
+check(tools.length === 11, `expected 11 tools, got ${tools.length}`);
 for (const t of tools) {
   const a = t.annotations || {};
   check(typeof t.title === "string" && t.title.length > 0, `${t.name}: needs a title (Claude directory)`);
@@ -56,7 +56,7 @@ check(sc.cite?.url === `${SITE}/coin/btc/` && sc.cite.as_of === sc.as_of && sc.c
 // 0.2.0 and send it with no _meta, stay legacy.
 for (const v of ["2025-11-25", V]) {
   r = await post({ jsonrpc: "2.0", id: 4, method: "tools/list" }, { "mcp-protocol-version": v });
-  check(r.status === 200 && r.json.result?.tools?.length === 10 && !("resultType" in r.json.result), `legacy client sending header ${v} without _meta`);
+  check(r.status === 200 && r.json.result?.tools?.length === 11 && !("resultType" in r.json.result), `legacy client sending header ${v} without _meta`);
 }
 // Odd bodies get a clean JSON-RPC error, not a crash.
 for (const b of [null, 5, "x", { jsonrpc: "2.0", id: 1, method: "tools/call", params: "x" }, { jsonrpc: "2.0", id: 1, method: "tools/list", params: { _meta: "x" } }]) {
@@ -168,6 +168,34 @@ sc = (await tool("rank_coins", { metric: "volatility_30d", sector: "Stable", lim
 check(sc?.rows?.every(x => x.sectors.includes("Stable")) && sc.rows.length > 0, "rank_coins sector Stable lists stablecoins");
 r = await legacy("prompts/get", { name: "sector_snapshot", arguments: { sector: "Nope" } });
 check(r.json.error?.code === -32602 && /sector must be/.test(r.json.error.message), "sector_snapshot refuses an unknown sector");
+// ---- get_futures_positioning on real CFTC rows saved 28 Dec 2026 (tests/fixtures/cftc-tff.json); no network ----
+const cftcFixture = JSON.parse(read("tests/fixtures/cftc-tff.json"));
+const realFetch = globalThis.fetch;
+let cftcCalls = 0, cftcFail = false;
+globalThis.fetch = async (req, init) => {
+  const u = new URL(typeof req === "string" ? req : req.url);
+  if (u.hostname !== "publicreporting.cftc.gov") return realFetch(req, init);
+  cftcCalls++;
+  if (cftcFail) return new Response("down", { status: 503 });
+  const code = /'(\d+)'/.exec(u.searchParams.get("$where") || "")?.[1], n = +u.searchParams.get("$limit");
+  return new Response(JSON.stringify(cftcFixture.filter(r => r.cftc_contract_market_code === code).slice(0, n)), { headers: { "content-type": "application/json" } });
+};
+res = await tool("get_futures_positioning", { asset: "btc" });
+sc = res?.structuredContent;
+const lf = sc?.latest?.groups?.leveraged_funds;
+check(!res.isError && sc.latest.date === "2026-12-21" && sc.latest.open_interest === 17633 && lf.long === 4237 && lf.short === 9510 && lf.net === -5273 && lf.short_pct_of_open_interest === 53.9 && lf.change_long === -2228,
+  `get_futures_positioning BTC latest: ${JSON.stringify(sc?.latest).slice(0, 300)}`);
+check(sc.latest.groups.asset_managers.net === 1886 && sc.latest.groups.small_traders.net === -98 && sc.contract_units === "(5 Bitcoins)" && sc.history === undefined, "get_futures_positioning: other groups, contract units, no history by default");
+check(sc.cite?.url === "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" && sc.cite.as_of === "2026-12-21" && /Commodity Futures Trading Commission/.test(sc.cite.publisher) && /net short 5,273/.test(sc.reading), `get_futures_positioning cite and reading: ${JSON.stringify(sc.cite)} ${sc.reading}`);
+sc = (await tool("get_futures_positioning", { asset: "ETH", reports: "4" }, legacy))?.structuredContent;
+check(sc?.history?.map(h => h.date).join() === "2026-12-21,2026-12-16,2026-12-14,2026-12-08" && sc.history[3].leveraged_funds_net === 6067 - 6903 && /ETHER/.test(sc.market), `get_futures_positioning ETH history: ${JSON.stringify(sc?.history)}`);
+for (const args of [{ asset: "SOL" }, { asset: "BTC", reports: 40 }, {}]) check((await tool("get_futures_positioning", args))?.isError === true, `get_futures_positioning ${JSON.stringify(args)} is an error`);
+cftcFail = true;
+res = await tool("get_futures_positioning", { asset: "BTC" });
+check(res?.isError === true && /could not be read/.test(res.structuredContent.error) && res.structuredContent.cite?.url, "get_futures_positioning: CFTC down is a clean error with a cite");
+check(cftcCalls === 3, `get_futures_positioning: one upstream request per call that passes input checks, got ${cftcCalls}`);
+globalThis.fetch = realFetch;
+
 // Prompts and the coin-stats resource template.
 r = await modern("prompts/list");
 check(r.json.result?.resultType === "complete" && r.json.result.prompts?.map(p => p.name).join() === "market_adjusted_move,fact_check_price_claim,sector_snapshot" && r.json.result.prompts.every(p => !("text" in p) && p.title && p.description), "prompts/list: three prompts");
@@ -272,7 +300,7 @@ for (const v of versions0.filter(x => x !== V)) {
   check(r.json.result?.protocolVersion === v && JSON.stringify(r.json.result.capabilities) === JSON.stringify({ tools: { listChanged: false }, prompts: { listChanged: false }, resources: {} }), `legacy initialize ${v}: capabilities: ${JSON.stringify(r.json.result?.capabilities)}`);
 }
 r = await legacy("tools/list");
-check(r.json.result?.tools?.length === 10 && !("resultType" in r.json.result), "legacy tools/list unchanged after skills");
+check(r.json.result?.tools?.length === 11 && !("resultType" in r.json.result), "legacy tools/list unchanged after skills");
 r = await legacy("skills/list");
 check(r.json.result?.skills?.[0]?.uri === SKILL && !("resultType" in r.json.result) && !("ttlMs" in r.json.result), "legacy skills/list answers in the legacy shape (no resultType or caching hints)");
 r = await legacy("resources/read", { uri: SKILL });
