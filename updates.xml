@@ -10,6 +10,34 @@
   <author><name>CryptoPriceTicker.com</name><uri>https://cryptopriceticker.com/</uri></author>
   <icon>https://cryptopriceticker.com/favicon.svg</icon>
   <entry>
+    <title>Live Crypto Prices &amp; Real-Time Ticker | CryptoPriceTicker</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:home</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Live crypto prices from Coinbase, Binance and Kraken for 110+ coins, plus live liquidations, exchange price gaps and alerts. No account, no ads.</summary>
+  </entry>
+  <entry>
+    <title>Crypto Heatmap Today: Live Market Cap Map of Top 100 Coins</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:heatmap/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/heatmap/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Live crypto heatmap of the top 100 coins: each tile sized by market cap and colored by its 24-hour price change. Group by sector. Free, no sign-up.</summary>
+  </entry>
+  <entry>
+    <title>Weekly Crypto Market Report: Gainers, Losers &amp; Sectors</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:market/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/market/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">This week&#39;s crypto gainers and losers by 7-day change, sector medians and new 52-week highs and lows, from exchange daily closes. Updated every Monday.</summary>
+  </entry>
+  <entry>
+    <title>Crypto Converter &amp; Calculator: Live Rates in 20 Currencies</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:convert/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/convert/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Crypto converter and calculator: convert 114 coins to each other or to USD, EUR, GBP, INR, NGN and 15 more currencies at live exchange prices. No sign-up.</summary>
+  </entry>
+  <entry>
     <title>About &amp; Data Methodology | CryptoPriceTicker.com</title>
     <id>tag:cryptopriceticker.com,2026-12-28:about/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/about/" />
@@ -388,18 +416,18 @@
     <summary type="text">Litecoin (LTC) price today in USD: live chart, 52-week range and supply. Charlie Lee&#39;s 2011 payment coin, capped at 84 million.</summary>
   </entry>
   <entry>
-    <title>NEAR Protocol (NEAR) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/near/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/near/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">NEAR Protocol (NEAR) price today in USD: live chart, 52-week range and supply. Pays fees on NEAR, a blockchain that splits its work into parallel shards.</summary>
-  </entry>
-  <entry>
     <title>Uniswap (UNI) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/uni/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/uni/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">Uniswap (UNI) price today in USD: live chart, 52-week range and supply. The voting token of Uniswap, an exchange that runs on shared pools.</summary>
+  </entry>
+  <entry>
+    <title>NEAR Protocol (NEAR) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/near/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/near/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">NEAR Protocol (NEAR) price today in USD: live chart, 52-week range and supply. Pays fees on NEAR, a blockchain that splits its work into parallel shards.</summary>
   </entry>
   <entry>
     <title>Avalanche (AVAX) Price Today in USD: Live Chart</title>
@@ -423,18 +451,18 @@
     <summary type="text">Bittensor (TAO) price today in USD: live chart, 52-week range and supply. Rewards computers that run AI work on Bittensor; capped at 21 million.</summary>
   </entry>
   <entry>
-    <title>Hedera (HBAR) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/hbar/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/hbar/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Hedera (HBAR) price today in USD: live chart, 52-week range and supply. The currency of Hedera, a ledger governed by companies and universities.</summary>
-  </entry>
-  <entry>
     <title>Gram (GRAM, formerly Toncoin) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/gram/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/gram/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">Gram (GRAM, formerly Toncoin) price today in USD: live chart, 52-week range and supply. The coin of TON, the blockchain behind Telegram&#39;s mini apps.</summary>
+  </entry>
+  <entry>
+    <title>Hedera (HBAR) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/hbar/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/hbar/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Hedera (HBAR) price today in USD: live chart, 52-week range and supply. The currency of Hedera, a ledger governed by companies and universities.</summary>
   </entry>
   <entry>
     <title>Shiba Inu (SHIB) Price Today in USD: Live Chart</title>
@@ -444,18 +472,18 @@
     <summary type="text">Shiba Inu (SHIB) price today in USD: live chart, 52-week range and supply. A dog-themed meme coin from 2020; about 41% of its supply is burned.</summary>
   </entry>
   <entry>
-    <title>Ethena (ENA) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/ena/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ena/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Ethena (ENA) price today in USD: live chart, 52-week range and supply. The voting token of Ethena, the issuer of the dollar-tracking USDe.</summary>
-  </entry>
-  <entry>
     <title>OKB Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/okb/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/okb/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">OKB price today in USD, live from Kraken: chart, 52-week range and supply. Pays fees on X Layer, the OKX exchange&#39;s blockchain; fixed at 21 million.</summary>
+  </entry>
+  <entry>
+    <title>Ethena (ENA) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/ena/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/ena/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Ethena (ENA) price today in USD: live chart, 52-week range and supply. The voting token of Ethena, the issuer of the dollar-tracking USDe.</summary>
   </entry>
   <entry>
     <title>PAX Gold (PAXG) Price Today in USD: Live Chart</title>
@@ -542,18 +570,18 @@
     <summary type="text">Arbitrum (ARB) price today in USD: live chart, 52-week range and supply. The voting token of Arbitrum, a layer-2 network on Ethereum.</summary>
   </entry>
   <entry>
-    <title>Kaspa (KAS) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/kas/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/kas/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Kaspa (KAS) price today in USD, live from Kraken: chart, 52-week range and supply. A mined coin whose ledger can add ten blocks a second.</summary>
-  </entry>
-  <entry>
     <title>Aster (ASTER) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/aster/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/aster/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">Aster (ASTER) price today in USD: live chart, 52-week range and supply. The token of Aster, an exchange for perpetual futures and spot trading.</summary>
+  </entry>
+  <entry>
+    <title>Kaspa (KAS) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/kas/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/kas/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Kaspa (KAS) price today in USD, live from Kraken: chart, 52-week range and supply. A mined coin whose ledger can add ten blocks a second.</summary>
   </entry>
   <entry>
     <title>Jupiter (JUP) Price Today in USD: Live Chart</title>
@@ -598,18 +626,18 @@
     <summary type="text">Morpho (MORPHO) price today in USD: live chart, 52-week range and supply. The voting token of Morpho, where anyone can open a lending market.</summary>
   </entry>
   <entry>
-    <title>Cosmos (ATOM) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/atom/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/atom/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Cosmos (ATOM) price today in USD: live chart, 52-week range and supply. Secures Cosmos Hub, from the team that built the Cosmos toolkit for new chains.</summary>
-  </entry>
-  <entry>
     <title>Pancake (CAKE, formerly PancakeSwap) Price Today in USD</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/cake/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/cake/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">Pancake (CAKE, formerly PancakeSwap) price today in USD, with a live chart. The token of PancakeSwap, the exchange renamed Pancake in November 2026.</summary>
+  </entry>
+  <entry>
+    <title>Cosmos (ATOM) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/atom/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/atom/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Cosmos (ATOM) price today in USD: live chart, 52-week range and supply. Secures Cosmos Hub, from the team that built the Cosmos toolkit for new chains.</summary>
   </entry>
   <entry>
     <title>Starknet (STRK) Price Today in USD: Live Chart</title>
@@ -745,18 +773,18 @@
     <summary type="text">Pendle (PENDLE) price today in USD: live chart, 52-week range and supply. The token of Pendle, where future yield is split off and traded on its own.</summary>
   </entry>
   <entry>
-    <title>World Liberty Financial (WLFI) Price Today &amp; Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/wlfi/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/wlfi/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">World Liberty Financial (WLFI) price today in USD, with a live chart. The voting token of World Liberty Financial, co-founded by Donald Trump.</summary>
-  </entry>
-  <entry>
     <title>THORChain (RUNE) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/rune/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/rune/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">THORChain (RUNE) price today in USD: live chart, 52-week range and supply. THORChain&#39;s token, used to swap coins such as bitcoin and ether across chains.</summary>
+  </entry>
+  <entry>
+    <title>World Liberty Financial (WLFI) Price Today &amp; Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/wlfi/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/wlfi/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">World Liberty Financial (WLFI) price today in USD, with a live chart. The voting token of World Liberty Financial, co-founded by Donald Trump.</summary>
   </entry>
   <entry>
     <title>The Graph (GRT) Price Today in USD: Live Chart</title>
@@ -766,18 +794,18 @@
     <summary type="text">The Graph (GRT) price today in USD: live chart, 52-week range and supply. Pays the operators who index blockchain data for The Graph.</summary>
   </entry>
   <entry>
-    <title>Optimism (OP) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/op/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/op/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Optimism (OP) price today in USD: live chart, 52-week range and supply. The voting token behind OP Mainnet and the open-source OP Stack.</summary>
-  </entry>
-  <entry>
     <title>FLOKI Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/floki/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/floki/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">FLOKI price today in USD: live chart, 52-week range and supply. The meme coin named after Elon Musk&#39;s dog, with its own browser game.</summary>
+  </entry>
+  <entry>
+    <title>Optimism (OP) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/op/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/op/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Optimism (OP) price today in USD: live chart, 52-week range and supply. The voting token behind OP Mainnet and the open-source OP Stack.</summary>
   </entry>
   <entry>
     <title>Immutable (IMX) Price Today in USD: Live Chart</title>
@@ -801,18 +829,18 @@
     <summary type="text">JasmyCoin (JASMY) price today in USD: live chart, 52-week range and supply. From a Tokyo company whose tools let people store and control device data.</summary>
   </entry>
   <entry>
-    <title>Sonic (S, formerly Fantom) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/s/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/s/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Sonic (S, formerly Fantom) price today in USD: live chart, 52-week range and supply. Sonic&#39;s fee and staking token, which replaced Fantom&#39;s FTM one for one.</summary>
-  </entry>
-  <entry>
     <title>dogwifhat (WIF) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/wif/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/wif/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">dogwifhat (WIF) price today in USD: live chart, 52-week range and supply. The Solana meme coin of a Shiba Inu puppy in a knitted hat.</summary>
+  </entry>
+  <entry>
+    <title>Sonic (S, formerly Fantom) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/s/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/s/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Sonic (S, formerly Fantom) price today in USD: live chart, 52-week range and supply. Sonic&#39;s fee and staking token, which replaced Fantom&#39;s FTM one for one.</summary>
   </entry>
   <entry>
     <title>Theta Network (THETA) Price Today in USD: Live Chart</title>
@@ -850,13 +878,6 @@
     <summary type="text">Axie Infinity (AXS) price today in USD: live chart, 52-week range and supply. The token of Axie Infinity, the game about collecting and battling Axies.</summary>
   </entry>
   <entry>
-    <title>AIOZ Network (AIOZ) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/aioz/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/aioz/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">AIOZ Network (AIOZ) price today in USD: live chart, 52-week range and supply. Pays people whose computers store files, stream video and run AI models.</summary>
-  </entry>
-  <entry>
     <title>MultiversX (EGLD) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/egld/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/egld/" />
@@ -864,11 +885,11 @@
     <summary type="text">MultiversX (EGLD) price today in USD: live chart, 52-week range and supply. The token of MultiversX, the blockchain called Elrond until 2022.</summary>
   </entry>
   <entry>
-    <title>Golem (GLM) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/glm/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/glm/" />
+    <title>AIOZ Network (AIOZ) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/aioz/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/aioz/" />
     <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Golem (GLM) price today in USD, live from Coinbase and Binance: chart, 52-week range and supply. Pays for spare computing power rented out on Golem.</summary>
+    <summary type="text">AIOZ Network (AIOZ) price today in USD: live chart, 52-week range and supply. Pays people whose computers store files, stream video and run AI models.</summary>
   </entry>
   <entry>
     <title>The Sandbox (SAND) Price Today in USD: Live Chart</title>
@@ -878,11 +899,25 @@
     <summary type="text">The Sandbox (SAND) price today in USD: live chart, 52-week range and supply. The payment token of The Sandbox, a virtual world of land and games.</summary>
   </entry>
   <entry>
+    <title>Golem (GLM) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/glm/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/glm/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Golem (GLM) price today in USD, live from Coinbase and Binance: chart, 52-week range and supply. Pays for spare computing power rented out on Golem.</summary>
+  </entry>
+  <entry>
     <title>1inch Network (1INCH) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/1inch/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/1inch/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">1inch Network (1INCH) price today in USD: live chart, 52-week range and supply. The token of 1inch, which searches many exchanges for the best swap.</summary>
+  </entry>
+  <entry>
+    <title>Horizen (ZEN) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/zen/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/zen/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Horizen (ZEN) price today in USD: live chart, 52-week range and supply. The voting token of Horizen, which builds privacy tools on Base.</summary>
   </entry>
   <entry>
     <title>SuperVerse (SUPER) Price Today in USD: Live Chart</title>
@@ -897,13 +932,6 @@
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/nmr/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">Numeraire (NMR) price today in USD: live chart, 52-week range and supply. Put at risk by forecasters who predict stocks for the hedge fund Numerai.</summary>
-  </entry>
-  <entry>
-    <title>Horizen (ZEN) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/zen/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/zen/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Horizen (ZEN) price today in USD: live chart, 52-week range and supply. The voting token of Horizen, which builds privacy tools on Base.</summary>
   </entry>
   <entry>
     <title>ZKsync (ZK) Price Today in USD: Live Chart</title>
@@ -955,18 +983,18 @@
     <summary type="text">Turbo (TURBO) price today in USD: live chart, 52-week range and supply. The meme coin an artist made by following GPT-4&#39;s instructions.</summary>
   </entry>
   <entry>
-    <title>Arkham (ARKM) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/arkm/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/arkm/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Arkham (ARKM) price today in USD: live chart, 52-week range and supply. The token of Arkham, which works out who is behind wallet addresses.</summary>
-  </entry>
-  <entry>
     <title>BOOK OF MEME (BOME) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/bome/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/bome/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">BOOK OF MEME (BOME) price today in USD, live from Binance: chart, 52-week range and supply. The Solana meme coin launched with an online archive of memes.</summary>
+  </entry>
+  <entry>
+    <title>Arkham (ARKM) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/arkm/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/arkm/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Arkham (ARKM) price today in USD: live chart, 52-week range and supply. The token of Arkham, which works out who is behind wallet addresses.</summary>
   </entry>
   <entry>
     <title>Siacoin (SC) Price Today in USD: Live Chart</title>
@@ -990,18 +1018,18 @@
     <summary type="text">Ankr (ANKR) price today in USD: live chart, 52-week range and supply. Pays for access to blockchain data through Ankr&#39;s servers.</summary>
   </entry>
   <entry>
-    <title>IoTeX (IOTX) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/iotx/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/iotx/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">IoTeX (IOTX) price today in USD, live from Binance: chart, 52-week range and supply. The coin of IoTeX, a blockchain for sensors, cameras and other devices.</summary>
-  </entry>
-  <entry>
     <title>cat in a dogs world (MEW) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/mew/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/mew/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">cat in a dogs world (MEW) price today in USD, live from Kraken: chart, 52-week range and supply. A Solana meme coin launched in March 2024 around a cartoon cat.</summary>
+  </entry>
+  <entry>
+    <title>IoTeX (IOTX) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/iotx/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/iotx/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">IoTeX (IOTX) price today in USD, live from Binance: chart, 52-week range and supply. The coin of IoTeX, a blockchain for sensors, cameras and other devices.</summary>
   </entry>
   <entry>
     <title>Popcat (POPCAT) Price Today in USD: Live Chart</title>
@@ -1058,33 +1086,5 @@
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/lrc/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">Loopring (LRC) price today in USD, live from Kraken: chart, 52-week range and supply. The token of Loopring, whose exchange and wallet closed in June 2026.</summary>
-  </entry>
-  <entry>
-    <title>Live Crypto Prices &amp; Real-Time Ticker | CryptoPriceTicker</title>
-    <id>tag:cryptopriceticker.com,2026-12-27:home</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/" />
-    <updated>2026-12-27T00:00:00Z</updated>
-    <summary type="text">Live crypto prices from Coinbase, Binance and Kraken for 110+ coins, plus live liquidations, exchange price gaps and alerts. No account, no ads.</summary>
-  </entry>
-  <entry>
-    <title>Crypto Heatmap Today: Live Market Cap Map of Top 100 Coins</title>
-    <id>tag:cryptopriceticker.com,2026-12-27:heatmap/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/heatmap/" />
-    <updated>2026-12-27T00:00:00Z</updated>
-    <summary type="text">Live crypto heatmap of the top 100 coins: each tile sized by market cap and colored by its 24-hour price change. Group by sector. Free, no sign-up.</summary>
-  </entry>
-  <entry>
-    <title>Weekly Crypto Market Report: Gainers, Losers &amp; Sectors</title>
-    <id>tag:cryptopriceticker.com,2026-12-27:market/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/market/" />
-    <updated>2026-12-27T00:00:00Z</updated>
-    <summary type="text">This week&#39;s crypto gainers and losers by 7-day change, sector medians and new 52-week highs and lows, from exchange daily closes. Updated every Monday.</summary>
-  </entry>
-  <entry>
-    <title>Crypto Converter &amp; Calculator: Live Rates in 20 Currencies</title>
-    <id>tag:cryptopriceticker.com,2026-12-27:convert/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/convert/" />
-    <updated>2026-12-27T00:00:00Z</updated>
-    <summary type="text">Crypto converter and calculator: convert 114 coins to each other or to USD, EUR, GBP, INR, NGN and 15 more currencies at live exchange prices. No sign-up.</summary>
   </entry>
 </feed>

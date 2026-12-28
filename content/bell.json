@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-24T18:06:37.468Z",
+ "updated": "2026-12-28T14:26:02.042Z",
  "next": [
-  {
-   "edition": "open",
-   "date": "2026-12-28",
-   "at": "2026-12-28T14:25:00.000Z",
-   "early": false
-  },
   {
    "edition": "close",
    "date": "2026-12-28",
@@ -36,9 +30,27 @@
    "date": "2026-12-30",
    "at": "2026-12-30T21:05:00.000Z",
    "early": false
+  },
+  {
+   "edition": "open",
+   "date": "2026-12-31",
+   "at": "2026-12-31T14:25:00.000Z",
+   "early": false
   }
  ],
  "editions": [
+  {
+   "id": "2026-12-28-open",
+   "edition": "open",
+   "date": "2026-12-28",
+   "cutoff": "2026-12-28T14:25:00.000Z",
+   "generated": "2026-12-28T14:26:02.042Z",
+   "windowStart": "2026-12-24T18:05:00.000Z",
+   "earlyClose": false,
+   "btcAtCutoff": 48381.89,
+   "items": [],
+   "sourcesFailed": []
+  },
   {
    "id": "2026-12-24-close",
    "edition": "close",
@@ -229,29 +241,6 @@
      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
      "published": "2026-12-21T21:00:00.000Z",
      "score": 3,
-     "btcChange": null
-    }
-   ],
-   "sourcesFailed": []
-  },
-  {
-   "id": "2026-12-22-open",
-   "edition": "open",
-   "date": "2026-12-22",
-   "cutoff": "2026-12-22T14:25:00.000Z",
-   "generated": "2026-12-22T14:26:02.202Z",
-   "windowStart": "2026-12-21T21:05:00.000Z",
-   "earlyClose": false,
-   "btcAtCutoff": 45286.95,
-   "items": [
-    {
-     "feed": "fed",
-     "source": "Federal Reserve",
-     "topic": "Banking and Consumer Regulatory Policy",
-     "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
-     "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
-     "published": "2026-12-21T21:00:00.000Z",
-     "score": 3.3,
      "btcChange": null
     }
    ],
