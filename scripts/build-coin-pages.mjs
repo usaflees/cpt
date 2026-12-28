@@ -648,7 +648,7 @@ function coinPage(c) {
         </details>
         <div class="hero-actions">
           <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="${s}" aria-pressed="false">${ico("star")}<span>Add to watchlist</span></button>
-          <button type="button" class="action-btn" data-action="open-widget" data-sym="${s}">${ico("widget")}<span>Put ${s} on your site</span></button>
+          <button type="button" class="action-btn" data-action="open-widget" data-sym="${s}">${ico("widget")}<span>${s} widget</span></button>
           <button type="button" class="action-btn" data-action="pip" data-sym="${s}">${ico("popout")}<span>Pop-out ticker</span></button>
         </div>
       </div>

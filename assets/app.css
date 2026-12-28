@@ -1920,6 +1920,7 @@ body:has(.menu-pop[open]) .consent-bar { visibility: hidden; } /* it would cover
 @media (max-width: 640px) {
   .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tool-grid a { flex-direction: column; justify-content: center; gap: 5px; min-height: 68px; padding: 8px 4px; font-size: .75rem; text-align: center; }
+  .hero-head .hero-actions .action-btn { padding: 0 6px; } /* both buttons on one row */
   .ex-strip > div { padding: 8px; }
   .ex-strip dd { font-size: .875rem; letter-spacing: -.01em; }
 }
