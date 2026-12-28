@@ -2,7 +2,7 @@
 // Strategy is network-first for everything, so visitors always get the latest deploy;
 // the cache is only a fallback when the network is unavailable. Exchange APIs are never cached.
 const CACHE = "cpt-v4";
-const CORE = ["/", "/assets/app.min.css?v=3c46c423fc", "/assets/app.min.js?v=01af65043a", "/assets/coins.min.js?v=37626a1819", "/favicon.svg", "/brand/mark.svg", "/site.webmanifest"];
+const CORE = ["/", "/assets/app.min.css?v=3c46c423fc", "/assets/app.min.js?v=a92de954aa", "/assets/coins.min.js?v=37626a1819", "/favicon.svg", "/brand/mark.svg", "/site.webmanifest"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

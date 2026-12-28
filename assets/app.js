@@ -159,7 +159,7 @@
   state.coins.forEach(c => c.feeds.forEach(ex => exToSym[ex].set(tickerOf(c, ex), c.sym)));
 
   /* ------------------------------------------------------------------
-   * URL parameters: sync links, legacy widget links, embed config
+   * URL parameters: legacy widget links, embed config
    * ------------------------------------------------------------------ */
   state.currency = pick((params.get("curr") || (IS_EMBED ? "" : store.get("cpt_curr", ""))).toUpperCase(), CURRENCIES, "USD");
   // First visit follows the device's light/dark setting; widgets are dark unless their embed code says otherwise.
@@ -175,29 +175,11 @@
 
   if (MODE === "home") {
     // Deep links (/?coin=BTC, and /?w=BTC from older widgets) go to the coin page and never touch the
-    // visitor's own watchlist. Sync links always carry both w= and b= and replace the saved portfolio.
+    // visitor's own watchlist. Old sync links carry both w= and b=; assets/home-plus.js reads those.
     const deep = renamed((params.get("coin") || (!params.has("b") ? params.get("w") || "" : "")).toUpperCase());
     if (deep && !deep.includes(",") && state.coins.has(deep)) {
       location.replace(coinUrl(deep));
       return;
-    }
-    if (params.has("w") && params.has("b")) {
-      const w = params.get("w").split(",").map(s => renamed(s.trim().toUpperCase())).filter(s => state.coins.has(s));
-      const b = {}, cost = {};
-      params.get("b").split(",").forEach(pair => {
-        const [sym, qty, buy] = pair.split(":");
-        const s = renamed((sym || "").trim().toUpperCase());
-        if (state.coins.has(s) && parseFloat(qty) > 0) b[s] = parseFloat(qty);
-        if (b[s] && parseFloat(buy) > 0) cost[s] = parseFloat(buy);
-      });
-      state.watchlist = new Set(w);
-      state.bag = b;
-      state.cost = cost;
-      store.set("cpt_watch", w);
-      store.set("cpt_bag", b);
-      store.set("cpt_cost", cost);
-      history.replaceState(null, "", location.pathname); // keep the private link out of the address bar
-      setTimeout(() => showToast("💾 Watchlist and bag loaded from your sync link."), 300);
     }
   }
 
@@ -614,37 +596,58 @@
   /* ------------------------------------------------------------------
    * Live updates
    * ------------------------------------------------------------------ */
+  // One exchange leads each coin: the busiest one sending a 24 h change. Another takes over when it has been quiet for
+  // LEAD_QUIET_MS or when a busier one starts sending. The change and range, the flashes and the price alerts follow
+  // it. Each exchange measures its 24 h from its own open, so taking every tick's figure made the change jump between
+  // them. The price shown is still the latest trade on any exchange, and the range stretches to hold it.
+  const LEAD_QUIET_MS = 120e3;
   function applyTick(sym, price, source, o = {}) {
     const c = state.coins.get(sym);
     if (!c || !(price > 0)) return;
-    const prev = c.price;
-    c.price = price;
-    c.lastSource = source;
-    c.exPrices[source] = price;
-    (c.exAt || (c.exAt = {}))[source] = Date.now(); // read by assets/agent.js to skip stale quotes
-    if (o.change24h !== undefined && isFinite(o.change24h)) c.change24h = o.change24h;
-    if (o.high24h > 0) c.high24h = Math.max(o.high24h, price);
-    if (o.low24h > 0) c.low24h = Math.min(o.low24h, price);
-    if (!c.live) { c.high24h = Math.max(c.high24h, price); c.low24h = Math.min(c.low24h, price); }
-    if (price > c.high24h) c.high24h = price;
-    if (price < c.low24h) c.low24h = price;
+    const prev = c.price, wasLive = c.live, now = Date.now();
+    (c.exAt || (c.exAt = {}))[source] = now; // read by assets/agent.js to skip stale quotes
+    const heard = c.heard || (c.heard = {}); // when each exchange last sent a 24 h change
+    const quiet = ex => !(now - heard[ex] < LEAD_QUIET_MS);
     if (o.quoteVol > 0) {
       // Volume = sum of the tracked exchanges' USD/USDT markets (Coinbase + Binance + Kraken).
       c.exVol[source] = o.quoteVol;
       c.vol24h = c.exVol.CB + c.exVol.BN + c.exVol.KR;
     }
-    c.mcap = c.price * c.supply;
-    const wasLive = c.live;
+    if (isFinite(o.change24h)) {
+      const back = quiet(source);
+      heard[source] = now;
+      // The old lead's last price stays the reference for alerts, so a move made while it was quiet still counts.
+      if (quiet(c.lead)) c.lead = Object.keys(heard).reduce((a, ex) => (!quiet(ex) && c.exVol[ex] > c.exVol[a] ? ex : a), source);
+      // Compared only when an exchange appears or comes back, so two of a similar size don't take turns. Its own earlier
+      // price becomes the reference: the gap between two exchanges isn't a move.
+      else if (back && c.exVol[source] > c.exVol[c.lead]) { c.lead = source; c.leadPrice = c.exPrices[source] || undefined; }
+    }
+    // A backup price without a 24 h change can't lead, but it stands in while the lead is quiet.
+    const leads = source === c.lead || quiet(c.lead);
+    c.price = price;
+    c.lastSource = source;
+    c.exPrices[source] = price;
+    c.mcap = price * c.supply;
     c.live = true;
+    const ref = c.leadPrice; // the leading exchange's previous price
+    if (leads) {
+      c.leadPrice = price;
+      if (isFinite(o.change24h)) c.change24h = o.change24h;
+      if (o.high24h > 0) c.high24h = o.high24h;
+      if (o.low24h > 0) c.low24h = o.low24h;
+    }
+    c.high24h = Math.max(c.high24h, price);
+    c.low24h = Math.min(c.low24h, price);
     if (prev !== price || !wasLive) {
-      // The first live price replaces the build-time snapshot: not a move, so nothing flashes.
-      if (prev !== price) c.lastDir = wasLive ? (price > prev ? "up" : "down") : null;
+      // Flash only when the leading exchange moved and the number on screen moved the same way. The first live
+      // price replaces the build-time snapshot: not a move, so nothing flashes.
+      c.lastDir = wasLive && leads && (price - ref) * (price - prev) > 0 ? (price > prev ? "up" : "down") : null;
       c.history.push(price);
       if (c.history.length > 40) c.history.shift();
       state.tickCount++;
       state.dirty.add(sym);
-      if (MODE !== "embed" && wasLive) checkAlert(c, prev, price);
     }
+    if (leads && ref && MODE !== "embed") checkAlert(c, ref, price);
   }
 
   // Restart the flash by switching to the other copy of the animation (see .alt in app.css):
@@ -1142,14 +1145,6 @@
     if ($("coinModal")) return;
     const wrap = document.createElement("div");
     wrap.innerHTML = `
-      <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
-        <div class="modal-card">
-          <div class="modal-head"><h2 id="syncTitle">💾 Sync watchlist &amp; bag (no account)</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
-          <p style="color:var(--text-secondary);font-size:.7813rem">Open this link on another device to copy your watchlist and bag quantities there. Anyone with the link can see them, so keep it private.</p>
-          <input type="text" class="sync-input" id="syncUrlInput" readonly aria-label="Sync link" />
-          <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="action-btn btn-accent" data-action="copy" data-target="syncUrlInput" data-msg="📋 Sync link copied.">📋 Copy sync link</button></div>
-        </div>
-      </div>
       <div class="modal-backdrop" id="coinModal" role="dialog" aria-modal="true" aria-labelledby="modalCoinTitle">
         <div class="modal-card">
           <div class="modal-head"><h2 id="modalCoinTitle"></h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
@@ -2117,13 +2112,6 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       showToast("📥 Exported the current table to CSV.");
     },
-    sync() {
-      ensureModals();
-      const w = Array.from(state.watchlist).join(",");
-      const b = Object.entries(state.bag).map(([k, v]) => `${k}:${v}${state.cost[k] ? ":" + state.cost[k] : ""}`).join(",");
-      $("syncUrlInput").value = `${location.origin}/?w=${encodeURIComponent(w)}&b=${encodeURIComponent(b)}`;
-      openModal("syncModal");
-    },
     copy: el => copyFrom(el.dataset.target, el.dataset.msg),
     "wg-preset"(el) {
       const preset = el.dataset.preset;
@@ -2247,7 +2235,7 @@
    * Installable app: service worker (offline fallback only — always network-first) + install prompt
    * ------------------------------------------------------------------ */
   // Read-only hooks for the modules loaded after this file (flash.js, race.js, chart.js, home-plus.js, timemachine.js).
-  if (MODE === "home" || MODE === "coin" || MODE === "race") window.CPT = { state, MODE, fmtPrice, esc, coinUrl, hrefAttr, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, render: () => deferRender(glideTable) };
+  if (MODE === "home" || MODE === "coin" || MODE === "race") window.CPT = { state, MODE, renamed, openModal, fmtPrice, esc, coinUrl, hrefAttr, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, render: () => deferRender(glideTable) };
   // WebMCP agent tools: only browsers with document.modelContext fetch assets/agent.js (hashed URL in
   // <meta name="cpt-agent">). The two setters below are its only write access.
   const agentSrc = document.querySelector('meta[name="cpt-agent"]')?.content;

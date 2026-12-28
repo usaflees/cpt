@@ -1,4 +1,4 @@
-/* CryptoPriceTicker.com — home page extras: exchange price gaps and Market TV.
+/* CryptoPriceTicker.com — home page extras: exchange price gaps, Market TV and the sync link.
  *
  * Reads the live prices assets/app.js streams (window.CPT; app.js calls window.CPT_HOME(dirty) on each flush).
  *
@@ -8,12 +8,14 @@
  *                        fees and transfer times; the section says so.
  *   Market TV            /?tv=1 or the menu button: the watchlist as large live tiles for a spare screen. Keeps
  *                        the screen awake while visible (Screen Wake Lock), Esc or "Exit" returns to the page.
+ *   Sync link            copies the watchlist and holdings to another device: /#w=BTC,ETH&b=BTC:0.5:40000
+ *                        (coin:quantity:average buy price). Browsers never send the part after "#" to a server.
  */
 (function () {
   "use strict";
   const api = window.CPT;
   if (!api || api.MODE !== "home") return;
-  const { state, fmtPrice, esc, coinUrl, hrefAttr, getRate, currSymbol } = api;
+  const { state, fmtPrice, esc, coinUrl, hrefAttr, getRate, currSymbol, store, renamed, showToast } = api;
   // Gap prices need enough digits to show the gap: 4 significant digits below one cent.
   const gapPrice = usd => { const r = getRate(); if (!r) return "—"; const v = usd / r; return v >= 0.01 ? fmtPrice(usd) : currSymbol() + v.toFixed(Math.min(14, 3 - Math.floor(Math.log10(v)))); };
   const $ = id => document.getElementById(id);
@@ -140,6 +142,54 @@
   const btn = $("tvBtn");
   if (btn) btn.addEventListener("click", () => { const m = btn.closest("details"); if (m) m.open = false; openTv(true); });
   if (new URLSearchParams(location.search).get("tv") === "1") openTv(false);
+
+  /* ---------------- Sync link ---------------- */
+  // Links made before 28 Dec 2026 carry the same w= and b= after "?"; they keep working.
+  function readSync() {
+    const q = [location.hash.slice(1), location.search].map(s => new URLSearchParams(s)).find(u => u.has("w") && u.has("b"));
+    if (!q) return;
+    history.replaceState(null, "", location.pathname); // keep the private link out of the address bar
+    // Chrome answers a question from a background tab with "Cancel" without showing it, so wait until the tab is seen.
+    if (document.hidden) document.addEventListener("visibilitychange", () => applySync(q), { once: true }); else applySync(q);
+  }
+  function applySync(q) {
+    const w = q.get("w").split(",").map(s => renamed(s.trim().toUpperCase())).filter(s => state.coins.has(s));
+    const b = {}, cost = {};
+    q.get("b").split(",").forEach(entry => {
+      const [sym, qty, buy] = entry.split(":");
+      const s = renamed(sym.trim().toUpperCase());
+      if (state.coins.has(s) && parseFloat(qty) > 0) b[s] = parseFloat(qty);
+      if (b[s] && parseFloat(buy) > 0) cost[s] = parseFloat(buy);
+    });
+    const saved = store.json("cpt_watch", []).length || Object.keys(state.bag).length;
+    if (saved && !confirm(`Replace the watchlist and holdings saved in this browser with the ones in this link (watchlist: ${w.length}, holdings: ${Object.keys(b).length})?`)) {
+      return showToast("Nothing changed: your saved watchlist and holdings are still here.");
+    }
+    state.watchlist = new Set(w);
+    state.bag = b;
+    state.cost = cost;
+    store.set("cpt_watch", w);
+    store.set("cpt_bag", b);
+    store.set("cpt_cost", cost);
+    api.render();
+    showToast("💾 Watchlist and bag loaded from your sync link.");
+  }
+  readSync();
+  addEventListener("hashchange", readSync); // a new link pasted while the page is open changes only the hash
+  const syncBtn = $("syncBtn");
+  if (syncBtn) syncBtn.addEventListener("click", () => {
+    if (!$("syncModal")) document.body.insertAdjacentHTML("beforeend", `<div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+        <div class="modal-card">
+          <div class="modal-head"><h2 id="syncTitle">💾 Sync watchlist &amp; bag (no account)</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+          <p style="color:var(--text-secondary);font-size:.7813rem">Open this link on another device to copy your watchlist, bag quantities and buy prices there. They sit after the # sign, which browsers don't send to any website. Anyone with the link can see them, so keep it private.</p>
+          <input type="text" class="sync-input" id="syncUrlInput" readonly aria-label="Sync link" />
+          <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="action-btn btn-accent" data-action="copy" data-target="syncUrlInput" data-msg="📋 Sync link copied.">📋 Copy sync link</button></div>
+        </div>
+      </div>`);
+    const bag = Object.entries(state.bag).map(([k, v]) => `${k}:${v}${state.cost[k] ? ":" + state.cost[k] : ""}`);
+    $("syncUrlInput").value = `${location.origin}/#w=${encodeURIComponent(Array.from(state.watchlist).join(","))}&b=${encodeURIComponent(bag.join(","))}`;
+    api.openModal("syncModal");
+  });
 
   // Live updates from app.js: TV tiles at most twice a second.
   window.CPT_HOME = () => { if (tv && !tvQueued) { tvQueued = true; setTimeout(drawTv, reduce ? 1000 : 500); } };

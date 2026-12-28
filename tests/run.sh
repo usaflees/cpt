@@ -40,6 +40,8 @@ step "smoke (home, coin, sector, widgets, embed, 404, mobile)"; run node tests/s
 step "converter";                     run node tests/converter.cjs "$BASE"
 step "heatmap";                       run node tests/heatmap.cjs "$BASE"
 step "search, theme, notifications";  run node tests/search.cjs "$BASE"
+step "one exchange decides the 24 h change (made-up feeds)"; run node tests/one-exchange.cjs "$BASE"
+step "sync link (home)";              run node tests/synclink.cjs "$BASE"
 step "backup and restore";            run node tests/backup.cjs "$BASE"
 step "Bell Brief (/bell edition swap)"; run node tests/bell.cjs "$BASE"
 step "AI-agent tools (WebMCP)";      run node tests/agent.cjs "$BASE"
