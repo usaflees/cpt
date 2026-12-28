@@ -24,12 +24,13 @@ export function bellSection(bell) {
   const first = !ed ? `<li class="bell-quiet">The first edition arrives with the next bell${next[0] ? `: ${etTime(next[0].at)}` : ""}.</li>` : "";
   return `<section class="bell-box" id="bell-brief" aria-labelledby="bell-h"${ed ? ` data-cutoff="${ed.cutoff}" data-btc="${ed.btcAtCutoff ?? ""}"` : ""} data-next='${esc(JSON.stringify(next.map(({ edition, at, early }) => ({ edition, at, early }))))}'>
         <div class="bell-head">
-          <h2 id="bell-h"><span class="bell-icon" aria-hidden="true">${ico("landmark")}</span>Bell Brief${ed ? ` <span class="muted bell-ed">${bellName(ed.edition, ed.earlyClose)}, ${etDay(ed.cutoff)}</span>` : ""}</h2>
+          <h2 id="bell-h"><span class="bell-icon" aria-hidden="true">${ico("landmark")}</span>Bell Brief: US reports that can move crypto${ed ? ` <span class="muted bell-ed">${bellName(ed.edition, ed.earlyClose)}, ${etDay(ed.cutoff)}</span>` : ""}</h2>
           <p class="bell-clock"><span id="bellNext">${esc(nextText)}</span><span class="bell-bar" aria-hidden="true"><span id="bellBar"></span></span></p>
         </div>
         <p class="bell-lede">Up to three official releases most likely to move crypto, published 5 minutes before the NYSE opening bell and 5 minutes after the close${ed ? ` (this edition: ${etTime(ed.cutoff)})` : ""}.</p>
         <ol class="bell-list">${items}${quiet}${first}
         </ol>
+        ${ed?.items.some(it => it.btcChange === null) ? `<p class="bell-meta">Bitcoin's move wasn't recorded for ${ed.items.every(it => it.btcChange === null) ? "these releases" : "the releases without a figure"}.</p>` : ""}
         ${ed?.btcAtCutoff ? `<p class="bell-live"><span>BTC at this bell: ${usd(ed.btcAtCutoff)} (Coinbase)</span><span>Since then: <span id="bellSince">—</span></span></p>` : ""}
         <details class="bell-how">
           <summary>How the Bell Brief is chosen</summary>

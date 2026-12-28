@@ -63,13 +63,13 @@ const seen = [];
   check(nb >= 1 && nb <= 3 && ns >= 1 && ns <= 3 && r1.rows.every(r => r.lo > 0), `walls rows: ${r1.rows.map(r => r.txt).join(' | ')}`);
   check(r1.mid > 0 && r1.rows.every(r => (r.side === 'Buy' ? r.lo <= r1.mid : r.hi >= r1.mid) && r.lo > r1.mid * 0.979 && r.hi < r1.mid * 1.021), `walls outside 2% or on the wrong side of ${r1.mid}: ${r1.rows.map(r => r.txt).join(' | ')}`);
   check(r1.rows.every(r => /(Binance|Kraken|Coinbase)/.test(r.ex)), 'a wall names no exchange');
-  check(/adds up resting orders on (Binance|Kraken|Coinbase)/.test(r1.text) && /(No wall has been pulled|Pulled before the price got there)/.test(r1.text), `walls notes: ${r1.text.slice(-400)}`);
+  check(/adds up resting orders on (Binance|Kraken|Coinbase)/.test(r1.text) && /(No big order has been withdrawn|Withdrawn before the price got)/.test(r1.text), `walls notes: ${r1.text.slice(-400)}`);
   seen.push(`walls: ${r1.cap} | ${r1.rows.map(r => `${r.side} ${r.d} ${r.txt.match(/\$[\d.]+[KMB]/)?.[0]}`).join(', ')}`);
   const cap1 = r1.cap;
   await p.waitForFunction(c => (document.querySelector('#wallsCap')?.textContent || c) !== c, cap1, { timeout: 40000 })
     .catch(() => issues.push('walls never read the books a second time in 40 s'));
   const r2 = await read();
-  check(r2.rows.length >= 2 && /No wall has been pulled|Pulled before/.test(r2.text), `second read: ${r2.rows.length} rows`);
+  check(r2.rows.length >= 2 && /No big order has been withdrawn|Withdrawn before/.test(r2.text), `second read: ${r2.rows.length} rows`);
 
   const m = await (await br.newContext({ viewport: { width: 375, height: 812 } })).newPage();
   await m.goto(B + '/coin/btc/'); await m.click('summary:has(#walls-h)');

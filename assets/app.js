@@ -1180,9 +1180,9 @@
     return `
       <div class="bento-metrics">${ex("CB", "Coinbase (USD)")}${ex("BN", "Binance (USDT)")}${ex("KR", "Kraken (USD)")}</div>
       <div class="bento-metrics">
-        <div class="metric-box"><div class="metric-label">Cross-exchange spread</div><div class="metric-val" id="${p}-spread" style="color:var(--accent)">—</div></div>
-        <div class="metric-box"><div class="metric-label">24h volume / market cap</div><div class="metric-val" id="${p}-turnover">—</div></div>
-        <div class="metric-box"><div class="metric-label">Order-book depth ±2%</div><div id="${p}-depth" class="metric-val${c.feeds.includes("BN") ? `" title="Measured from the Binance order book">…` : ` metric-note">Not on Binance`}</div></div>
+        <div class="metric-box"><div class="metric-label">Biggest gap between exchanges (spread)</div><div class="metric-val" id="${p}-spread" style="color:var(--accent)">—</div></div>
+        <div class="metric-box"><div class="metric-label">24h volume as % of market cap</div><div class="metric-val" id="${p}-turnover">—</div></div>
+        <div class="metric-box"><div class="metric-label">Orders within 2% of price (depth)</div><div id="${p}-depth" class="metric-val${c.feeds.includes("BN") ? `" title="Measured from the Binance order book">…` : ` metric-note">Not on Binance`}</div></div>
       </div>` + (queueMicrotask(pushAlerts), "");
   }
   // Quick view: the price alert, above everything else you can do there. Coin pages have their own box (#price-alert).
@@ -1194,7 +1194,7 @@
         <div class="alert-row">
           <input type="number" step="any" min="0" id="md-alert" class="bag-input" inputmode="decimal" placeholder="e.g. ${(c.price * 1.05).toPrecision(5)}" value="${state.alerts[sym] || ""}" />
           <button type="button" class="action-btn" data-action="save-alert" data-sym="${s}" data-input="md-alert">Save alert</button>
-          <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="md-clear" ${state.alerts[sym] ? "" : "hidden"}>Clear</button>
+          <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="md-clear" ${state.alerts[sym] ? "" : "hidden"}>Remove alert</button>
         </div>
         <div class="push-line metric-label" id="md-push" data-sym="${s}">Kept in this browser. Works while the home page or the coin's page is open.</div>
       </div>`;
@@ -1536,7 +1536,7 @@
       if (!ROLL) flash(price, dir); // reduced motion: a tint shows which way it went
     }
     price.classList.toggle("is-stale", !c.live);
-    $("cpChange").innerHTML = chgPill(c);
+    $("cpChange").innerHTML = chgPill(c) + " in 24 hours";
     // The time belongs to the price shown (the exchange's own time where it sends one), so a quiet coin looks quiet.
     $("cpSource").textContent = c.live ? `Latest price: ${{ CB: "Coinbase", BN: "Binance", KR: "Kraken" }[c.lastSource]}, ${new Date(c.pxAt[c.lastSource]).toLocaleTimeString()}` : "Connecting to exchanges…";
     $("cpLow").textContent = fmtPrice(c.low24h);
@@ -2002,7 +2002,7 @@
       if (!confirm("Clear every amount and buy price saved in this browser? This can't be undone.")) return;
       saveEdit(() => { state.bag = {}; state.cost = {}; }, "cpt_bag", "cpt_cost");
       deferRender(renderTable);
-      showToast("💼 Bag quantities cleared.");
+      showToast("Holdings cleared.");
     },
     density() {
       state.compact = !state.compact;
@@ -2133,6 +2133,7 @@
     const pre = location.hash === "#watchlist" ? "WATCH" : params.get("sector");
     const chip = pre && document.querySelector(`[data-action=sector][data-sector="${CSS.escape(pre)}"]`);
     if (chip) actions.sector(chip); else renderTable();
+    if (params.get("q")) { $("searchInput").value = params.get("q"); $("searchInput").dispatchEvent(new Event("input", { bubbles: true })); } // from the search box on the not-found page
   } else if (MODE === "coin") {
     recomputeRanks();
     initCoinPage();

@@ -179,7 +179,7 @@
         <thead><tr><th scope="col" class="col-left">Last</th><th scope="col">Buyers' share</th><th scope="col">Bought</th><th scope="col">Sold</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
       <p class="tm-line">${per ? `Buyers' share over 5 minutes by exchange: ${esc(per)}.` : `Collecting trades from ${esc(feeds.map(ex => NAME[ex]).join(", "))}…`}${big ? ` Biggest trade in the last ${bigLabel}${bigEx}: ${usd(big.usd)} ${big.buy ? "bought" : "sold"} on ${NAME[big.ex]} at ${esc(clock(big.t))}.` : ""}</p>
-      <p class="tm-line">"Bought" is volume where a buyer took the lowest ask, "sold" is volume where a seller hit the highest bid. Binance trades are in USDT, counted as dollars. A share above 50% means buyers were paying up; it is a count of past trades, not a forecast.</p>`;
+      <p class="tm-line">Bought: the buyer accepted a seller's price. Sold: the seller accepted a buyer's price. Binance trades are in USDT, counted as dollars. This counts past trades and is not a forecast.</p>`;
   }
 
   function start() {

@@ -67,7 +67,7 @@ export function historySections(h) {
     }
     return `
     <section class="page-section" aria-labelledby="peers-h">
-      <h2 id="peers-h">How ${s} compares with other ${esc(hub.noun)}</h2>
+      <h2 id="peers-h">${s} vs other ${esc(hub.noun)}</h2>
       ${lines.length ? `<p class="prose">${lines.join(" ")}</p>` : ""}
       <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">

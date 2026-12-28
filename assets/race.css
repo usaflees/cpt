@@ -15,7 +15,7 @@
 .race-coin { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--text-primary); text-decoration: none; }
 .race-coin span { display: grid; min-width: 0; }
 .race-coin strong { font-size: .875rem; }
-.race-coin small { font-size: .6875rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-coin small { font-size: .75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .race-track {
   position: relative; height: 28px; border-radius: 8px; overflow: hidden; background: var(--bg-tertiary);
   background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--border) calc(10% - 1px) 10%);

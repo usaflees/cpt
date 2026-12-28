@@ -193,7 +193,7 @@ body.is-embed #embedShell { display: block !important; }
   position: absolute;
   right: 8px;
   font-family: var(--font-mono);
-  font-size: .625rem;
+  font-size: .75rem;
   color: var(--text-muted);
   border: 1px solid var(--border);
   padding: 0 4px;
@@ -364,7 +364,7 @@ td {
 
 
 .bag-val {
-  font-size: .6563rem;
+  font-size: .75rem;
   color: var(--up);
   font-weight: 700;
 }
@@ -562,10 +562,10 @@ html:has(.modal-backdrop.open) { overflow: hidden; scrollbar-gutter: stable; }
   padding-top: 18px;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: .75rem;
+  font-size: .875rem;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
 }
 .methodology-grid {
   display: grid;
@@ -627,13 +627,12 @@ button.coin-cell { background: none; border: 0; color: inherit; text-align: left
 .faq details { border-top: 1px solid var(--border); }
 .faq details:first-of-type { border-top: 0; }
 .faq summary { cursor: pointer; font-weight: 700; color: var(--text-primary); }
-.coin-index { display: flex; flex-wrap: wrap; font-size: .75rem; }
+.coin-index { display: flex; flex-wrap: wrap; font-size: .875rem; }
 
 
-.site-footer a { color: var(--accent); }
 .disclaimer { color: var(--text-muted); }
 
-.breadcrumb { font-size: .75rem; color: var(--text-muted); margin-bottom: 10px; }
+.breadcrumb { font-size: .8125rem; color: var(--text-muted); margin-bottom: 10px; }
 .breadcrumb a { color: var(--text-secondary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .breadcrumb a:hover { color: var(--accent); }
 
@@ -649,7 +648,7 @@ button.coin-cell { background: none; border: 0; color: inherit; text-align: left
 .coin-hero h1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .coin-hero .coin-avatar { width: 38px; height: 38px; font-size: .75rem; }
 .hero-price { display: inline-block; margin-top: 8px; padding: 0 6px; margin-left: -6px; border-radius: 6px; }
-.hero-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; font-size: .75rem; color: var(--text-secondary); }
+.hero-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; font-size: .8125rem; color: var(--text-secondary); }
 .chart-box { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; padding: 8px; min-height: 150px; }
 .chart-caption { display: flex; justify-content: space-between; color: var(--text-muted); }
 .stat-grid { display: grid; gap: 8px; margin-top: 14px; }
@@ -756,7 +755,7 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .mover-card .chg-pill { align-self: flex-start; }
 .mc-head { display: flex; align-items: center; gap: 8px; }
 .mc-head strong { display: block; font-size: .8438rem; }
-.mc-name { display: block; font-size: .7188rem; color: var(--text-muted); max-width: 11ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mc-name { display: block; font-size: .75rem; color: var(--text-muted); max-width: 11ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mc-price { font-weight: 700; font-size: .9375rem; }
 .coin-avatar.sm { width: 26px; height: 26px; font-size: .5625rem; }
 .skeleton { background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%); background-size: 200% 100%; animation: shimmer 1.4s 6 linear; }
@@ -766,7 +765,7 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .chips { display: flex; gap: 8px; margin: 16px 0 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .chips::-webkit-scrollbar { display: none; }
 
-.chip .count { font-size: .6875rem; color: var(--text-muted); }
+.chip .count { font-size: .75rem; color: var(--text-muted); }
 
 
 .chip.active .count { color: inherit; }
@@ -795,7 +794,7 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .coin-cell .coin-avatar { width: 32px; height: 32px; font-size: .625rem; }
 .coin-cell .coin-name { font-size: .875rem; font-weight: 700; color: var(--text-primary); }
 .coin-sym-row { gap: 6px; }
-.coin-cell .coin-sym { font-size: .7188rem; font-weight: 600; color: var(--text-muted); }
+.coin-cell .coin-sym { font-size: .8125rem; font-weight: 600; color: var(--text-muted); }
 .star-btn, .more-btn { background: none; border: 0; cursor: pointer; color: var(--text-muted); font-size: 1.0625rem; line-height: 1; padding: 6px; border-radius: 8px; }
 .star-btn.on { color: #f5b301; }
 .more-btn { font-size: 1.25rem; font-weight: 700; }
@@ -859,10 +858,10 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .metric-box { border-radius: 10px; }
 
 @media (max-width: 640px) {
-  .hero-title { font-size: 1.5625rem; }
+  .hero-title { font-size: 1.625rem; }
   .hero-stats { flex-wrap: nowrap; gap: 8px; }
   .stat { flex: 1 1 0; padding: 8px 10px; }
-  .stat-label { font-size: .6875rem; white-space: nowrap; }
+  .stat-label { font-size: .75rem; }
   .stat-val { font-size: .875rem; }
   .hero-stats .stat-bag { display: none; }
 }
@@ -917,25 +916,26 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 
 
 /* ---------- Readability pass: one type scale, larger small text, roomier touch targets ---------- */
-.page-section h2 { font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 12px; }
-.page-section h3 { font-size: .9375rem; line-height: 1.35; margin: 18px 0 8px; }
+.page-section h2, .section-head h2, .flash-box h2, .bell-head h2, .feats > h2, .tool-nav h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 12px; }
+.page-section h3 { font-size: 1.125rem; line-height: 1.35; margin: 24px 0 8px; }
 .page-section > h2:first-child { margin-top: 0; }
-.coin-hero h1, .coin-title h1 { font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.02em; }
+.coin-hero h1, .coin-title h1 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.02em; }
 .metric-label { font-size: .75rem; line-height: 1.35; }
 .metric-val { font-size: .9063rem; }
 .tag-badge { font-size: .6875rem; padding: 2px 6px; border-radius: 5px; }
-.chart-caption { font-size: .75rem; margin-top: 6px; }
-.history-table th { font-size: .7188rem; }
-.history-table td { font-size: .8125rem; }
+.chart-caption { font-size: .8125rem; margin-top: 6px; }
+.history-table th { font-size: .8125rem; }
+.history-table td { font-size: .875rem; }
 .conv-table caption { font-size: .875rem; }
 .disclaimer { font-size: .75rem; line-height: 1.5; }
 .stat-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
 .notfound h1 { font-size: 1.875rem; letter-spacing: -0.02em; }
 
 @media (max-width: 640px) {
-  .coin-hero h1, .coin-title h1 { font-size: 1.375rem; }
+  .coin-hero h1, .coin-title h1 { font-size: 1.5rem; }
   .page-section { padding: 16px 14px; }
-  .page-section h2 { font-size: 1.0625rem; }
+  .page-section h2, .section-head h2, .flash-box h2, .bell-head h2, .feats > h2, .tool-nav h2 { font-size: 1.25rem; }
+  .page-section h3 { font-size: 1.0625rem; }
   .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Exchange prices and other 3-up metric rows: one labelled row each instead of cramped columns */
   body:not(.is-embed) .bento-metrics { grid-template-columns: 1fr; gap: 6px; }
@@ -1016,7 +1016,6 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 @media (max-width: 640px) {
   .coin-index.collapsed { max-height: 290px; overflow: hidden; mask-image: linear-gradient(#000 70%, transparent); }
 }
-@media (hover: none) { .kbd-hint { display: none; } }
 /* Brand kit page */
 .brand-lockup { margin: 18px 0 6px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 18px 50px -18px rgba(155, 92, 255, .55); }
 .brand-lockup img, .asset-card > img, .asset-card picture img { display: block; width: 100%; height: auto; }
@@ -1188,11 +1187,11 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
 .pip-sym { font-weight: 800; font-size: .8125rem; color: var(--text-primary); text-decoration: none; }
 .pip-price { font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; text-align: right; }
 .pip-price.is-stale { color: var(--text-muted); }
-.pip-foot { margin: 8px 0 0; display: flex; align-items: center; gap: 6px; font-size: .6875rem; color: var(--text-muted); }
+.pip-foot { margin: 8px 0 0; display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--text-muted); }
 
 /* ---------- Newsflash and move alerts (assets/flash.js) ---------- */
 .flash-box { margin: 18px 0 12px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-secondary); }
-.flash-box h2 { font-size: 1.0625rem; margin: 0 0 8px; }
+.flash-box h2 { margin: 0 0 8px; }
 .flash-list { list-style: none; margin: 0; padding: 0; min-height: 4.6em; display: flex; flex-direction: column; gap: 6px; }
 .flash-item { display: flex; gap: 8px; align-items: baseline; font-size: .875rem; line-height: 1.45; }
 .flash-item time { font-size: .75rem; color: var(--text-muted); flex: none; }
@@ -1300,7 +1299,7 @@ p.prose { max-width: 75ch; }
 .cx-plot line{stroke:var(--border);stroke-dasharray:2 4;vector-effect:non-scaling-stroke}
 .cx-area{fill:currentColor;fill-opacity:.1}
 .cx-line{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.cx-y,.cx-x{font: .6875rem/1.2 var(--font-mono);color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cx-y,.cx-x{font: .75rem/1.2 var(--font-mono);color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cx-y{display:flex;flex-direction:column;justify-content:space-between;text-align:right}
 .cx-x{display:flex;justify-content:space-between;gap:8px}
 .cx-cross{position:absolute;top:0;bottom:0;border-left:1px dashed var(--text-muted);pointer-events:none}
@@ -1315,7 +1314,7 @@ p.prose { max-width: 75ch; }
 
 
 .qv-hold .metric-label + .qv-hold-row + .metric-label { margin-top: 10px; display: block; }
-.bag-pnl { font: 700 .6563rem var(--font-mono); }
+.bag-pnl { font: 700 .75rem var(--font-mono); }
 .qv-hold .bag-pnl { font-size: .8125rem; }
 @media (max-width: 640px) { .show-bag .bag-cell { flex-wrap: wrap; row-gap: 4px; } }
 
@@ -1369,7 +1368,7 @@ html.tv-on, html.tv-on body { overflow: hidden; }
 
 /* Time Machine (coin pages) */
 .tm-form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 8px 0 12px; }
-.tm-form label { display: grid; gap: 4px; font-size: .75rem; font-weight: 600; color: var(--text-secondary); }
+.tm-form label { display: grid; gap: 4px; font-size: .8125rem; font-weight: 600; color: var(--text-secondary); }
 .tm-form label { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .tm-form :is(input, select) { max-width: 100%; }
 .tm-form input { width: 160px; }
@@ -1408,7 +1407,7 @@ button.screen-chip{border:1px solid var(--line);cursor:pointer;min-height:32px}
 /* Big-order cost box on coin pages (assets/depth.js) */
 .depth-scroll{overflow-x:auto;max-width:100%}
 .depth-table caption{text-align:left;padding:0 0 6px;font-size: .8125rem;color:var(--text-secondary)}
-.depth-best{margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--accent-glow);font: 600 .6875rem var(--font-mono);white-space:nowrap}
+.depth-best{margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--accent-glow);font: 600 .75rem var(--font-mono);white-space:nowrap}
 /* Buyers vs sellers (assets/flow.js) and when it moves (assets/moves.js) on coin pages; space reserved for the script */
 .flow-out{min-height:300px}.moves-out{min-height:340px}.walls-out{min-height:420px}@media(max-width:560px){.flow-out{min-height:440px}.moves-out{min-height:430px}.walls-out{min-height:500px}.walls-out.is-long{min-height:590px}}
 /* Spike check (coin pages, Dec 3): room for the summary lines before the minute prices arrive. */
@@ -1428,7 +1427,7 @@ button.screen-chip{border:1px solid var(--line);cursor:pointer;min-height:32px}
    no text under 10 px, long notes stay near 75 characters a line, and the home shortcuts take one swipeable row on phones. */
 .star-btn, .more-btn { min-width: 28px; min-height: 28px; }
 .th-sort { min-height: 24px; }
-.ex-badge { font-size: .625rem; }
+.ex-badge { font-size: .75rem; }
 .gap-note, .disclaimer { max-width: 75ch; }
 .cite-text { flex: 1 1 100%; margin: 0; resize: none; line-height: 1.4; field-sizing: content; }
 main :not(pre) > code { overflow-wrap: anywhere; }
@@ -1440,7 +1439,6 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 @media (max-width: 560px) { body:not(.is-embed) .pairs-table, body:not(.is-embed) .pairs-table thead, body:not(.is-embed) .pairs-table tbody { display: block; }
   .pairs-table tr { display: grid; grid-template-columns: 1fr 1fr; } .pairs-table thead th:first-child { display: none; } .pairs-table thead th { grid-column: 1 / -1; text-align: left; }
   .pairs-table td.col-left { grid-column: 1 / -1; white-space: normal; padding-bottom: 2px; } .pairs-table td { text-align: left; } }
-@media (pointer: coarse) { .site-footer { line-height: 2; } }
 
 /* ---------- Quality pass (Nov 28): stale prices readable, coin hero steady on phones ---------- */
 /* A dimmed (opacity) snapshot price failed contrast on the Light theme whenever live feeds were slow or blocked. */
@@ -1497,18 +1495,16 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 /* ---------- Optimization pass (Nov 28) ---------- */
 /* The footer's "Cookie settings" button sat inside a sentence but, unlike the links around it, is a button, so it
    needs a 24 px tap target (WCAG 2.5.8; Lighthouse target-size flagged it on every page). */
-.site-footer .link-btn { padding: 4px 0; margin: -4px 0; } /* taller tap area, same line height */
 /* Long addresses in running text (the stream-overlay link on /widgets/) ran past the card on phones and were cut
    off, hiding the part that matters (&overlay=1). Let them break anywhere instead. */
 p code, li code { overflow-wrap: anywhere; }
 
 /* ---------- Readability pass (Nov 30): feed badges readable, 24 px tap height on phones ---------- */
-.feed-badge { font-size: .6875rem; }
+.feed-badge { font-size: .75rem; }
 @media (pointer: coarse) {
   /* inline padding grows the tap area without moving the text */
   .breadcrumb { line-height: 24px; } /* wrapped lines keep their tap areas apart */
   .breadcrumb a { padding-block: 5px; }
-  .site-footer a:not(.link-btn) { padding-block: 4.5px; }
 }
 
 /* Link to a moment (coin pages, Dec 3): room for the date-time picker and the share link. */
@@ -1563,7 +1559,8 @@ code, pre, kbd, samp { font-family: var(--font-code); }
 
 
 /* Reading size: running text 16 px with 1.55 line spacing, lines under about 70 characters. */
-.hero-sub, .hero-facts, .hero-fact, .page-section > p, .prose p { font-size: 1rem; line-height: 1.55; }
+.hero-sub, .hero-facts, .hero-fact, .page-section > p, .prose p, .prose li, .gap-note, .bell-lede, .tm-year, .tm-out > .tm-line:first-child { font-size: 1rem; line-height: 1.55; }
+p.disclaimer { font-size: .875rem; }
 .hero-facts { max-width: 66ch; color: var(--text-primary); }
 .hero-fact { margin: 10px 0 0; max-width: 62ch; color: var(--text-primary); text-wrap: pretty; }
 .hero-fact:empty { display: none; }
@@ -1711,7 +1708,7 @@ body:has(.menu-pop[open]) .consent-bar { visibility: hidden; } /* it would cover
 .hero-head .hero-actions .action-btn { flex: 1 1 auto; }
 #cpFav[aria-pressed="true"] .ico, .qv-actions [aria-pressed="true"] .ico { fill: currentColor; }
 .tool-nav { margin: 16px 0 2px; }
-.tool-nav h2 { margin: 0 0 8px; font-size: 1.0625rem; }
+.tool-nav h2 { margin: 0 0 8px; }
 .tool-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .tool-grid a { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); font-size: .8125rem; font-weight: 600; line-height: 1.25; text-decoration: none; }
 .tool-grid .ico { width: 1.375rem; height: 1.375rem; color: var(--accent); }
@@ -1888,3 +1885,21 @@ body:not(.is-embed) :is(.stat, .metric-box, .tag-badge, .ex-strip):not(.widget-p
   .compare-table thead { position: sticky; top: 0; z-index: 2; }
 }
 @media (min-width: 900px) { body:is([data-page="sector"], [data-page="compare"], [data-page="market"], [data-page="convert"]) main { max-width: 1080px; } }
+
+/* ---------- Text you can scan (batch 5, Dec 28, 2026) ----------
+   Headings 20 and 17 px on phones, answers 16, notes 14, labels 13, nothing under 12. Widgets keep their own sizes. */
+body:not(.is-embed) :is(.chg-pill, .metric-label, .tag-badge) { font-size: .8125rem; }
+:is(h2, h3) > .muted { font-size: .875rem; font-weight: 500; letter-spacing: 0; }
+.fold > summary h3, .fold > summary > span { font-size: 1rem; }
+.gap-note, .bell-lede, .hero-sub, .page-section > p, .page-section.prose p, .fold-in > p, .flash-box > p { max-width: 66ch; }
+.prose p + p, p.prose + p.prose, .prose ul + p, .prose ol + p, .prose p + ul, p.prose + .table-wrap, .page-section > p + .table-wrap { margin-top: 12px; }
+.prose :is(ul, ol), .page-section > ul { padding-left: 1.2em; }
+.prose ul.brand-rules { margin-left: 0; }
+.page-section :is(h2, h3) > a[href^="#"] { color: inherit; text-decoration: none; }
+.pop-title:not(.pop *) { margin: 16px 0 6px; }
+.foot-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 0 24px; margin: 14px 0; }
+.foot-cols ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.foot-cols :is(a, .link-btn) { display: inline-flex; align-items: center; min-height: 40px; padding: 0; font-size: .875rem; color: var(--text-secondary); text-decoration: none; }
+.foot-cols :is(a, .link-btn):hover { color: var(--text-primary); text-decoration: underline; }
+.notfound .search-box { max-width: 420px; margin: 0 auto 18px; display: flex; gap: 8px; }
+.notfound .search-box input { flex: 1; min-width: 0; }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="text-scale" content="scale" />
-  <link rel="preload" href="/assets/app.min.css?v=5ca70a0541" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=943fafad0d" as="style" />
   <title>Page not found | CryptoPriceTicker.com</title>
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
@@ -28,8 +28,8 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=5ca70a0541" />
-  <script src="/assets/consent.min.js?v=c0d34efffc" defer></script>
+  <link rel="stylesheet" href="/assets/app.min.css?v=943fafad0d" />
+  <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
 </head>
 <body data-page="404">
   <header class="topbar">
@@ -49,7 +49,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
             <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg>Compare coins</a>
             <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#race"/></svg>Coin Race</a>
             <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Converter</a>
-            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg>Website widget</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg>Free website widget</a>
             <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg>About and data</a>
             <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#help"/></svg>Help and questions</a>
           </div>
@@ -59,8 +59,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   </header>
   <main class="container notfound">
     <img class="notfound-mark" src="/brand/mark.svg" width="112" height="112" alt="" />
-    <h1>404 — page not found</h1>
-    <p>This page doesn't exist (or a coin was renamed). Live prices for 110+ coins are on the home page.</p>
+    <h1>We can't find that page</h1>
+    <p>The address may be mistyped, or the coin may have a new name. Look for it here:</p>
+    <form class="search-box" action="/" role="search"><input type="search" name="q" class="form-input" aria-label="Search coins" placeholder="Search coins" /><button type="submit" class="action-btn">Search</button></form>
     <p class="hero-actions" style="justify-content:center"><a class="action-btn btn-accent" href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg>Live crypto prices</a><a class="action-btn" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#heatmap"/></svg>Market heatmap</a><a class="action-btn" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Converter</a></p>
     <p class="coin-index" style="justify-content:center">
       <a href="/coin/btc/">Bitcoin</a><a href="/coin/eth/">Ethereum</a><a href="/coin/sol/">Solana</a>

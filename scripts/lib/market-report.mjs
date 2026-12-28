@@ -10,7 +10,7 @@ import { fold, jumpNav } from "./fold.mjs";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { ROOT } from "./registry.mjs";
 import { median } from "./median.mjs";
-import { ico } from "./nav.mjs";
+import { ico, siteFooter } from "./nav.mjs";
 import { corrText } from "./format.mjs";
 
 const KEEP = 12;
@@ -250,14 +250,14 @@ export function buildMarketReport(h) {
   const asOf = longDate(w.week);
   const boards = !b.yearCount ? "" : `
     <section class="page-section prose" aria-labelledby="year-h" id="year">
-      <h2 id="year-h">Where each coin stands over the year</h2>
+      <h2 id="year-h">Year rankings</h2>
       <p>Rankings from daily closes to ${asOf}. The 52-week tables cover the ${b.yearCount} coins with a full year of data. The correlation and volatility tables cover every coin with those figures, and stablecoins are listed separately. A fall of 50% needs a 100% rise to get back to where it started, so the last column of the first table shows the rise each coin would need to regain its 52-week high.</p>
     </section>
 ${boardSection("farthest-from-high", "Furthest below their 52-week high", `The coins whose ${asOf} close was furthest below their highest close of the past 52 weeks.`,
-  board("farthest-from-high", "Coins furthest below their 52-week high, with the date of the high and the rise needed to regain it", [["Below high"], ["52-week high", true], ["Rise to regain"]], b.farthest,
+  board("farthest-from-high", "Coins furthest below their 52-week high, with the date of the high and the rise needed to regain it", [["From 52-week high"], ["52-week high", true], ["Rise to regain"]], b.farthest,
     r => [[pill(r.below)], [`${usd(r.st.high52w)}<br><span class="muted">${longDate(r.st.high52wDate)}</span>`, true], [pct1(r.regain)]]))}
 ${boardSection("nearest-high", "Closest to their 52-week high", "The coins whose latest close was nearest their highest close of the past 52 weeks (0% means the latest close was the high).",
-  board("nearest-high", "Coins closest to their 52-week high", [["Below high"], ["52-week high", true], ["1 year"]], b.nearest,
+  board("nearest-high", "Coins closest to their 52-week high", [["From 52-week high"], ["52-week high", true], ["1 year"]], b.nearest,
     r => [[pill(r.below)], [`${usd(r.st.high52w)}<br><span class="muted">${longDate(r.st.high52wDate)}</span>`, true], [pill(r.st.change1y)]]))}
 ${b.fall.length ? boardSection("largest-fall", "Largest fall within the year", "The biggest drop from one daily close to a later, lower daily close within the past 52 weeks, and when it happened.",
   fold({ icon: "table", plain: true, title: `Show the ${b.fall.length} coins`, body: board("largest-fall", "Coins with the largest fall between daily closes within the year", [["Largest fall"], ["From", true], ["To", true]], b.fall,
@@ -266,7 +266,7 @@ ${b.independent.length ? boardSection("least-tied-to-bitcoin", "Least tied to Bi
   fold({ icon: "table", plain: true, title: `Show the ${b.independent.length} coins`, body: board("least-tied-to-bitcoin", "Coins whose daily moves had the lowest 90-day correlation with Bitcoin", [["Correlation"], ["30d", true]], b.independent,
     r => [[corrText(r.st.corrBtc90d)], [pill(r.st.change30d), true]]) })) : ""}
 ${b.calm.length ? boardSection("calmest", "Calmest and wildest over 30 days", `Volatility shows how widely a price swings: lower means steadier. These are the daily moves of ${b.volCount} coins over the last 30 days, scaled to a full year. The calmest ten come first, then the wildest ten.`,
-  fold({ icon: "table", plain: true, title: `Show the ${b.calm.length} calmest and ${b.wild.length} wildest`, body: board("calmest", "The ten coins with the lowest 30-day volatility", [["Volatility"], ["30d", true]], b.calm, r => [[`${r.st.volatility30d.toFixed(1)}%`], [pill(r.st.change30d), true]]) + "\n      " +
+  fold({ icon: "table", plain: true, title: `Show the ${b.calm.length} calmest and ${b.wild.length} wildest`, body: `<p class="pop-title">Ten calmest</p>\n      ` + board("calmest", "The ten coins with the lowest 30-day volatility", [["Volatility"], ["30d", true]], b.calm, r => [[`${r.st.volatility30d.toFixed(1)}%`], [pill(r.st.change30d), true]]) + `\n      <p class="pop-title">Ten wildest</p>\n      ` +
   board("wildest", "The ten coins with the highest 30-day volatility", [["Volatility"], ["30d", true]], b.wild, r => [[`${r.st.volatility30d.toFixed(1)}%`], [pill(r.st.change30d), true]]) })) : ""}
 ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How far each US-dollar stablecoin's daily close strayed from $1.00 over the past 52 weeks, widest first.",
   fold({ icon: "table", plain: true, title: `Show the ${b.stable.length} stablecoins`, body: board("stablecoin-pegs", "Lowest and highest daily close of each stablecoin over 52 weeks and the widest move away from one dollar", [["Lowest close"], ["Highest close"], ["Widest from $1"]], b.stable,
@@ -278,8 +278,10 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
     <section class="page-section prose" aria-labelledby="ytd-h" id="year-to-date">
       <h2 id="ytd-h"><a href="#year-to-date">${y.full ? `Crypto in ${y.yr}: performance for the full year` : `Crypto in ${y.yr} so far: year-to-date performance`}</a></h2>
       <p>From the ${longDate(y.start)} close to the ${longDate(y.end)} close, ${list([`Bitcoin ${moved(y.btc)}`, y.eth !== null && `Ethereum ${moved(y.eth)}`].filter(Boolean))}. Of the ${y.n} coins tracked here with a close on both dates (stablecoins excluded), ${y.up} rose and ${y.down} fell; the median coin ${moved(y.median)}. The best performer was ${coinLink(y.best[0].c.sym)}, which ${moved(y.best[0].chg)}, and the worst was ${coinLink(y.worst[0].c.sym)}, which ${moved(y.worst[0].chg)}.${y.hi ? ` Bitcoin's highest daily close of ${y.yr} was ${usd(y.hi[0])} on ${longDate(y.hi[1])} and its lowest was ${usd(y.lo[0])} on ${longDate(y.lo[1])}.` : ""}${y.sectors.length > 1 ? ` By sector median, ${esc(y.sectors[0].name)} did best (${pctText(y.sectors[0].med)}) and ${esc(y.sectors[y.sectors.length - 1].name)} did worst (${pctText(y.sectors[y.sectors.length - 1].med)}).` : ""}</p>
-      ${board("ytd-best", `The five coins with the largest change in ${y.yr} to ${longDate(y.end)}`, [[`${y.yr}`]], y.best, r => [[pill(r.chg)]])}
-      ${board("ytd-worst", `The five coins with the lowest change in ${y.yr} to ${longDate(y.end)}`, [[`${y.yr}`]], y.worst, r => [[pill(r.chg)]])}
+      <p class="pop-title">Five best of ${y.yr}</p>
+      ${board("ytd-best", `The five coins with the largest change in ${y.yr} to ${longDate(y.end)}`, [[`Change in ${y.yr}`]], y.best, r => [[pill(r.chg)]])}
+      <p class="pop-title">Five worst of ${y.yr}</p>
+      ${board("ytd-worst", `The five coins with the lowest change in ${y.yr} to ${longDate(y.end)}`, [[`Change in ${y.yr}`]], y.worst, r => [[pill(r.chg)]])}
     </section>`;
 
   const title = "Weekly Crypto Market Report: Gainers, Losers & Sectors";
@@ -350,7 +352,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
       </div>
       <p class="hero-actions"><a class="action-btn btn-accent" href="/">${ico("prices")}Live prices</a> <a class="action-btn" href="#year">${ico("report")}Year rankings</a></p>
       <details class="feed-sub">
-        <summary class="action-btn">${ico("report")}Get this report every week</summary>
+        <summary class="action-btn">${ico("report")}Follow this report in a feed reader</summary>
         <div style="margin-top:10px;max-width:560px;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-secondary);color:var(--text-secondary);display:grid;gap:10px">
           <p>A new report comes out every Monday. Paste this feed address into a feed reader app (Feedly, Inoreader, NetNewsWire or any other) and each week's report shows up there.</p>
           <p style="display:flex;gap:8px"><input type="text" class="sync-input" style="flex:1;min-width:0;margin:0" id="feedUrl" readonly aria-label="Feed address" value="${feedUrl}" /><button type="button" class="action-btn" data-action="copy" data-target="feedUrl" data-msg="Feed address copied.">${ico("copy")}Copy</button></p>
@@ -401,9 +403,7 @@ ${archive ? `
     </section>
   </main>
 
-  <footer class="container site-footer" style="padding-top:0">
-    <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a> — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
-  </footer>
+  ${siteFooter()}
 </body>
 </html>
 `;

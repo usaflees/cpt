@@ -98,7 +98,7 @@ function routes(page, R, hits) {
   await p.selectOption('#spikesMin', '5');
   await p.waitForTimeout(300);
   const t2 = await text();
-  check(/No one-exchange spikes of that size\. The furthest any exchange went beyond the others was 4\.0% \(Coinbase's high/.test(t2) && /No minute moved that much/.test(t2), `5% threshold: ${t2.slice(0, 500)}`);
+  check(/No spike of that size on just one exchange\. The furthest any exchange went beyond the others was 4\.0% \(Coinbase's high/.test(t2) && /No minute moved that much/.test(t2), `5% threshold: ${t2.slice(0, 500)}`);
   check(hits.length === before, 'changing the threshold fetched again');
   await p.click('#spikesForm button[type=submit]'); await p.waitForTimeout(800);
   await p.waitForFunction(n => document.querySelectorAll('#spikesOut tbody tr').length === 0 && /Checked/.test(document.getElementById('spikesOut').textContent), null, { timeout: 15000 }).catch(() => {});

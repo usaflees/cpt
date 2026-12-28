@@ -13,14 +13,14 @@ const PAGES = [
   ["/compare/", "compare", "Compare coins", "Pick two coins to see which did better."],
   ["/race/", "race", "Coin Race", "Pick up to six coins and watch who gains."],
   ["/convert/", "convert", "Converter", "Type an amount in any coin or currency."],
-  ["/widgets/", "widget", "Website widget", "Pick coins, copy the HTML to your site."]
+  ["/widgets/", "widget", "Free website widget", "Pick coins, copy the HTML to your site."]
 ];
 // On the home page itself.
 const HERE = [
   ["#gaps-h", "gap", "Exchange price gaps", "Where one coin costs more than elsewhere."],
   ["#liqBox", "bolt", "Live liquidations", "Futures bets closed by force, live."],
   ["#bell-brief", "landmark", "Bell Brief", "US releases that can move crypto."],
-  ["#flash-h", "flash", "Newsflash", "Sharp moves and new 24-hour highs or lows."],
+  ["#flash-h", "flash", "Unusual moves", "Sharp moves and new 24-hour highs or lows."],
   ["#claim", "check", "Fact-check a claim", "Type a claim: True, False or Depends."],
   ["#prices", "search", "Search in plain words", "Type “AI coins up 5% today” in the box."]
 ];
@@ -123,6 +123,17 @@ ${bare ? "" : `    ${home ? HOME_SEARCH : SEARCH}
     </div>
 ` : ""}  </header>`;
 }
+
+// The footer of every page: the tools, then what there is to know about the site.
+const FOOT = [["Tools", PAGES.map(([href, , label]) => [href, label])],
+  ["Site", [["/about/", "About and data"], ["/trust/", "Trust and safety"], ["/accessibility/", "Accessibility"], ["/brand/", "Brand kit"], ["https://github.com/usaflees/cpt", "Public source code"]]]];
+export const siteFooter = (home = false) => `<footer class="container site-footer">
+    <p><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" />${home ? "CryptoPriceTicker.com" : `<a href="/">CryptoPriceTicker.com</a>`}: live crypto prices from Coinbase, Binance and Kraken. No login, no ads.</p>
+    <nav class="foot-cols" aria-label="Footer">${FOOT.map(([title, links]) => `
+      <div><p class="menu-title">${title}</p><ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}${title === "Site" ? `<li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li>` : ""}</ul></div>`).join("")}
+    </nav>
+    <p class="disclaimer">Not financial advice. Prices come from the exchanges' public feeds and may be delayed or wrong.</p>
+  </footer>`;
 
 // Coin pages: links to the page's own tools, all visible at once, on phones too. #price-alert opens the alert box
 // (assets/app.js initCoinPage).

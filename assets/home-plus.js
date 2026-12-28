@@ -184,7 +184,7 @@
     if (!$("syncModal")) document.body.insertAdjacentHTML("beforeend", `<div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
         <div class="modal-card">
           <div class="modal-head"><h2 id="syncTitle">Copy my list to another device</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
-          <p style="color:var(--text-secondary);font-size:.7813rem">Open this link on another device to copy your watchlist, bag quantities and buy prices there. They sit after the # sign, which browsers don't send to any website. Anyone with the link can see them, so keep it private.</p>
+          <p style="color:var(--text-secondary);font-size:.7813rem">Open this link on another device to copy your watchlist, holdings and buy prices there. They sit after the # sign, which browsers don't send to any website. Anyone with the link can see them, so keep it private.</p>
           <input type="text" class="sync-input" id="syncUrlInput" readonly aria-label="Sync link" />
           <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="action-btn btn-accent" data-action="copy" data-target="syncUrlInput" data-msg="Link copied.">Copy the link</button></div>
         </div>

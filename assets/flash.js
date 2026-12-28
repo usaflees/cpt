@@ -213,7 +213,7 @@
       const msg = `Your holdings are ${side} ${usd(bagRule[side])}: now ${usd(t)}`;
       api.beep();
       api.showToast(`🚨 ${msg}`);
-      api.notify(msg, "Portfolio alert from CryptoPriceTicker.com", "bag");
+      api.notify(msg, "Holdings alert from CryptoPriceTicker.com", "bag");
       api.bumpAppBadge();
       logAlert(msg, null);
     }
