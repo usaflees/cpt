@@ -26,6 +26,7 @@ const audit = theme => {
     if (parseFloat(s.borderTopWidth) < 1 || r < 3) out.push(`outline ${r.toFixed(2)}:1 on ${name(el)}`);
   }
   for (const el of all('.stat, .metric-box, .tag-badge, .ex-strip')) {
+    if (el.closest('.widget-preview-stage')) continue; // shows the widget as it is on other sites
     const c = rgb(getComputedStyle(el).borderTopColor);
     if (c[3] && parseFloat(getComputedStyle(el).borderTopWidth) > 0) out.push(`an outline on read-only ${name(el)}`);
   }
