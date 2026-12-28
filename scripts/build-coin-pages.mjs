@@ -1163,8 +1163,10 @@ function heatmapPage() {
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script src="/assets/theme-init.js"></script>
   <link rel="stylesheet" href="/assets/app.css" />
+  <link rel="stylesheet" href="/assets/heatmap.css" />
   <script src="/assets/coins.js" defer></script>
   <script src="/assets/app.js" defer></script>
+  <script src="/assets/heatmap.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body data-page="heatmap">
@@ -1468,11 +1470,11 @@ writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice
 // so an edit to app.css/app.js/coins.js/theme-init.js can't ship without updated links.
 // Stylesheets are served minified: assets/<name>.min.css is generated here from assets/<name>.css (the file to
 // edit), and every page links the .min.css (scripts/lib/minify-css.mjs; seo-lint checks the copy is current).
-const MIN_CSS = { "app.css": "app.min.css", "bell.css": "bell.min.css", "race.css": "race.min.css", "liq.css": "liq.min.css" };
+const MIN_CSS = { "app.css": "app.min.css", "bell.css": "bell.min.css", "race.css": "race.min.css", "liq.css": "liq.min.css", "heatmap.css": "heatmap.min.css" };
 // Scripts likewise (Dec 6): assets/<name>.min.js is generated from assets/<name>.js (the file to edit) by
 // scripts/lib/minify-js.mjs, and pages, meta tags, data-lazy-script and sw.js point at the .min.js. theme-init.js
 // is not listed: the build inlines it (below).
-const JS = ["app", "coins", "consent", "flash", "race", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "pricelist", "spikes", "screener", "depth", "flow", "moves", "walls", "liq", "lazy", "claim", "claim-box"];
+const JS = ["app", "coins", "consent", "flash", "race", "heatmap", "bell", "agent", "ondevice", "chart", "home-plus", "timemachine", "moment", "pricelist", "spikes", "screener", "depth", "flow", "moves", "walls", "liq", "lazy", "claim", "claim-box"];
 const MIN = { ...MIN_CSS, ...Object.fromEntries(JS.map(n => [n + ".js", n + ".min.js"])) };
 for (const [src, min] of Object.entries(MIN)) {
   const text = readFileSync(ROOT + "assets/" + src, "utf8");
@@ -1481,7 +1483,7 @@ for (const [src, min] of Object.entries(MIN)) {
 }
 const ASSETS = ["theme-init.js", ...Object.values(MIN)];
 const ver = Object.fromEntries(ASSETS.map(f => [f, createHash("sha256").update(readFileSync(ROOT + "assets/" + f)).digest("hex").slice(0, 10)]));
-const assetRe = new RegExp(String.raw`\/assets\/((?:app|bell|race|liq)(?:\.min)?\.css|theme-init\.js|(?:${JS.join("|")})(?:\.min)?\.js)(\?v=[0-9a-f]+)?`, "g");
+const assetRe = new RegExp(String.raw`\/assets\/((?:app|bell|race|liq|heatmap)(?:\.min)?\.css|theme-init\.js|(?:${JS.join("|")})(?:\.min)?\.js)(\?v=[0-9a-f]+)?`, "g");
 const htmlFiles = [];
 const walk = dir => readdirSync(ROOT + dir, { withFileTypes: true }).forEach(d => {
   if (d.name.startsWith(".") || d.name === "node_modules") return;
