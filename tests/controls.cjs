@@ -40,6 +40,8 @@ const audit = theme => {
   return [...new Set(out)];
 };
 
+// In the page itself: the table redraws when live prices change the order, and a row found just before that is gone.
+const show = (p, id) => p.evaluate(i => document.getElementById(i).scrollIntoView({ block: 'center' }), id);
 (async () => {
   const b = await chromium.launch();
   for (const path of PAGES) {
@@ -72,7 +74,7 @@ const audit = theme => {
     const ctx = await b.newContext({ viewport: { width: 320, height: 800 }, hasTouch: true, isMobile: true, locale: 'en-US' }), p = await ctx.newPage(); await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {});
     await p.goto(B + '/'); await p.waitForFunction(() => document.querySelectorAll('#tableBody tr[data-sym]').length >= 25);
     const no = p.locator('.consent-bar [data-consent="denied"]'); if (await no.isVisible().catch(() => false)) await no.click();
-    const star = p.locator('#row-ETH .star-btn'); await star.scrollIntoViewIfNeeded();
+    const star = p.locator('#row-ETH .star-btn'); await show(p, 'row-ETH');
     const s = await star.boundingBox(); await p.touchscreen.tap(s.x + s.width / 2, s.y - 6); await p.waitForTimeout(500);
     check(await star.getAttribute('aria-pressed') === 'true' && new URL(p.url()).pathname === '/', `a tap 6 px above the star did not star the coin (${p.url()})`);
     const price = await p.locator('#price-ETH').boundingBox();
@@ -86,7 +88,7 @@ const audit = theme => {
       return e.matches(':hover') && getComputedStyle(e).backgroundColor === getComputedStyle(t).color; });
     check(same, 'the filled button loses its fill under a mouse');
     await p.goto(B + '/'); await p.waitForFunction(() => document.querySelectorAll('#tableBody tr[data-sym]').length >= 25);
-    await p.locator('#mcap-ETH').scrollIntoViewIfNeeded(); await p.click('.menu-pop > summary'); await p.click('#vol-TRX'); await p.waitForTimeout(800);
+    await show(p, 'row-ETH'); await p.click('.menu-pop > summary'); await p.click('#vol-TRX'); await p.waitForTimeout(800);
     check(new URL(p.url()).pathname === '/' && !(await p.locator('.menu-pop[open]').count()), 'a click that closes the menu opened a coin');
     await p.close();
   }
