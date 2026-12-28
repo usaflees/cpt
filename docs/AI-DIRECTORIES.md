@@ -27,8 +27,9 @@ those pages; where a page did not say, the field is marked **not confirmed**.
    data (same digest).
 2. **Privacy policy URL.** Required by both (Claude: listing field and directory policy; OpenAI: `privacyPolicyURL`,
    "Required for MCP review"). Today the only privacy text is the section on `/about/` (heading id `privacy-h`). It
-   covers browser storage and analytics but not `/mcp` (what a request carries, that nothing is stored beyond the
-   per-minute counter in memory). Item 3 of the plan writes `/privacy/`; submit after it is live.
+   covers browser storage and analytics but not `/mcp` (what a request carries; the per-minute counter in memory; and,
+   once the `MCP_USAGE` binding exists, a count of calls per tool with method, name, protocol version and an error
+   flag, no IP address, arguments or answers, kept three months). Item 3 of the plan writes `/privacy/`; submit after it is live.
 3. **Terms of service URL.** OpenAI requires `termsOfServiceURL`. Item 3 writes `/terms/`.
 4. **Documentation URL.** Claude requires one "by your publish date" ("A blog post or help-center article is
    sufficient"). No page explains `/mcp` to a person today; only `llms.txt` line 37 mentions it. Suggested: an "Use it
