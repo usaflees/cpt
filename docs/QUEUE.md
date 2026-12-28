@@ -165,7 +165,9 @@ Offered in earlier sessions and never picked. Kept so nobody re-invents or re-of
 - **Access lock-down settings (code live Nov 23, PR #17).** Needs from the owner: the settings in
   `docs/knowledge/ACCESS.md` §3 (ruleset on `main`, Actions limits, account 2FA and token review, fewer connectors
   on Claude sessions).
-- **Redirect the 2022 site's remaining old addresses.** Done so far (Nov 2026): `/en/currencies/<coin>` → `/coin/<sym>/`,
+- **Redirect the 2022 site's remaining old addresses.** The shapes in Cloudflare's log are done (28 Dec, `docs/BACKLINKS.md`): coins under
+  their 2022 names, converter, contact, dated news lists. When PR 82 is live, add `/:lang/page/terms-conditions` → `/terms/`.
+  Done before that (Nov 2026): `/en/currencies/<coin>` → `/coin/<sym>/`,
   `/en`, `/ru`, `/rss`, and from the backlink audit `/en/crypto-news/*` and `/market-movers` → `/market/`, `/icos` → `/`
   (`docs/BACKLINKS.md`). Still needs from the owner: Search Console → Crawl stats → Not found (404) examples and
   Links → Top linked pages, to find any other old address shapes. Then add rules in the generator block "Old addresses

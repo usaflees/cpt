@@ -88,8 +88,31 @@ double slash (`cryptopriceticker.com//en/crypto-news/…`); Cloudflare folds it,
 | `/en/crypto-news/<id>/<slug>`, `/en/crypto-news/` | 404 | 301 → `/market/` (weekly market report: the site's dated news-like page) |
 | `/market-movers` | 404 | 301 → `/market/` (biggest movers) |
 | `/icos` | 404 | 301 → `/` |
-| `/en/currencies/<coin>` | 301 → `/coin/<ticker>/` (since Nov) | unchanged |
+| `/en/currencies/<coin>` | 301 → `/coin/<ticker>/` (since Nov) | unchanged; 28 Dec adds 2022 names, see below |
 | `http://`, `www.` | 301 → `https://cryptopriceticker.com/` | unchanged |
+
+## 28 Dec 2026: the remaining old address shapes
+Cloudflare's request log showed which old addresses crawlers and people still ask for. Each shape was run through the current rules:
+| Old address | Before | Now |
+| --- | --- | --- |
+| `/<lang>/currencies/<name>`, coin covered here under a newer name (Synthetix Network Token, Binance Coin, Elrond and 13 more) | 404 | 301 → the coin page (`OLD_NAMES` in the generator) |
+| `/<lang>/currencies/beam`, `/jupiter` | 301 → today's Beam and Jupiter | 404: in 2022 these names were other coins (the Mimblewimble Beam, Ethereum's Jupiter) |
+| `/<lang>/cryptocurrency-converter` | 404 | 301 → `/convert/` |
+| `/<lang>/archive-news/<date>`, `/<lang>/crypto-coins-news-headlines` | 404 | 301 → `/market/` |
+| `/<lang>/contact-us`, `/contact-us` | 404 | 301 → `/about/#contact-h` |
+| `/currency/<name>` | 404 | 301 → `/en/currencies/<name>`, then as above |
+| Coins not covered here; `/wallets/`, `/crypto-exchanges/`, `/mining-pools/`, `/crypto-mining-equipment`, `/_currency/`, `/blog/`, old pictures | 404 | 404, on purpose |
+| `/<lang>/page/terms-conditions` | 404 | 404 until a Terms page is live (PR 82), then redirect it there |
+
+- **Why most stay 404.** Google says to redirect only "when you have an equivalent replacement page"; a redirect to an unrelated page such as the
+  home page is treated as a soft 404, and 404s don't lower a site's crawl capacity
+  (developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors). The news rules (`/crypto-news/*` → `/market/`) help a
+  person who clicks an old link, but the stories aren't on the site, so Google may count them as soft 404s: expect no ranking gain.
+- **Chains.** `/tr/currencies/<coin>` goes through `/en/currencies/<coin>` first, so a coin not covered here is a 301 that ends in a 404.
+  Google counts the last answer. A direct rule for each language would need about 3,000 fixed rules, and Pages allows 2,000 (plus 100
+  patterns, counted from the first pattern in the file on, so the generator writes the fixed rules first and stops the build above either limit).
+- **Links checked again on 28 Dec** (page fetched, link present): two more ground.news articles, still linking to
+  `//en/crypto-news/47796/…` and `/57580/…`; a 2018 blog comment on evolvingseo.com, to the home page; an alphagrowth.io profile, to the home page.
 
 ## Owner steps (after this change is live)
 1. **Reindex the targets:** Search Console → URL Inspection → `https://cryptopriceticker.com/market/` → *Request
