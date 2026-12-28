@@ -17,6 +17,9 @@ const KRAKEN_PAGES = new Set(['/', '/coin/btc/', '/coin/eth/', '/coin/sol/', '/c
   const b = await chromium.launch(); const problems = []; const warnings = new Map(); let i = 0;
   const worker = async () => {
     const ctx = await b.newContext({ serviceWorkers: 'block' });
+    // Google's tag is answered here with an empty script: a dropped connection to Google failed a crawl on 6 Dec 2026, and
+    // 158 test visits a run don't belong in the site's analytics. smoke.cjs still loads the real one, CSP included.
+    await ctx.route(/^https:\/\/www\.googletagmanager\.com\//, r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
     while (i < paths.length) {
       const path = paths[i++]; const p = await ctx.newPage(); const local = [];
       if (!KRAKEN_PAGES.has(path)) await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {});

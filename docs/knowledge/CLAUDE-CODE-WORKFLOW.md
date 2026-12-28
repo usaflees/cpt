@@ -1,8 +1,9 @@
 # Working with Claude Code and Claude Duet on this site
 
-Updated 2026-12-27 from Anthropic's docs, the Claude Code changelog (to 2.1.358) and a review of all 100 pull requests
+Updated 2026-12-28 from Anthropic's docs, the Claude Code changelog (to 2.1.358) and a review of all 100 pull requests
 on this repo. Sources: [research/2026-12-27-opus-5-6.md](research/2026-12-27-opus-5-6.md) (tools and docs) and
-[research/2026-12-27-history-review.md](research/2026-12-27-history-review.md) (what happened here). Earlier rounds:
+[research/2026-12-27-history-review.md](research/2026-12-27-history-review.md) (what happened here), and every failed check with its cause in
+[research/2026-12-28-failed-checks.md](research/2026-12-28-failed-checks.md). Earlier rounds:
 [2026-11-18](research/2026-11-18-claude-code-and-duet.md), [2026-11-28](research/2026-11-28-guide-results.md).
 Model, effort and prompting live in [CLAUDE-MODEL.md](CLAUDE-MODEL.md); this file is how sessions are set up and how a
 feature gets from idea to live. The short version in [`.claude/rules/claude-workflow.md`](../../.claude/rules/claude-workflow.md)
@@ -41,23 +42,31 @@ skill called `ship`, `ship-local` or `steward`. Why the Duet thread didn't list 
    Two threads once fixed the same failed run (PRs 89 and 90).
 2. **For a new look, agree on a mockup first**, built with real site data. Then write code.
 3. **Write the finish line** in the PR or brief: what the visitor sees, on which pages, where each number comes from, and the
-   checks that prove it. Include 320 and 375 px, all three themes, no invented data, and layout shift measured on three
-   pages of each template you changed (no QA check measures it yet).
+   checks that prove it. Include 320 and 375 px, all three themes, no invented data, and layout shift at 375 px
+   (`tests/layout-shift.cjs` covers ten pages; add yours if its template isn't there).
 4. **Say what Claude can't see:** API limits and terms, owner decisions, account settings.
 5. **One thread, one feature, one draft PR** on a `claude/` branch. List open PRs that touch the same files. Any PR that
    touches `assets/`, `content/` or the page builder restamps all ~155 pages, so it overlaps every other such PR.
+   Don't start the branch name with `claude/seo-`: that prefix is the automated SEO run's, and CI refuses changes to scripts and redirects on it.
 6. **Adding or renaming a generated file or block?** Search for its old shape in `scripts/classify-change.mjs`,
    `tests/wait-deploy.sh`, `scripts/indexnow.mjs`, `content/page-dates.json`, `sw.js` and `scripts/seo-lint.mjs`, then
    run `node tests/classify.mjs`, which simulates a data refresh. Missing this stopped the 21 Dec refresh and left the site's data
    two weeks old.
 7. **Check what you changed as you go** (build, `seo-lint`, `links`), and run the full QA once at the end. Tests that read live
    prices use frozen data; layout tests use the longest coin name.
-8. **Merge main once, just before the review.** Rebuild generated pages and `FACTS.md`; never hand-resolve them.
+8. **Merge main once, just before the review.** Rebuild generated pages and `FACTS.md`; never hand-resolve them. Commit what the build changed
+   before pushing: a push with old generated pages failed three times.
 9. **One fresh review** by a subagent that didn't write it, using `REVIEW.md`: gaps that affect correctness, users or `CLAUDE.md` rules, plus
    "which sentences on the page aren't true in the code?" and "what else reads the files this changes?". Check each finding, fix
    what's real, list the rest in the PR.
 10. **Stay in the turn until Site checks answers.** A PR with no checks is untested, usually because it conflicts with
-    `main`. One based on another PR's branch is only tested against that branch: point it at `main` before going live. If a live-price test fails, re-run once; the second time, fix the test in its own PR.
+    `main`. One based on another PR's branch is only tested against that branch: point it at `main` before going live.
+    - **Red?** Read the reason without the log: `gh api repos/usaflees/cpt/check-runs/<job id>/annotations`. Then run
+      `node scripts/ci-history.mjs`. A first failure with an outside cause (an exchange, Google) may be re-run once, with its failing
+      line in the PR. A check that has failed before gets its cause found, not a re-run: the home-table filter check
+      failed seven times and was re-run until green four times, and the cause was a 24 h change that really flipped between exchanges on the page.
+    - **A new or changed test:** use made-up prices (`tests/fixtures/fake-feeds.cjs`), print what it saw when it fails, and expect
+      what CI's browser does: it denies notifications, and Playwright can't stand in for requests a service worker answers.
 11. **Going live** follows [`go-live`](../../.claude/skills/go-live/SKILL.md). The same PR carries its one line in `STATE.md`, its `QUEUE.md`
     tick and any `DECISIONS.md` row: notes left for later weren't written for 15 releases in a row.
 

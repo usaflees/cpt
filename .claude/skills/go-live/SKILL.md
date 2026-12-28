@@ -14,8 +14,8 @@ fix the cause, and start that step again. Merging to `main` deploys the site wit
 2. **Pull request.** Push the working branch (never `main`): `git push -u origin <branch>`. Merge the latest `main` once, rebuild,
    and check that no other open PR changes the same files. The PR includes its own line in `docs/knowledge/STATE.md`, its tick in
    `docs/QUEUE.md`, and a `docs/knowledge/DECISIONS.md` row for any choice that isn't obvious.
-3. **Site checks must be green on the PR's last commit,** "Full QA" included. That job runs the browser tests against a real
-   browser and live prices, and it runs on pull requests only. A PR with no checks usually conflicts with
+3. **Site checks must be green on the PR's last commit,** all three "Full QA" parts included. They run the browser tests against a real
+   browser and live prices, on pull requests only. A PR with no checks usually conflicts with
    `main` and is untested. If its base is another PR's branch, green means tested against that branch only: point it at `main` and wait for a new run.
 4. **Preview QA, where this session can reach it:** `bash tests/wait-deploy.sh https://<alias>.cryptopriceticker.pages.dev`, then
    `bash tests/run.sh` with that URL. The alias is the branch name in lower case, with everything except letters and digits
