@@ -424,6 +424,9 @@ Confidence: **official** (the platform's own docs), **measured** (on this site),
 
 ## links (10)
 
+- ✅ **Google's link-spam policy names keyword-rich, hidden or low-quality links in distributed widgets, widely distributed footer links, and links required by terms of use.**
+  → Widget and badge credit links are brand-only, optional and nofollow; seo-lint checks the tag.
+  _2026-12-28 · official · `links-widget-policy` · [2026-10-30-seo-tactics-2026.md](research/2026-10-30-seo-tactics-2026.md), [2026-10-30-growth-launch.md](research/2026-10-30-growth-launch.md)_
 - 👤 **HARO (free, run by Featured): of 1,742 first pitches 2-14 Dec 2026, 28% were returned as AI-written; of 152 source mentions, 49% carried a followed link. Source of Sources: 34% of queries came from independent sites in Sep-Dec 2026.**
   → Journalist requests are a real link source for a data site, but answers must be in the owner's own words (plan step 18).
   _2026-12-16 · claim · re-check by 2027-03-01 · `haro-rejects-ai-pitches` · [growth-onomics.com](https://growth-onomics.com/haro-alternatives), [alexbrod.com](https://alexbrod.com/writing/brand-expression/sos-feed-2026)_
@@ -451,9 +454,6 @@ Confidence: **official** (the platform's own docs), **measured** (on this site),
 - 👤 **Launch venues remove posts that read as generated or break self-promotion rules.**
   → Owner posts in own words, following each venue's rules (LAUNCH-KIT.md).
   _2026-10-30 · reported · `links-launch-venues` · [2026-10-30-growth-launch.md](research/2026-10-30-growth-launch.md)_
-- ✅ **Google's link-spam policy names keyword-rich links in distributed widgets and links required by terms of use.**
-  → Widget credit links are brand-only and optional.
-  _2026-10-30 · official · `links-widget-policy` · [2026-10-30-seo-tactics-2026.md](research/2026-10-30-seo-tactics-2026.md), [2026-10-30-growth-launch.md](research/2026-10-30-growth-launch.md)_
 
 ## performance (20)
 

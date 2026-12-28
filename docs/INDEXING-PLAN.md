@@ -73,9 +73,9 @@ themselves stay out of this public repo; this file records what they mean and wh
   to now redirect; reindex `/market/`. Analysis, disavow draft and rules: `docs/BACKLINKS.md`.
 - **Links:** the site has 0 referring domains. LiveCoinWatch has 500 in the same export, but 10 of them supply 74% of
   its 34,385 links: small exchanges and coin projects that link site-wide (footers, price widgets on every market
-  page), plus Telegram, Bitcointalk and blogs. Our widget's credit link works the same way, so the cheapest first
-  links are widget embeds on small exchanges, coin projects and crypto blogs (queued: a "price data by" badge for
-  them on /widgets/), and the GitHub repo link (A7).
+  page), plus Telegram, Bitcointalk and blogs. Our widget and badge links are `nofollow` since 28 Dec (link-spam
+  policy), so embeds on small exchanges, coin projects and crypto blogs bring visitors, not ranking credit. Links that
+  count are ones a site writes itself, such as a quoted figure, and the GitHub repo link (A7).
 
 ## What the exports say
 - **Only the home page is indexed.** Every other sitemap URL is "Discovered – currently not indexed": Google

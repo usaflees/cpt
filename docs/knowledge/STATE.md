@@ -25,7 +25,7 @@ What's live now. Update it in the same pull request as the change (one line is e
   sourced background on all 114 coins (how it works, supply, key dates, sources) above the tools, related coins. The seven lower boxes load on scroll (`assets/lazy.js`).
 - **Sector hubs:** dated lead, summary against Bitcoin, table, a written guide (how the coins differ, how the list is chosen), month by month, and one
   line per coin on what it does. **Comparison pages:** a written "What is the difference" section above the figures.
-- **Widgets:** three layouts, three site themes plus "Auto", stream overlay (`/embed/?overlay=1`), a "Prices by" badge.
+- **Widgets:** three layouts, three site themes plus "Auto", stream overlay (`/embed/?overlay=1`), a "Prices by" badge; every credit link is `nofollow`.
 - **For AI:** `/mcp` (MCP 2026-07-28 and older handshakes; every answer carries a page link and date; "answer like an auditor" skill;
   `check_price_claim`; since 0.3.0 also a coin's move against the market, any two dates, rankings and correlation; 0.4.0 adds CME Bitcoin and Ether futures positioning from the CFTC), an AI Catalog and server cards, WebMCP tools and on-device answers in supporting browsers. The MCP Registry listing is
   still 0.1.0; a new one needs the owner's yes.
