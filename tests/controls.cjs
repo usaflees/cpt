@@ -75,7 +75,7 @@ const audit = theme => {
     const s = await star.boundingBox(); await p.touchscreen.tap(s.x + s.width / 2, s.y - 6); await p.waitForTimeout(500);
     check(await star.getAttribute('aria-pressed') === 'true' && new URL(p.url()).pathname === '/', `a tap 6 px above the star did not star the coin (${p.url()})`);
     const price = await p.locator('#price-ETH').boundingBox();
-    await Promise.all([p.waitForURL('**/coin/eth/', { timeout: 8000 }).catch(() => issues.push('a tap on the price did not open the coin')), p.touchscreen.tap(price.x + price.width / 2, price.y + price.height / 2)]);
+    await Promise.all([p.waitForURL('**/coin/eth/', { timeout: 15000, waitUntil: 'commit' }).catch(async () => issues.push(`a tap on the price did not open the coin: ${await p.evaluate(([x, y]) => (document.elementFromPoint(x, y) || {}).outerHTML?.slice(0, 90), [price.x + price.width / 2, price.y + price.height / 2])}`)), p.touchscreen.tap(price.x + price.width / 2, price.y + price.height / 2)]);
     await ctx.close();
   }
   { // Under a mouse

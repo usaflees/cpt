@@ -1981,8 +1981,8 @@
     const el = e.target.closest("[data-action]");
     if (el && actions[el.dataset.action]) return actions[el.dataset.action](el);
     // Home table: a tap anywhere else on a row opens its coin.
-    const row = e.target.closest("#tableBody tr[data-sym]");
-    if (row && !e.closedPop && !(e.ctrlKey || e.metaKey || e.shiftKey) && !e.target.closest(".col-star, .col-more, .col-bag, a, button") && !String(getSelection())) row.querySelector(".coin-cell").click();
+    const row = e.target.closest("#tableBody tr[data-sym]"), picked = getSelection();
+    if (row && !e.closedPop && !(e.ctrlKey || e.metaKey || e.shiftKey) && !e.target.closest(".col-star, .col-more, .col-bag, a, button") && !(picked.type === "Range" && picked.containsNode(row, true))) row.querySelector(".coin-cell").click();
   });
 
   document.addEventListener("change", e => {
