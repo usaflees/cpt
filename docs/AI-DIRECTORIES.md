@@ -149,7 +149,11 @@ with a second stats prompt, such as "What was Bitcoin's largest fall this year?"
 
 "No ads" is true today; if ads ever go on the site (CLAUDE.md goal 4), edit both listings the same day.
 
-## MCP Registry republish (0.1.0 → 0.3.0)
+## MCP Registry republish (0.3.0 → 0.4.0)
+
+The registry shows 0.3.0 since 27 Dec 2026 (owner's yes). 0.4.0 adds get_futures_positioning (CFTC Commitments of Traders) and a new description; republishing waits for the owner's yes once 0.4.0 is live on main.
+
+### Earlier note (0.1.0 → 0.3.0)
 
 Checked 21 Dec 2026 on registry.modelcontextprotocol.io: the listing is still 0.1.0 (published 8 Dec). 0.3.0 (21 Dec)
 adds explain_move, get_period_performance, rank_coins, get_correlation, three prompts and the `cpt://coin/{symbol}/stats`

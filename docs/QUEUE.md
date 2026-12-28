@@ -182,6 +182,7 @@ Offered in earlier sessions and never picked. Kept so nobody re-invents or re-of
   "ad-free" argument under Binance's terms).
 
 ## Done
+- [x] 2026-12-28 **`nofollow` on widget and badge credit links** (owner: "Yes, add the tag"). The builder's snippet, the two on /widgets/ and the links inside the widget; seo-lint checks them.
 - [x] 2026-12-28 **Year-to-date section on /market/** (growth research, 28 Dec). The calendar year so far from the previous year's last daily close (the full year through January): Bitcoin and Ethereum, how many coins rose, the median coin, best and worst five, Bitcoin's highest and lowest close of the year, best and worst sector median. HTML budget for /market/ raised to 64 KB.
 - [x] 2026-12-06 **Price at any moment, list mode** (PR #62, owner said merge all that pass). A closed panel in the Time Machine box: up to 50 pasted dates or date-times, each line's price or "—" with the reason, and a CSV made on the device (`assets/pricelist.js`, `tests/pricelist.cjs`). Left for later: a local-time option in the single-minute "Link to a moment" box (UTC only there).
 - [x] 2026-12-06 **Spike check** (PR #61, owner said merge all that pass). Coin-page box comparing each exchange's minute prices over the last 12 hours: a jump on one exchange only is marked with the others' prices; a market-wide move is not (`assets/spikes.js`, `tests/spikes.cjs`).
