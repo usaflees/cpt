@@ -961,7 +961,7 @@ function sectorPage(x) {
       <h2 id="guide-h">${esc(x.guideH)}</h2>
       ${x.guide.map(p => `<p>${esc(p)}</p>`).join("\n      ")}
       <h3>How this list is chosen</h3>
-      <p>${esc(x.rule)} It covers only the ${coins.length} coins this site tracks.</p>
+      <p>${esc(x.rule)} The list covers only the ${coins.length} coins this site tracks.</p>
     </section>
 ${history.sectorMonths(x)}
 
