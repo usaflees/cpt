@@ -1653,6 +1653,8 @@
     }
     const rate = convert(1, conv.from, conv.to);
     $("cvRate").textContent = rate === null ? "Loading live rate…" : `1 ${conv.from} = ${fmtAmount(rate, conv.to)}`;
+    $("cvRate").hidden = conv.amount === 1; // the total says the same
+    $("cvTotal").textContent = cvTotal();
     $("cvInverse").textContent = rate ? `1 ${conv.to} = ${fmtAmount(1 / rate, conv.from)}` : "";
     const live = [conv.from, conv.to].every(code => FIATS.includes(code) || state.coins.get(code)?.live);
     box.classList.toggle("is-stale", !live);
@@ -1667,6 +1669,15 @@
       document.querySelectorAll("[data-cv-label]").forEach(el => { el.textContent = `${(+el.dataset.cvLabel).toLocaleString("en-US")} ${other}`; });
     }
   }
+
+  // "2.5 BTC = $120,934.95": the answer in words, for the big line, the clipboard and screen readers.
+  function cvTotal() {
+    const n = conv.amount;
+    const left = FIATS.includes(conv.from) ? fmtAmount(n, conv.from) : `${n.toLocaleString("en-US", { maximumSignificantDigits: 12 })} ${conv.from}`;
+    return `${left} = ${fmtAmount(convert(n, conv.from, conv.to), conv.to)}`;
+  }
+  // The price moves many times a second, so screen readers hear the total only after the visitor changes something.
+  const sayTotal = () => { $("cvSay").textContent = cvTotal(); };
 
   function syncConverterUrl() {
     if (MODE !== "convert") return;
@@ -1689,6 +1700,16 @@
     if (MODE === "convert") watchCoins([from, to]);
     syncConverterUrl();
     updateConverter();
+    sayTotal();
+    syncCvAlert();
+  }
+  // The converter page's "Set BTC alert" follows the coin that was picked.
+  function syncCvAlert() {
+    const link = $("cvAlert"), c = [conv.from, conv.to].map(s => state.coins.get(s)).find(x => x && x.hasPage);
+    if (link) link.hidden = !c;
+    if (!link || !c) return;
+    link.href = `${coinUrl(c.sym)}#price-alert`;
+    link.lastElementChild.textContent = `Set ${c.sym} alert`;
   }
 
   function initConverter() {
@@ -1701,10 +1722,12 @@
     a.addEventListener("input", () => { conv.edited = "A"; conv.amount = parseFloat(a.value) || 0; updateConverter(); });
     b.addEventListener("input", () => { conv.edited = "B"; updateConverter(); });
     a.addEventListener("change", syncConverterUrl);
+    [a, b].forEach(el => el.addEventListener("change", sayTotal));
     $("cvFrom").addEventListener("change", e => setConverterPair(e.target.value, conv.to === e.target.value ? conv.from : conv.to));
     $("cvTo").addEventListener("change", e => setConverterPair(conv.from === e.target.value ? conv.to : conv.from, e.target.value));
     if (MODE === "convert" && params.has("from")) syncConverterUrl();
     updateConverter();
+    syncCvAlert();
     loadFx().then(updateConverter);
   }
 
@@ -1922,6 +1945,10 @@
       const out = parseFloat($("cvB").value);
       if (out > 0) conv.amount = out;
       setConverterPair(conv.to, conv.from);
+    },
+    "cv-copy"() {
+      const text = cvTotal();
+      navigator.clipboard.writeText(text).then(() => showToast("Copied: " + text), () => showToast("Your browser blocked the copy. Select the result and copy it."));
     },
     "cv-pair"(el) {
       conv.amount = parseFloat(el.dataset.amount) || 1;

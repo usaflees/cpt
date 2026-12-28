@@ -25,8 +25,9 @@
   const FROMS = { "24h": "24 hours ago", "1h": "1 hour ago", now: "the moment you pressed Start" };
   const q = new URLSearchParams(location.search);
   const valid = s => state.coins.has(s);
-  let syms = (q.get("c") || "").toUpperCase().split(",").map(s => s.trim()).filter(valid);
+  let syms = q.getAll("c").join().toUpperCase().split(",").map(s => s.trim()).filter(valid);
   syms = Array.from(new Set(syms)).slice(0, MAX);
+  if (syms.length === 1) syms.push(DEFAULT.find(s => valid(s) && s !== syms[0])); // the same coin picked twice on /compare/
   if (syms.length < MIN) syms = DEFAULT.filter(valid);
   let from = FROMS[q.get("from")] ? q.get("from") : "24h";
   let ref = new Map();     // sym -> start price

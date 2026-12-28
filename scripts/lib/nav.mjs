@@ -4,6 +4,8 @@
 // "Tools" go to that coin's own alert box and tools; everywhere else they go to the home page's.
 // Rules (docs/knowledge/DECISIONS.md, 28 Dec 2026): five places, in the same order everywhere (Prices, Watchlist,
 // Alerts, Tools, Menu); every icon has a visible label; one icon, one meaning (the bell is price alerts only).
+import { readFileSync } from "node:fs";
+
 export const ico = name => `<svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
 
 // Pages of the site, in menu order: [path, icon, menu label, tools-section line].
@@ -125,7 +127,8 @@ ${bare ? "" : `    ${home ? HOME_SEARCH : SEARCH}
 }
 
 // The footer of every page: the tools, then what there is to know about the site.
-const FOOT = [["Tools", PAGES.map(([href, , label]) => [href, label])],
+const LISTS = JSON.parse(readFileSync(new URL("../../content/sectors.json", import.meta.url), "utf8")).map(x => [`/sector/${x.slug}/`, x.name.replace("&", "&amp;")]);
+const FOOT = [["Tools", PAGES.map(([href, , label]) => [href, label])], ["Coin lists", LISTS],
   ["Site", [["/about/", "About and data"], ["/trust/", "Trust and safety"], ["/accessibility/", "Accessibility"], ["/brand/", "Brand kit"], ["https://github.com/usaflees/cpt", "Public source code"]]]];
 export const siteFooter = (home = false) => `<footer class="container site-footer">
     <p><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" />${home ? "CryptoPriceTicker.com" : `<a href="/">CryptoPriceTicker.com</a>`}: live crypto prices from Coinbase, Binance and Kraken. No login, no ads.</p>
@@ -154,6 +157,7 @@ export function toolsSection() {
   return `<section class="feats" id="tools" aria-labelledby="feats-h">
         <h2 id="feats-h">Free crypto tools and how to use them</h2>
         ${group("Market pages", "also in the menu", PAGES.map(([href, icon, label, text]) => card(href, icon, label, text)))}
+        <p class="feat-lists"><span class="muted">Coin lists:</span> ${LISTS.map(([href, name]) => `<a href="${href}">${name}</a>`).join(" ")}</p>
         ${group("Live on this page", "scroll up, or tap one", [...HERE.map(([href, icon, label, text]) => card(href, icon, label, text)),
     btn('data-action="pip"', "popout", "Pop-out ticker", "Live prices on top of your other windows.")])}
         ${group("On every coin's page", "tap one to see it on Bitcoin's", COIN.filter(x => x[3]).map(([id, icon, , name, text]) => card(`/coin/btc/#${id}`, icon, name, text)))}

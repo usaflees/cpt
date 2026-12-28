@@ -185,7 +185,6 @@ body.is-embed #embedShell { display: block !important; }
 }
 .search-icon {
   position: absolute;
-  font-size: .75rem;
   color: var(--text-muted);
   pointer-events: none;
 }
@@ -323,7 +322,6 @@ td {
   border: none;
   cursor: pointer;
   color: var(--text-muted);
-  font-size: .8125rem;
   padding: 2px 4px;
 }
 
@@ -451,7 +449,6 @@ html:has(.modal-backdrop.open) { overflow: hidden; scrollbar-gutter: stable; }
 
 .preset-chips {
   display: flex;
-  gap: 5px;
   flex-wrap: wrap;
   margin-top: 4px;
 }
@@ -566,11 +563,6 @@ html:has(.modal-backdrop.open) { overflow: hidden; scrollbar-gutter: stable; }
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-.methodology-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
 }
 
 @media (max-width: 768px) {
@@ -717,8 +709,7 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .pop-panel p { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); }
 .pop-title { font-weight: 700; color: var(--text-primary) !important; }
 .pop-note { font-size: .75rem; display: block !important; }
-.menu-item {
-  display: block; width: 100%; text-align: left; padding: 9px 10px; border-radius: 8px;
+.menu-item { width: 100%; text-align: left; border-radius: 8px;
   background: none; border: 0; color: var(--text-primary); font-size: .8438rem; cursor: pointer; text-decoration: none;
 }
 .menu-item[aria-pressed="true"] { background: var(--bg-hover); color: var(--accent); }
@@ -741,7 +732,6 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 /* Movers */
 .movers { margin: 18px 0 8px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.section-head h2 { letter-spacing: -0.01em; }
 
 
 
@@ -812,15 +802,13 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
   .brand-word { display: none; }
   .pop > summary { padding: 0 10px; }
   .hero { padding-top: 16px; }
-  .stat { min-width: 0; flex: 1 1 40%; padding: 8px 12px; }
-  .stat-val { font-size: .9375rem; }
+  .stat { min-width: 0; }
   .mover-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; }
   #cryptoTable thead { display: none; }
   #cryptoTable, #cryptoTable tbody { display: block; }
   #cryptoTable tbody tr {
-    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto 36px;
-    grid-template-areas: "star coin price more" "star coin chg more" "bag bag bag bag";
-    align-items: center; column-gap: 6px; padding: 10px 6px;
+    display: grid;
+    align-items: center; padding: 10px 6px;
   }
   #cryptoTable td { display: block; padding: 0 !important; border: 0; text-align: right; }
   #cryptoTable td.col-star { grid-area: star; }
@@ -894,14 +882,14 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .conv-field input { flex: 1; padding: 12px; font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; }
 .conv-field input:focus, .conv-field select:focus { outline: none; }
 .conv-field select {
-  flex: 0 0 auto; max-width: 46%; padding: 0 10px; border-left: 1px solid var(--border); font-weight: 600; font-size: .875rem; cursor: pointer;
+  flex: 0 0 auto; max-width: 46%; padding: 0 10px; border-left: 1px solid var(--border); font-weight: 600; cursor: pointer;
 }
 .conv-field select option, .conv-field select optgroup { background: var(--bg-secondary); color: var(--text-primary); }
 .conv-swap {
   width: 44px; height: 44px; margin-bottom: 3px; border-radius: 50%; border: 1px solid var(--border);
   background: var(--bg-secondary); color: var(--accent); font-size: 1.25rem; cursor: pointer;
 }
-.conv-rate { grid-column: 1 / -1; margin: 2px 0 0; font-size: .8125rem; color: var(--text-muted); display: flex; gap: 12px; flex-wrap: wrap; }
+.conv-rate { grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; }
 .conv-rate strong { color: var(--text-primary); font-size: .9375rem; }
 .conv-tables { display: grid; gap: 14px; margin-top: 14px; }
 .conv-table { width: 100%; }
@@ -956,8 +944,6 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 /* Comfortable reading measure and size for explanatory text */
 .prose { font-size: .9063rem; line-height: 1.65; }
 .prose p, .prose li { max-width: 72ch; }
-.prose p + p { margin-top: 10px; }
-.hero-sub { max-width: 68ch; }
 @media (max-width: 640px) { .prose { font-size: .875rem; } }
 .table-footer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 /* Fixed-height tape: it fills in after the first prices arrive and must not push the page down */
@@ -1174,7 +1160,7 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
 .asset-card figcaption { display: grid; gap: 8px; }
 
 /* Coin pages: the dated key facts under the live price (scripts/build-coin-pages.mjs keyFacts) */
-.hero-facts { margin: 10px 0 2px; max-width: 62ch; font-size: .8438rem; line-height: 1.55; color: var(--text-secondary); text-wrap: pretty; }
+.hero-facts { margin: 10px 0 2px; text-wrap: pretty; }
 .hero-facts time { color: var(--text-primary); font-weight: 600; }
 
 /* Pop-out ticker: the button reuses the hero link chips; the window is a compact live list */
@@ -1336,7 +1322,7 @@ p.prose { max-width: 75ch; }
 
 /* Exchange price gaps (home): reserved height for 5 rows so the live list doesn't shift the page */
 .gaps { margin: 22px 0 6px; }
-.gap-note { font-size: .8438rem; color: var(--text-secondary); max-width: 80ch; margin: 4px 0 10px; }
+.gap-note { color: var(--text-secondary); margin: 4px 0 10px; }
 .gap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; min-height: calc(5 * 66px + 4 * 6px); }
 .gap-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; gap: 10px; align-items: center; min-height: 66px; padding: 6px 10px; border-radius: 10px; background: var(--bg-secondary); border: 1px solid var(--border); font-family: var(--font-mono); font-size: .8125rem; }
 .gap-sym { font-weight: 800; color: var(--text-primary); text-decoration: none; }
@@ -1389,13 +1375,6 @@ body.is-overlay #embedShell { zoom: 1.35; }
 
 .feed-sub>summary{list-style:none;cursor:pointer;margin-top:10px}.feed-sub>summary::-webkit-details-marker{display:none}
 /* Compare table: grouped rows, the leading side shaded (preview, Nov 24) */
-.cmp-group th{padding-top:14px;font: 600 .8125rem var(--font-sans);color:var(--text-muted)}
-.cmp-lead{background:var(--accent-glow)}
-.cmp-lead{font-weight:600}
-.cmp-lead .chg-up{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--bg-secondary)}
-.cmp-lead .chg-down{background:linear-gradient(var(--down-bg),var(--down-bg)),var(--bg-secondary)}
-/* Compare table, phones: label over the two values (no sideways scroll). Only on /compare/, never in /embed/. */
-@media (max-width:560px){.compare-table,.compare-table thead,.compare-table tbody{display:block}.compare-table tr{display:grid;grid-template-columns:1fr 1fr}.compare-table thead th:first-child{display:none}.compare-table th,.compare-table td{white-space:normal;overflow-wrap:anywhere;position:static}.compare-table tbody th{grid-column:1/-1}.compare-table [scope=row]{background:none;border:0;padding:10px 12px 2px;font: 600 .7813rem var(--font-sans);text-transform:none;color:var(--text-secondary)}.compare-table td{padding:4px 12px 10px}.compare-table th:nth-child(2),.compare-table td:nth-of-type(1){text-align:left}}
 /* Plain-words filter above the home table (assets/screener.js) */
 .screen-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg-secondary);font-size: .8125rem;line-height:1.4}
 .screen-label{font-weight:600;color:var(--text-secondary)}
@@ -1433,11 +1412,6 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 .conv-tables td.col-left { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 640px) { body:not(.is-embed) .conv-tables { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { body:not(.is-embed) .related-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Compare index, phones: the pair name over its two 1-year changes, so the second coin isn't off-screen. */
-@media (max-width: 560px) { body:not(.is-embed) .pairs-table, body:not(.is-embed) .pairs-table thead, body:not(.is-embed) .pairs-table tbody { display: block; }
-  .pairs-table tr { display: grid; grid-template-columns: 1fr 1fr; } .pairs-table thead th:first-child { display: none; } .pairs-table thead th { grid-column: 1 / -1; text-align: left; }
-  .pairs-table td.col-left { grid-column: 1 / -1; white-space: normal; padding-bottom: 2px; } .pairs-table td { text-align: left; } }
-
 /* ---------- Quality pass (Nov 28): stale prices readable, coin hero steady on phones ---------- */
 /* A dimmed (opacity) snapshot price failed contrast on the Light theme whenever live feeds were slow or blocked. */
 .col-price.is-stale { opacity: 1; color: var(--text-muted); }
@@ -1460,20 +1434,6 @@ main :not(pre) > code { overflow-wrap: anywhere; }
   body:not(.is-embed) .sector-table td, body:not(.is-embed) .sector-table th { padding-left: 4px; padding-right: 4px; }
   body:not(.is-embed) .sector-table td.col-center:first-child, body:not(.is-embed) .sector-table th.col-center:first-child { width: 18px; padding-left: 2px; padding-right: 0; }
 }
-/* Compare pages, monthly closes: five columns were 563px wide on a 375px phone. Each month becomes a card:
-   the month and the winner, the two closes, then the rate. Labels come from data-label; the header stays for
-   screen readers. */
-@media (max-width: 560px) {
-  body:not(.is-embed) .month-table, body:not(.is-embed) .month-table tbody { display: block; }
-  .month-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .month-table tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-  .month-table td { display: block; border: 0; padding: 2px 8px; text-align: left; white-space: normal; }
-  .month-table td.col-left { font-weight: 600; color: var(--text-primary); }
-  .month-table td:nth-child(5) { grid-row: 1; grid-column: 2; text-align: right; }
-  .month-table td:nth-child(4) { grid-column: 1 / -1; }
-  .month-table td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); font-size: .75rem; }
-  .month-table td:nth-child(2)::before, .month-table td:nth-child(3)::before { display: block; }
-}
 /* 320px phones: one 13-digit meme-coin price still pushed the top-movers table 2px wide. */
 @media (max-width: 340px) { body:not(.is-embed) .sector-table td { font-size: .75rem; } }
 /* Newsflash heading: its "live, from exchange prices" aside was as large as the heading and wrapped into a
@@ -1487,7 +1447,6 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 /* Coins without a logo show their ticker in the circle; four letters didn't fit the 26px phone avatar ("ASTE"). */
 /* Long paragraphs on wide screens ran past 100 characters a line. 68ch (ch is a digit's width, wider than most
    letters) gives about 80 characters, easier to read. */
-.page-section > p, .page-section.prose p, .flash-box > p { max-width: 68ch; }
 
 /* ---------- Optimization pass (Nov 28) ---------- */
 /* The footer's "Cookie settings" button sat inside a sentence but, unlike the links around it, is a button, so it
@@ -1874,12 +1833,6 @@ body:not(.is-embed) :is(.stat, .metric-box, .tag-badge, .ex-strip):not(.widget-p
 @media (hover: hover) { .jump a:hover { border-color: var(--border-accent); background: var(--bg-hover); } }
 .only-phone { display: none; }
 @media (max-width: 768px) { .only-phone { display: block; margin-top: 2px; font-size: .75rem; font-weight: 500; color: var(--text-muted); } }
-.page-section > .cmp-key { margin: 0 0 10px; font-size: .875rem; color: var(--text-secondary); }
-.cmp-lead::before { content: "✓ "; color: var(--accent); }
-@media (max-width: 560px) {
-  body:not(.is-embed) .table-wrap:has(> .compare-table) { overflow: visible; }
-  .compare-table thead { position: sticky; top: 0; z-index: 2; }
-}
 @media (min-width: 900px) { body:is([data-page="sector"], [data-page="compare"], [data-page="market"], [data-page="convert"]) main { max-width: 1080px; } }
 
 /* ---------- Text you can scan (batch 5, Dec 28, 2026) ----------
@@ -1923,3 +1876,16 @@ body.is-embed .embed-grid-wrap { flex: 1; grid-auto-rows: 1fr; }
 @media (max-width: 480px) { body.is-embed .embed-card > div:last-child { display: none !important; } }
 .page-section .fold > summary h3 { margin: 0; font-size: 1rem; }
 @media (max-width: 640px) { .hero:has(> .hero-stats) { padding-top: 2px; } .hero-stats { margin-top: 12px; } .table-hint { margin-top: 6px; } }
+
+/* Next steps on every page (Dec 28): alert links beside the coins, the converter's total, the two-coin chart, the
+   comparison form and the coin lists in the footer. */
+.next-steps { margin: 14px 0 0; }
+.conv-total { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 4px 0 0; }
+.conv-total strong { font-size: 1.375rem; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.conv-rate { margin: 0; font-size: .875rem; color: var(--text-secondary); }
+.conv-rate [hidden] { display: none; }
+.converter:not(.is-stale) .conv-wait { display: none; }
+.feat-lists { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin: 6px 0 0; }
+.feat-lists a { display: inline-flex; align-items: center; min-height: 40px; }
+@media (min-width: 641px) { .foot-cols { grid-template-columns: repeat(3, minmax(0, 220px)); } }
+@media (max-width: 760px) { #prices { scroll-margin-top: 170px; } }

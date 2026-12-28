@@ -181,24 +181,30 @@ function coinAmount(v, sym) {
 // that app.js copies in. The same 58 options repeated on 114 coin pages were their largest block of shared text.
 function converterHtml(coinList, from, to, seedOut, lean = false) {
   const amount = seedOut < 1e-4 ? 1e6 : 1; // startAmount() in app.js: one unit of a very small coin is worth too little to read
-  const all = selected => `<optgroup label="Cryptocurrencies">${coinList.map(c => `<option value="${esc(c.sym)}"${c.sym === selected ? " selected" : ""}>${esc(c.sym)} · ${esc(shortName(c))}</option>`).join("")}</optgroup>` +
-    `<optgroup label="Currencies">${FIATS.map(([f, n]) => `<option value="${f}"${f === selected ? " selected" : ""}>${f} · ${esc(n)}</option>`).join("")}</optgroup>`;
+  // "Convert to" starts with the currencies: they used to come after 114 coins.
+  const all = (selected, moneyFirst = true) => {
+    const groups = [`<optgroup label="Currencies">${FIATS.map(([f, n]) => `<option value="${f}"${f === selected ? " selected" : ""}>${f} · ${esc(n)}</option>`).join("")}</optgroup>`,
+      `<optgroup label="Cryptocurrencies">${coinList.map(c => `<option value="${esc(c.sym)}"${c.sym === selected ? " selected" : ""}>${esc(c.sym)} · ${esc(shortName(c))}</option>`).join("")}</optgroup>`];
+    return (moneyFirst ? groups : groups.reverse()).join("");
+  };
   const label = code => { const c = coinList.find(x => x.sym === code), f = FIATS.find(x => x[0] === code); return `${esc(code)} · ${esc(c ? shortName(c) : f ? f[1] : code)}`; };
-  const options = selected => lean ? `<option value="${esc(selected)}" selected>${label(selected)}</option>` : all(selected);
+  const options = (selected, moneyFirst) => lean ? `<option value="${esc(selected)}" selected>${label(selected)}</option>` : all(selected, moneyFirst);
   return `${lean ? `<template id="cvOpts">${all(null)}</template>
         ` : ""}<div class="converter is-stale" id="converter">
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
           <div class="conv-field"><input id="cvA" type="number" inputmode="decimal" step="any" min="0" value="${amount}" />
-          <select id="cvFrom"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert from">${options(from)}</select></div>
+          <select id="cvFrom"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert from">${options(from, false)}</select></div>
         </div>
         <button type="button" class="conv-swap" data-action="cv-swap" aria-label="Swap the two currencies">⇄</button>
         <div class="conv-side">
           <label class="metric-label" for="cvB">Converted to</label>
           <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="${seedOut ? num(seedOut * amount) : seedOut}" />
-          <select id="cvTo"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert to">${options(to)}</select></div>
+          <select id="cvTo"${lean ? ' class="cv-fixed"' : ""} aria-label="Convert to">${options(to, true)}</select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 ${esc(from)} = ${seedOut ? usd(seedOut) : "…"}</strong> <span id="cvInverse"></span></p>
+        <p class="conv-total"><strong id="cvTotal">${amount.toLocaleString("en-US")} ${esc(from)} = ${seedOut ? usd(seedOut * amount) : "…"}</strong> <button type="button" class="action-btn" data-action="cv-copy">${ico("copy")}Copy result</button></p>
+        <p class="conv-rate"><span id="cvRate"${amount === 1 ? " hidden" : ""}>1 ${esc(from)} = ${seedOut ? usd(seedOut) : "…"}</span> <span id="cvInverse"></span> <span class="conv-wait">Saved price, connecting to the exchanges</span></p>
+        <p class="sr-only" id="cvSay" role="status"></p>
       </div>`;
 }
 function conversionTables(c) {
@@ -250,6 +256,9 @@ const ogImage = file => existsSync(ROOT + file)
 
 // The header and menu of every page come from scripts/lib/nav.mjs.
 const topbar = (feeds, currency = feeds, page = "") => siteHeader({ feeds, currency, page, themeButtons });
+
+// "Set BTC alert": straight to the alert box on the coin's page, which opens by itself (initCoinPage in assets/app.js).
+const alertLinks = (list, more = "") => `<p class="hero-actions next-steps">${more}${list.map(c => `<a class="action-btn" href="/coin/${slug(c.sym)}/#price-alert">${ico("bell")}Set ${esc(c.sym)} alert</a>`).join(" ")}</p>`;
 
 // One line of help under each tool's heading: how to use a form, or how to read a live box.
 const how = (verb, text) => `<p class="tool-how"><strong>How to ${verb} it:</strong> ${text}</p>`;
@@ -929,7 +938,7 @@ function sectorPage(x) {
       <h1 id="sector-h" class="hero-title">${esc(x.h1)}</h1>
       ${sectorLead(x, members, totalCap)}
       <p class="hero-sub">${esc(x.intro)}</p>
-      <p class="hero-actions"><a class="action-btn btn-accent" href="/?sector=${x.keys[0]}">${ico("prices")}Watch these ${members.length} coins live</a></p>
+      <p class="hero-actions"><a class="action-btn btn-accent" href="/?sector=${x.keys[0]}#prices">${ico("prices")}See these ${members.length} coins live</a></p>
     </section>
 
     <section class="page-section" aria-labelledby="perf-h">
@@ -944,6 +953,7 @@ function sectorPage(x) {
         </table>
       </div>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) as of ${asOf ? longDate(asOf) : longDate(updated)}; updated weekly. Tap any coin for its live price.</p>
+      ${alertLinks(members.slice(0, 3))}
       <p class="prose">${summary}</p>
     </section>
 
@@ -987,7 +997,7 @@ for (const x of sectors) {
 }
 
 // 1b2. Coin comparison pages (scripts/lib/compare-pages.mjs)
-const compare = comparePages(comparePairs, { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrPhrase, firstFit, ogImage, sectorNames: SECTOR_NAMES, profiles, later });
+const compare = comparePages(comparePairs, { SITE, closes: JSON.parse(readFileSync(ROOT + "content/daily-closes.json", "utf8")).coins, byCap, alertLinks, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrPhrase, firstFit, ogImage, sectorNames: SECTOR_NAMES, profiles, later });
 const compareUrls = compare.write();
 
 // 1c. Converter page
@@ -1063,6 +1073,7 @@ function convertPage() {
 
     <section class="page-section conv-page" aria-label="Converter">
       ${converterHtml(byCap, "BTC", "USD", num(btc.price))}
+      <p class="hero-actions"><a class="action-btn" id="cvAlert" href="/coin/btc/#price-alert">${ico("bell")}<span>Set BTC alert</span></a></p>
       <p class="pop-title" style="margin-top:14px">Popular conversions</p>
       <div class="chips conv-pairs">
         ${pairButtons}
@@ -1256,7 +1267,7 @@ const pageDate = path => (pageDates[path] || {}).date || updated;
 const homeDate = [updated, bell?.editions?.[0] ? new Date(bell.editions[0].cutoff).toLocaleDateString("en-CA", { timeZone: "America/New_York" }) : null].filter(Boolean).sort().pop();
 
 // 1e. Weekly market report (/market/ and its Atom feed), from the same daily-close stats
-buildMarketReport({ SITE, esc, longDate, list, pctText, pctClass, usd, avatarHtml, topbar, slug, coins, stats, sectors, week: statsFile.updated });
+buildMarketReport({ SITE, alertLinks, esc, longDate, list, pctText, pctClass, usd, avatarHtml, topbar, slug, coins, stats, sectors, week: statsFile.updated });
 
 // 2. Sitemap
 const textDates = new Map([...coins.map(c => [url(c.sym), coinDate(c)]), ...sectors.map(x => [sectorUrl(x), sectorDate(x)]), ...compareUrls.map(u => [u, compare.date])]);
@@ -1470,7 +1481,7 @@ writeFileSync(indexPath, html.slice(0, startLineEnd) + links + "\n" + html.slice
 // so an edit to app.css/app.js/coins.js/theme-init.js can't ship without updated links.
 // Stylesheets are served minified: assets/<name>.min.css is generated here from assets/<name>.css (the file to
 // edit), and every page links the .min.css (scripts/lib/minify-css.mjs; seo-lint checks the copy is current).
-const MIN_CSS = { "app.css": "app.min.css", "bell.css": "bell.min.css", "race.css": "race.min.css", "liq.css": "liq.min.css", "heatmap.css": "heatmap.min.css" };
+const MIN_CSS = { "app.css": "app.min.css", "bell.css": "bell.min.css", "race.css": "race.min.css", "liq.css": "liq.min.css", "heatmap.css": "heatmap.min.css", "compare.css": "compare.min.css" };
 // Scripts likewise (Dec 6): assets/<name>.min.js is generated from assets/<name>.js (the file to edit) by
 // scripts/lib/minify-js.mjs, and pages, meta tags, data-lazy-script and sw.js point at the .min.js. theme-init.js
 // is not listed: the build inlines it (below).
@@ -1483,7 +1494,7 @@ for (const [src, min] of Object.entries(MIN)) {
 }
 const ASSETS = ["theme-init.js", "icons.svg", ...Object.values(MIN)];
 const ver = Object.fromEntries(ASSETS.map(f => [f, createHash("sha256").update(readFileSync(ROOT + "assets/" + f)).digest("hex").slice(0, 10)]));
-const assetRe = new RegExp(String.raw`\/assets\/((?:app|bell|race|liq|heatmap)(?:\.min)?\.css|theme-init\.js|icons\.svg|(?:${JS.join("|")})(?:\.min)?\.js)(\?v=[0-9a-f]+)?`, "g");
+const assetRe = new RegExp(String.raw`\/assets\/((?:app|bell|race|liq|heatmap|compare)(?:\.min)?\.css|theme-init\.js|icons\.svg|(?:${JS.join("|")})(?:\.min)?\.js)(\?v=[0-9a-f]+)?`, "g");
 const htmlFiles = [];
 const walk = dir => readdirSync(ROOT + dir, { withFileTypes: true }).forEach(d => {
   if (d.name.startsWith(".") || d.name === "node_modules") return;

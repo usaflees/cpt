@@ -163,7 +163,7 @@ function computeYear({ coins, sectors, week }) {
 }
 
 export function buildMarketReport(h) {
-  const { SITE, esc, longDate, list, pctText, pctClass, usd, avatarHtml, topbar, slug, coins, stats, sectors, week } = h;
+  const { SITE, esc, longDate, list, pctText, pctClass, usd, avatarHtml, topbar, slug, coins, stats, sectors, week, alertLinks } = h;
   if (!week) return null;
   const weeks = updateHistory(computeWeek({ coins, stats, sectors, week }), missed => weekFromCloses(coins, sectors, missed));
   const w = weeks[0];
@@ -366,6 +366,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
     <section class="page-section" aria-labelledby="up-h">
       <h2 id="up-h">${w.gainers.every(g => g[1] > 0) ? "Top crypto gainers this week" : "Best crypto performers this week (7-day change)"}</h2>
       ${moverTable("risers", "The ten coins with the largest 7-day change, excluding stablecoins", w.gainers)}
+      ${alertLinks([...new Set(["BTC", "ETH", w.gainers[0][0]])].map(s => coins.find(c => c.sym === s)).filter(Boolean))}
     </section>
 
     <section class="page-section" aria-labelledby="down-h">
