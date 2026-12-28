@@ -1,5 +1,5 @@
 {
- "_note": "Background for every coin page (what it is, how it works, supply, key dates), written in the site's own words from the sources listed with each coin, which were opened on the date in 'checked'. Facts only: no prices, forecasts, rankings or opinions. Leave a field out rather than guess. When a project changes (a rename, a chain move, a new supply rule, a shutdown) correct the entry, its sources and 'checked' in the same change. 'events' runs oldest to newest, six at most. The one-line description of each coin is in coin-about.json.",
+ "_note": "Background for every coin page (what it is, how it works, supply, key dates), written in the site's own words from the sources listed with each coin, which were opened on the date in 'checked'. Facts only: no prices, forecasts, rankings or opinions. Leave a field out rather than guess. When a project changes (a rename, a chain move, a new supply rule, a shutdown) correct the entry and its sources in the same change and give that entry its own 'checked' date, which replaces the file's date on that page only. 'events' runs oldest to newest, six at most. The one-line description of each coin is in coin-about.json.",
  "checked": "2026-12-28",
  "coins": {
   "BTC": {
@@ -4266,7 +4266,7 @@
    "launched": "Token sale October and November 2020",
    "by": "Game studio Sky Mavis; the Axie Infinity Foundation, set up in 2025, carries out treasury votes",
    "network": "ERC-20 token on Ethereum; used in the game on Ronin, a chain that has settled on Ethereum since May 2026",
-   "supply": "Hard cap of 270 million; about 65% in circulation (December 2026)",
+   "supply": "Hard cap of 270 million AXS",
    "text": "Two Axies can be bred to make a third, up to seven times each. Breeding costs AXS plus a second token, SLP. Players of the main game, Origins, used to earn SLP by battling, but the rewards invited automated farming and ended on January 7, 2026. Prizes are now paid in bonded AXS, or bAXS. It works like AXS inside the game and can be staked, but it cannot be sent to anyone else. Swapping it for ordinary AXS costs a fee, smaller for players with a long record in the game, and that fee goes to the community treasury. People who stake AXS vote on how the treasury is used, although only Sky Mavis can put proposals forward.",
    "supplyText": "The 270 million tokens were divided in advance: 29% for staking rewards, 20% for players, 21% for Sky Mavis, 8% for a development fund, 7% for advisers and 15% for private and public buyers. Release was planned over 65 months from the 2020 sale. Staking rewards were cut in July 2025, and since a change announced that November they shrink by 5% every nine days. The treasury collects breeding fees and a 4.25% marketplace fee.",
    "events": [
@@ -4492,7 +4492,7 @@
    "network": "ERC-20 token on Ethereum",
    "supply": "1 billion ARKM, with no plans to create more; fully unlocked by July 2030",
    "text": "A public blockchain shows which address sent what, but no names. Arkham's software groups addresses and labels them as exchanges, funds, governments or known individuals, and its dashboards and alerts let users follow them. On its Intel Exchange anyone can lock ARKM as a bounty for a piece of information, for example who controls a wallet. The first person to supply it gets paid, less a fee. Researchers can also auction what they find. ARKM holders vote on the marketplace's rules and fees and on spending from the Arkham Foundation's treasury. Critics said when it opened that paying people to unmask others puts users' privacy and safety at risk.",
-   "supplyText": "The team, investors and advisers were allotted 40.5% of ARKM. Their tokens were locked for a year and now unlock evenly until July 2027. Another 37.3% went to user incentives and grants, 17.2% to the foundation and 5% to the public sale. Arkham's documents name three uses for the token and none of them is a share of the company's revenue. As of September 2026 about 700 million ARKM were circulating.",
+   "supplyText": "The team, investors and advisers were allotted 40.5% of ARKM. Their tokens were locked for a year and now unlock evenly until July 2027. Another 37.3% went to user incentives and grants, 17.2% to the foundation and 5% to the public sale. Arkham's documents name three uses for the token and none of them is a share of the company's revenue. Price trackers disagree widely on how much of it circulates today, because they count unlocked tokens in different ways.",
    "events": [
     {
      "when": "July 2023",

@@ -93,7 +93,7 @@ function profileHtml(c, name) {
       <ul class="key-facts">
         ${li(p.sources.map(x => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a></li>`))}
       </ul>` : ""}
-      <p class="disclaimer">Checked against these sources on ${longDate(profiles.checked)}. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>`;
+      <p class="disclaimer">Checked against these sources on ${longDate(checkedOn(c))}. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>`;
 }
 // Where a coin's circulating supply comes from: the project's own page (content/supply-overrides.json) or CoinLore.
 const supplyChecks = JSON.parse(readFileSync(ROOT + "content/supply-overrides.json", "utf8")).coins;
@@ -101,7 +101,7 @@ function supplySource(c) {
   const o = supplyChecks[c.sym];
   if (!o) return `from <a href="https://www.coinlore.com/" rel="noopener">CoinLore</a>, which can lag the project's own count`;
   const host = new URL(o.sources[0]).hostname.replace(/^www\./, "");
-  return `from <a href="${esc(o.sources[0])}" rel="noopener">${esc(host)}</a>, as of ${longDate(o.asOf)}`;
+  return `${esc(o.how || "from")} <a href="${esc(o.sources[0])}" rel="noopener">${esc(host)}</a>, as of ${longDate(o.asOf)}`;
 }
 // Verified entity links (Wikidata + English Wikipedia) for the JSON-LD "about" of coin pages; see the file's _note.
 // "XRP (XRP)" reads as a typo: when a coin is named exactly like its ticker, show the name once.
@@ -113,8 +113,10 @@ const stats = statsFile.coins;
 // On-chain activity per coin from scripts/fetch-onchain.mjs (DefiLlama; optional, numbers and dates only).
 const onchainFile = existsSync(ROOT + "content/onchain.json") ? JSON.parse(readFileSync(ROOT + "content/onchain.json", "utf8")) : { coins: {} };
 const updated = [registryUpdated, statsFile.updated].filter(Boolean).sort().pop();
-// Coin, sector and comparison pages also change when their written background does.
-const textUpdated = [updated, profiles.checked].sort().pop();
+// A coin or sector page also changes when its written part does; each has its own check date.
+const later = (...dates) => dates.filter(Boolean).sort().pop();
+const checkedOn = c => profiles.coins[c.sym]?.checked || profiles.checked;
+const coinDate = c => later(updated, checkedOn(c)), sectorDate = x => later(updated, x.checked);
 // Bell Brief editions (scripts/build-bell.mjs), rendered on the home page.
 const bellPath = ROOT + "content/bell.json";
 const bell = existsSync(bellPath) ? JSON.parse(readFileSync(bellPath, "utf8")) : null;
@@ -563,7 +565,7 @@ function coinPage(c) {
         url: url(c.sym),
         name: title,
         description,
-        dateModified: textUpdated,
+        dateModified: coinDate(c),
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@type": "Thing", name: c.name, alternateName: c.sym, ...(entities[c.sym] ? { sameAs: [entities[c.sym].wikidata, entities[c.sym].wikipedia] } : {}) }
       },
@@ -883,12 +885,12 @@ function sectorPage(x) {
     const main = sectorOf(c.sectors[0]);
     if (main && main !== x) return `<li>${link}: ${esc(x.why?.[c.sym] || about[c.sym])}. Main list: <a href="/sector/${main.slug}/">${esc(main.name)}</a>.</li>`;
     const rule = profiles.coins[c.sym]?.supply;
-    return `<li>${link}: ${esc(firstSentence(about[c.sym] || ""))}${rule ? ` <span class="muted">Supply: ${esc(rule)}.</span>` : ""}</li>`;
+    return `<li>${link}: ${esc(firstSentence(about[c.sym] || "").replace(` (${c.sym})`, ""))}${rule ? ` <span class="muted">Supply: ${esc(rule)}.</span>` : ""}</li>`;
   }).join("\n        ");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "CollectionPage", "@id": sectorUrl(x), url: sectorUrl(x), name: title, description, dateModified: textUpdated, isPartOf: { "@id": `${SITE}/#website` } },
+      { "@type": "CollectionPage", "@id": sectorUrl(x), url: sectorUrl(x), name: title, description, dateModified: sectorDate(x), isPartOf: { "@id": `${SITE}/#website` } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Live crypto prices", item: `${SITE}/` },
         { "@type": "ListItem", position: 2, name: x.name, item: sectorUrl(x) }
@@ -959,7 +961,7 @@ function sectorPage(x) {
       <h2 id="guide-h">${esc(x.guideH)}</h2>
       ${x.guide.map(p => `<p>${esc(p)}</p>`).join("\n      ")}
       <h3>How this list is chosen</h3>
-      <p>${esc(x.rule)} The site tracks ${coins.length} coins, each with a live market on Coinbase, Binance or Kraken, so this is not every ${esc(x.each)} that exists.</p>
+      <p>${esc(x.rule)} It covers only the ${coins.length} coins this site tracks.</p>
     </section>
 ${history.sectorMonths(x)}
 
@@ -968,7 +970,7 @@ ${history.sectorMonths(x)}
       <ul class="brand-rules">
         ${coinLines}
       </ul>
-      <p class="disclaimer">Checked on ${longDate(profiles.checked)}. Each coin page lists the sources, key dates and how the project works.</p>
+      <p class="disclaimer">Checked on ${longDate(x.checked)}. Each coin page lists the sources, key dates and how the project works.</p>
     </section>` : ""}
 ${issuerTable(x, members)}
 
@@ -998,7 +1000,7 @@ for (const x of sectors) {
 }
 
 // 1b2. Coin comparison pages (scripts/lib/compare-pages.mjs)
-const compare = comparePages(comparePairs, { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, ogImage, sectorNames: SECTOR_NAMES, profiles, textUpdated });
+const compare = comparePages(comparePairs, { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, ogImage, sectorNames: SECTOR_NAMES, profiles, later });
 const compareUrls = compare.write();
 
 // 1c. Converter page
@@ -1082,7 +1084,7 @@ function convertPage() {
 
     <section class="page-section prose" aria-labelledby="how-h">
       <h2 id="how-h">How is the conversion rate set?</h2>
-      <p>Each coin is converted at its latest trade on Coinbase, Binance or Kraken. Converting one coin to another goes through the US dollar, so 1 ETH in BTC is the ETH price divided by the BTC price. At the prices stored on <time datetime="${updated}">${longDate(updated)}</time>, 1 ETH (${usd(eth.price)}) was ${num(eth.price / btc.price)} BTC (${usd(btc.price)} each).</p>
+      <p>Each coin is converted at its latest trade on Coinbase, Binance or Kraken. Converting one coin to another goes through the US dollar, so 1 ETH in BTC is the ETH price divided by the BTC price. At the prices stored on <time datetime="${updated}">${longDate(updated)}</time>, 1 ETH (${usd(eth.price)}) was ${coinAmount(eth.price / btc.price, "BTC")} (${usd(btc.price)} each).</p>
       <p>Currencies other than the US dollar use Coinbase's public reference exchange rates.</p>
       <h3>How often do the rates update?</h3>
       <p>Coin prices update with each new trade while the page is open. Currency rates are fetched when the page loads, and a copy up to 15 minutes old may be reused.</p>
@@ -1255,7 +1257,8 @@ const homeDate = [updated, bell?.editions?.[0] ? new Date(bell.editions[0].cutof
 buildMarketReport({ SITE, esc, longDate, list, pctText, pctClass, usd, avatarHtml, topbar, slug, coins, stats, sectors, week: statsFile.updated });
 
 // 2. Sitemap
-const lastmodOf = u => STATIC_PAGES[u.slice(SITE.length)] ? pageDate(u.slice(SITE.length)) : u === `${SITE}/` ? homeDate : /\/(coin|sector|compare)\//.test(u) ? textUpdated : updated;
+const textDates = new Map([...coins.map(c => [url(c.sym), coinDate(c)]), ...sectors.map(x => [sectorUrl(x), sectorDate(x)]), ...compareUrls.map(u => [u, compare.date])]);
+const lastmodOf = u => STATIC_PAGES[u.slice(SITE.length)] ? pageDate(u.slice(SITE.length)) : u === `${SITE}/` ? homeDate : textDates.get(u) || updated;
 const urls = [`${SITE}/`, `${SITE}/heatmap/`, `${SITE}/market/`, `${SITE}/convert/`, `${SITE}/about/`, `${SITE}/widgets/`, `${SITE}/brand/`, `${SITE}/accessibility/`, `${SITE}/trust/`, `${SITE}/race/`, ...sectors.map(sectorUrl), ...compareUrls, ...byCap.map(c => url(c.sym))];
 writeFileSync(ROOT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1322,10 +1325,11 @@ const redirects = coins.filter(c => c.formerly).flatMap(c => [
 // existing path is skipped so no rule can point at itself.
 const taken = new Set([...coins.map(c => slug(c.sym)), ...coins.filter(c => c.formerly).map(c => slug(c.formerly))]);
 const nameSlug = c => shortName(c).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// Earlier names of renamed projects, so that addresses built from the old name keep working.
+const OLD_NAMES = { AERO: ["aerodrome-finance", "aerodrome"], CAKE: ["pancakeswap"], GRAM: ["toncoin"], SKY: ["maker"], S: ["fantom"] };
 for (const c of coins) {
   const to = `/coin/${slug(c.sym)}/`;
-  const ns = nameSlug(c);
-  if (ns && !taken.has(ns)) { taken.add(ns); redirects.push(`/coin/${ns} ${to} 301`, `/coin/${ns}/ ${to} 301`); }
+  for (const ns of [nameSlug(c), ...(OLD_NAMES[c.sym] || [])]) if (ns && !taken.has(ns)) { taken.add(ns); redirects.push(`/coin/${ns} ${to} 301`, `/coin/${ns}/ ${to} 301`); }
   if (c.sym !== slug(c.sym)) redirects.push(`/coin/${c.sym} ${to} 301`, `/coin/${c.sym}/ ${to} 301`);
 }
 // The previous site's language prefixes (crawlers still ask for its pages under each of them).
@@ -1334,7 +1338,7 @@ const OLD_LANGS = ["de", "es", "et", "fr", "it", "ja", "ko", "pt", "ru", "tr", "
 // still ask for them: send each one we cover to our page for the same coin (the rest stay 404). Its language home
 // pages go home, and /rss (asked for daily by feed readers) goes to the site's feed.
 const legacy = new Set();
-for (const c of coins) for (const s of [nameSlug(c), slug(c.sym)]) {
+for (const c of coins) for (const s of [nameSlug(c), slug(c.sym), ...(OLD_NAMES[c.sym] || [])]) {
   if (!s || legacy.has(s)) continue;
   legacy.add(s);
   redirects.push(`/en/currencies/${s} /coin/${slug(c.sym)}/ 301`, `/en/currencies/${s}/ /coin/${slug(c.sym)}/ 301`);

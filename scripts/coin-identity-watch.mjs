@@ -18,8 +18,8 @@
 // as unmapped: look its id up (search_cryptos on the connector, checking name and rank) and add a line.
 //
 // Coins in content/supply-overrides.json carry a supply checked on the project's own page (refresh-coins.mjs keeps
-// it). A gap over 25% on such a coin is counted as explained, not listed, while the entry is under 90 days old. An
-// older entry is listed as "override due" (re-check it), and one the registry no longer matches as "override".
+// it). A gap over 25% on such a coin is counted as explained, not listed, while the entry is under 90 days old and before its
+// own "recheck" date, if it has one. A later one is listed as "override due" (re-check it), and one the registry no longer matches as "override".
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, loadRegistry } from "./lib/registry.mjs";
@@ -79,6 +79,8 @@ for (const c of coins) {
       findings.push({ sym: c.sym, kind: "override", note: `registry supply ${fmt(c.supply)}M is not the override's ${fmt(o.supply)}M: run scripts/refresh-coins.mjs` });
     } else if (!(ageDays(o.asOf || o.checked) <= OVERRIDE_DAYS)) {
       findings.push({ sym: c.sym, kind: "override due", note: `supply override reads as of ${o.asOf || o.checked}, over ${OVERRIDE_DAYS} days ago: re-check ${o.sources?.[0] || "its source"}` });
+    } else if (o.recheck && ageDays(o.recheck) >= 0) {
+      findings.push({ sym: c.sym, kind: "override due", note: `supply override was set to be re-checked on ${o.recheck}: ${o.sources?.[0] || "its source"}` });
     } else overrideOk = true;
   }
   const m = map[c.sym];

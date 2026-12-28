@@ -12,17 +12,18 @@
     "listNoun": "Layer 1 crypto coins",
     "guideH": "How Layer 1 coins differ",
     "guide": [
-      "The first difference is how a chain agrees on its next block. Bitcoin, Litecoin, Bitcoin Cash, Dogecoin, Ethereum Classic, Monero and Kaspa use proof of work: miners spend computing power and earn new coins. Most of the others use proof of stake, where holders lock coins behind the validators who make blocks. The XRP Ledger and Stellar do neither. Each server there chooses which validators it trusts, and nobody is paid for it.",
-      "The second is supply. Bitcoin stops at 21 million coins, Litecoin at 84 million and Cardano at 45 billion. XRP, Hedera, Algorand and Sui created every coin at the start. Ethereum, Solana, Dogecoin and Cosmos Hub have no cap, so their totals grow unless burned fees make up for the new coins.",
+      "The first difference is how a chain agrees on its next block. Bitcoin, Litecoin, Bitcoin Cash, Dogecoin, Ethereum Classic, Monero and Kaspa use proof of work: miners spend computing power and earn new coins. Most of the others use proof of stake, where coins are put behind the validators who make blocks. On some chains those coins are locked; on Cardano, Hedera and Algorand they are not. The XRP Ledger and Stellar do neither. Each server there chooses which validators it trusts, and nobody is paid for it.",
+      "The second is supply. Bitcoin stops at 21 million coins, Litecoin at 84 million and Cardano at 45 billion. XRP, Hedera, Algorand and Sui created every coin at the start. Ethereum, Solana, Dogecoin and Cosmos Hub have no cap, so their totals can keep growing. Ethereum and Solana burn part of their fees, which offsets some of the new coins.",
       "The third is purpose. Bitcoin, Litecoin, XRP and Stellar mainly move money. Ethereum, Solana, Cardano and Avalanche run apps. Others were built around one job: Celestia publishes data for other chains, THORChain swaps coins between chains, and Hyperliquid and Injective run exchanges."
     ],
-    "rule": "A coin is listed here when it is the native coin of a chain with its own ledger and its own miners or validators. Tokens issued on someone else's chain are left out. Chains built for a single service, such as Filecoin's storage or Zcash's private payments, are mostly on the DePIN, AI and privacy lists instead.",
+    "rule": "A coin is listed here when it is the native coin of a chain with its own ledger and its own miners or validators. Tokens issued on someone else's chain are left out. Some coins with a chain of their own are listed by what that chain does instead: Filecoin under DePIN, Zcash and Dash under privacy, dYdX under DeFi and Beam under gaming. Monero and Dogecoin are on two lists.",
     "why": {
       "DOGE": "has its own proof-of-work chain, mined together with Litecoin",
       "XMR": "has its own proof-of-work chain, mined on ordinary processors",
       "RUNE": "THORChain is a chain of its own, run by operators who lock up RUNE"
     },
-    "each": "Layer 1 coin"
+    "each": "Layer 1 coin",
+    "checked": "2026-12-28"
   },
   {
     "slug": "layer-2",
@@ -37,13 +38,14 @@
     "listNoun": "Layer 2 crypto tokens",
     "guideH": "How Layer 2 networks differ",
     "guide": [
-      "Most networks here are rollups. They run transactions themselves and report the results to Ethereum. Optimistic rollups, such as Arbitrum One and OP Mainnet, treat a result as correct unless someone objects, which is why a direct withdrawal to Ethereum takes about a week. Zero-knowledge rollups, such as ZKsync Era, Starknet and Mantle, send a mathematical proof with each batch, so there is no objection period.",
+      "Most networks here are rollups. They run transactions themselves and report the results to Ethereum. Optimistic rollups, such as Arbitrum One and OP Mainnet, treat a result as correct unless someone objects, which is why a direct withdrawal to Ethereum takes about a week. Zero-knowledge rollups, such as ZKsync Era, Starknet and Mantle, send a mathematical proof with each batch, so there is no objection period. Manta Pacific keeps its data on Celestia instead of Ethereum, which means users rely on a second chain as well.",
       "Three entries work another way. Polygon has its own validators and records checkpoints on Ethereum. Immutable Chain is a sidechain with a single validator. Stacks is tied to Bitcoin, and people who lock STX approve its blocks. They extend another chain, but their safety rests on their own operators.",
       "The tokens differ too. Arbitrum, Optimism and Manta Pacific charge fees in ether, and ARB, OP and MANTA are for voting. On Polygon, Mantle, Starknet, Stacks, X Layer (OKB), Metis and Immutable the token itself pays the fees."
     ],
-    "rule": "A token is listed here when its network handles transactions away from a base chain and reports back to that chain. That includes sidechains such as Polygon and Immutable, which are not rollups; their coin pages say so.",
+    "rule": "A token is listed here when its project's main product is a network that handles transactions away from a base chain and reports back to it. That includes sidechains such as Polygon and Immutable, which are not rollups; their coin pages say so.",
     "why": {},
-    "each": "Layer 2 token"
+    "each": "Layer 2 token",
+    "checked": "2026-12-28"
   },
   {
     "slug": "ai",
@@ -58,11 +60,11 @@
     "listNoun": "AI crypto coins",
     "guideH": "What AI coins are used for",
     "guide": [
-      "Much of this list sells computing power. Render, Akash, Golem, Flux and Theta connect people who need graphics cards or servers with owners who have some to spare. Livepeer's operators convert video and run AI models on it. Phala rents out machines that keep the data hidden from the people who run them.",
-      "Others pay for results instead of hardware. Bittensor sends new TAO to subnets that each judge one kind of work. Numerai pays contestants for stock predictions and destroys part of the stake behind bad ones. Fetch.ai and Virtuals build software agents that act and pay on someone's behalf.",
+      "Much of this list sells computing power. Render, Akash, Golem and Theta connect people who need graphics cards or servers with owners who have some to spare. Livepeer's operators convert video and run AI models on it. Phala rents out machines that keep the data hidden from the people who run them.",
+      "Others pay for results instead of hardware. Bittensor sends new TAO to subnets that each judge one kind of work. Numerai pays contestants for stock predictions and destroys part of the stake behind bad ones. Fetch.ai builds software agents that make deals and pay on someone's behalf, and Virtuals lets people create agents and sell tokens tied to them.",
       "For the rest the link is looser. World scans eyes to prove that an account belongs to one real person. Arkham puts names to wallet addresses. NEAR is a general-purpose chain, started by a co-author of the 2017 paper behind today's language models. A token on this list is not a share in the company behind it."
     ],
-    "rule": "A coin is listed here when its network runs AI work, sells the computing power for it, or belongs to a company whose main product is built around it. A theme is not enough: Turbo, a memecoin made with a chatbot's instructions, is on the memecoin list.",
+    "rule": "Most coins here run AI work or sell the computing power for it. NEAR, World and Arkham are included because they are often grouped with AI projects, although AI is not their main service. Turbo, a memecoin made with a chatbot's instructions, is on the memecoin list instead.",
     "why": {
       "NEAR": "a general-purpose chain whose co-founder is a co-author of the 2017 paper that introduced the Transformer",
       "RENDER": "sells spare graphics-card time for 3D rendering and, since 2025, AI jobs",
@@ -70,10 +72,10 @@
       "AKT": "a marketplace where providers bid to host servers and GPUs",
       "LPT": "operators convert video and run AI models on it",
       "AIOZ": "runs storage, video streaming and AI models on people's own computers",
-      "GLM": "people with spare processors or graphics cards rent them out",
-      "FLUX": "cloud hosting on servers owned by independent operators"
+      "GLM": "people with spare processors or graphics cards rent them out"
     },
-    "each": "AI coin"
+    "each": "AI coin",
+    "checked": "2026-12-28"
   },
   {
     "slug": "depin",
@@ -89,16 +91,17 @@
     "guideH": "What DePIN networks pay people for",
     "guide": [
       "Storage is the oldest kind. Filecoin providers must prove every day that they still hold the data. Arweave takes one payment up front and uses it to keep files for the long term. Sia lets people rent disk space from hosts who put up a deposit.",
-      "Computing is the largest group. Render, Akash, Golem, Flux and Theta rent out graphics cards and servers, and Livepeer's operators convert video. The Graph and Ankr run the machines that apps use to read blockchain data. Helium is the wireless network here: its Hotspots carry phone and sensor traffic. IoTeX and Jasmy connect devices and the data they produce.",
-      "Customers and suppliers often sit on opposite sides of the token. Helium, Render and Akash burn tokens when a customer pays for work. The people who own the equipment are paid largely in newly created tokens. So supply grows when a network pays out more than its customers spend, and shrinks when it is the other way round."
+      "Computing is the largest group. Render, Akash, Golem, Flux and Theta rent out graphics cards and servers, and Livepeer's operators convert video. The Graph's independent indexers and Ankr's own servers let apps read blockchain data. Helium is the wireless network here: its Hotspots carry phone and sensor traffic. IoTeX gives devices an identity on its chain, and Jasmy builds tools for storing and sharing the data they collect.",
+      "Helium, Render and Akash burn tokens when a customer pays for work and create tokens to pay the people who own the equipment. On Helium and Render the new tokens follow a schedule, so supply grows when that schedule is larger than what customers burn. On Akash the tokens created match the price of the finished job, so the result depends on how AKT's price moves in between. Golem is simpler: customers pay providers directly in GLM."
     ],
-    "rule": "A project is listed here when it pays independent owners to run equipment, such as disks, servers, graphics cards or radios, or connects physical devices to a blockchain. General blockchains that only host such projects are left out, as Solana is for Helium and Render.",
+    "rule": "A project is listed here when it pays independent owners to run equipment, such as disks, servers, graphics cards or radios, or connects physical devices to a blockchain. Ankr runs its servers itself and is here because it supplies the same kind of service. General blockchains that only host such projects are left out, as Solana is for Helium and Render.",
     "why": {
       "ICP": "its blockchains run on machines supplied by approved node providers, who are paid in ICP",
       "TAO": "miners supply the computing work that each subnet pays for",
       "PHA": "GPU operators put up a deposit in PHA and are paid in it"
     },
-    "each": "DePIN project"
+    "each": "DePIN project",
+    "checked": "2026-12-28"
   },
   {
     "slug": "defi",
@@ -122,12 +125,13 @@
     "rule": "A token is listed here when its project's main service is trading, lending, price data or income run by smart contracts, or when it brings assets or bank systems from outside onto a blockchain. Ether is included because many of these services run on Ethereum. Loopring's LRC still trades, although its network closed in June 2026.",
     "why": {
       "ETH": "many of the services on this list run on Ethereum",
-      "DAI": "created by borrowing against crypto in Sky's lending system",
+      "DAI": "created when someone borrows against crypto in Sky's system or hands in USDC",
       "INJ": "a chain with an exchange order book built into its software",
       "HYPE": "a chain built around its own futures and spot exchange",
       "NMR": "contestants stake it on their stock predictions through smart contracts"
     },
-    "each": "DeFi or RWA token"
+    "each": "DeFi or RWA token",
+    "checked": "2026-12-28"
   },
   {
     "slug": "privacy",
@@ -144,12 +148,13 @@
     "guide": [
       "Monero is the only coin here that hides every payment. Sender, receiver and amount are covered by default, with no setting to choose. Zcash offers two kinds of address: transparent ones that work like Bitcoin's, and shielded ones that hide all three behind a zero-knowledge proof. On Dash, privacy is an extra. Holders can mix coins with other users' or make shielded transfers on a second chain.",
       "Oasis and Horizen are about private apps, not private payments. Oasis's Sapphire chain runs contracts on encrypted data. Horizen closed its own chains, and ZEN is now an ordinary token on Base.",
-      "Exchanges treat these coins differently from others. Binance removed Monero in February 2024, Kraken ended Monero trading in the European Economic Area that October, and KuCoin and MEXC closed Monero spot trading in November 2026. MEXC dropped Dash on the same notice.",
-      "Hidden amounts also make faults harder to rule out. Zcash fixed a bug in June 2026 that could have created counterfeit coins since 2022. No misuse was found, but the pool's privacy means it can't be excluded."
+      "Some exchanges have dropped Monero and Dash. Binance removed Monero in February 2024, Kraken ended Monero trading in the European Economic Area that October, and KuCoin and MEXC closed Monero spot trading in November 2026. MEXC dropped Dash on the same notice.",
+      "Hidden amounts also make faults harder to rule out. Zcash fixed a bug in June 2026 that could have created counterfeit coins since 2022. No misuse was found, but because amounts in the pool are hidden, misuse can't be ruled out."
     ],
-    "rule": "A coin is listed here when hiding transaction or app data is part of what its network does. Litecoin has an optional area with hidden amounts but is mainly a payment coin, so it stays on the Layer 1 list.",
+    "rule": "This list follows how coins are usually classed. Dash and Horizen are here because they have long been known as privacy coins, although privacy is optional on Dash and Horizen's own chains have closed. Litecoin also has an optional area with hidden amounts but is usually classed as a payment coin, so it stays on the Layer 1 list.",
     "why": {},
-    "each": "privacy coin"
+    "each": "privacy coin",
+    "checked": "2026-12-28"
   },
   {
     "slug": "gaming",
@@ -165,7 +170,7 @@
     "guideH": "How gaming tokens differ",
     "guide": [
       "Some of these tokens belong to a network that many games share. Immutable Chain, Beam, GalaChain and Flow were each built for games and collectibles, and their tokens pay the network's fees. Others belong to one world: AXS to Axie Infinity, SAND to The Sandbox and MANA to Decentraland. SUPER ties together a group of games, and FLOKI is a memecoin whose team added a browser game.",
-      "What a token does can change after launch. SAND used to earn staking rewards and carry votes, and both have stopped. Axie Infinity ended the rewards its players earned by battling in January 2026. The Sandbox prices its newest product in an in-house currency, not in SAND.",
+      "What a token does can change after launch. SAND used to earn staking rewards and carry votes, and both have stopped. Axie Infinity stopped paying its second token, SLP, for battles in January 2026 and now pays prizes in a bonded form of AXS. The Sandbox prices its newest product in an in-house currency, not in SAND.",
       "Supply rules differ as well. IMX, SAND, AXS and SUPER have a fixed maximum. FLOW has no cap, and in 2026 Gala's node owners replaced a 50 billion cap with yearly issuance that starts at 15% and falls to 1.5%. In December 2026 an attacker minted nearly 188 billion GALA through Gala's bridges, and the network was paused."
     ],
     "rule": "A token is listed here when it is used inside a blockchain game or virtual world, or pays the fees of a network built mainly for them.",
@@ -174,7 +179,8 @@
       "FLOKI": "players of its browser game, Valhalla, earn FLOKI",
       "FLOW": "the chain behind NBA Top Shot, made for games and collectibles"
     },
-    "each": "gaming token"
+    "each": "gaming token",
+    "checked": "2026-12-28"
   },
   {
     "slug": "memecoins",
@@ -189,14 +195,15 @@
     "listNoun": "meme coins",
     "guideH": "How memecoins differ",
     "guide": [
-      "Dogecoin is the only one here with a blockchain of its own. SHIB, PEPE, MOG and TURBO are tokens on Ethereum. WIF, BONK, POPCAT, MEW and BOME are on Solana, and FLOKI is on both Ethereum and BNB Chain.",
+      "Dogecoin is the only coin here that runs on its own blockchain. SHIB, PEPE, MOG and TURBO are tokens on Ethereum. WIF, BONK, POPCAT, MEW and BOME are on Solana, and FLOKI is on both Ethereum and BNB Chain.",
       "Dogecoin adds about 5 billion coins a year without end. The Solana tokens here, and SHIB, PEPE, MOG and TURBO, were each created in one go, and no more can be minted.",
-      "Some have nothing attached to them. The sites of PEPE, POPCAT and MOG say so themselves. Others have added something: a browser game and a 0.3% trading tax for FLOKI, a companion chain for SHIB. None of it requires holding the token.",
-      "The losses on record mostly come from who holds the keys. About 16 trillion PEPE left the team's wallet and was sold in August 2023. Shibarium's bridge lost about $4.1 million in September 2025. In July 2026 one buyer used BONK's own voting rules to take 4.43 trillion tokens from its treasury."
+      "The sites of PEPE, POPCAT and MOG say themselves that the token is useless or has no intrinsic value. Other projects have added something: a browser game and a 0.3% trading tax for FLOKI, a companion chain for SHIB. Shibarium's fees are paid in another token, BONE.",
+      "Several large losses came from weak control over shared funds. About 16 trillion PEPE left the team's wallet and was sold in August 2023. Shibarium's bridge lost about $4.1 million in September 2025. In July 2026 one buyer used BONK's own voting rules to take 4.43 trillion tokens from its treasury."
     ],
     "rule": "A token is listed here when it began as a joke, a picture or a community theme and not as a service. Dogecoin is on the Layer 1 list as well, because it runs its own chain.",
     "why": {},
-    "each": "memecoin"
+    "each": "memecoin",
+    "checked": "2026-12-28"
   },
   {
     "slug": "stablecoins",
@@ -211,13 +218,14 @@
     "listNoun": "stablecoins",
     "guideH": "What keeps a stablecoin at one dollar",
     "guide": [
-      "USDT, USDC and FDUSD rest on a company's promise to pay a dollar for each token. Only approved customers can use it: Tether starts at $100,000, Circle serves holders of a Circle Mint account, and First Digital leaves out US customers. Everyone else relies on the market price staying close to that promise.",
+      "USDT, USDC and FDUSD rest on a company's promise to pay a dollar for each token. In most cases only approved customers can use it: Tether starts at $100,000, Circle serves holders of a Circle Mint account, and First Digital leaves out US customers. Holders in the European Economic Area can also redeem USDC with Circle. Everyone else relies on the market price staying close to that promise.",
       "DAI has no such company. Smart contracts create it when someone borrows against crypto or hands in USDC, and it swaps one for one with Sky's newer token, USDS. Much of its backing is now credit that Sky extends to its own lending units.",
       "All four have slipped below a dollar at some point. USDT traded at about 95 cents on some exchanges in May 2022. USDC and DAI fell below 90 cents in March 2023, when part of USDC's reserve was stuck at Silicon Valley Bank. FDUSD fell to about 87 cents in April 2025 after a public claim, denied by the company, that its reserve manager was insolvent.",
       "The three companies can freeze tokens at an address, and each did so after the theft from Binance in October 2026. DAI's contract gives nobody that power, but the USDC behind part of it can be frozen."
     ],
-    "rule": "A token is listed here when it is meant to stay at one US dollar and has a live market on Coinbase, Binance or Kraken. The daily closes in the table come from those exchanges, so short dips within a day may not show.",
+    "rule": "The list has the dollar tokens this site tracks. Others with a market on the same exchanges, such as RLUSD, are not tracked yet. The daily closes in the table come from Coinbase, Binance or Kraken, so short dips within a day may not show.",
     "why": {},
-    "each": "stablecoin"
+    "each": "stablecoin",
+    "checked": "2026-12-28"
   }
 ]

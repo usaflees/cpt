@@ -46,7 +46,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 })();</script>
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
-  <script src="/assets/coins.min.js?v=0a2999233f" defer></script>
+  <script src="/assets/coins.min.js?v=c48e65aa6c" defer></script>
   <script src="/assets/app.min.js?v=a92de954aa" defer></script>
 </head>
 <body data-page="sector">
@@ -141,12 +141,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section prose" aria-labelledby="guide-h">
       <h2 id="guide-h">What keeps a stablecoin at one dollar</h2>
-      <p>USDT, USDC and FDUSD rest on a company's promise to pay a dollar for each token. Only approved customers can use it: Tether starts at $100,000, Circle serves holders of a Circle Mint account, and First Digital leaves out US customers. Everyone else relies on the market price staying close to that promise.</p>
+      <p>USDT, USDC and FDUSD rest on a company's promise to pay a dollar for each token. In most cases only approved customers can use it: Tether starts at $100,000, Circle serves holders of a Circle Mint account, and First Digital leaves out US customers. Holders in the European Economic Area can also redeem USDC with Circle. Everyone else relies on the market price staying close to that promise.</p>
       <p>DAI has no such company. Smart contracts create it when someone borrows against crypto or hands in USDC, and it swaps one for one with Sky's newer token, USDS. Much of its backing is now credit that Sky extends to its own lending units.</p>
       <p>All four have slipped below a dollar at some point. USDT traded at about 95 cents on some exchanges in May 2022. USDC and DAI fell below 90 cents in March 2023, when part of USDC's reserve was stuck at Silicon Valley Bank. FDUSD fell to about 87 cents in April 2025 after a public claim, denied by the company, that its reserve manager was insolvent.</p>
       <p>The three companies can freeze tokens at an address, and each did so after the theft from Binance in October 2026. DAI's contract gives nobody that power, but the USDC behind part of it can be frozen.</p>
       <h3>How this list is chosen</h3>
-      <p>A token is listed here when it is meant to stay at one US dollar and has a live market on Coinbase, Binance or Kraken. The daily closes in the table come from those exchanges, so short dips within a day may not show. The site tracks 114 coins, each with a live market on Coinbase, Binance or Kraken, so this is not every stablecoin that exists.</p>
+      <p>The list has the dollar tokens this site tracks. Others with a market on the same exchanges, such as RLUSD, are not tracked yet. The daily closes in the table come from Coinbase, Binance or Kraken, so short dips within a day may not show. It covers only the 114 coins this site tracks.</p>
     </section>
 
     <section class="page-section" aria-labelledby="months-h">
@@ -178,10 +178,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section prose" aria-labelledby="each-h">
       <h2 id="each-h">What each stablecoin does</h2>
       <ul class="brand-rules">
-        <li><a href="/coin/usdt/">Tether (USDT)</a>: Tether (USDT) is a token meant to be worth one US dollar, issued by the company Tether against reserves it holds. <span class="muted">Supply: No cap; Tether issues tokens to verified customers and removes them on redemption.</span></li>
+        <li><a href="/coin/usdt/">Tether (USDT)</a>: Tether is a token meant to be worth one US dollar, issued by the company Tether against reserves it holds. <span class="muted">Supply: No cap; Tether issues tokens to verified customers and removes them on redemption.</span></li>
         <li><a href="/coin/usdc/">USD Coin (USDC)</a>: USDC, first called USD Coin, is a token issued by the US company Circle to be worth one dollar. <span class="muted">Supply: No cap; Circle issues USDC for dollars received and removes it when redeemed.</span></li>
-        <li><a href="/coin/dai/">Dai (DAI)</a>: Dai (DAI) is a dollar-pegged token on Ethereum that is created by smart contracts instead of a company. <span class="muted">Supply: No cap; created against collateral or USDC, destroyed when repaid or swapped back.</span></li>
-        <li><a href="/coin/fdusd/">First Digital USD (FDUSD)</a>: First Digital USD (FDUSD) is a dollar-pegged token from First Digital, a Hong Kong custody group. <span class="muted">Supply: No cap; issued and redeemed at one dollar for approved account holders.</span></li>
+        <li><a href="/coin/dai/">Dai (DAI)</a>: Dai is a dollar-pegged token on Ethereum that is created by smart contracts instead of a company. <span class="muted">Supply: No cap; created against collateral or USDC, destroyed when repaid or swapped back.</span></li>
+        <li><a href="/coin/fdusd/">First Digital USD (FDUSD)</a>: First Digital USD is a dollar-pegged token from First Digital, a Hong Kong custody group. <span class="muted">Supply: No cap; issued and redeemed at one dollar for approved account holders.</span></li>
       </ul>
       <p class="disclaimer">Checked on December 28, 2026. Each coin page lists the sources, key dates and how the project works.</p>
     </section>

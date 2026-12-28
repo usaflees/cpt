@@ -39,8 +39,9 @@ function loadCompareNotes(pairs) {
 
 // h: helpers and data from build-coin-pages.mjs (one source for formatting and the page chrome).
 export function comparePages(pairs, h) {
-  const { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, sectorNames, profiles, textUpdated } = h;
+  const { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, sectorNames, profiles, later } = h;
   const notes = loadCompareNotes(pairs);
+  const date = later(updated, notes.checked); // when any comparison page last changed, for dateModified and the sitemap
   const pageUrl = p => `${SITE}/compare/${p.slug}/`;
   const hubUrl = `${SITE}/compare/`;
   const mcap = c => c.price * c.supply * 1e6;
@@ -87,7 +88,7 @@ export function comparePages(pairs, h) {
       out.push(`In ${wins} of the last ${months.length} complete months, ${na} did better than ${nb}.`);
       const worst = k => months.reduce((w, m) => (m[k] < w[k] ? m : w));
       const wa = worst("ca"), wb = worst("cb");
-      risk.push(`${na}'s worst month in that time was ${monthName(wa.month)} (${pctText(wa.ca)}) and ${nb}'s was ${monthName(wb.month)} (${pctText(wb.cb)}).`);
+      risk.push(`Of the last ${months.length} complete months, ${na}'s worst was ${monthName(wa.month)} (${pctText(wa.ca)}) and ${nb}'s was ${monthName(wb.month)} (${pctText(wb.cb)}).`);
     }
     const corr = (c, s) => (c.sym === "BTC" ? null : typeof s.corrBtc90d === "number" ? s.corrBtc90d : null);
     if (a.sym === "BTC" || b.sym === "BTC") {
@@ -239,7 +240,7 @@ ${body}
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "WebPage", "@id": pageUrl(p), url: pageUrl(p), name: title, description, dateModified: textUpdated, isPartOf: { "@id": `${SITE}/#website` },
+        { "@type": "WebPage", "@id": pageUrl(p), url: pageUrl(p), name: title, description, dateModified: date, isPartOf: { "@id": `${SITE}/#website` },
           about: [{ "@type": "Thing", name: a.name, alternateName: a.sym }, { "@type": "Thing", name: b.name, alternateName: b.sym }] },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Live crypto prices", item: `${SITE}/` },
@@ -332,7 +333,7 @@ ${months.length ? `
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "CollectionPage", "@id": hubUrl, url: hubUrl, name: title, description, dateModified: textUpdated, isPartOf: { "@id": `${SITE}/#website` } },
+        { "@type": "CollectionPage", "@id": hubUrl, url: hubUrl, name: title, description, dateModified: date, isPartOf: { "@id": `${SITE}/#website` } },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Live crypto prices", item: `${SITE}/` },
           { "@type": "ListItem", position: 2, name: "Coin comparisons", item: hubUrl }
@@ -363,6 +364,7 @@ ${months.length ? `
   }
 
   return {
+    date,
     // Writes compare/ and removes pages for pairs no longer listed. Returns the sitemap URLs.
     write() {
       const dir = ROOT + "compare/";

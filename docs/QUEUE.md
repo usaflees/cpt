@@ -47,8 +47,9 @@ to build these is off (no repository access), so threads do, on `claude/ai-<YYYY
   Part done, live 14 Dec (PR 83): 21 gaps that day; 10 corrected from the project's
   own figures in `content/supply-overrides.json`, which the refresh applies and the watch counts as explained. 11 left
   listed (ARKM, ASTER, ENA, HYPE, METIS, MORPHO, ONDO, PYTH, SEI, STRK, ZK): no figure on a primary source we could read.
-  Left unticked until those 11 are corrected or explained. The weekly refresh notes now flag overrides whose figure is
-  over 90 days old (by `asOf`) and ones CoinLore agrees with again.
+  28 Dec: 45 more supplies come from the projects' own sources, ENA, HYPE, ONDO, PYTH and STRK among them. Left unticked
+  until ARKM, ASTER, METIS, MORPHO, SEI and ZK are corrected or explained. The weekly refresh notes now flag overrides whose figure is
+  over 90 days old (by `asOf`) and ones past their own `recheck` date.
 - [x] **5. Bell Brief edition archive.** Live 14 Dec with the Worker redeployed (PR 85). What: `scripts/bell-worker/index.mjs` also writes each edition under a dated
   KV key and `functions/bell.js` serves the last 60 as `/bell?history=1` (no new page). The site's own record of what it
   said and when, the base for a paid release-history tool. Done when: tests cover the key format and the cap, QA passes.
@@ -135,6 +136,9 @@ checks that would have caught our past failures, then features people search for
   arithmetic and not a forecast. A phrase people search for with every pair, on pages that exist. Done when: 20 pages show it, seo-lint and QA pass.
 - [ ] **Brand page and share images in the current look.** What: `/brand/` lockups, badge and banners, the social preview, `og-image.jpg`, the coin share images and the sector ones
   (which also show the old heading) still use the neon look from before 17 Dec. Done when: every image a shared link shows matches the site.
+- [ ] **Read checked supplies automatically.** What: about 30 of the sources in `content/supply-overrides.json` are JSON endpoints; let the weekly refresh read them
+  (one small parser per coin, keep the old figure when a source fails or moves more than 10%) and update `supply` and `asOf`. Done when: a dry run updates at
+  least 25 coins, a broken source leaves the old figure, `check-refresh` and QA pass.
 - [ ] **Small clean-ups, one pull request.** Delete four unlinked images from the repo root that the site serves (`gaps.png`, `tm375.png`, `tv.png`, `tv375.png`, 385 KB), and have the
   crawl test ignore a dropped connection to Google's tag hosts, which failed one run.
 

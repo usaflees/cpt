@@ -49,7 +49,7 @@
     <id>tag:cryptopriceticker.com,2026-12-28:sector/ai/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/sector/ai/" />
     <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">15 AI crypto coins ranked by market cap, including NEAR Protocol, Bittensor and World: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
+    <summary type="text">14 AI crypto coins ranked by market cap, including NEAR Protocol, Bittensor and World: live prices, 7-day, 30-day and 1-year performance, sector median.</summary>
   </entry>
   <entry>
     <title>DePIN Crypto Projects List: Tokens by Market Cap</title>
@@ -542,6 +542,13 @@
     <summary type="text">Jupiter (JUP) price today in USD, live from Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
   </entry>
   <entry>
+    <title>Injective (INJ) Price Today in USD: Live Chart</title>
+    <id>tag:cryptopriceticker.com,2026-12-28:coin/inj/</id>
+    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/inj/" />
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary type="text">Injective (INJ) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
+  </entry>
+  <entry>
     <title>Mantle (MNT) Price Today in USD: Live Chart</title>
     <id>tag:cryptopriceticker.com,2026-12-28:coin/mnt/</id>
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/mnt/" />
@@ -575,13 +582,6 @@
     <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/atom/" />
     <updated>2026-12-28T00:00:00Z</updated>
     <summary type="text">Cosmos (ATOM) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
-  </entry>
-  <entry>
-    <title>Injective (INJ) Price Today in USD: Live Chart</title>
-    <id>tag:cryptopriceticker.com,2026-12-28:coin/inj/</id>
-    <link rel="alternate" type="text/html" href="https://cryptopriceticker.com/coin/inj/" />
-    <updated>2026-12-28T00:00:00Z</updated>
-    <summary type="text">Injective (INJ) price today in USD, live from Coinbase, Binance and Kraken: chart, market cap, 52-week range and monthly returns.</summary>
   </entry>
   <entry>
     <title>Pancake, formerly PancakeSwap (CAKE) Price Today in USD</title>
