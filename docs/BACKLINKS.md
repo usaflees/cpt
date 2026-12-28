@@ -110,7 +110,7 @@ Cloudflare's request log showed which old addresses crawlers and people still as
   person who clicks an old link, but the stories aren't on the site, so Google may count them as soft 404s: expect no ranking gain.
 - **Chains.** `/tr/currencies/<coin>` goes through `/en/currencies/<coin>` first, so a coin not covered here is a 301 that ends in a 404.
   Google counts the last answer. A direct rule for each language would need about 3,000 fixed rules, and Pages allows 2,000 (plus 100
-  patterns; the generator stops the build before either limit).
+  patterns, counted from the first pattern in the file on, so the generator writes the fixed rules first and stops the build above either limit).
 - **Links checked again on 28 Dec** (page fetched, link present): two more ground.news articles, still linking to
   `//en/crypto-news/47796/…` and `/57580/…`; a 2018 blog comment on evolvingseo.com, to the home page; an alphagrowth.io profile, to the home page.
 

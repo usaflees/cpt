@@ -58,7 +58,7 @@ http.createServer((req, res) => {
   const r = redirects.find(([from]) => from === path) || redirects.find(r => (r.m ??= toPattern(r[0])).test(path));
   if (r) {
     const parts = r.m?.exec(path)?.groups || {};
-    res.writeHead(+r[2] || 302, { Location: r[1].replace(/:([a-z]\w*)/gi, (all, name) => parts[name] ?? all) });
+    res.writeHead(+r[2] || 302, { Location: encodeURI(r[1].replace(/:([a-z]\w*)/gi, (all, name) => parts[name] ?? all)) });
     return res.end();
   }
   let file = join(ROOT, path);

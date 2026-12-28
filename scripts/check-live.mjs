@@ -63,6 +63,8 @@ await check("/en/cryptocurrency-converter", { status: 301, headers: { location: 
 await check("/en/archive-news/2022-02-11", { status: 301, headers: { location: /\/market\/$/ } });
 await check("/en/contact-us/", { status: 301, headers: { location: /\/about\/#contact-h$/ } });
 await check("/en/currencies/beam", { status: 404 });
+// The last rule in _redirects: Cloudflare Pages drops rules past its limits from the end, so this one fails first.
+await check("/coin/abt/arcblock-market-data-price-charts", { status: 301, headers: { location: /\/coin\/abt\/$/ } });
 // Sitemap names Bingbot guesses (crawler report, 7 Dec 2026).
 for (const p of ["/sitemap_index.xml", "/sitemap.xml.gz", "/sitemaps.xml", "/sitemap.txt"]) await check(p, { status: 301, headers: { location: /\/sitemap\.xml$/ } });
 await check("/robots.txt", { body: /Sitemap:/ });
