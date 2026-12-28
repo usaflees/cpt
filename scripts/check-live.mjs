@@ -6,6 +6,7 @@
 //
 // Exits 1 if anything a visitor or search engine would notice is broken.
 import { loadRegistry } from "./lib/registry.mjs";
+import { dataAge, MAX_AGE_DAYS } from "./lib/data-age.mjs";
 
 const BASE = (process.argv[2] || "https://cryptopriceticker.com").replace(/\/$/, "");
 const IS_PROD = BASE === "https://cryptopriceticker.com";
@@ -32,7 +33,15 @@ const sample = [coins[0], ...coins.sort(() => Math.random() - 0.5).slice(0, 5)];
 const prodOnly = IS_PROD ? { "x-robots-tag": /^(?!.*noindex)/ } : {};
 
 await check("/", { headers: { "content-security-policy": /default-src 'self'/, ...prodOnly }, body: /<h1/ });
-for (const c of sample) await check(`/coin/${c.sym.toLowerCase()}/`, { headers: prodOnly, body: new RegExp(`data-sym="${c.sym}"`) });
+for (const [i, c] of sample.entries()) {
+  const html = await check(`/coin/${c.sym.toLowerCase()}/`, { headers: prodOnly, body: new RegExp(`data-sym="${c.sym}"`) });
+  // The first coin page also tells how old the published data is (scripts/lib/data-age.mjs).
+  if (i === 0 && html !== null) {
+    const a = dataAge(html);
+    if (a.stale) problems.push(`/coin/${c.sym.toLowerCase()}/: data dated ${a.date || "nowhere on the page"}${a.days === null ? "" : `, ${a.days} days old`} (more than ${MAX_AGE_DAYS}: the weekly data refresh has not published)`);
+    else ok.push("data age");
+  }
+}
 await check("/about/", { headers: prodOnly });
 await check("/widgets/", { headers: prodOnly });
 await check("/heatmap/", { headers: prodOnly, body: /id="heatmap"/ });

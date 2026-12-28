@@ -72,9 +72,8 @@ checks that would have caught our past failures, then features people search for
   touch alerts and must merge `main` first.
 - [x] **2. Sync link: carry the portfolio after `#`.** Live 28 Dec (PR 102), in `assets/home-plus.js` with `tests/synclink.cjs`. Asks before replacing
   saved holdings; old `?w=&b=` links still work.
-- [ ] **3. Checks that notice stale data and jobs that did nothing.** What: `scripts/check-live.mjs` fails when the live coin pages' data date is more than 9 days
-  old (the 21 Dec refresh was refused, and every check stayed green); the mirror and IndexNow jobs end with a warning when they publish or confirm
-  nothing. Done when: a fixture with an old date fails, today's data passes.
+- [ ] **3. Jobs that did nothing end with a warning.** The stale-data half is done (28 Dec, see Done). Left: the mirror and IndexNow jobs end
+  with a warning when they publish or confirm nothing.
 - [ ] **4. Layout-shift and phone checks in the QA run.** What: a test loads home, five coin pages with the longest names, a hub, a compare page and /market/ at 375 px and
   fails above 0.05 layout shift; `tests/axe.cjs` also runs at 375 px. Shift of 0.12 to 0.18 went unseen for weeks. Done when: both run in
   "Full QA" and pass on `main`.
@@ -178,6 +177,7 @@ Offered in earlier sessions and never picked. Kept so nobody re-invents or re-of
   "ad-free" argument under Binance's terms).
 
 ## Done
+- [x] 2026-12-28 **Live check fails on stale data** (half of Ready item 3). `scripts/check-live.mjs` reads the first coin page's "As of" date and fails when it is more than 9 days old (`scripts/lib/data-age.mjs`, fixtures in `tests/data-age.mjs`, a step in `tests/run.sh`). Freshness matters more from the January 2027 core update on.
 - [x] 2026-12-28 **Year-to-date section on /market/** (growth research, 28 Dec). The calendar year so far from the previous year's last daily close (the full year through January): Bitcoin and Ethereum, how many coins rose, the median coin, best and worst five, Bitcoin's highest and lowest close of the year, best and worst sector median. HTML budget for /market/ raised to 64 KB.
 - [x] 2026-12-06 **Price at any moment, list mode** (PR #62, owner said merge all that pass). A closed panel in the Time Machine box: up to 50 pasted dates or date-times, each line's price or "—" with the reason, and a CSV made on the device (`assets/pricelist.js`, `tests/pricelist.cjs`). Left for later: a local-time option in the single-minute "Link to a moment" box (UTC only there).
 - [x] 2026-12-06 **Spike check** (PR #61, owner said merge all that pass). Coin-page box comparing each exchange's minute prices over the last 12 hours: a jump on one exchange only is marked with the others' prices; a market-wide move is not (`assets/spikes.js`, `tests/spikes.cjs`).
