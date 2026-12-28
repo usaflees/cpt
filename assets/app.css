@@ -1582,7 +1582,7 @@ button.screen-chip:hover{outline:1px solid var(--accent)}
 /* Spike check (coin pages, Dec 3): room for the summary lines before the minute prices arrive. */
 .spikes-out{min-height:200px}@media(max-width:560px){.spikes-out{min-height:290px}}
 .flow-table caption{text-align:left;padding:0 0 6px;font-size: .8125rem;color:var(--text-secondary)}
-@media(max-width:560px){.walls-table tr>:nth-child(n+5){display:none}}
+@media(max-width:560px){.walls-table tr>:nth-child(n+5),.walls-wide{display:none}.walls-table td:nth-child(2){white-space:normal}}
 .flow-bar{display:inline-block;vertical-align:middle;width:72px;height:8px;border-radius:4px;background:var(--down);overflow:hidden}
 .flow-bar i{display:block;height:100%;background:var(--up)}
 .moves-chart{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:120px;max-width:640px;margin:6px 0 2px}

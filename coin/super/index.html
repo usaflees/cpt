@@ -12,14 +12,15 @@
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="cpt-agent" content="/assets/agent.min.js?v=9069d99bdd" />
-  <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3cf78e391f" />
+  <meta name="cpt-agent" content="/assets/agent.min.js?v=8a62169d8c" />
+  <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=ea81aa6570" />
   <meta name="cpt-push" content="/assets/push.min.js?v=39b4cef58e" />
+  <meta name="cpt-widget" content="/assets/widget.min.js?v=f8c909476f" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=5615f00c05" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=296cd1e5e1" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -51,10 +52,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=5615f00c05" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=296cd1e5e1" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=c22a5e1bcb" defer></script>
+  <script src="/assets/app.min.js?v=f685a43b0a" defer></script>
   <script src="/assets/chart.min.js?v=4230111a27" defer></script>
   <script src="/assets/flash.min.js?v=ba5d8ff03c" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
@@ -316,7 +317,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
     </section>
 
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=bcb63fec6c">
+    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=62b06a2a78">
       <h2 id="walls-h">SUPER order book: where are the big orders waiting?</h2>
       <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
       <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live SUPER order books load here.</p></div>

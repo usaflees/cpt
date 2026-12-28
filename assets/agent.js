@@ -17,7 +17,7 @@
   const api = window.CPT;
   const mc = document.modelContext;
   if (!api || !mc || typeof mc.registerTool !== "function" || window.CPT_AGENT) return;
-  const { state, coinUrl, showToast } = api;
+  const { state, coinUrl, showToast, rounded } = api;
   const SITE = "https://cryptopriceticker.com";
   const EX = { CB: "coinbase_usd", BN: "binance_usdt", KR: "kraken_usd" }; // Binance quotes USDT, not USD
   const FRESH_MS = 90e3; // a quote older than this (socket dropped, quiet market) is left out of gaps
@@ -27,7 +27,7 @@
 
   const round = (v, sig = 6) => (v > 0 && isFinite(v) ? Number(v.toPrecision(sig)) : null);
   const pct = v => (isFinite(v) ? Math.round(v * 100) / 100 : null);
-  // "Load more pairs" coins (hasPage false) have guessed market caps and no page, so agents never see them.
+  // "Load more pairs" coins (hasPage false) have no market cap and no page, so agents never see them.
   const coins = () => Array.from(state.coins.values()).filter(c => c.hasPage !== false);
   const bySym = s => { const c = state.coins.get(String(s || "").trim().toUpperCase()); return c && c.hasPage !== false ? c : undefined; };
   const asOf = () => new Date().toISOString();
@@ -47,7 +47,7 @@
   }
   function gap(c) {
     const now = Date.now();
-    const quotes = c.feeds.filter(ex => c.exPrices[ex] > 0 && now - ((c.exAt || {})[ex] || 0) < FRESH_MS).map(ex => [EX[ex], c.exPrices[ex]]);
+    const quotes = c.feeds.filter(ex => c.exPrices[ex] > 0 && !rounded(c, ex) && now - ((c.exAt || {})[ex] || 0) < FRESH_MS).map(ex => [EX[ex], c.exPrices[ex]]);
     if (quotes.length < 2) return null;
     quotes.sort((a, b) => a[1] - b[1]);
     const lo = quotes[0], hi = quotes[quotes.length - 1];

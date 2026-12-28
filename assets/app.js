@@ -250,7 +250,8 @@
   // "+1.23%", "−1.23%" with a real minus sign, and "0.00%" without a sign (pctText in scripts/lib/format.mjs).
   const pct = v => { const n = Math.abs(v).toFixed(2); return (+n ? (v > 0 ? "+" : "−") : "") + n + "%"; };
   const fmtChange = c => (c.live ? pct(c.change24h) : "—");
-  const chgClass = c => (!c.live || Math.abs(c.change24h) < .005 ? "" : c.change24h > 0 ? "chg-up" : "chg-down");
+  const byDir = (v, up, down, none = "") => (Math.abs(v) < .005 ? none : v > 0 ? up : down);
+  const chgClass = c => (c.live ? byDir(c.change24h, "chg-up", "chg-down") : "");
   const chgPill = (c, style = "") => `<span class="chg-pill ${chgClass(c)}"${style ? ` style="${style}"` : ""}>${fmtChange(c)}</span>`;
   const rangePct = c => Math.max(2, Math.min(98, ((c.price - c.low24h) / ((c.high24h - c.low24h) || 1)) * 100));
 
@@ -344,8 +345,8 @@
           </div>
           <div class="${stale(c)}" style="font-family:var(--font-mono);font-size:14px;font-weight:800" data-wg-price="${esc(c.sym)}">${fmtPrice(c.price, curr)}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px">
-            <span style="font-size:12px;color:var(--text-muted)">MCap <span data-wg-cap="${esc(c.sym)}">${fmtCompact(c.mcap, curr)}</span></span>
-            <span data-wg-spark="${esc(c.sym)}">${spark7wg(c, 44, 18)}</span>
+            <span style="font-size:12px;color:var(--text-muted);white-space:nowrap">MCap <span data-wg-cap="${esc(c.sym)}">${fmtCompact(c.mcap, curr)}</span></span>
+            <span data-wg-spark="${esc(c.sym)}" style="white-space:nowrap">${spark7wg(c, 36, 18)}</span>
           </div>
         </a>`).join("");
     return `<div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg-primary)">
@@ -358,7 +359,7 @@
   }
 
   // The scrolling bar has no chart; the single card shows one coin and the grid up to eight.
-  const loadWidgetSparks = (layout, coins) => coins.slice(0, { marquee: 0, single: 1 }[layout] ?? 8).forEach(queueSpark);
+  const loadWidgetSparks = (layout, coins) => coins.slice(0, { marquee: 0, single: 1 }[layout] ?? 8).forEach(s => queueSpark(s));
   function renderEmbed() {
     const root = $("embedWidgetRoot");
     if (root) root.innerHTML = buildWidgetMarkup({ layout: state.embed.layout, coins: state.embed.coins, curr: state.currency });
@@ -480,7 +481,7 @@
     const qty = state.bag[c.sym] || 0, cost = state.cost[c.sym] || 0;
     return qty > 0 && cost > 0 && c.price > 0 ? { usd: qty * (c.price - cost), pct: (c.price / cost - 1) * 100 } : null;
   };
-  const pnlText = p => (p && getRate() ? `${p.usd >= 0 ? "+" : "−"}${fmtPrice(Math.abs(p.usd))} (${p.pct >= 0 ? "+" : "−"}${Math.abs(p.pct).toFixed(1)}%)` : "");
+  const pnlText = p => (p && getRate() ? `${byDir(p.usd, "+", "−")}${fmtPrice(Math.abs(p.usd))} (${byDir(p.pct, "+", "−")}${Math.abs(p.pct).toFixed(1)}%)` : "");
   const pnlClass = p => (p ? (p.usd >= 0 ? "bag-pnl txt-up" : "bag-pnl txt-down") : "bag-pnl");
 
   /* 7-day trend: 4-hour Binance candles, fetched lazily (4 at a time) for rows that scroll into view.
@@ -489,7 +490,7 @@
   const change7d = c => (c.open7 > 0 ? ((c.price - c.open7) / c.open7) * 100 : c.spark7 && c.spark7[0] > 0 ? ((c.price - c.spark7[0]) / c.spark7[0]) * 100 : null);
   const pct7 = c => {
     const v = change7d(c);
-    return v === null ? `<span class="muted">—</span>` : `<span class="${v >= 0 ? "txt-up" : "txt-down"}">${pct(v)}</span>`;
+    return v === null ? `<span class="muted">—</span>` : `<span class="${byDir(v, "txt-up", "txt-down")}">${pct(v)}</span>`;
   };
   const spark7 = c => (c.spark7
     ? buildSparkline(c.spark7.concat(c.price), (change7d(c) || 0) >= 0, 110, 32, { flat: true, label: `${c.sym} last 7 days` })
@@ -509,9 +510,11 @@
       if (c && !c.spark7 && c.feeds.includes("BN")) sparkObserver.observe(tr);
     });
   }
-  function queueSpark(sym) {
+  // A page left open (a stream overlay, a status screen) asks again every 4 hours, so 7 days stay 7 days.
+  setInterval(() => allCoins().forEach(c => { if (c.spark7) queueSpark(c.sym, true); }), 4 * 3600e3);
+  function queueSpark(sym, again) {
     const c = state.coins.get(sym);
-    if (!c || c.spark7 || c.sparkLoading || !c.feeds.includes("BN")) return;
+    if (!c || (c.spark7 && again !== true) || c.sparkLoading || !c.feeds.includes("BN")) return;
     c.sparkLoading = true;
     sparkQueue.push(c);
     pumpSparks();
@@ -523,8 +526,8 @@
       fetch(`${BINANCE_REST}/uiKlines?symbol=${tickerOf(c, "BN")}USDT&interval=4h&limit=43`)
         .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
         .then(k => { c.spark7 = k.slice(0, -1).map(x => +x[4]); c.sparkDrawn = undefined; state.dirty.add(c.sym); })
-        .catch(() => { c.sparkLoading = false; })
-        .finally(() => { sparkActive--; pumpSparks(); });
+        .catch(() => {})
+        .finally(() => { c.sparkLoading = false; sparkActive--; pumpSparks(); });
     }
   }
 
@@ -579,8 +582,8 @@
     $("heroBagVal").textContent = fmtPrice(bagTotal);
     $("bagTotalVal").textContent = fmtPrice(bagTotal);
     const pnlEl = $("bagPnlVal");
-    pnlEl.textContent = `${bagPnl >= 0 ? "+" : "−"}${fmtPrice(Math.abs(bagPnl))} (${pct(bagTotal > bagPnl ? (bagPnl / (bagTotal - bagPnl)) * 100 : 0)})`;
-    pnlEl.style.color = bagPnl >= 0 ? "var(--up)" : "var(--down)";
+    pnlEl.textContent = `${byDir(bagPnl, "+", "−")}${fmtPrice(Math.abs(bagPnl))} (${pct(bagTotal > bagPnl ? (bagPnl / (bagTotal - bagPnl)) * 100 : 0)})`;
+    pnlEl.style.color = byDir(bagPnl, "var(--up)", "var(--down)");
     const costEl = $("bagCostPnlVal");
     if (costEl) {
       costEl.textContent = invested > 0 ? pnlText({ usd: costPnl, pct: (costPnl / invested) * 100 }) : "—";
@@ -597,7 +600,7 @@
       .filter(c => c.live && c.hasPage && !c.sectors.includes("Stable") && mv(c) !== null)
       .sort((a, b) => (state.moverMode === "gainers" ? mv(b) - mv(a) : mv(a) - mv(b)))
       .slice(0, 6);
-    const pill7 = c => { const v = mv(c); return `<span class="chg-pill ${v >= 0 ? "chg-up" : "chg-down"}">${pct(v)}</span>`; };
+    const pill7 = c => { const v = mv(c); return `<span class="chg-pill ${byDir(v, "chg-up", "chg-down")}">${pct(v)}</span>`; };
     $("moversList").innerHTML = movers.length ? movers.map(m => `<a class="mover-card" ${hrefAttr(coinUrl(m.sym))}>
           <span class="mc-head">${avatar(m.sym, "sm")}<span><strong>${esc(m.sym)}</strong><span class="mc-name">${esc(m.name)}</span></span></span>
           <span class="mc-price">${fmtPrice(m.price)}</span>
@@ -612,7 +615,7 @@
     const html = top.map(c => `<a class="tape-item" ${hrefAttr(coinUrl(c.sym))} tabindex="-1">
           ${HAS_LOGO.has(c.sym) ? logoImg(c.sym, 14, "tape-logo") : ""}<span class="tape-sym">${esc(c.sym)}</span>
           <span class="tape-price" data-tape="${esc(c.sym)}">${fmtPrice(c.price)}</span>
-          <span style="color:${c.change24h >= 0 ? "var(--up)" : "var(--down)"}">${c.live ? (c.change24h >= 0 ? "▲ " : "▼ ") + Math.abs(c.change24h).toFixed(2) + "%" : ""}</span>
+          <span style="color:${byDir(c.change24h, "var(--up)", "var(--down)", "inherit")}">${c.live ? byDir(c.change24h, "▲ ", "▼ ") + Math.abs(c.change24h).toFixed(2) + "%" : ""}</span>
         </a>`).join("");
     $("tickerTape").innerHTML = html + html;
     tapeEls.clear();
@@ -628,6 +631,9 @@
   // it. Each exchange measures its 24 h from its own open, so taking every tick's figure made the change jump between
   // them. The price shown is still the latest trade on any exchange, and the range stretches to hold it.
   const LEAD_QUIET_MS = 120e3;
+  // An exchange that quotes a very small price with one or two digits moves in steps of several percent: a difference
+  // from another exchange is then rounding, not a gap. Read by the coin page, assets/home-plus.js and assets/agent.js.
+  const rounded = (c, ex) => c.exPrices[ex] < 1e-4 && !(c.digits?.[ex] > 2);
   function applyTick(sym, price, source, o = {}) {
     const c = state.coins.get(sym);
     if (!c || !(price > 0)) return;
@@ -654,6 +660,10 @@
     c.price = price;
     c.lastSource = source;
     c.evAt = o.at; // exchange's time (alert receipts)
+    // When this price was set: a backup poll that finds the price it already had says nothing new.
+    if (!o.poll || price !== c.exPrices[source]) (c.pxAt || (c.pxAt = {}))[source] = o.at || now;
+    // How many digits this exchange has shown (see rounded).
+    if (price < 1e-4) (c.digits || (c.digits = {}))[source] = Math.max(c.digits[source] || 0, price.toExponential().replace(/e.*|\D/g, "").length);
     c.exPrices[source] = price;
     c.mcap = price * c.supply;
     c.live = true;
@@ -1044,7 +1054,7 @@
   const BACKUP_FIRST_MS = 20e3, BACKUP_EVERY_MS = 45e3, BACKUP_STALE_MS = 40e3, BACKUP_CB_MAX = 6, BACKUP_KR_MAX = 30;
   const lastLive = c => Math.max(0, ...Object.values(c.exAt || {}));
   // A socket tick during the request wins over the older REST price.
-  const backupTick = (c, t0, price, src, o) => lastLive(c) <= t0 && (applyTick(c.sym, price, src, o), true);
+  const backupTick = (c, t0, price, src, o) => lastLive(c) <= t0 && (applyTick(c.sym, price, src, { ...o, poll: true }), true);
   async function backupKraken(coins, t0) {
     const names = coins.map(c => { const t = tickerOf(c, "KR"); return [c, KRAKEN_REST_NAME[t] || t]; });
     if (!names.length) return [];
@@ -1151,8 +1161,8 @@
     ["CB", "BN", "KR"].forEach(ex => {
       $(`${p}-${ex}`).textContent = c.exPrices[ex] ? fmtPrice(c.exPrices[ex]) : c.feeds.includes(ex) ? "…" : "not listed";
     });
-    const valid = Object.values(c.exPrices).filter(v => v > 0);
-    $(`${p}-spread`).textContent = valid.length >= 2 ? (((Math.max(...valid) - Math.min(...valid)) / Math.min(...valid)) * 100).toFixed(2) + "%" : "single feed";
+    const quoted = Object.keys(c.exPrices).filter(ex => c.exPrices[ex] > 0), valid = quoted.filter(ex => !rounded(c, ex)).map(ex => c.exPrices[ex]);
+    $(`${p}-spread`).textContent = quoted.length > 1 && valid.length < 2 ? "Rounded prices" : valid.length >= 2 ? (((Math.max(...valid) - Math.min(...valid)) / Math.min(...valid)) * 100).toFixed(2) + "%" : "single feed";
     $(`${p}-turnover`).textContent = c.mcap > 0 && c.vol24h > 0 ? ((c.vol24h / c.mcap) * 100).toFixed(2) + "%" : "—";
   }
 
@@ -1184,58 +1194,8 @@
           <div id="modalCoinBody" style="display:flex;flex-direction:column;gap:12px"></div>
         </div>
       </div>
-      <div class="modal-backdrop" id="widgetModal" role="dialog" aria-modal="true" aria-labelledby="widgetTitle">
-        <div class="modal-card modal-wide">
-          <div class="modal-head"><h2 id="widgetTitle">Free live crypto ticker widget</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
-          <p style="color:var(--text-secondary);font-size:.7813rem;margin-bottom:12px">Add a live, ad-free price ticker to your blog, docs or portal. Pick a layout, coins and theme, then paste the snippet into your HTML.</p>
-          <div class="form-grid">
-            <div class="form-group"><label for="wgLayout">1. Layout</label>
-              <select id="wgLayout" class="form-select">
-                <option value="marquee">Scrolling ticker bar (full width × 54px)</option>
-                <option value="grid">Coin cards grid (× 225px)</option>
-                <option value="single">Single coin card (× 180px)</option>
-              </select></div>
-            <div class="form-group"><label for="wgTheme">2. Theme</label>
-              <select id="wgTheme" class="form-select">
-                <option value="auto">Auto: light or dark, matching each visitor</option><option value="kali">Kali style (dark blue)</option>
-                <option value="parrot">Parrot style (dark teal)</option><option value="light">Light (brand)</option>
-              </select></div>
-            <div class="form-group"><label for="wgCoins">3. Coins (comma-separated tickers)</label>
-              <input type="text" id="wgCoins" class="form-input" value="${DEFAULT_WIDGET_COINS}" />
-              <div class="preset-chips">
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="BTC,ETH,SOL,XRP,BNB,DOGE,ADA,HYPE">Majors</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="RENDER,TAO,HNT,FIL,AKT,AR,THETA,IOTX">DePIN</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="TAO,FET,NEAR,RENDER,ICP,VIRTUAL,WLD,ARKM">AI</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="XMR,ZEC,DASH,ROSE,ZEN">Privacy</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="WATCHLIST">My watchlist</button>
-              </div></div>
-            <div class="form-group"><label for="wgCurr">4. Currency &amp; credit link</label>
-              <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:6px">
-                <select id="wgCurr" class="form-select"><option value="USD">USD ($)</option><option value="BTC">BTC (₿)</option><option value="ETH">ETH (Ξ)</option><option value="SOL">SOL (◎)</option>${DISPLAY_FIATS.map(f => `<option value="${f}">${f} (${FIAT_SIGN[f]})</option>`).join("")}</select>
-                <select id="wgAnchor" class="form-select" aria-label="Credit link text">
-                  <option value="Live prices by CryptoPriceTicker.com">Live prices by CryptoPriceTicker.com</option>
-                  <option value="Powered by CryptoPriceTicker.com">Powered by CryptoPriceTicker.com</option>
-                  <option value="CryptoPriceTicker.com">CryptoPriceTicker.com</option>
-                </select>
-              </div></div>
-          </div>
-          <div class="form-group" style="margin-bottom:6px"><span class="metric-label">Live preview</span></div>
-          <div class="widget-preview-stage" id="wgPreviewStage"></div>
-          <div class="form-group"><label for="wgEmbedCode">HTML snippet (responsive iframe + credit link)</label><textarea id="wgEmbedCode" class="code-textarea" readonly></textarea></div>
-          <div class="form-group"><label for="wgEmbedUrl">Widget link only (Notion <code>/embed</code>, Google Sites, other "embed a URL" blocks)</label><input type="text" id="wgEmbedUrl" class="form-input" readonly /></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <span style="font-size:.6875rem;color:var(--text-muted);font-family:var(--font-mono)"><img src="/brand/mark.svg" width="14" height="14" alt="" style="vertical-align:-3px;margin-right:4px;border-radius:3px" />No scripts on your page • lazy-loaded iframe • free</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a class="action-btn" id="wgOpenStandalone" href="/embed/" target="_blank" rel="noopener">↗ Open widget</a>
-              <button type="button" class="action-btn btn-accent" data-action="copy" data-target="wgEmbedCode" data-msg="Widget snippet copied.">${ico("copy")}Copy HTML</button>
-              <button type="button" class="action-btn" data-action="copy" data-target="wgEmbedUrl" data-msg="Widget link copied.">${ico("link")}Copy link</button>
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>`;
     document.body.append(...wrap.children);
-    ["wgLayout", "wgTheme", "wgCurr", "wgAnchor", "wgCoins"].forEach(id => $(id).addEventListener("input", updateWidgetBuilder));
   }
 
   // While a dialog is open the rest of the page is inert, so Tab and screen readers stay inside it
@@ -1437,49 +1397,19 @@
   /* ------------------------------------------------------------------
    * Widget builder
    * ------------------------------------------------------------------ */
+  // The dialog lives in assets/widget.js, fetched the first time someone opens it (address in <meta name="cpt-widget">).
+  let builder = null;
   function openWidgetModal(sym) {
     ensureModals();
-    if (sym) { $("wgLayout").value = "single"; $("wgCoins").value = sym; }
-    $("wgCurr").value = state.currency;
-    $("wgTheme").value = state.theme;
-    state.widgetModalOpen = true;
-    state.activeModalSym = null;
-    hideModals();
-    updateWidgetBuilder();
-    openModal("widgetModal");
-  }
-
-  let wgRates = false; // exchange rates asked for once, when a national currency is picked
-  function updateWidgetBuilder() {
-    const layout = $("wgLayout").value;
-    const theme = $("wgTheme").value;
-    const curr = $("wgCurr").value;
-    const anchor = $("wgAnchor").value;
-    let coins = $("wgCoins").value.split(",").map(s => renamed(s.trim().toUpperCase())).filter(s => state.coins.get(s)?.hasPage);
-    if (!coins.length) coins = ["BTC", "ETH", "SOL", "TAO"];
-
-    const stage = $("wgPreviewStage");
-    stage.setAttribute("data-theme", theme === "auto" ? (prefersLight() ? "light" : "kali") : theme);
-    stage.innerHTML = buildWidgetMarkup({ layout, coins, curr });
-    loadWidgetSparks(layout, coins);
-
-    // Cards wrap four to a row at about 700 px; narrower frames scroll (see #embedShell in app.css).
-    const height = { marquee: 54, grid: coins.length > 4 ? 270 : 160, single: 220 }[layout];
-    if (FIAT_SIGN[curr] && !fx[curr] && !wgRates) { wgRates = true; loadFx().then(() => { if (fx[curr]) updateWidgetBuilder(); else wgRates = false; }); }
-    const embedUrl = `${SITE}/embed/?layout=${layout}&coins=${encodeURIComponent(coins.join(","))}&theme=${theme}&curr=${curr}`;
-    // Brand-only credit text and rel=nofollow, here and in buildWidgetMarkup: Google lists links in distributed widgets as link spam.
-    const href = layout === "single" ? SITE + coinUrl(coins[0]) : SITE + "/";
-    const title = layout === "single" ? `Live ${coins[0]} price` : "Live crypto prices";
-    $("wgEmbedCode").value = `<!-- CryptoPriceTicker.com live price widget -->
-<div class="cpt-widget-embed" style="width:100%;max-width:100%;overflow:hidden;border-radius:8px;font-family:sans-serif;">
-  <iframe src="${embedUrl}" width="100%" height="${height}" style="border:0;display:block;width:100%;height:${height}px;" loading="lazy" title="${title} — CryptoPriceTicker.com"></iframe>
-  <div style="text-align:right;font-size:11px;padding:3px 4px;opacity:0.85;">
-    <a ${hrefAttr(href)} target="_blank" rel="noopener nofollow" style="color:#7c3aed;text-decoration:none;font-weight:600;">${anchor}</a>
-  </div>
-</div>
-<!-- End CryptoPriceTicker.com widget -->`;
-    $("wgOpenStandalone").href = embedUrl;
-    $("wgEmbedUrl").value = embedUrl;
+    if (builder) return builder.open(sym);
+    if (openWidgetModal.busy) return;
+    openWidgetModal.busy = true;
+    const el = addScript(meta("widget") || "/assets/widget.min.js");
+    el.onload = () => {
+      builder = window.CPT_WIDGET({ SITE, DEFAULT_WIDGET_COINS, DISPLAY_FIATS, FIAT_SIGN, state, fx, loadFx, renamed, coinUrl, hrefAttr, ico, prefersLight, buildWidgetMarkup, loadWidgetSparks, hideModals, openModal });
+      builder.open(sym);
+    };
+    el.onerror = () => { openWidgetModal.busy = false; showToast("Couldn't load the widget builder. Check your connection and try again."); };
   }
 
   /* ------------------------------------------------------------------
@@ -1541,18 +1471,21 @@
   /* ------------------------------------------------------------------
    * Coin page (/coin/<sym>/)
    * ------------------------------------------------------------------ */
-  let coinShown = 0;
+  let coinShown = null; // what the last redraw showed
   function updateCoinPage() {
     const c = state.coins.get(state.coinPageSym);
     if (!c) return;
     const price = $("cpPrice");
     const pStr = fmtPrice(c.price);
-    if (price.textContent !== pStr) rollTo(price, pStr, coinShown && (c.price > coinShown ? "up" : "down"));
-    coinShown = c.live && c.price; // digits roll towards the new price; the first live one just replaces the snapshot
+    // Digits roll only when the leading exchange's price and the number on screen moved the same way since the last
+    // redraw (as in applyTick): another exchange's quote, or a new rate, isn't a move.
+    const now = { v: c.price / (getRate() || 1), by: c.lead, p: c.leadPrice }, was = coinShown;
+    if (price.textContent !== pStr) rollTo(price, pStr, was && was.by === now.by && (now.v - was.v) * (now.p - was.p) > 0 ? (now.v > was.v ? "up" : "down") : null);
+    coinShown = c.live ? now : null;
     price.classList.toggle("is-stale", !c.live);
     $("cpChange").innerHTML = chgPill(c);
     // The time belongs to the price shown (the exchange's own time where it sends one), so a quiet coin looks quiet.
-    $("cpSource").textContent = c.live ? `Latest price: ${{ CB: "Coinbase", BN: "Binance", KR: "Kraken" }[c.lastSource]}, ${new Date(c.evAt || c.exAt[c.lastSource]).toLocaleTimeString()}` : "Connecting to exchanges…";
+    $("cpSource").textContent = c.live ? `Latest price: ${{ CB: "Coinbase", BN: "Binance", KR: "Kraken" }[c.lastSource]}, ${new Date(c.pxAt[c.lastSource]).toLocaleTimeString()}` : "Connecting to exchanges…";
     $("cpLow").textContent = fmtPrice(c.low24h);
     $("cpHigh").textContent = fmtPrice(c.high24h);
     $("cpMcap").textContent = fmtCompact(c.mcap);
@@ -1691,6 +1624,7 @@
   function setConverterPair(from, to) {
     if (!isCode(from) || !isCode(to)) return;
     if (from === to) to = from === "USD" ? "BTC" : "USD";
+    if (conv.amount === startAmount(conv.from)) conv.amount = startAmount(from); // not typed by the visitor: 1,000,000 PEPE, but 1 BTC
     conv.from = from;
     conv.to = to;
     conv.edited = "A";
@@ -2028,11 +1962,7 @@
       showToast("📥 Exported the current table to CSV.");
     },
     copy: el => copyFrom(el.dataset.target, el.dataset.msg),
-    "wg-preset"(el) {
-      const preset = el.dataset.preset;
-      $("wgCoins").value = preset === "WATCHLIST" ? (state.watchlist.size ? Array.from(state.watchlist) : ["BTC", "ETH", "SOL"]).join(",") : preset;
-      updateWidgetBuilder();
-    },
+    "wg-preset": el => builder.preset(el.dataset.preset),
     expand: expandPairs
   };
 
@@ -2155,7 +2085,7 @@
    * Installable app: service worker (offline fallback only — always network-first) + install prompt
    * ------------------------------------------------------------------ */
   // Read-only hooks for the modules loaded after this file (flash.js, race.js, heatmap.js, chart.js, home-plus.js, timemachine.js).
-  if (MODE === "home" || MODE === "coin" || MODE === "race" || MODE === "heatmap") window.CPT = { state, MODE, renamed, openModal, fmtPrice, esc, coinUrl, hrefAttr, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, recomputeRanks, fmtChange, fmtCompact, logoImg, HAS_LOGO, deferRender, render: () => deferRender(glideTable), setAlert, pushAlerts };
+  if (MODE === "home" || MODE === "coin" || MODE === "race" || MODE === "heatmap") window.CPT = { state, MODE, renamed, openModal, fmtPrice, esc, coinUrl, hrefAttr, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, recomputeRanks, fmtChange, byDir, rounded, fmtCompact, logoImg, HAS_LOGO, deferRender, render: () => deferRender(glideTable), setAlert, pushAlerts };
   // WebMCP agent tools: only browsers with document.modelContext fetch assets/agent.js (hashed URL in
   // <meta name="cpt-agent">). setWatch below and setAlert are its only write access.
   const meta = n => document.querySelector(`meta[name="cpt-${n}"]`)?.content;

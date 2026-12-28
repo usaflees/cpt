@@ -15,7 +15,7 @@
   "use strict";
   const api = window.CPT;
   if (!api || api.MODE !== "home") return;
-  const { state, fmtPrice, esc, coinUrl, hrefAttr, getRate, currSymbol, store, renamed, showToast } = api;
+  const { state, fmtPrice, esc, coinUrl, hrefAttr, getRate, currSymbol, store, renamed, showToast, rounded, byDir } = api;
   // Five significant digits, so the two prices give the percentage shown beside them.
   const gapPrice = usd => { const r = getRate(); if (!r) return "—"; const v = usd / r; return v >= 100 ? fmtPrice(usd) : currSymbol() + v.toFixed(Math.min(14, 4 - Math.floor(Math.log10(v)))); };
   const $ = id => document.getElementById(id);
@@ -25,24 +25,20 @@
 
   /* ---------------- Exchange price gaps ---------------- */
   const gapList = $("gapList");
-  // An exchange that quotes a very small price with one or two digits moves in steps of several percent: that is
-  // rounding, not a gap, so its quote is left out until it has shown three digits.
-  const digits = {};
-  const coarse = (id, p) => p < 1e-4 && (digits[id] = Math.max(digits[id] || 0, p.toExponential().replace(/e.*|\D/g, "").length)) < 3;
   function usdQuotes(c, now) {
     const usdt = state.coins.get("USDT");
     const usdtUsd = usdt && usdt.exAt && now - (usdt.exAt.CB || 0) < 10 * 60e3 ? usdt.exPrices.CB : null;
     const out = [];
     for (const ex of ["CB", "BN", "KR"]) {
       const p = c.exPrices[ex], at = c.exAt && c.exAt[ex];
-      if (!(p > 0) || !at || now - at > FRESH_MS || coarse(c.sym + ex, p)) continue;
+      if (!(p > 0) || !at || now - at > FRESH_MS || rounded(c, ex)) continue;
       if (ex === "BN") { if (usdtUsd > 0) out.push([ex, p * usdtUsd]); } else out.push([ex, p]);
     }
     return out;
   }
   function drawGaps() {
     // Don't rebuild under keyboard focus (it would drop focus and a screen reader's place).
-    if (document.hidden || gapList.contains(document.activeElement)) return false;
+    if (document.hidden || gapList.contains(document.activeElement)) return 0;
     const now = Date.now();
     const rows = [];
     state.coins.forEach(c => {
@@ -55,7 +51,7 @@
     });
     rows.sort((a, b) => b.pct - a.pct);
     const top = rows.slice(0, 5);
-    if (!top.length) return false; // keep the placeholders until two exchanges have reported
+    if (!top.length) return 0; // keep the placeholders until two exchanges have reported
     const max = Math.max(top[0].pct, 0.05);
     gapList.innerHTML = top.map(r => `<li class="gap-row">
         <a class="gap-sym" ${hrefAttr(coinUrl(r.c.sym))}>${esc(r.c.sym)}</a>
@@ -65,10 +61,10 @@
       </li>`).join("");
     const t = $("gapTime");
     if (t) t.textContent = new Date().toLocaleTimeString();
-    return true;
+    return top.length;
   }
-  // Every 10 s, so a row doesn't move away from a finger; every 2 s until the first list is there.
-  const loopGaps = () => setTimeout(loopGaps, drawGaps() === false ? 2000 : 10000);
+  // Every 10 s, so a row doesn't move away from a finger; every 2 s while the first quotes come in.
+  const loopGaps = () => setTimeout(loopGaps, drawGaps() < 5 || performance.now() < 15e3 ? 2000 : 10000);
   if (gapList) setTimeout(loopGaps, 1500);
 
   /* ---------------- Market TV ---------------- */
@@ -98,13 +94,13 @@
       const p = $(`tvp-${c.sym}`), ch = $(`tvc-${c.sym}`);
       if (!p) return;
       p.textContent = fmtPrice(c.price);
-      ch.textContent = c.live ? `${c.change24h >= 0 ? "▲ +" : "▼ −"}${Math.abs(c.change24h).toFixed(2)}%` : "—";
-      ch.className = "tv-chg " + (!c.live ? "" : c.change24h >= 0 ? "txt-up" : "txt-down");
+      ch.textContent = c.live ? `${byDir(c.change24h, "▲ +", "▼ −")}${Math.abs(c.change24h).toFixed(2)}%` : "—";
+      ch.className = "tv-chg " + (c.live ? byDir(c.change24h, "txt-up", "txt-down") : "");
     });
     const movers = Array.from(state.coins.values()).filter(c => c.live && c.hasPage && !c.sectors.includes("Stable"))
       .sort((a, b) => Math.abs(b.change24h) - Math.abs(a.change24h)).slice(0, 12);
     const tape = $("tvTape");
-    if (tape && movers.length) tape.textContent = movers.map(c => `${c.sym} ${c.change24h >= 0 ? "+" : "−"}${Math.abs(c.change24h).toFixed(1)}%`).join("   ·   ");
+    if (tape && movers.length) tape.textContent = movers.map(c => `${c.sym} ${byDir(c.change24h, "+", "−")}${Math.abs(c.change24h).toFixed(1)}%`).join("   ·   ");
   }
   function clock() { const el = $("tvClock"); if (el) el.textContent = new Date().toLocaleTimeString(); }
   let clockTimer = 0;

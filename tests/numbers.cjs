@@ -1,7 +1,7 @@
 // Part of the QA suite (see tests/README.md). Figures a visitor reads, with stand-in price feeds: a busy coin price
 // changes at most once a second, the "Latest price" time belongs to the price shown, very small prices are shown whole
-// at 390 px and Bitcoin's at 320 px, the converter never prints "5e-8", added Binance pairs have no market cap or rank
-// and come last, the price-gap list leaves out rounded quotes and cuts nothing, widgets draw a labelled 7-day line.
+// at 390 px and Bitcoin's at 320 px, the converter never prints "5e-8" and starts at a readable amount, added Binance pairs have no market cap or rank
+// and come last, the price-gap list leaves out rounded quotes and cuts nothing, widgets draw a labelled 7-day line and their builder opens.
 // Usage: node tests/numbers.cjs [base-url]
 const { chromium } = require('playwright');
 const { feeds } = require('./fixtures/fake-feeds.cjs');
@@ -18,7 +18,7 @@ const PAIRS = [['AAAX', 9e9], ['BBBX', 5e8], ['CCCX', 6e6]];
       ? Array.from({ length: 43 }, (_, i) => [0, '0', '0', '0', String(i < 21 ? 50000 + i * 25 : 50500 - (i - 21) * 50), '0'])
       : PAIRS.map(([s, vol]) => ({ symbol: s + 'USDT', lastPrice: '2', openPrice: '2', priceChangePercent: '1', highPrice: '2.1', lowPrice: '1.9', quoteVolume: String(vol), closeTime: Date.now() })))));
     const p = await ctx.newPage(); p.on('pageerror', e => issues.push(`${path} at ${width} px: pageerror: ${e.message}`));
-    await p.goto(B + path); await p.waitForFunction(() => window.CPT);
+    await p.goto(B + path); if (!/embed|convert/.test(path)) await p.waitForFunction(() => window.CPT);
     for (let i = 0; i < 100 && !wait.every(ex => f.socks[ex]); i++) await p.waitForTimeout(100);
     return { ctx, f, p };
   };
@@ -34,6 +34,10 @@ const PAIRS = [['AAAX', 9e9], ['BBBX', 5e8], ['CCCX', 6e6]];
     check(s.seen.length >= 3 && s.seen.length <= 7, `the coin price changed ${s.seen.length} times in about 5 s of trades every 0.1 s`);
     check(s.now === '$50,120.00', `the last trade is not shown: ${s.now}`);
     check(!(await whole(p)), `cut exchange price at 390 px: ${await whole(p)}`);
+    // Another exchange's quote replaces the number without rolling it: nothing moved.
+    f.CB('BTC', 50200, 1.4, { vol: 1e6 }); await p.waitForTimeout(1500);
+    const roll = await p.evaluate(() => document.getElementById('cpPrice').textContent + ' ' + document.querySelectorAll('#cpPrice .roll-up, #cpPrice .roll-down').length);
+    check(roll === '$50,200.00 0', `a quote from another exchange rolled the digits like a move: ${roll}`);
     await ctx.close();
   }
   { // A quiet coin, a very small price, its converter
@@ -44,9 +48,19 @@ const PAIRS = [['AAAX', 9e9], ['BBBX', 5e8], ['CCCX', 6e6]];
     for (let i = 0; i < 6; i++) { f.BN('BTC', 50000 + i, 1); await p.waitForTimeout(500); }
     check(await at() === t0, `a Bitcoin trade moved the time of MOG's price: "${t0}" to "${await at()}"`);
     check(await p.textContent('#cpEx-CB') === '$0.0000000500' && await p.textContent('#cpEx-KR') === '$0.0000000600' && !(await whole(p)), `MOG's exchange prices: ${await p.textContent('.ex-strip')} cut: ${await whole(p)}`);
+    check(await p.textContent('#cp-spread') === 'Rounded prices', `two one-digit prices give a spread of ${await p.textContent('#cp-spread')}`);
     const cv = () => p.evaluate(() => ['cvA', 'cvB'].map(i => document.getElementById(i).value));
     check((await cv())[0] === '1000000' && Math.abs((await cv())[1] - .05) < 1e-9, `MOG converter starts at ${await cv()}`);
     await p.fill('#cvA', '1'); check((await cv())[1] === '0.00000005', `1 MOG converts to ${(await cv())[1]}`);
+    await ctx.close();
+  }
+  { // The converter's starting amount belongs to the coin, and the widget builder opens from its own file
+    const { ctx, p } = await open('/convert/?from=pepe', 390, ['BN']);
+    const a = () => p.inputValue('#cvA'); check(await a() === '1000000', `/convert/ from PEPE starts at ${await a()}`);
+    await p.selectOption('#cvFrom', 'BTC'); check(await a() === '1', `1,000,000 carried over from PEPE to BTC: ${await a()}`);
+    await p.goto(B + '/coin/btc/'); await p.waitForFunction(() => window.CPT); await p.click('.hero-actions [data-action=open-widget]');
+    await p.waitForSelector('#wgLayout', { timeout: 8000 }).catch(() => issues.push('the widget builder did not open on a coin page'));
+    check(/layout=single&coins=BTC/.test(await p.inputValue('#wgEmbedCode').catch(() => '')), 'the widget builder made no snippet for BTC');
     await ctx.close();
   }
   { // Bitcoin on the smallest phone
@@ -72,7 +86,7 @@ const PAIRS = [['AAAX', 9e9], ['BBBX', 5e8], ['CCCX', 6e6]];
     const gap = (sym, lo, hi) => { f.BN(sym, lo, 1); f.CB(sym, hi, 1); };
     gap('BTC', 50000, 50100); gap('ETH', 1500, 1512); gap('SOL', 1.6381, 1.6784); gap('ADA', .11934, .12045); gap('XRP', .8, .801); gap('LINK', 8, 8.001);
     f.KR('MOG', 6e-8, 1); f.CB('MOG', 5e-8, 1);
-    await p.waitForFunction(() => document.querySelectorAll('.gap-where').length, null, { timeout: 15000 }).catch(() => issues.push('the price-gap list never filled'));
+    await p.waitForFunction(() => document.querySelectorAll('.gap-row:not(.gap-wait) .gap-where').length === 10, null, { timeout: 20000 }).catch(() => issues.push('the price-gap list never showed five coins'));
     const g = await p.evaluate(() => ({ h: document.getElementById('gapList').offsetHeight, min: parseInt(getComputedStyle(document.getElementById('gapList')).minHeight), over: document.documentElement.scrollWidth - innerWidth,
       rows: [...document.querySelectorAll('.gap-row')].map(r => ({ sym: r.querySelector('.gap-sym').textContent, pct: parseFloat(r.querySelector('.gap-pct').textContent),
         lines: [...r.querySelectorAll('.gap-where')].map(e => e.textContent), cut: [...r.querySelectorAll('.gap-where')].some(e => e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > 24) })) }));
@@ -90,4 +104,4 @@ const PAIRS = [['AAAX', 9e9], ['BBBX', 5e8], ['CCCX', 6e6]];
     await ctx.close();
   }
   console.log(`numbers: ISSUES (${issues.length})`, issues.join('\n')); process.exitCode = issues.length ? 1 : 0; await b.close();
-})().catch(e => { console.error(e); process.exit(1); });
+})().catch(e => { console.log(`numbers: ISSUES (${issues.length + 1})`, issues.concat(e.message).join('\n')); process.exit(1); });

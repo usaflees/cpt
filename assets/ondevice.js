@@ -28,7 +28,7 @@
     ["How far from its high?", `How far is ${SYM} from its 52-week high and low right now?`]
   ];
   const text = el => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
-  const pct = v => (isFinite(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(2)}%` : "unknown");
+  const pct = v => (isFinite(v) ? `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}%` : "unknown");
 
   // The model sees only this: what a reader of the page can see, as plain lines.
   function facts() {

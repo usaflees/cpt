@@ -110,8 +110,10 @@
     const all = Object.keys(books);
     if (!all.length) { box.innerHTML = `<p class="tm-msg">Couldn't read ${esc(c.sym)}'s order books just now. It tries again every 20 seconds.</p>`; return; }
     // Measured from the busiest exchange's price. A book further away than the bands reach would mix two prices.
-    const ref = c.exPrices[c.lead] || c.price, live = nearOf(Object.fromEntries(all.map(ex => [ex, books[ex].mid])), c.live ? ref : 0, PCT);
-    const out = all.filter(ex => !live.includes(ex)).map(ex => `${SRC[ex].name} is left out: its price is ${Math.abs((books[ex].mid / ref - 1) * 100).toFixed(0)}% away.`).join(" ");
+    // Each exchange counts at its live price when that is newer than its book: Coinbase's is read every 2 minutes.
+    const priceOf = ex => (c.exAt && c.exAt[ex] > books[ex].t ? c.exPrices[ex] : books[ex].mid);
+    const ref = c.exPrices[c.lead] || c.price, live = nearOf(Object.fromEntries(all.map(ex => [ex, priceOf(ex)])), c.live ? ref : 0, PCT);
+    const out = all.filter(ex => !live.includes(ex)).map(ex => `${SRC[ex].name} is left out: its price is ${Math.abs((priceOf(ex) / ref - 1) * 100).toFixed(0)}% away.`).join(" ");
     const mids = live.map(ex => books[ex].mid).sort((a, b) => a - b), mid = mids[Math.floor(mids.length / 2)];
     if (!w) w = width(mid);
     // Each side adds up the books that reach at least MINREACH, as far as the shortest of them reaches.
@@ -149,7 +151,7 @@
         <thead><tr><th scope="col" class="col-left">Side</th><th scope="col">Price band</th><th scope="col">Distance</th><th scope="col">Order size</th><th scope="col">Exchanges</th><th scope="col">Seen for</th></tr></thead>
         <tbody>${walls.asks.length ? walls.asks.slice().reverse().map(x => row(x, "asks")).join("") : none("Sell")}${walls.bids.length ? walls.bids.map(x => row(x, "bids")).join("") : none("Buy")}</tbody></table></div>
       <p class="tm-line">${pulled ? `Pulled before the price got within 0.25%, while you've been watching: ${pulled}.` : "No wall has been pulled while you've been watching."}</p>
-      <p class="tm-line">"Order size" adds up resting orders on ${esc(list(live))}${left}; the number in brackets is how many times the side's typical band it is. "Seen for" counts from when this tab first saw the wall and restarts when you come back to it. Binance is in USDT, counted as dollars. Orders can be cancelled at any time, so a wall is not a promise; this is not a forecast.</p>`;
+      <p class="tm-line">"Order size" adds up resting orders on ${esc(list(live))}${left}; the number in brackets is how many times the side's typical band it is. <span class="walls-wide">"Seen for" counts from when this tab first saw the wall and restarts when you come back to it. </span>Binance is in USDT, counted as dollars. Orders can be cancelled at any time, so a wall is not a promise; this is not a forecast.</p>`;
   }
 
   function start() {

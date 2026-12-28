@@ -64,11 +64,10 @@ for (const p of pages) {
 // ---------- 1b. Credit links we hand out carry rel=nofollow (Google lists links in distributed widgets as link spam) ----------
 for (const [tag] of read("widgets/index.html").matchAll(/&lt;a href="https:\/\/cryptopriceticker\.com.*?&gt;/g))
   if (!/rel="[^"]*\bnofollow\b/.test(tag)) err("widgets/index.html: a copy-paste credit link has no rel=nofollow");
-{ const js = read("assets/app.js"), part = name => js.slice(js.indexOf(`function ${name}`), js.indexOf("\n  }\n", js.indexOf(`function ${name}`)));
-  for (const name of ["buildWidgetMarkup", "updateWidgetBuilder"]) {
-    const links = part(name).match(/<a \$\{hrefAttr[^>]*>/g) || [];
-    if (!links.length || links.some(a => !/rel="[^"]*\bnofollow\b/.test(a))) err(`assets/app.js ${name}: every link in a widget needs rel="noopener nofollow"`);
-  } }
+for (const [file, name] of [["app", "buildWidgetMarkup"], ["widget", "update"]]) {
+  const js = read(`assets/${file}.js`), at = js.indexOf(`function ${name}(`), links = js.slice(at, js.indexOf("\n  }\n", at)).match(/<a \$\{hrefAttr[^>]*>/g) || [];
+  if (!links.length || links.some(a => !/rel="[^"]*\bnofollow\b/.test(a))) err(`assets/${file}.js ${name}: every link in a widget needs rel="noopener nofollow"`);
+}
 
 // ---------- 2. Internal links resolve ----------
 const redirects = existsSync(join(ROOT, "_redirects"))
@@ -259,7 +258,7 @@ for (const c of coins) {
 // receipts.min.js 7 → 7.6 KB (Dec 28): the home page's Alerts section (coin and price form, list of saved alerts); loads near the section.
 // app.min.js 92 → 88 KB, app.min.css 80 → 79 KB (Dec 28): the heatmap moved to heatmap.js and heatmap.css, which only /heatmap/ loads.
 // app.min.css 79 → 79.5 KB (Dec 28, one layout): bottom bar, tool tiles in two columns and folded alert settings on phones.
-const BUDGET = { "assets/app.min.js": 88_000, "assets/app.min.css": 79_500, "assets/heatmap.min.js": 7_000, "assets/heatmap.min.css": 3_000, "assets/coins.min.js": 19_500, "assets/consent.min.js": 4_000, "assets/flash.min.js": 14_500, "assets/bell.min.js": 4_000, "assets/bell.min.css": 5_000, "assets/race.min.js": 7_000, "assets/race.min.css": 4_000, "assets/agent.min.js": 10_500, "assets/ondevice.min.js": 10_500, "assets/chart.min.js": 6_000, "assets/home-plus.min.js": 9_000, "assets/timemachine.min.js": 5_500, "assets/pricelist.min.js": 8_500, "assets/moment.min.js": 6_500, "assets/spikes.min.js": 8_500, "assets/screener.min.js": 17_000, "assets/depth.min.js": 5_500, "assets/flow.min.js": 9_000, "assets/moves.min.js": 5_500, "assets/walls.min.js": 9_000, "assets/liq.min.js": 8_500, "assets/liq.min.css": 3_500, "assets/lazy.min.js": 2_000, "assets/claim.min.js": 26_000, "assets/claim-box.min.js": 4_500, "assets/push.min.js": 5_500, "assets/receipts.min.js": 7_600 };
+const BUDGET = { "assets/app.min.js": 88_000, "assets/app.min.css": 79_500, "assets/heatmap.min.js": 7_000, "assets/heatmap.min.css": 3_000, "assets/coins.min.js": 19_500, "assets/consent.min.js": 4_000, "assets/flash.min.js": 14_500, "assets/bell.min.js": 4_000, "assets/bell.min.css": 5_000, "assets/race.min.js": 7_000, "assets/race.min.css": 4_000, "assets/agent.min.js": 10_500, "assets/ondevice.min.js": 10_500, "assets/chart.min.js": 6_000, "assets/home-plus.min.js": 9_000, "assets/timemachine.min.js": 5_500, "assets/pricelist.min.js": 8_500, "assets/moment.min.js": 6_500, "assets/spikes.min.js": 8_500, "assets/screener.min.js": 17_000, "assets/depth.min.js": 5_500, "assets/flow.min.js": 9_000, "assets/moves.min.js": 5_500, "assets/walls.min.js": 9_000, "assets/liq.min.js": 8_500, "assets/liq.min.css": 3_500, "assets/lazy.min.js": 2_000, "assets/claim.min.js": 26_000, "assets/claim-box.min.js": 4_500, "assets/push.min.js": 5_500, "assets/receipts.min.js": 7_600, "assets/widget.min.js": 8_500 };
 for (const [f, max] of Object.entries(BUDGET)) {
   const size = statSync(join(ROOT, f)).size;
   if (size > max) err(`budget: ${f} is ${size} bytes (budget ${max})`);

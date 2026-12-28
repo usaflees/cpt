@@ -66,7 +66,9 @@ to build these is off (no repository access), so threads do, on `claude/ai-<YYYY
 
 ## Ready
 **Design plan (owner, 28 Dec: "All seven, in order").** Seven batches, one draft pull request each, built by one thread; each goes live on its own yes.
-- [x] 1. Numbers you can trust (28 Dec). Decisions: `docs/knowledge/DECISIONS.md`; test: `tests/numbers.cjs`.
+- [x] 1. Numbers you can trust (28 Dec). Decisions: `docs/knowledge/DECISIONS.md`; test: `tests/numbers.cjs`. Going live also means
+  redeploying the `cpt-bell` Worker from `main`: it bundles `scripts/lib/format.mjs` and `bell-html.mjs`, and would bring back "am ET" and hyphen minus signs.
+  Open: right logos for BEAM, STRK and STX, and new share pictures for those three and the Gaming and Layer 2 pages (batch 6; until then they use the site-wide one).
 - [ ] 2. Buttons that look like buttons. 3. Calmer motion with a pause button. 4. Shorter pages, answer first. 5. Text you can scan. 6. Graphics (heatmap, charts, share pictures). 7. Next steps on every page.
 
 Ranked 27 Dec 2026 after the history review (`docs/knowledge/research/2026-12-27-history-review.md`): wrong numbers and privacy first, then
