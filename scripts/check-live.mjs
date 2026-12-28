@@ -35,8 +35,9 @@ const prodOnly = IS_PROD ? { "x-robots-tag": /^(?!.*noindex)/ } : {};
 await check("/", { headers: { "content-security-policy": /default-src 'self'/, ...prodOnly }, body: /<h1/ });
 for (const [i, c] of sample.entries()) {
   const html = await check(`/coin/${c.sym.toLowerCase()}/`, { headers: prodOnly, body: new RegExp(`data-sym="${c.sym}"`) });
-  // The first coin page also tells how old the published data is (scripts/lib/data-age.mjs).
-  if (i === 0 && html !== null) {
+  // The first coin page also tells how old the published data is (scripts/lib/data-age.mjs). The Bell Brief workflow
+  // sets CHECK_LIVE_SKIP_DATA_AGE so stale weekly data doesn't stop its own publish and IndexNow ping.
+  if (i === 0 && html !== null && !process.env.CHECK_LIVE_SKIP_DATA_AGE) {
     const a = dataAge(html);
     if (a.stale) problems.push(`/coin/${c.sym.toLowerCase()}/: data dated ${a.date || "nowhere on the page"}${a.days === null ? "" : `, ${a.days} days old`} (more than ${MAX_AGE_DAYS}: the weekly data refresh has not published)`);
     else ok.push("data age");

@@ -4,9 +4,9 @@ Asked: pull fresh data, judge the plan (steps 1–21 in `2026-12-21-seo-plan.md`
 change course where the data says so. The owner's Search Console figures stay out of this public repo; the plan doc holds them.
 
 ## What the data says
-- **Google still hasn't crawled the site.** Search Console's page counts have not moved since 23 Nov (one page indexed, the
-  rest "Discovered – currently not indexed"), the sitemaps were read on 26–27 Dec, and the daily indexing requests began on
-  27 Dec. Daily impressions are in single digits. Bing and the AI search crawlers keep reading most pages (weekly crawler report).
+- **Google still hasn't crawled most of the site.** The sitemaps were read on 26–27 Dec and the daily indexing requests began
+  on 27 Dec; the owner's Search Console figures (in the plan doc) show no change in indexing since late November. Bing and the
+  AI search crawlers keep reading most pages (weekly crawler report).
 - **"Discovered" for almost a whole site means Google sees little reason to spend crawls on it.** Guides from 19–27 Dec
   agree: links from pages Google already visits, a reliable server and fewer near-duplicate URLs; rewriting pages Google
   hasn't fetched changes nothing (ultrascale.io 19 Dec, trywebtec.com 26 Dec, launchqa.io 27 Dec; Google's crawl-budget
