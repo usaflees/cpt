@@ -48,6 +48,8 @@
 /coin/avalanche/ /coin/avax/ 301
 /coin/AVAX /coin/avax/ 301
 /coin/AVAX/ /coin/avax/ 301
+/coin/toncoin /coin/gram/ 301
+/coin/toncoin/ /coin/gram/ 301
 /coin/GRAM /coin/gram/ 301
 /coin/GRAM/ /coin/gram/ 301
 /coin/chainlink /coin/link/ 301
@@ -198,6 +200,8 @@
 /coin/algorand/ /coin/algo/ 301
 /coin/ALGO /coin/algo/ 301
 /coin/ALGO/ /coin/algo/ 301
+/coin/maker /coin/sky/ 301
+/coin/maker/ /coin/sky/ 301
 /coin/SKY /coin/sky/ 301
 /coin/SKY/ /coin/sky/ 301
 /coin/FLOKI /coin/floki/ 301
@@ -254,6 +258,8 @@
 /coin/RAY/ /coin/ray/ 301
 /coin/aerodrome-finance /coin/aero/ 301
 /coin/aerodrome-finance/ /coin/aero/ 301
+/coin/aerodrome /coin/aero/ 301
+/coin/aerodrome/ /coin/aero/ 301
 /coin/AERO /coin/aero/ 301
 /coin/AERO/ /coin/aero/ 301
 /coin/world /coin/wld/ 301
@@ -394,6 +400,8 @@
 /coin/HYPE/ /coin/hype/ 301
 /coin/sonic /coin/s/ 301
 /coin/sonic/ /coin/s/ 301
+/coin/fantom /coin/s/ 301
+/coin/fantom/ /coin/s/ 301
 /coin/S /coin/s/ 301
 /coin/S/ /coin/s/ 301
 /coin/ASTER /coin/aster/ 301
@@ -404,6 +412,8 @@
 /coin/WLFI/ /coin/wlfi/ 301
 /coin/MORPHO /coin/morpho/ 301
 /coin/MORPHO/ /coin/morpho/ 301
+/coin/pancake /coin/cake/ 301
+/coin/pancake/ /coin/cake/ 301
 /coin/pancakeswap /coin/cake/ 301
 /coin/pancakeswap/ /coin/cake/ 301
 /coin/CAKE /coin/cake/ 301
@@ -454,6 +464,8 @@
 /en/currencies/avax/ /coin/avax/ 301
 /en/currencies/gram /coin/gram/ 301
 /en/currencies/gram/ /coin/gram/ 301
+/en/currencies/toncoin /coin/gram/ 301
+/en/currencies/toncoin/ /coin/gram/ 301
 /en/currencies/chainlink /coin/link/ 301
 /en/currencies/chainlink/ /coin/link/ 301
 /en/currencies/link /coin/link/ 301
@@ -604,6 +616,8 @@
 /en/currencies/algo/ /coin/algo/ 301
 /en/currencies/sky /coin/sky/ 301
 /en/currencies/sky/ /coin/sky/ 301
+/en/currencies/maker /coin/sky/ 301
+/en/currencies/maker/ /coin/sky/ 301
 /en/currencies/floki /coin/floki/ 301
 /en/currencies/floki/ /coin/floki/ 301
 /en/currencies/celestia /coin/tia/ 301
@@ -656,10 +670,12 @@
 /en/currencies/raydium/ /coin/ray/ 301
 /en/currencies/ray /coin/ray/ 301
 /en/currencies/ray/ /coin/ray/ 301
-/en/currencies/aerodrome-finance /coin/aero/ 301
-/en/currencies/aerodrome-finance/ /coin/aero/ 301
 /en/currencies/aero /coin/aero/ 301
 /en/currencies/aero/ /coin/aero/ 301
+/en/currencies/aerodrome-finance /coin/aero/ 301
+/en/currencies/aerodrome-finance/ /coin/aero/ 301
+/en/currencies/aerodrome /coin/aero/ 301
+/en/currencies/aerodrome/ /coin/aero/ 301
 /en/currencies/world /coin/wld/ 301
 /en/currencies/world/ /coin/wld/ 301
 /en/currencies/wld /coin/wld/ 301
@@ -800,6 +816,8 @@
 /en/currencies/sonic/ /coin/s/ 301
 /en/currencies/s /coin/s/ 301
 /en/currencies/s/ /coin/s/ 301
+/en/currencies/fantom /coin/s/ 301
+/en/currencies/fantom/ /coin/s/ 301
 /en/currencies/aster /coin/aster/ 301
 /en/currencies/aster/ /coin/aster/ 301
 /en/currencies/world-liberty-financial /coin/wlfi/ 301
@@ -808,10 +826,12 @@
 /en/currencies/wlfi/ /coin/wlfi/ 301
 /en/currencies/morpho /coin/morpho/ 301
 /en/currencies/morpho/ /coin/morpho/ 301
-/en/currencies/pancakeswap /coin/cake/ 301
-/en/currencies/pancakeswap/ /coin/cake/ 301
+/en/currencies/pancake /coin/cake/ 301
+/en/currencies/pancake/ /coin/cake/ 301
 /en/currencies/cake /coin/cake/ 301
 /en/currencies/cake/ /coin/cake/ 301
+/en/currencies/pancakeswap /coin/cake/ 301
+/en/currencies/pancakeswap/ /coin/cake/ 301
 /en/currencies/pax-gold /coin/paxg/ 301
 /en/currencies/pax-gold/ /coin/paxg/ 301
 /en/currencies/paxg /coin/paxg/ 301

@@ -1,4 +1,4 @@
-# State of the site (2026-12-27)
+# State of the site (2026-12-28)
 
 What's live now. Update it in the same pull request as the change (one line is enough). Reasons are in `DECISIONS.md`.
 
@@ -21,8 +21,10 @@ What's live now. Update it in the same pull request as the change (one line is e
   `/bell?history=1`. The GitHub workflow `bell-brief.yml` runs by hand only. The weekly refresh updates the copy in the static page.
 - **Coin pages:** Coinbase, Binance and Kraken price boxes, a "Jump to" bar, 24 h chart, dated key facts, performance table and monthly
   closes, spread and ±2% depth, big-order cost, buyers against sellers, hourly pattern, order-book walls, spike check, price at any minute
-  (shareable link) and for a list of dates, Time Machine with "$1,000 a year ago" in the HTML, Claim Check, converter, similar projects, "How
-  it works" background on 71 coins, related coins. The seven lower boxes load on scroll (`assets/lazy.js`).
+  (shareable link) and for a list of dates, Time Machine with "$1,000 a year ago" in the HTML, Claim Check, converter, similar projects, a
+  sourced background on all 114 coins (how it works, supply, key dates, sources) above the tools, related coins. The seven lower boxes load on scroll (`assets/lazy.js`).
+- **Sector hubs:** dated lead, summary against Bitcoin, table, a written guide (how the coins differ, how the list is chosen), month by month, and one
+  line per coin on what it does. **Comparison pages:** a written "What is the difference" section above the figures.
 - **Widgets:** three layouts, three site themes plus "Auto", stream overlay (`/embed/?overlay=1`), a "Prices by" badge.
 - **For AI:** `/mcp` (MCP 2026-07-28 and older handshakes; every answer carries a page link and date; "answer like an auditor" skill;
   `check_price_claim`; since 0.3.0 also a coin's move against the market, any two dates, rankings and correlation; a per-tool call count once the owner adds the `MCP_USAGE` Analytics Engine binding, read with `scripts/mcp-usage.mjs`), an AI Catalog and server cards, WebMCP tools and on-device answers in supporting browsers. The MCP Registry listing is
@@ -34,8 +36,9 @@ What's live now. Update it in the same pull request as the change (one line is e
   Analytics loaded by `assets/consent.js`. Don't also switch on its automatic install: it strips ETags (PR 38).
 
 ## Watches and safety
-- **Coin identity watch** (`scripts/coin-identity-watch.mjs`, weekly routine): tickers, prices and supply against CoinMarketCap. 10 supply figures come from
-  `content/supply-overrides.json`; 11 gaps have no primary source yet.
+- **Coin identity watch** (`scripts/coin-identity-watch.mjs`, weekly routine): tickers, prices and supply against CoinMarketCap. 55 supply figures come from
+  the projects' own sources through `content/supply-overrides.json`, and the coin page names the source and date; ARKM, ASTER, METIS, MORPHO, SEI and ZK
+  still have no primary source.
 - **Crawler report** (`scripts/crawl-watch.mjs`, weekly routine) and **outreach scan** (`outreach-watch.yml`, Mondays, run summary only).
 - **Spend guard** (`scripts/spend-guard/`): hourly Worker, deployed 7 Dec, waiting for the owner's read-only analytics token.
 - **Live check** (`live-check.yml`, daily): about 60 checks on production. It doesn't check how old the data is.
