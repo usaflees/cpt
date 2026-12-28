@@ -18,7 +18,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=3c46c423fc" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=fbd333f322" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -50,10 +50,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=fbd333f322" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=c48e65aa6c" defer></script>
-  <script src="/assets/app.min.js?v=c4fe0ab4b6" defer></script>
+  <script src="/assets/app.min.js?v=fb581e1e8c" defer></script>
   <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
@@ -197,7 +197,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section" aria-labelledby="peers-h">
       <h2 id="peers-h">How BOME compares with other meme coins</h2>
       <p class="prose">Over one year BOOK OF MEME did better than the typical meme coin: -26.74% against a median of -64.13%. It also did better than the median of all 110 coins tracked here except stablecoins (-55.48%). $1,000 of BOOK OF MEME bought at the daily close one year earlier was worth about $733 at the December 26, 2026 close, before fees.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">
           <caption class="sr-only">BOOK OF MEME next to the median meme coin and the median of all coins except stablecoins</caption>
           <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">BOME</th><th scope="col">Memecoins median</th><th scope="col">All-coin median</th></tr></thead>
