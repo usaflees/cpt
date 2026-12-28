@@ -1,6 +1,6 @@
 # Getting the most out of Claude on this site (currently Opus 5.6)
 
-Updated 2026-12-27 for Claude Opus 5.6 (released 21 Dec 2026). Sources, dates and what couldn't be confirmed:
+Updated 2026-12-28 for Claude Opus 5.6 (released 21 Dec 2026). Sources, dates and what couldn't be confirmed:
 [research/2026-12-27-opus-5-6.md](research/2026-12-27-opus-5-6.md). What our own history taught:
 [research/2026-12-27-history-review.md](research/2026-12-27-history-review.md). How sessions are set up and how a
 feature ships: [CLAUDE-CODE-WORKFLOW.md](CLAUDE-CODE-WORKFLOW.md). This file has no model number in its name so the next
@@ -20,6 +20,8 @@ Same price ($4 / $20 per million tokens), 1M context, 128K output, thinking alwa
 | Can grow the task or say "done" too early (reported, several users) | "Do what I asked; list other ideas at the end." Ask for each command, its summary line, and what wasn't checked |
 | Writes more concisely (official) | Don't add "be brief". Ask for full detail only where a record must be complete |
 | Reads more than a research question needs (official) | Use the research line in section 4 |
+| Waits a long time on slow tests and builds (official: split them into independent parts and run those at the same time, keeping every check; about 15% less time) | Full QA runs in three parts side by side on a PR. When you write a check, make it finish in about a minute |
+| Goes slightly past word limits (official) | `seo-lint` holds titles and descriptions. For a post with a hard cap, ask for 70% of it |
 | Can slip on sums asked for as "just the number" at `low` or `medium` (official) | Compute figures in a script, never in the reply. Our site rule already: code produces every number |
 
 ## 2. Effort: start at medium
@@ -31,7 +33,7 @@ and `xhigh` 2 to 2.6 times, and only open-ended work improved, by 2 to 4% (repor
 | --- | --- |
 | `low` | Copy tweaks, a single style value, a docs fix, reviewing a small diff (reported: finds about as many bugs as `xhigh`) |
 | `medium` (default) | Queue items, page sections, generator changes, bug fixes with a test |
-| `high` | A bug with no test yet, work across `app.js` and the generator, performance or layout-shift hunts |
+| `high` | A check that fails now and then, a changed file or block that other scripts read (official: both hide cases that are easy to miss), a bug with no test yet, work across `app.js` and the generator, performance or layout-shift hunts |
 | `xhigh` ("Extra high") | Whole-site audits, redesigns, research that ends in a plan, long unattended runs |
 | `max` | One hard bug or a security review after `xhigh` failed. Users report it over-runs: one small fix took 5 hours |
 | `ultracode` | Not a level: a Claude Code setting that runs many agents. Not for this site's normal work |

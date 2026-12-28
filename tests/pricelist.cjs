@@ -137,4 +137,4 @@ async function lookUp(p, text, ex, zone) {
   check(await mp.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'sideways scroll at 375 px with the list table');
   console.log(`pricelist: ${issues.length ? 'ISSUES (' + issues.length + ')\n' + issues.join('\n') : 'line reader, 10 mixed lines, CSV, three exchanges and phone width checked'}`);
   process.exitCode = issues.length ? 1 : 0; await br.close();
-})().catch(e => { console.error(e); process.exitCode = 1; });
+})().catch(e => { console.error(e); process.exit(1); }); // exit: an open browser would keep a failed check running

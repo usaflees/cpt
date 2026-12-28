@@ -322,7 +322,7 @@ if (baseIdx > 0) {
   const fork = execSync(`git merge-base ${base} HEAD`, { cwd: ROOT, encoding: "utf8" }).trim();
   const changed = execSync(`git diff --name-only ${fork}`, { cwd: ROOT, encoding: "utf8" }).trim().split("\n").filter(Boolean);
   const FORBIDDEN = [/^_headers$/, /^_redirects$/, /^\.github\//, /^assets\/app\.(js|css)$/, /^assets\/theme-init\.js$/, /^scripts\//, /^tests\//, /^\.claude\//, /^CLAUDE\.md$/, /^REVIEW\.md$/, /\.mcp\.json$/, /^content\/coin-about\.json$/];
-  for (const f of changed) if (FORBIDDEN.some(r => r.test(f))) err(`agent rules: ${f} may not be changed by the automated loop (needs a human-authored PR)`);
+  for (const f of changed) if (FORBIDDEN.some(r => r.test(f))) err(`agent rules: ${f} may not be changed on a claude/seo-* branch (kept for the automated SEO run; for other work use another branch name)`);
   const before = (() => { try { return JSON.parse(execSync(`git show ${fork}:content/seo-overrides.json`, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })); } catch { return {}; } })();
   const touched = Object.keys({ ...before, ...overrides }).filter(s => JSON.stringify(before[s]) !== JSON.stringify(overrides[s]));
   if (touched.length > 2) err(`agent rules: ${touched.length} coins' overrides changed (max 2 per run): ${touched.join(", ")}`);

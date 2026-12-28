@@ -136,4 +136,4 @@ async function fill(p, r, extra = 0) {
 
   console.log('ISSUES (' + issues.length + ')', issues.join('\n'), seen.length ? '| ' + seen.join(' | ') : '');
   process.exitCode = issues.length ? 1 : 0; await br.close();
-})().catch(e => { console.error(e); process.exitCode = 1; });
+})().catch(e => { console.error(e); process.exit(1); }); // exit: an open browser would keep a failed check running
