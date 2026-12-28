@@ -114,7 +114,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <h2 id="calc-h">How the numbers are calculated</h2>
       <ul class="brand-rules">
         <li><strong>Market cap</strong> is the live price multiplied by the circulating supply.</li>
-        <li><strong>24h volume</strong> adds up the coin's USD and USDT markets on the three exchanges above. That makes it lower than "global" volume figures, which include hundreds of venues.</li>
+        <li><strong>24h volume</strong> adds up the coin's USD and USDT markets: on Coinbase and Binance on the home page (Kraken for coins Binance doesn't list), and on all three on the coin's own page. That makes it lower than "global" volume figures, which include hundreds of venues.</li>
         <li><strong>24h change</strong> comes from one exchange per coin, because each exchange measures its 24 hours from a slightly different price. It is the one with the most volume in that coin among those sending prices to your page. Another takes over when that one has been quiet for 2 minutes, or when a busier one starts sending. Price flashes and price alerts follow the same exchange, while the price shown is the latest trade on any of them.</li>
         <li><strong>Order-book depth ±2%</strong> is measured from Binance's live order book within 2% of the mid price. It is shown on coin pages and in each coin's details panel.</li>
         <li><strong>Volatility</strong> shows how widely a price swings. It is the standard deviation of the last 30 daily log returns, scaled to a full year (annualized).</li>
