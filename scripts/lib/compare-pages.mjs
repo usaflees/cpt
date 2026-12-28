@@ -32,14 +32,14 @@ function loadCompareNotes(pairs) {
   const path = ROOT + "content/compare-notes.json";
   if (!existsSync(path)) return { pairs: {} };
   const notes = JSON.parse(readFileSync(path, "utf8"));
-  const stray = Object.keys(notes.pairs).filter(s => !pairs.some(p => p.slug === s));
+  const stray = [...Object.keys(notes.pairs), ...Object.keys(notes.descriptions || {})].filter(s => !pairs.some(p => p.slug === s));
   if (stray.length) throw new Error(`content/compare-notes.json: no such pair: ${stray.join(", ")}`);
   return notes;
 }
 
 // h: helpers and data from build-coin-pages.mjs (one source for formatting and the page chrome).
 export function comparePages(pairs, h) {
-  const { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, sectorNames, profiles, later } = h;
+  const { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrPhrase, firstFit, sectorNames, profiles, later } = h;
   const notes = loadCompareNotes(pairs);
   const date = later(updated, notes.checked); // when any comparison page last changed, for dateModified and the sitemap
   const pageUrl = p => `${SITE}/compare/${p.slug}/`;
@@ -55,37 +55,46 @@ export function comparePages(pairs, h) {
   const ratio = (a, pa, b, pb) => (pa >= pb ? `1 ${esc(a.sym)} = ${sig(pa / pb)} ${esc(b.sym)}` : `1 ${esc(b.sym)} = ${sig(pb / pa)} ${esc(a.sym)}`);
   const asOfOf = (sa, sb) => [sa?.asOf, sb?.asOf].filter(Boolean).sort()[0] || updated;
 
+  // Starts with the answer to the heading above it, then the size of each coin. Risk gets a paragraph of its own.
   function summary(a, b, sa, sb) {
     const na = esc(shortName(a)), nb = esc(shortName(b));
-    const out = [];
     const ma = mcap(a), mb = mcap(b);
     const big = ma >= mb ? [na, ma, nb, mb] : [nb, mb, na, ma];
-    out.push(`${big[0]}'s market cap of about ${compact(big[1])} is ${times(big[1] / big[3])} times ${big[2]}'s (${compact(big[3])}); they rank #${rankOf.get(a.sym)} and #${rankOf.get(b.sym)} of the ${coins.length} coins tracked here.`);
-    if (!sa || !sb) return out.join(" ");
+    const size = `${big[0]}'s market cap of about ${compact(big[1])} is ${times(big[1] / big[3])} times ${big[2]}'s (${compact(big[3])}). ${na} ranks #${rankOf.get(a.sym)} and ${nb} #${rankOf.get(b.sym)} of the ${coins.length} coins tracked here.`;
+    if (!sa || !sb) return size;
     if (isStable(a) && isStable(b)) {
-      const band = s => (((s.high52w - s.low52w) / s.low52w) * 100).toFixed(2);
-      out.push(`Both are US-dollar stablecoins. Over the past year ${na} closed between ${usd(sa.low52w)} and ${usd(sa.high52w)} per day (a ${band(sa)}% range) and ${nb} between ${usd(sb.low52w)} and ${usd(sb.high52w)} (${band(sb)}%).`);
-      out.push(`Their largest falls between daily closes within the year were ${pts(sa.maxDrawdown1y)}% and ${pts(sb.maxDrawdown1y)}%.`);
-      return out.join(" ");
+      // Farthest daily close from $1.00, rounded up, so "within" is never tighter than the closes were.
+      const off = s => Math.ceil(Math.max(Math.abs(s.low52w - 1), Math.abs(s.high52w - 1)) * 1e4) / 100;
+      const [near, far] = off(sa) <= off(sb) ? [[na, sa], [nb, sb]] : [[nb, sb], [na, sa]];
+      const held = off(sa) === off(sb) ? `Neither: over the past year the daily closes of both stayed within ${off(sa).toFixed(2)}% of $1.00.`
+        : `${near[0]} held it ${off(far[1]) - off(near[1]) < 0.1 ? "slightly " : ""}more closely. Over the past year its daily closes stayed within ${off(near[1]).toFixed(2)}% of $1.00, and ${far[0]}'s within ${off(far[1]).toFixed(2)}%.`;
+      return `${held} ${na} closed between ${usd(sa.low52w)} and ${usd(sa.high52w)}, and ${nb} between ${usd(sb.low52w)} and ${usd(sb.high52w)}. ${size}`;
     }
+    const out = [];
+    const months = commonMonths(sa, sb).filter(m => m.ca != null && m.cb != null && m.month < asOfOf(sa, sb).slice(0, 7));
     if (sa.change1y != null && sb.change1y != null) {
       const gap = sa.change1y - sb.change1y;
-      out.push(`Over the past year ${na} ${rose(sa.change1y)} ${pts(sa.change1y)}% and ${nb} ${rose(sb.change1y)} ${pts(sb.change1y)}%, a gap of ${pts(gap)} percentage points in ${gap >= 0 ? na : nb}'s favor.`);
+      const [w, l] = gap >= 0 ? [[na, sa], [nb, sb]] : [[nb, sb], [na, sa]];
+      out.push(`${w[0]} did better over the past year. It ${rose(w[1].change1y)} ${pts(w[1].change1y)}%, while ${l[0]} ${rose(l[1].change1y)} ${pts(l[1].change1y)}%.`);
+      if (months.length >= 3) {
+        const won = months.filter(m => (gap >= 0 ? m.ca > m.cb : m.cb > m.ca)).length, lost = months.filter(m => (gap >= 0 ? m.cb > m.ca : m.ca > m.cb)).length;
+        const of = `of the last ${months.length} complete months`;
+        out.push(won > lost ? `${w[0]} also did better in ${won} ${of}.` : won === lost ? `Each did better in ${won} ${of}.` : `Month by month it was the other way round: ${l[0]} did better in ${lost} ${of}.`);
+      }
+    } else if (months.length >= 3) {
+      out.push(`In ${months.filter(m => m.ca > m.cb).length} of the last ${months.length} complete months, ${na} did better than ${nb}.`);
     }
     if (sa.change30d != null && sb.change30d != null)
-      out.push(`In the 30 days to ${longDate(asOfOf(sa, sb))} ${na} ${rose(sa.change30d)} ${pts(sa.change30d)}% and ${nb} ${rose(sb.change30d)} ${pts(sb.change30d)}%.`);
-    // Two short paragraphs: size and returns first, then risk (volatility, falls, distance from the high, correlation).
+      out.push(`In the 30 days to ${longDate(asOfOf(sa, sb))}, ${na} ${rose(sa.change30d)} ${pts(sa.change30d)}% and ${nb} ${rose(sb.change30d)} ${pts(sb.change30d)}%.`);
+    out.push(size);
     const risk = [];
     const [hi, lo] = sa.volatility30d >= sb.volatility30d ? [[na, sa], [nb, sb]] : [[nb, sb], [na, sa]];
-    risk.push(`${hi[0]} was the more volatile of the two over the last 30 days (${hi[1].volatility30d}% annualized against ${lo[1].volatility30d}%).`);
+    risk.push(`${hi[0]}'s price swung more over the last 30 days: its volatility, scaled to a full year, was ${hi[1].volatility30d}% against ${lo[1].volatility30d}% for ${lo[0]}.`);
     if (typeof sa.maxDrawdown1y === "number" && typeof sb.maxDrawdown1y === "number")
-      risk.push(`Within the year, ${na}'s largest fall between daily closes was ${pts(sa.maxDrawdown1y)}% and ${nb}'s was ${pts(sb.maxDrawdown1y)}%.`);
+      risk.push(`The largest fall within the year was ${pts(sa.maxDrawdown1y)}% for ${na} and ${pts(sb.maxDrawdown1y)}% for ${nb}.`);
     const fromHigh = s => ((s.close - s.high52w) / s.high52w) * 100;
-    risk.push(`On ${longDate(asOfOf(sa, sb))} ${na} was ${pts(fromHigh(sa))}% below its 52-week high and ${nb} ${pts(fromHigh(sb))}% below its own.`);
-    const months = commonMonths(sa, sb).filter(m => m.ca != null && m.cb != null && m.month < asOfOf(sa, sb).slice(0, 7));
+    risk.push(`On ${longDate(asOfOf(sa, sb))}, ${na} was ${pts(fromHigh(sa))}% below its 52-week high and ${nb} ${pts(fromHigh(sb))}% below its own.`);
     if (months.length >= 3) {
-      const wins = months.filter(m => m.ca > m.cb).length;
-      out.push(`In ${wins} of the last ${months.length} complete months, ${na} did better than ${nb}.`);
       const worst = k => months.reduce((w, m) => (m[k] < w[k] ? m : w));
       const wa = worst("ca"), wb = worst("cb");
       risk.push(`Of the last ${months.length} complete months, ${na}'s worst was ${monthName(wa.month)} (${pctText(wa.ca)}) and ${nb}'s was ${monthName(wb.month)} (${pctText(wb.cb)}).`);
@@ -94,12 +103,12 @@ export function comparePages(pairs, h) {
     if (a.sym === "BTC" || b.sym === "BTC") {
       const [o, so] = a.sym === "BTC" ? [b, sb] : [a, sa];
       const r = corr(o, so);
-      if (r !== null) risk.push(`Over the last 90 days the daily moves of ${esc(shortName(o))} and Bitcoin had a correlation of ${r.toFixed(2)} (${corrWord(r)}; 1 would mean moving in lockstep).`);
+      if (r !== null) risk.push(`Over the last 90 days ${esc(shortName(o))}'s daily moves ${corrPhrase(r)} (correlation ${r.toFixed(2)}, where 1 means moving in step).`);
     } else {
       const ra = corr(a, sa), rb = corr(b, sb);
-      if (ra !== null && rb !== null) risk.push(`Measured against Bitcoin's daily moves over 90 days, ${na} had a correlation of ${ra.toFixed(2)} and ${nb} ${rb.toFixed(2)}.`);
+      if (ra !== null && rb !== null) risk.push(`Measured against Bitcoin's daily moves over 90 days, ${na} had a correlation of ${ra.toFixed(2)} and ${nb} ${rb.toFixed(2)}, where 1 means moving in step.`);
     }
-    return out.join(" ") + (risk.length ? `</p>\n      <p class="prose">${risk.join(" ")}` : "");
+    return `${out.join(" ")}</p>\n      <p class="prose">${risk.join(" ")}`;
   }
 
   function commonMonths(sa, sb) {
@@ -182,16 +191,16 @@ ${body}
     const sa = stats[a.sym], sb = stats[b.sym];
     const na = shortName(a), nb = shortName(b);
     const A = esc(a.sym), B = esc(b.sym);
-    // Keyword research (1 Dec 2026): people type the pair, then "chart", "price", "which is better". "Chart" waits for
-    // an overlay chart on these pages; a stablecoin pair is searched by ticker and is about the peg.
+    // People type the pair, then "difference", "which is better", "chart" (autocomplete, 1 and 28 Dec 2026). "Chart"
+    // waits for an overlay chart on these pages. A stablecoin pair is searched by ticker and is about the peg.
     const stablePair = isStable(a) && isStable(b);
-    const title = stablePair ? firstFit([`${a.sym} vs ${b.sym}: ${na} vs ${nb} Peg and Market Cap`, `${a.sym} vs ${b.sym}: Peg and Market Cap Compared`], 60)
-      : firstFit([`${na} vs ${nb}: ${a.sym} vs ${b.sym} Price & Performance`, `${na} vs ${nb} (${a.sym} vs ${b.sym}) Compared`, `${a.sym} vs ${b.sym}: Price & Performance Compared`], 60);
-    const description = firstFit([
-      `${na === a.sym ? na : `${na} (${a.sym})`} vs ${nb === b.sym ? nb : `${nb} (${b.sym})`} side by side: 1-year performance, volatility, market cap, 52-week range and monthly closing prices from daily exchange data.`,
-      `${na === a.sym ? na : `${na} (${a.sym})`} vs ${nb === b.sym ? nb : `${nb} (${b.sym})`} side by side: market cap, 1-year performance, volatility, 52-week range and monthly closes from daily exchange data.`,
-      `${na} vs ${nb} side by side: market cap, 1-year performance, volatility, 52-week range and monthly closes.`,
-      `${a.sym} vs ${b.sym} side by side: market cap, performance, volatility and monthly closes.`
+    const named = `${na} vs ${nb} (${a.sym} vs ${b.sym})`;
+    const title = stablePair ? firstFit([`${a.sym} vs ${b.sym} (${na} vs ${nb}): Differences & Peg`, `${a.sym} vs ${b.sym}: Differences & Peg`], 60)
+      : firstFit([`${named}: Differences & Performance`, `${named}: Differences`, `${na} vs ${nb}: Differences & Performance`], 60);
+    // Hand-written per pair, so no two results read alike; the pattern is the fallback for a new pair.
+    const description = notes.descriptions?.[p.slug] || firstFit([
+      `${named}: what sets them apart, 1-year performance, volatility, market cap and monthly closes.`,
+      `${na} vs ${nb}: what sets them apart, 1-year performance, volatility, market cap and monthly closes.`
     ], 160);
     const asOf = asOfOf(sa, sb);
     const when = `<time datetime="${asOf}">${longDate(asOf)}</time>`;
@@ -225,7 +234,7 @@ ${body}
       row("52-week low", sa ? `${usd(sa.low52w)}<br><span class="muted">${longDate(sa.low52wDate)}</span>` : "—", sb ? `${usd(sb.low52w)}<br><span class="muted">${longDate(sb.low52wDate)}</span>` : "—"),
       row("Below 52-week high", fromHigh(sa), fromHigh(sb), lead(offHigh(sa), offHigh(sb))),
       group("Risk"),
-      row("30-day volatility (annualized)", num(sa, "volatility30d", v => v + "%"), num(sb, "volatility30d", v => v + "%"), lead(sa?.volatility30d, sb?.volatility30d, false)),
+      row("30-day volatility (scaled to a year)", num(sa, "volatility30d", v => v + "%"), num(sb, "volatility30d", v => v + "%"), lead(sa?.volatility30d, sb?.volatility30d, false)),
       row("Largest fall within the year", num(sa, "maxDrawdown1y", v => pts(v) + "%"), num(sb, "maxDrawdown1y", v => pts(v) + "%"), lead(sa?.maxDrawdown1y, sb?.maxDrawdown1y)),
       row("Correlation with BTC (90 days)", corrCell(a, sa), corrCell(b, sb)),
       row("Sector", sectorText(a), sectorText(b))
@@ -303,7 +312,7 @@ ${months.length ? `
 
   function hubPage() {
     const title = "Crypto Comparisons: Coin vs Coin Performance Side by Side";
-    const description = `${pairs.length} crypto comparisons, from ${pairs.some(p => p.slug === "usdt-vs-usdc") ? "Bitcoin vs Ethereum to USDT vs USDC" : "Bitcoin vs Ethereum and more"}: 1-year performance, volatility, market cap and monthly closes from daily exchange data.`;
+    const description = `${pairs.length} crypto comparisons, from Bitcoin vs Ethereum to ${pairs.some(p => p.slug === "usdt-vs-usdc") ? "USDT vs USDC" : "Solana vs Sui"}: how each coin works, which did better over 1 year, market cap, volatility and monthly closes.`;
     const asOf = Object.values(stats).map(s => s.asOf).filter(Boolean).sort().pop() || updated;
     // Complete months in which each coin of the pair rose more than the other (as on the pair page).
     const betterMonths = p => {
@@ -329,7 +338,7 @@ ${months.length ? `
     const gapText = g => `${esc(shortName(g.p.a))} vs ${esc(shortName(g.p.b))} (${pts(g.gap)} points, in ${esc(shortName(g.lead))}'s favor)`;
     const withBtc = gaps.filter(g => g.p.a.sym === "BTC" || g.p.b.sym === "BTC"), btcAhead = withBtc.filter(g => g.lead.sym === "BTC").length;
     const btcText = !withBtc.length ? "" : btcAhead === withBtc.length ? `Bitcoin did better than the other coin in all ${withBtc.length} pairs that include it.` : `Bitcoin did better in ${btcAhead} of the ${withBtc.length} pairs that include it.`;
-    const hubSummary = gaps.length >= 2 ? `<p class="prose">Over the past year, the widest performance gap among these pairs was ${gapText(gaps[0])} and the narrowest was ${gapText(gaps[gaps.length - 1])}. ${btcText}</p>` : "";
+    const hubSummary = gaps.length >= 2 ? `<p class="prose">Over the past year the widest gap was ${gapText(gaps[0])}. The narrowest was ${gapText(gaps[gaps.length - 1])}. ${btcText}</p>` : "";
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
@@ -343,7 +352,7 @@ ${months.length ? `
     const body = `    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Live crypto prices</a> › <span aria-current="page">Coin comparisons</span></nav>
     <section class="hero" aria-labelledby="hub-h">
       <h1 id="hub-h" class="hero-title">Crypto comparisons: coin vs coin, side by side</h1>
-      <p class="hero-sub">Each page puts two coins next to each other using the same daily exchange closes as their price pages: market cap, performance over 7 days to 1 year, 52-week range, volatility, largest fall and month-by-month closes.</p>
+      <p class="hero-sub">Each page explains how two coins differ, then compares their market cap, returns from 7 days to 1 year, volatility and monthly closes. All prices are daily exchange closes.</p>
     </section>
 
     <section class="page-section" aria-labelledby="list-h">
