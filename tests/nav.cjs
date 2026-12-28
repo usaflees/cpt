@@ -59,6 +59,11 @@ const symbols = new Set([...readFileSync(__dirname + '/../assets/icons.svg', 'ut
   if (!/^ALL,\d\d/.test(await rows())) issues.push('Prices: ' + await rows());
   await p.goto(B + '/about/'); await p.click('.mainnav a[href="/#watchlist"]'); await p.waitForFunction(() => document.querySelector('.chip.active')?.dataset.sector === 'WATCH', null, { timeout: 5000 }).catch(async () => issues.push('/#watchlist from another page: ' + await rows()));
 
+  // Back to all coins, then a reload: the address must not bring the Watchlist back.
+  if (await p.getAttribute('.mainnav a[href="#watchlist"]', 'aria-current') !== 'page') issues.push('Watchlist is not marked as the current place');
+  await p.click('[data-sector="ALL"]'); await p.reload({ waitUntil: 'load' });
+  if (!/^ALL/.test(await rows())) issues.push('Prices after a reload: ' + await rows());
+
   // Alerts: pick a coin that isn't the first, save, see it in the list, remove it.
   await p.click('.mainnav a[href="#alerts"]');
   await p.waitForFunction(() => document.querySelectorAll('#alCoin option').length > 100, null, { timeout: 8000 }).catch(() => issues.push('Alerts: the coin list did not fill'));
@@ -81,7 +86,32 @@ const symbols = new Set([...readFileSync(__dirname + '/../assets/icons.svg', 'ut
   const t = await p.evaluate(() => { const g = document.querySelector('.tool-grid').getBoundingClientRect(); return [Math.round(g.top), document.querySelector('.topbar').getBoundingClientRect().bottom, document.querySelectorAll('.tool-grid a').length]; });
   if (t[0] < 0 || t[0] > 500 || t[2] !== 12) issues.push('coin page: Tools: ' + t);
   for (const id of await p.evaluate(() => [...document.querySelectorAll('.tool-grid a[href^="#"]')].map(a => a.getAttribute('href').slice(1)))) if (!await p.locator('#' + id).count()) issues.push('coin page: a tool links to a missing #' + id);
+  // The first tap on a tool lands on its heading, although the sections above it were not drawn yet.
+  for (const id of ['flow-h', 'ex-h', 'walls-h', 'tm-h']) {
+    await p.goto(B + '/coin/sol/', { waitUntil: 'load' }); await p.waitForTimeout(300);
+    await p.click(`.tool-grid a[href="#${id}"]`); await p.waitForTimeout(700);
+    const y = await p.evaluate(i => Math.round(document.getElementById(i).getBoundingClientRect().top), id);
+    if (y < 50 || y > 200) issues.push(`coin page: the first tap on #${id} left its heading at ${y} px`);
+  }
+  // Text at 200%: the five labels stay inside their own columns, and so do the menu items.
+  await p.evaluate(() => { document.documentElement.style.fontSize = '200%'; }); await p.waitForTimeout(200);
+  const wide = await p.evaluate(() => [...document.querySelectorAll('.mainnav > a, .menu-pop > summary')].filter(x => x.querySelector('span').getBoundingClientRect().width > innerWidth / 5).map(x => x.textContent.trim()));
+  if (wide.length) issues.push('200% text: labels wider than their place: ' + wide);
+  await p.click('.menu-pop > summary'); await p.waitForTimeout(500);
+  const cut = await p.evaluate(() => [...document.querySelectorAll('.menu-list .menu-item')].filter(x => x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > innerWidth).map(x => x.textContent.trim()));
+  if (cut.length) issues.push('200% text: menu items cut off: ' + cut);
   await phone.ctx.close();
+
+  // The smallest phones: the two-row header slides away whole, and a jump up the page isn't covered by it.
+  const small = await open(320, 640, { isMobile: true, hasTouch: true }), s = small.p;
+  await s.goto(B + '/', { waitUntil: 'load' });
+  for (const y of [300, 900, 2600]) { await s.evaluate(v => scrollTo(0, v), y); await s.waitForTimeout(150); }
+  await s.waitForTimeout(350);
+  const left = await s.evaluate(() => document.querySelector('.topbar').getBoundingClientRect().bottom); if (left > 0) issues.push(`320 px: ${left} px of the header stays on screen`);
+  await s.evaluate(() => scrollTo(0, 1e5)); await s.waitForTimeout(300);
+  await s.click('.mainnav a[href="#alerts"]'); await s.waitForTimeout(700);
+  const over = await s.evaluate(() => document.querySelector('.topbar').getBoundingClientRect().bottom - document.getElementById('alerts').getBoundingClientRect().top); if (over > 0) issues.push(`320 px: the header covers ${over} px of the Alerts section`);
+  await small.ctx.close();
 
   // Computers: the places sit in the header, and the currency list changes the prices.
   const desk = await open(1280, 800), d = desk.p;

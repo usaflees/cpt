@@ -13,7 +13,7 @@ const PAGES = [
   ["/compare/", "compare", "Compare coins", "Two coins side by side: returns, size and how widely each one swings."],
   ["/race/", "race", "Coin Race", "Pick up to six coins and a start time, then watch who gains most. Share the link."],
   ["/convert/", "convert", "Converter", "Any coin to any coin or 20 currencies. Type on either side."],
-  ["/widgets/", "widget", "Website widget", "Put live prices on your own site: pick coins, copy one line of HTML."]
+  ["/widgets/", "widget", "Website widget", "Put live prices on your own site: pick coins, copy the HTML."]
 ];
 // On the home page itself.
 const HERE = [

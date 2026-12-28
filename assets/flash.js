@@ -197,7 +197,7 @@
     if (!el) return;
     const t = bagTotal();
     const when = [bagRule.above && `above ${usd(bagRule.above)}`, bagRule.below && `below ${usd(bagRule.below)}`].filter(Boolean).join(" or ");
-    el.textContent = !when ? "Off. Type an amount to turn it on." : `On: ${when}. ${t !== null ? `Now ${usd(t)}.` : Object.values(state.bag || {}).some(q => q > 0) ? "Waiting for your holdings' live prices." : "First type what you hold under My holdings, above the price table."}`;
+    el.textContent = !when ? "Off. Type an amount to turn it on." : `On: ${when}. ${t !== null ? `Now ${usd(t)}.` : Object.values(state.bag || {}).some(q => q > 0) ? "Waiting for your holdings' live prices." : "First tap ⋯ next to a coin in the price table and type how much you hold."}`;
   }
   function checkBagAlert() {
     if (MODE !== "home" || (!bagRule.above && !bagRule.below)) return;

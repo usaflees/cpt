@@ -75,6 +75,7 @@
       showNow();
     };
     api.renderAlerts();
+    api.pushAlerts(); // an alert saved on an earlier visit gets the offer for alerts with the site closed
   }
   if (!btn || !out) return;
 

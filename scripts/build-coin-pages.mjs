@@ -689,8 +689,8 @@ function coinPage(c) {
 
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">${esc(n)} price on ${list(exNames)}</h2>
-      ${how("read", `the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.`)}
-      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+${c.feeds.length > 1 ? `      ${how("read", "the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.")}
+` : ""}      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
     <section class="page-section prose" id="about" aria-labelledby="about-h">
@@ -743,7 +743,7 @@ ${c.feeds.length > 1 ? `      ${how("use", "pick a jump size and tap <strong>Che
 
     <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.js" data-lazy-hash="#at=">
       <h2 id="moment-h">What did ${s} trade at in a given minute?</h2>
-      ${how("use", "pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.")}
+      ${how("use", `pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.${c.feeds.join() === "KR" ? " Kraken keeps minute prices for 12 hours only, so pick a recent one." : ""}`)}
       <form class="tm-form" id="momentForm">
         <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="${new Date(Date.parse(updated) - 86400e3).toISOString().slice(0, 10)}T12:00" required /></label>
         <button type="submit" class="action-btn btn-accent">Show</button>

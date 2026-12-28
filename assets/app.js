@@ -902,6 +902,16 @@
     }
   }
 
+  // In-page links: sections not drawn yet (content-visibility) have guessed heights, so the first jump can land beside its
+  // target. Go there again as they are drawn, unless the visitor has started scrolling.
+  if (!IS_EMBED) addEventListener("hashchange", () => {
+    let el = null;
+    try { el = document.querySelector(location.hash); } catch (_) {}
+    if (!el) return;
+    const go = [0, 120, 350].map(ms => setTimeout(() => el.scrollIntoView(), ms));
+    ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => go.forEach(clearTimeout), { once: true, passive: true }));
+  });
+
   // Back/forward cache: open WebSockets can keep a page out of it, so every page close drops the
   // feeds; if the page comes back from the cache, they reconnect with a fresh REST snapshot.
   addEventListener("pagehide", () => {
@@ -1959,6 +1969,9 @@
     "nav-watch": () => pickList("WATCH"),
     sector(el) {
       state.sector = el.dataset.sector;
+      const watch = state.sector === "WATCH";
+      document.querySelectorAll('[data-action^="nav-"]').forEach((a, i) => a.setAttribute("aria-current", watch === !!i ? "page" : "false")); // Prices, Watchlist
+      if (!watch && location.hash === "#watchlist") history.replaceState(null, "", location.pathname + location.search);
       document.querySelectorAll("[data-action=sector]").forEach(p => {
         p.classList.toggle("active", p === el);
         p.setAttribute("aria-pressed", p === el);
@@ -2142,7 +2155,7 @@
    * Installable app: service worker (offline fallback only — always network-first) + install prompt
    * ------------------------------------------------------------------ */
   // Read-only hooks for the modules loaded after this file (flash.js, race.js, heatmap.js, chart.js, home-plus.js, timemachine.js).
-  if (MODE === "home" || MODE === "coin" || MODE === "race" || MODE === "heatmap") window.CPT = { state, MODE, renamed, openModal, fmtPrice, esc, coinUrl, hrefAttr, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, recomputeRanks, fmtChange, fmtCompact, logoImg, HAS_LOGO, deferRender, render: () => deferRender(glideTable), setAlert };
+  if (MODE === "home" || MODE === "coin" || MODE === "race" || MODE === "heatmap") window.CPT = { state, MODE, renamed, openModal, fmtPrice, esc, coinUrl, hrefAttr, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, recomputeRanks, fmtChange, fmtCompact, logoImg, HAS_LOGO, deferRender, render: () => deferRender(glideTable), setAlert, pushAlerts };
   // WebMCP agent tools: only browsers with document.modelContext fetch assets/agent.js (hashed URL in
   // <meta name="cpt-agent">). setWatch below and setAlert are its only write access.
   const meta = n => document.querySelector(`meta[name="cpt-${n}"]`)?.content;
