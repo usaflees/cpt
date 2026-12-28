@@ -86,7 +86,7 @@ Techniques that measurably worked here:
   boxes under 24 px.
 
 ## 6. Growth and links
-- ✅ Free embeddable widget with a **brand-only, optional** credit link. Google's link-spam policy names
+- ✅ Free embeddable widget with a **brand-only, optional, `nofollow`** credit link. Google's link-spam policy names
   keyword-rich links in widgets and links required by terms of use. [SEO][GROW]
 - ✅ Shareable tools with their own share images: live heatmap, converter, sector tables.
 - 👤 Launch posts in the owner's own words, following each venue's self-promotion rules

@@ -35,8 +35,8 @@ const SITE = "https://cryptopriceticker.com";
 const VERSIONS = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MODERN = ["2026-07-28"]; // versions without initialize, where every request carries its own version
 const PV = "io.modelcontextprotocol/protocolVersion";
-const SERVER_INFO = { name: "cryptopriceticker", title: "CryptoPriceTicker.com", version: "0.3.0", websiteUrl: SITE };
-const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; check_price_claim checks a claim about a past price change against stored daily closes; explain_move splits a coin's move into the part BTC accounts for and its own; get_period_performance gives exact figures between any two dates; rank_coins ranks coins by change, volatility or largest fall; get_correlation shows which coins move together; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number. How to answer price questions with these figures: the skill skill://answer-like-an-auditor/SKILL.md.";
+const SERVER_INFO = { name: "cryptopriceticker", title: "CryptoPriceTicker.com", version: "0.4.0", websiteUrl: SITE };
+const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; check_price_claim checks a claim about a past price change against stored daily closes; explain_move splits a coin's move into the part BTC accounts for and its own; get_period_performance gives exact figures between any two dates; rank_coins ranks coins by change, volatility or largest fall; get_correlation shows which coins move together; get_futures_positioning gives CME Bitcoin and Ether futures positioning from the CFTC's Commitments of Traders report; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number. How to answer price questions with these figures: the skill skill://answer-like-an-auditor/SKILL.md.";
 // Sector code -> hub page (RWA has no hub yet).
 const SECTOR_PAGE = { L1: "layer-1", L2: "layer-2", DePIN: "depin", AI: "ai", DeFi: "defi", Privacy: "privacy", Gaming: "gaming", Meme: "memecoins", Stable: "stablecoins" };
 const SECTORS = ["L1", "L2", "DePIN", "AI", "DeFi", "RWA", "Privacy", "Gaming", "Meme", "Stable"];
@@ -151,6 +151,46 @@ const RANK_METRICS = {
   volatility_30d: s => num(s.volatility30d), max_drawdown_1y: s => num(s.maxDrawdown1y),
   below_52w_high: s => (num(s.close) && num(s.high52w) ? Math.round((s.close / s.high52w - 1) * 1e4) / 100 : null)
 };
+
+// ---------- CFTC Commitments of Traders (get_futures_positioning) ----------
+// Traders in Financial Futures, futures only (CFTC Public Reporting dataset gpe5-46if), for CME Bitcoin (5 BTC a
+// contract) and CME Ether cash settled. US government data, public domain; the CFTC asks to be credited. One upstream
+// request per call at most, edge-cached for 6 hours.
+const CFTC_DATASET = "https://publicreporting.cftc.gov/resource/gpe5-46if.json";
+const CFTC_PAGE = "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm";
+const CFTC_MARKET = { BTC: "133741", ETH: "146021" };
+const CFTC_GROUPS = [
+  ["dealers", "dealer_positions_long_all", "dealer_positions_short_all", "change_in_dealer_long_all", "change_in_dealer_short_all"],
+  ["asset_managers", "asset_mgr_positions_long", "asset_mgr_positions_short", "change_in_asset_mgr_long", "change_in_asset_mgr_short"],
+  ["leveraged_funds", "lev_money_positions_long", "lev_money_positions_short", "change_in_lev_money_long", "change_in_lev_money_short"],
+  ["other_reportables", "other_rept_positions_long", "other_rept_positions_short", "change_in_other_rept_long", "change_in_other_rept_short"],
+  ["small_traders", "nonrept_positions_long_all", "nonrept_positions_short_all", "change_in_nonrept_long_all", "change_in_nonrept_short_all"]
+];
+async function cftcRows(code, n) {
+  const q = new URLSearchParams({ $where: `cftc_contract_market_code='${code}'`, $order: "report_date_as_yyyy_mm_dd DESC", $limit: String(n) });
+  const req = new Request(`${CFTC_DATASET}?${q}`, { headers: { "user-agent": "cryptopriceticker.com MCP", accept: "application/json" } });
+  const edge = typeof caches !== "undefined" ? caches.default : null;
+  let res = edge && (await edge.match(req));
+  if (!res) {
+    res = await fetch(req, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) return null;
+    res = new Response(res.body, res); res.headers.set("cache-control", "public, max-age=21600");
+    res.headers.delete("set-cookie"); res.headers.delete("vary");
+    // A cache refusal must not turn a good answer into an error.
+    if (edge) { try { await edge.put(req, res.clone()); } catch { /* answer uncached */ } }
+  }
+  const rows = await res.json();
+  return Array.isArray(rows) ? rows.filter(r => r && r.cftc_contract_market_code === code) : null;
+}
+const int = v => { if (v === null || v === undefined || v === "") return null; const n = Number(v); return Number.isFinite(n) ? Math.round(n) : null; };
+function cotView(r) {
+  const oi = int(r.open_interest_all), share = v => (oi && v !== null ? Math.round((v / oi) * 1000) / 10 : null), groups = {};
+  for (const [name, l, s, cl, cs] of CFTC_GROUPS) {
+    const long = int(r[l]), short = int(r[s]);
+    groups[name] = { long, short, net: long !== null && short !== null ? long - short : null, long_pct_of_open_interest: share(long), short_pct_of_open_interest: share(short), change_long: int(r[cl]), change_short: int(r[cs]) };
+  }
+  return { date: String(r.report_date_as_yyyy_mm_dd || "").slice(0, 10) || null, open_interest: oi, change_open_interest: int(r.change_in_open_interest_all), traders: int(r.traders_tot_all), groups };
+}
 
 async function quote(c, ex) {
   const t = c.tickers[ex] || c.sym;
@@ -399,6 +439,35 @@ const TOOLS = [
         cite: cite(`${SITE}/compare/`, end, `Daily-return correlation of ${used.map(x => x.c.sym).join(", ")}`)
       };
     }
+  },
+  {
+    name: "get_futures_positioning",
+    title: "Futures positioning (CFTC)",
+    description: "How traders are positioned in CME Bitcoin or Ether futures, from the US CFTC's Commitments of Traders report (Traders in Financial Futures, futures only): open interest and the long, short and net contracts of dealers, asset managers, leveraged funds, other reportable traders and small traders, with each side's share of open interest and its change since the previous report, plus up to 26 past reports of the net positions. Positions as of each report date; public US government data. Says who holds what, not why, and makes no forecast.",
+    inputSchema: { type: "object", properties: { asset: { type: "string", enum: ["BTC", "ETH"], description: "BTC (CME Bitcoin, 5 BTC a contract) or ETH (CME Ether cash settled)" }, reports: { type: "integer", minimum: 1, maximum: 26, default: 1, description: "How many reports to include, newest first (default 1)" } }, required: ["asset"] },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    run: async (d, { asset, reports }) => {
+      const sym = String(asset || "").toUpperCase(), code = CFTC_MARKET[sym];
+      const cftcCite = (asOf, what) => ({ publisher: "U.S. Commodity Futures Trading Commission (Commitments of Traders), via CryptoPriceTicker.com", url: CFTC_PAGE, as_of: asOf || null, text: `${what}, CFTC Commitments of Traders${asOf ? `, positions as of ${asOf}` : ""}` });
+      if (!code) return { error: "asset must be BTC or ETH.", cite: cftcCite(null, "CME crypto futures positioning") };
+      const n = intArg(reports, 1, 26, 1);
+      if (isNaN(n)) return { error: "reports must be a whole number from 1 to 26.", cite: cftcCite(null, "CME crypto futures positioning") };
+      let rows;
+      try { rows = await cftcRows(code, Math.max(n, 1)); } catch { rows = null; }
+      if (!rows || !rows.length) return { error: "The CFTC's report could not be read just now; try again later.", cite: cftcCite(null, "CME crypto futures positioning") };
+      const views = rows.slice(0, n).map(cotView), latest = views[0], lev = latest.groups.leveraged_funds, am = latest.groups.asset_managers;
+      const side = g => (g.net === null ? "had no figure" : g.net >= 0 ? `were net long ${g.net.toLocaleString("en-US")} contracts` : `were net short ${(-g.net).toLocaleString("en-US")} contracts`);
+      const market = String(rows[0].market_and_exchange_names || "").trim();
+      return {
+        asset: sym, market, contract_units: String(rows[0].contract_units || "").trim() || null,
+        latest,
+        history: n > 1 ? views.map(v => ({ date: v.date, open_interest: v.open_interest, asset_managers_net: v.groups.asset_managers.net, leveraged_funds_net: v.groups.leveraged_funds.net, dealers_net: v.groups.dealers.net })) : undefined,
+        reading: `On ${latest.date}, open interest in ${market || sym + " futures"} was ${latest.open_interest?.toLocaleString("en-US") ?? "not reported"} contracts; leveraged funds ${side(lev)} and asset managers ${side(am)}.`,
+        note: "Positions are as of each report date, published a few days later. The report covers CME futures only, not crypto exchanges.",
+        source: "CFTC Commitments of Traders, Traders in Financial Futures, futures only (public domain)",
+        cite: cftcCite(latest.date, `${sym} CME futures positioning`)
+      };
+    }
   }
 ];
 
@@ -596,8 +665,8 @@ function checkModern(request, body) {
 }
 
 // ---------- Rate limit (best effort, per isolate) ----------
-// Each visitor (CF-Connecting-IP) gets 60 requests a minute, and 20 of them may be get_live_price, the only
-// tool that reaches the exchanges (its answers are also edge-cached for 20 s). Counters live in this isolate's
+// Each visitor (CF-Connecting-IP) gets 60 requests a minute, and 20 of them may be get_live_price or
+// get_futures_positioning, the tools that reach an outside service (their answers are edge-cached for 20 s and 6 h). Counters live in this isolate's
 // memory for one minute and are never written anywhere; a busy edge location runs several isolates, so this
 // caps runaway clients, not a determined one. A Cloudflare WAF rate-limiting rule is the hard limit.
 const LIMITS = { all: 60, live: 20 }, WINDOW = 60e3, MAX_BODY = 16_384;
@@ -652,7 +721,7 @@ export async function onRequest({ request, env }) {
   const said = body?.params?._meta?.[PV];
   const modern = said !== undefined && (MODERN.includes(said) || !VERSIONS.includes(said));
   if (modern) { const bad = checkModern(request, body); if (bad) return bad; }
-  if (body?.method === "tools/call" && body.params?.name === "get_live_price" && (wait = overLimit(ip, "live"))) return tooMany(body.id, wait);
+  if (body?.method === "tools/call" && ["get_live_price", "get_futures_positioning"].includes(body.params?.name) && (wait = overLimit(ip, "live"))) return tooMany(body.id, wait);
   const out = await handle(body, env, origin, modern ? said : null);
   if (out === null) return new Response(null, { status: 202, headers: CORS });
   if (out.status) return json(out.body, out.status, { "mcp-protocol-version": said });
