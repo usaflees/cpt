@@ -98,9 +98,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <link rel="stylesheet" href="/assets/app.min.css?v=3c46c423fc" />
   <script src="/assets/consent.min.js?v=1644637e6b" defer></script>
   <script src="/assets/coins.min.js?v=37626a1819" defer></script>
-  <script src="/assets/app.min.js?v=01af65043a" defer></script>
+  <script src="/assets/app.min.js?v=a92de954aa" defer></script>
   <script src="/assets/flash.min.js?v=43fa4d4e2f" defer></script>
-  <script src="/assets/home-plus.min.js?v=36e21748bd" defer></script>
+  <script src="/assets/home-plus.min.js?v=252df57e50" defer></script>
   <script src="/assets/liq.min.js?v=b404b18f31" defer></script>
   <script src="/assets/bell.min.js?v=89b68a69b7" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
@@ -145,7 +145,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
             <p class="pop-title">Theme</p>
             <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" title="Light (brand)" aria-label="Theme: Light (brand)"><span class="swatch sw-light"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" title="Kali style (dark blue)" aria-label="Theme: Kali style (dark blue)"><span class="swatch sw-kali"></span></button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" title="Parrot style (dark teal)" aria-label="Theme: Parrot style (dark teal)"><span class="swatch sw-parrot"></span></button></div>
             <button type="button" class="menu-item" data-action="open-widget">🧩 Get a free website widget</button>
-            <button type="button" class="menu-item" data-action="sync">💾 Copy my list to another device</button>
+            <button type="button" class="menu-item" id="syncBtn">💾 Copy my list to another device</button>
             <button type="button" class="menu-item" data-action="csv">📥 Download table (CSV)</button>
             <button type="button" class="menu-item" id="backupExport">🗄️ Back up my data (file)</button>
             <button type="button" class="menu-item" id="backupImport">♻️ Restore from a backup file</button>

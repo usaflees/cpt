@@ -16,6 +16,8 @@ Needs Node 20+ and Playwright with Chromium (preinstalled in Claude Code cloud s
 | `agent.cjs` | AI-agent tools (WebMCP, `assets/agent.js`): never downloaded without `document.modelContext`; with a stand-in, home and coin pages register 7 tools whose answers, watchlist and alert writes are checked |
 | `ondevice.cjs` | On-device AI (`assets/ondevice.js`): never downloaded without Chrome's built-in model or translator; with stand-ins, a coin page answers a preset from its own numbers and translates the About section and back |
 | `screener.cjs` | Plain-words filter (`assets/screener.js`): the rule reader on sample sentences; in the browser it loads on the search box's first focus, a sentence filters the table to coins whose live numbers match, Enter stays on the page, Clear resets, a stand-in Prompt API reads an unreadable sentence with a JSON Schema, no sideways scroll at 375 px. |
+| `one-exchange.cjs` | One exchange decides a coin's 24 h change, on stand-in feeds (`fixtures/fake-feeds.cjs`): with three exchanges reporting different changes the shown figure never flips; the busiest leads, hands over after 2 quiet minutes and takes the lead back; flashes and price alerts follow it |
+| `synclink.cjs` | Sync link (`assets/home-plus.js`), on stand-in feeds: the data sits after `#` and no request carries it; a first visit loads it, saved holdings are replaced only after OK, old `?w=&b=` links and a link opened in the same tab work |
 | `depth.cjs` | Big-order cost box (`assets/depth.js`): the order-book walk on made-up levels; on BTC and SOL a $25k buy and sell read the live books, at least two exchanges answer with a cost against the mid price under 5%, Kraken's pair names work; no sideways scroll at 375 px. |
 | `textsize.cjs` | Large text on phones: every page opts in to the phone's text-size setting; at 375 px with the root at 130% and 200%, body text grows with it, nothing sticks out past the right edge and no page scrolls sideways (light and Kali themes). |
 | `flow.cjs` | Buyers vs sellers (`assets/flow.js`) and when it moves (`assets/moves.js`) on coin pages: taker-side rules per exchange, window counting that leaves out an exchange until it covers the window, hour grouping; on BTC nothing loads before the boxes come into view, the 1-minute row fills from live trades, shares stay within 0 to 100% and each bar matches its share, the hour chart has 24 bars and names the time zone; arriving from an alert (`#from-alert`) shows a note and scrolls to the box, and an alert's notification carries its coin page; no sideways scroll at 375 px. |
@@ -32,7 +34,8 @@ Needs Node 20+ and Playwright with Chromium (preinstalled in Claude Code cloud s
 
 Also run by `run.sh`: `scripts/build-coin-pages.mjs`, `scripts/seo-lint.mjs`, `scripts/check-live.mjs`.
 Screenshots go to `$TMPDIR/cpt-qa` (or the second argument of each `.cjs` file).
-The tests use live exchange data, so they need network access to Binance, Coinbase and Kraken.
+Most tests use live exchange data, so they need network access to Binance, Coinbase and Kraken; `one-exchange`, `synclink` and
+`screener` use made-up prices.
 
 Chrome reports a cross-document view transition it skipped (an interrupted or instant automated navigation) as an
 error even though the navigation completes. The browser tests ignore exactly those two messages ("Transition was

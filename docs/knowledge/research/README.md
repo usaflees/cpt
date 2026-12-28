@@ -5,6 +5,7 @@ Each file is a dated, sourced snapshot of web research done for this site. Facts
 
 | File | Topic | Key takeaways |
 | --- | --- | --- |
+| [2026-12-28-directories.md](2026-12-28-directories.md) | Where to list the site and /mcp next: about 20 AI, MCP and API directories checked | Already in the MCP Registry, Glama (unclaimed), AI-Powered, AI Gate; next: Bing import, Glama claim, GitHub About, two GitHub-list PRs; skip link-back and paid listings |
 | [2026-12-27-opus-5-6.md](2026-12-27-opus-5-6.md) | Opus 5.6, Claude Code 2.1.333–2.1.358 and Claude Duet: official changes and about 95 user reports | Start at `medium`; name one check instead of rituals; it can widen scope and overstate "done"; `ship` is a reserved skill name; Duet has a model and effort setting |
 | [2026-12-27-history-review.md](2026-12-27-history-review.md) | What this repo's 100 pull requests and 556 CI runs teach | Tell every script when a generated block changes; green jobs that did nothing; mockup before code; notes in the same PR; six open defects |
 | [2026-12-21-seo-plan.md](2026-12-21-seo-plan.md) | Ranked SEO plan and an indexing deep pass | No technical block; demand and the owner's Search Console steps are the lever |

@@ -1,7 +1,7 @@
 // Part of the QA suite (see tests/README.md). Plain-words filter on the home table (assets/screener.js):
 // the rule-based reader turns sample sentences into the expected filters; in the browser the file loads only
 // when the search box gets focus, a typed sentence filters the table to coins that really match (checked
-// against window.CPT's live numbers), Enter stays on the page, Clear restores the search, and with a stand-in
+// against window.CPT's numbers, on made-up prices that don't move), Enter stays on the page, Clear restores the search, and with a stand-in
 // LanguageModel a sentence the rules can't read goes through the Prompt API with a JSON Schema.
 // Usage: node tests/screener.cjs [base-url]
 const fs = require('node:fs'); const vm = require('node:vm'); const path = require('node:path');
@@ -38,6 +38,7 @@ console.log(`reader: ${Object.keys(CASES).length} sentences checked`);
 
 // 2. The page.
 const { chromium } = require('playwright');
+const { feeds } = require('./fixtures/fake-feeds.cjs');
 const B = process.argv[2] || 'http://localhost:8788';
 const rows = p => p.$$eval('#tableBody tr[data-sym]', l => l.map(r => r.dataset.sym));
 (async () => {
@@ -49,11 +50,14 @@ const rows = p => p.$$eval('#tableBody tr[data-sym]', l => l.map(r => r.dataset.
     const one = { prompt: async (t, o) => { window.__prompts.push({ t, schema: !!(o && o.responseConstraint) }); return ans; }, destroy() {} };
     window.LanguageModel = { availability: async () => 'available', create: async () => ({ clone: async () => one, destroy() {} }) };
   });
+  // Frozen prices: every coin Binance lists gets its build-time price and a made-up change between -12% and +12%.
+  const { coins } = (await import('../scripts/lib/registry.mjs')).loadRegistry(); const snapshot = {};
+  coins.filter(x => x.feeds.includes('BN')).forEach((x, i) => { snapshot[(x.tickers && x.tickers.BN) || x.sym] = [x.price, ((i * 37) % 241 - 120) / 10, 1e6 * (i + 1)]; });
+  await feeds(c, { snapshot });
   const p = await c.newPage(); const urls = [];
   p.on('request', r => urls.push(r.url()));
   p.on('pageerror', e => issues.push(`pageerror: ${e.message}`));
   await p.goto(B + '/');
-  // Wait for live prices so the filter checks real numbers.
   await p.waitForFunction(() => window.CPT && Array.from(window.CPT.state.coins.values()).filter(c => c.live).length > 20, null, { timeout: 30000 }).catch(() => issues.push('fewer than 20 live coins after 30 s'));
   check(!urls.some(u => /\/assets\/screener(\.min)?\.js/.test(u)), 'screener.js loaded before the search box got focus');
   await p.focus('#searchInput');
@@ -69,10 +73,8 @@ const rows = p => p.$$eval('#tableBody tr[data-sym]', l => l.map(r => r.dataset.
   const note = (await p.textContent('#screenNote')).replace(/\s+/g, ' ');
   check(/market cap ≥ \$10B/.test(note) && /up \(24 h\)/.test(note), `filter line: ${note}`);
   const syms = await rows(p);
-  // Each exchange reports its own 24 h change, so a coin near 0% can flip by up to about a point when a tick
-  // from another exchange lands between the redraw and this read; the same tolerance as "top 10 losers".
-  const bad = await p.evaluate(s => s.filter(x => { const c = window.CPT.state.coins.get(x); return !(c.mcap >= 0.97e10 && c.change24h >= -1.5); }), syms);
-  check(!bad.length, `rows that don't match "large caps up today": ${bad.join(', ')}`);
+  const bad = await p.evaluate(s => s.filter(x => { const c = window.CPT.state.coins.get(x); return !(c.mcap >= 1e10 && c.change24h >= 0); }), syms);
+  check(syms.length > 0 && !bad.length, `rows that don't match "large caps up today": ${bad.join(', ')}`);
   console.log(`"large caps up today": ${syms.length} rows | ${note}`);
 
   // Enter keeps the page (no jump to a coin page).
@@ -83,8 +85,7 @@ const rows = p => p.$$eval('#tableBody tr[data-sym]', l => l.map(r => r.dataset.
   await p.fill('#searchInput', 'top 10 losers'); await p.waitForTimeout(600);
   const lose = await rows(p);
   const ch = await p.evaluate(s => s.map(x => window.CPT.state.coins.get(x).change24h), lose);
-  // Live prices keep moving between the redraw and this read, so neighbours may swap by a little.
-  check(lose.length === 10 && ch.every((v, i) => i === 0 || v >= ch[i - 1] - 1.5), `"top 10 losers": ${lose.length} rows, changes ${ch.map(v => v.toFixed(2)).join(' ')}`);
+  check(lose.length === 10 && ch.every((v, i) => i === 0 || v >= ch[i - 1]), `"top 10 losers": ${lose.length} rows, changes ${ch.map(v => v.toFixed(2)).join(' ')}`);
 
   // Clear restores the full search.
   await p.click('.screen-clear'); await p.waitForTimeout(400);
@@ -97,13 +98,14 @@ const rows = p => p.$$eval('#tableBody tr[data-sym]', l => l.map(r => r.dataset.
   await p.waitForFunction(() => /Read by the AI/.test(document.getElementById('screenNote').textContent), null, { timeout: 5000 }).catch(() => issues.push('AI filter never shown'));
   const pr = await p.evaluate(() => window.__prompts[0]);
   check(pr && pr.schema && /frog themed/.test(pr.t), `prompt: ${JSON.stringify(pr)}`);
+  await p.waitForTimeout(400);
   const meme = await rows(p);
-  const badAi = await p.evaluate(s => s.filter(x => { const c = window.CPT.state.coins.get(x); return !(c.sectors.includes('Meme') && c.change24h <= 0.5); }), meme);
-  check(!badAi.length, `rows that don't match the AI filter: ${badAi.join(', ')}`);
+  const badAi = await p.evaluate(s => s.filter(x => { const c = window.CPT.state.coins.get(x); return !(c.sectors.includes('Meme') && c.change24h <= -1); }), meme);
+  check(meme.length > 0 && !badAi.length, `rows that don't match the AI filter: ${badAi.join(', ')}`);
   console.log(`AI filter: ${meme.length} rows | ${(await p.textContent('#screenNote')).replace(/\s+/g, ' ').trim()}`);
 
   // Phone width: no sideways scroll with the filter line showing.
-  const m = await b.newContext({ viewport: { width: 375, height: 812 } }); const mp = await m.newPage();
+  const m = await b.newContext({ viewport: { width: 375, height: 812 } }); await feeds(m, { snapshot }); const mp = await m.newPage();
   await mp.goto(B + '/'); await mp.waitForTimeout(1500); await mp.focus('#searchInput');
   await mp.waitForFunction(() => window.CPT_SCREEN_UI, null, { timeout: 8000 }).catch(() => {});
   await mp.fill('#searchInput', 'AI coins down 5% this week under $10'); await mp.waitForTimeout(600);
