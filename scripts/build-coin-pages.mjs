@@ -304,7 +304,7 @@ const claimBox = (ex1, ex2, sym) => `    <section class="page-section tm claim" 
       <h2 id="claim-h">${sym ? `Fact-check a claim about the ${esc(sym)} price` : "Fact-check a crypto price claim"}</h2>
       <form class="tm-form claim-form" id="claimForm">
         <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="${esc(ex1)}" required /></label>
-        <button type="submit" class="action-btn btn-accent">Check</button>
+        <button type="submit" class="action-btn">Check</button>
       </form>
       <div class="claim-out" id="claimOut" aria-live="polite">
         <p class="claim-verdict" id="claimVerdict">—</p>
@@ -492,7 +492,7 @@ function priceList(c) {
             <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
           <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
           <label for="plistEx">Exchange<select id="plistEx">${ex.map(f => `<option value="${f}">${EXCHANGES[f]}${f === "BN" ? " (USDT)" : ""}</option>`).join("")}</select></label>
-          <button type="submit" class="action-btn btn-accent">Look up</button>
+          <button type="submit" class="action-btn">Look up</button>
         </form>
         <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute ${s} price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
         <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">${ico("download")}Download CSV</button></p>
@@ -726,7 +726,7 @@ ${c.feeds.length > 1 ? `      ${how("use", "pick a jump size and tap <strong>Che
       <form class="tm-form" id="depthForm">
         <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
         <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
-        <button type="submit" class="action-btn btn-accent">Check order books</button>
+        <button type="submit" class="action-btn">Check order books</button>
       </form>
       <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} order books. Exchange fees are not included.</p></div>
     </section>
@@ -748,7 +748,7 @@ ${c.feeds.length > 1 ? `      ${how("use", "pick a jump size and tap <strong>Che
       ${how("use", `pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.${c.feeds.join() === "KR" ? " Kraken keeps minute prices for 12 hours only, so pick a recent one." : ""}`)}
       <form class="tm-form" id="momentForm">
         <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="${new Date(Date.parse(updated) - 86400e3).toISOString().slice(0, 10)}T12:00" required /></label>
-        <button type="submit" class="action-btn btn-accent">Show</button>
+        <button type="submit" class="action-btn">Show</button>
       </form>
       <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows ${s}'s open, high, low, close and volume on each exchange in that minute.</p></div>
       <div class="tm-form" id="momentShare" hidden>
@@ -764,7 +764,7 @@ ${c.feeds.length > 1 ? `      ${how("use", "pick a jump size and tap <strong>Che
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
         <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
-        <button type="submit" class="action-btn btn-accent">Calculate</button>
+        <button type="submit" class="action-btn">Calculate</button>
       </form>
       <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>${priceList(c)}
     </section>
@@ -1206,7 +1206,7 @@ function heatmapPage() {
           <button type="button" class="seg-btn" data-action="hm-size" data-size="balanced" aria-pressed="true">Balanced</button>
           <button type="button" class="seg-btn" data-action="hm-size" data-size="cap" aria-pressed="false">True market cap</button>
         </div>
-        <button type="button" class="seg-btn hm-toggle" data-action="hm-stables" aria-pressed="false">Include stablecoins</button>
+        <button type="button" class="action-btn" data-action="hm-stables" aria-pressed="false">Include stablecoins</button>
       </div>
     </section>
     <p class="hm-summary" id="hmSummary" aria-live="polite">Connecting to the exchanges…</p>

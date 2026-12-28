@@ -82,7 +82,7 @@
   /* ---------------- Self-test: sound, notification permission, then the server's push (if turned on here) ---------------- */
   const BLOCKED = "⚠️ Notifications: blocked for this site, so alerts can only beep and show inside the page. To fix it, tap the icon at the left of the address bar (a lock or ⓘ), open Permissions or Site settings, set Notifications to Allow, then reload this page. In Safari on a Mac: Safari, Settings, Websites, Notifications.";
   const line = text => { const li = document.createElement("li"); li.textContent = text; out.append(li); return li; };
-  const done = () => { btn.disabled = false; };
+  const done = () => { btn.disabled = false; btn.ariaBusy = null; };
   let waiting = null; // the phone test waiting for the server's alert: { li, t0, timer }
 
   // sw.js tells open pages when a pushed alert arrives; a test one ends the wait.
@@ -138,7 +138,7 @@
 
   btn.addEventListener("click", async () => {
     const t0 = Date.now();
-    btn.disabled = true;
+    btn.disabled = btn.ariaBusy = true;
     out.hidden = false;
     out.textContent = "";
     api.beep();

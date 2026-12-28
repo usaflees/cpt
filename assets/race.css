@@ -1,10 +1,7 @@
 /* Coin Race (/race/): loaded only on that page, after app.css, using its theme tokens. */
 .race-board { display: grid; gap: 14px; }
 .race-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-.race-controls .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.race-controls .seg button { font: 600 .8125rem/1 var(--font-sans); padding: 10px 12px; min-height: 40px; background: transparent; color: var(--text-secondary); border: 0; cursor: pointer; }
-.race-controls .seg button[aria-pressed="true"] { background: var(--bg-tertiary); color: var(--accent); }
-.race-add { min-height: 40px; max-width: 100%; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary); font: inherit; font-size: .875rem; }
+.race-add { max-width: 100%; }
 .race-lanes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .race-lane {
   display: grid; grid-template-columns: 36px minmax(110px, 170px) minmax(0, 1fr) 76px 96px 32px; gap: 10px; align-items: center;
@@ -32,9 +29,8 @@
 .race-pct.up { color: var(--up); }
 .race-pct.down { color: var(--down); }
 .race-price { color: var(--text-secondary); font-weight: 600; }
-.race-remove { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font-size: 1.125rem; line-height: 1; cursor: pointer; }
-.race-remove:hover:not(:disabled) { color: var(--down); border-color: var(--down); }
-.race-remove:disabled { opacity: .4; cursor: default; }
+.race-remove { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text-secondary); font-size: 1.125rem; line-height: 1; cursor: pointer; }
+@media (hover: hover) { .race-remove:hover:not(:disabled) { color: var(--down); border-color: var(--down); } }
 .race-foot { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--font-mono); font-size: .75rem; color: var(--text-muted); }
 .race-foot b { color: var(--text-primary); font-weight: 700; }
 .race-lanes:empty { min-height: 260px; }
@@ -43,5 +39,4 @@
   .race-place { grid-area: place; } .race-coin { grid-area: coin; } .race-pct { grid-area: pct; } .race-remove { grid-area: x; }
   .race-track { grid-area: track; height: 22px; }
   .race-price { display: none; }
-  .race-controls .seg button { padding: 10px; }
 }

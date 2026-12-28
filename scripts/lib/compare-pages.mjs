@@ -266,7 +266,7 @@ ${body}
     <section class="hero" aria-labelledby="cmp-h">
       <div class="coin-title">${avatarHtml(a, true)}${avatarHtml(b, true)}<h1 id="cmp-h" class="hero-title">${stablePair ? `${A} vs ${B} (${esc(na)} vs ${esc(nb)})` : `${esc(na)} vs ${esc(nb)} (${A} vs ${B})`}</h1></div>
       <p class="hero-facts">As of ${when} (${esc(source)} daily close): ${esc(na)} closed at ${usd(pa)} and ${esc(nb)} at ${usd(pb)}, so ${ratio(a, pa, b, pb)}.</p>
-      <p class="hero-actions"><a class="action-btn btn-accent" href="/coin/${a.sym.toLowerCase()}/">${ico("prices")}Live ${A} price</a> <a class="action-btn btn-accent" href="/coin/${b.sym.toLowerCase()}/">${ico("prices")}Live ${B} price</a> <a class="action-btn" href="/convert/?from=${a.sym.toLowerCase()}&amp;to=${b.sym.toLowerCase()}">${ico("convert")}Convert ${A} to ${B}</a></p>
+      <p class="hero-actions"><a class="action-btn" href="/coin/${a.sym.toLowerCase()}/">${ico("prices")}Live ${A} price</a> <a class="action-btn" href="/coin/${b.sym.toLowerCase()}/">${ico("prices")}Live ${B} price</a> <a class="action-btn" href="/convert/?from=${a.sym.toLowerCase()}&amp;to=${b.sym.toLowerCase()}">${ico("convert")}Convert ${A} to ${B}</a></p>
     </section>
 
 ${differenceSection(p)}

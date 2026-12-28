@@ -146,7 +146,7 @@
     const originals = parts.map(el => el.innerHTML);
     let translator = null, translated = null;
     on.addEventListener("click", async () => {
-      on.disabled = true;
+      on.disabled = on.ariaBusy = true;
       try {
         if (!translated) {
           if (!translator) {
@@ -167,7 +167,7 @@
       } catch (_) {
         status.textContent = "Your browser couldn't translate this just now.";
         translated = null;
-      } finally { on.disabled = false; }
+      } finally { on.disabled = false; on.ariaBusy = null; }
     });
     off.addEventListener("click", () => {
       parts.forEach((el, i) => { el.innerHTML = originals[i]; el.removeAttribute("lang"); });

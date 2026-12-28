@@ -1148,7 +1148,7 @@
         <label class="metric-label" for="md-alert">${ico("bell")}Alert me when ${s} reaches this price in USD</label>
         <div class="alert-row">
           <input type="number" step="any" min="0" id="md-alert" class="bag-input" inputmode="decimal" placeholder="e.g. ${(c.price * 1.05).toPrecision(5)}" value="${state.alerts[sym] || ""}" />
-          <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="${s}" data-input="md-alert">Save alert</button>
+          <button type="button" class="action-btn" data-action="save-alert" data-sym="${s}" data-input="md-alert">Save alert</button>
           <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="md-clear" ${state.alerts[sym] ? "" : "hidden"}>Clear</button>
         </div>
         <div class="push-line metric-label" id="md-push" data-sym="${s}">Kept in this browser. Works while the home page or the coin's page is open.</div>
@@ -1266,8 +1266,8 @@
 
   function quickActions(sym) {
     const fav = state.watchlist.has(sym), pin = state.pinnedSym === sym;
-    return `<button type="button" class="action-btn${fav ? " btn-accent" : ""}" data-action="toggle-fav" data-sym="${esc(sym)}" aria-pressed="${fav}">${ico("star")}${fav ? "In watchlist" : "Add to watchlist"}</button>
-        ${MODE === "home" ? `<button type="button" class="action-btn${pin ? " btn-accent" : ""}" data-action="toggle-pin" data-sym="${esc(sym)}" aria-pressed="${pin}">${ico("pin")}${pin ? "Pinned to tab" : "Show price in tab title"}</button>` : ""}`;
+    return `<button type="button" class="action-btn" data-action="toggle-fav" data-sym="${esc(sym)}" aria-pressed="${fav}">${ico("star")}${fav ? "In watchlist" : "Add to watchlist"}</button>
+        ${MODE === "home" ? `<button type="button" class="action-btn" data-action="toggle-pin" data-sym="${esc(sym)}" aria-pressed="${pin}">${ico("pin")}${pin ? "Pinned to tab" : "Show price in tab title"}</button>` : ""}`;
   }
   const refreshQuickActions = () => { if (state.activeModalSym && $("md-actions")) $("md-actions").innerHTML = quickActions(state.activeModalSym); };
 
@@ -1456,16 +1456,17 @@
     if (syms.size) addPairs(Array.from(syms).slice(0, 100)).catch(() => {});
   }
   async function expandPairs(btn) {
-    btn.disabled = true;
-    btn.textContent = "⏳ Fetching liquid Binance pairs…";
+    btn.disabled = btn.ariaBusy = true;
+    btn.textContent = "Loading Binance pairs…";
     try {
       const pairs = await addPairs();
-      btn.textContent = `✅ Tracking ${state.coins.size} assets`;
+      btn.textContent = `${state.coins.size} coins shown`;
       showToast(`Added ${pairs.length} Binance pairs. Their market cap isn't known, so they come last.`);
     } catch (_) {
       btn.disabled = false;
-      btn.textContent = "⚠️ Couldn't load pairs — retry";
+      btn.textContent = "Couldn't load the pairs. Try again";
     }
+    btn.ariaBusy = null;
   }
 
   /* ------------------------------------------------------------------
@@ -1977,7 +1978,10 @@
     const backdrop = e.target.classList?.contains("modal-backdrop");
     if (backdrop || e.target.closest("[data-close]")) return closeModals();
     const el = e.target.closest("[data-action]");
-    if (el && actions[el.dataset.action]) actions[el.dataset.action](el);
+    if (el && actions[el.dataset.action]) return actions[el.dataset.action](el);
+    // Home table: a tap anywhere else on a row opens its coin.
+    const cell = e.target.closest("#tableBody td:not(.col-star, .col-more, .col-bag)");
+    if (cell && !e.target.closest("a, button") && !String(getSelection())) cell.parentNode.querySelector(".coin-cell")?.click();
   });
 
   document.addEventListener("change", e => {

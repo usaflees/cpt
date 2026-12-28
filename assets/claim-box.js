@@ -78,7 +78,7 @@
     const parsed = C.parseClaim(text, coins(), pageSym);
     if (!parsed.ok) { show(C, C.evaluate(parsed, null, null)); return; } // answered here: nothing to look up
     pending(C, parsed);
-    btn.disabled = true;
+    btn.disabled = btn.ariaBusy = true;
     try {
       const res = await fetch("/mcp", {
         method: "POST",
@@ -94,6 +94,6 @@
       v.className = "claim-verdict is-cant";
       v.textContent = "No answer";
       set("claimRead", "The check didn't answer just now (the site may be busy). Try again in a minute.");
-    } finally { btn.disabled = false; }
+    } finally { btn.disabled = false; btn.ariaBusy = null; }
   });
 })();
