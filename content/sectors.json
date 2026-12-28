@@ -7,7 +7,7 @@
     "name": "Layer 1",
     "title": "Layer 1 Crypto List: Blockchain Coins by Market Cap",
     "h1": "Layer 1 crypto list: blockchain coins by market cap",
-    "intro": "Layer 1 coins are the native assets of base blockchains such as Bitcoin, Ethereum and Solana. They pay transaction fees and, on proof-of-stake chains, secure the network through staking.",
+    "intro": "Layer 1 coins are the built-in coins of blockchains that stand on their own, such as Bitcoin, Ethereum and Solana. They pay the network's fees and, on proof-of-stake chains, holders can stake them to help secure it.",
     "noun": "Layer 1 coins",
     "listNoun": "Layer 1 crypto coins",
     "guideH": "How Layer 1 coins differ",
@@ -31,8 +31,8 @@
       "L2"
     ],
     "name": "Layer 2",
-    "title": "Layer 2 Crypto List: Rollup Tokens by Market Cap",
-    "h1": "Layer 2 crypto list: rollup tokens by market cap",
+    "title": "Layer 2 Crypto List by Market Cap, with 1-Year Returns",
+    "h1": "Layer 2 crypto list by market cap, with 1-year returns",
     "intro": "Layer 2 networks process transactions away from a base chain, usually Ethereum, and report the results back to it, which makes transfers faster and cheaper. Some of their tokens pay the network's fees; others are only for voting.",
     "noun": "Layer 2 tokens",
     "listNoun": "Layer 2 crypto tokens",
@@ -55,7 +55,7 @@
     "name": "AI",
     "title": "AI Crypto Coins List: Top AI Tokens by Market Cap",
     "h1": "AI crypto coins list: top AI tokens by market cap",
-    "intro": "AI tokens belong to networks that coordinate machine-learning work, GPU compute, autonomous agents or the data they use, from decentralized model training to marketplaces for spare graphics cards.",
+    "intro": "AI tokens belong to networks that train or run AI models, rent out the computing power for them, or build software agents that act on their own. How close each one is to AI varies a lot.",
     "noun": "AI coins",
     "listNoun": "AI crypto coins",
     "guideH": "What AI coins are used for",
@@ -64,7 +64,7 @@
       "Others pay for results instead of hardware. Bittensor sends new TAO to subnets that each judge one kind of work. Numerai pays contestants for stock predictions and destroys part of the stake behind bad ones. Fetch.ai builds software agents that make deals and pay on someone's behalf, and Virtuals lets people create agents and sell tokens tied to them.",
       "For the rest the link is looser. World scans eyes to prove that an account belongs to one real person. Arkham puts names to wallet addresses. NEAR is a general-purpose chain, started by a co-author of the 2017 paper behind today's language models. A token on this list is not a share in the company behind it."
     ],
-    "rule": "Most coins here run AI work or sell the computing power for it. NEAR, World and Arkham are included because they are often grouped with AI projects, although AI is not their main service. Turbo, a memecoin made with a chatbot's instructions, is on the memecoin list instead.",
+    "rule": "Most coins here run AI work or sell the computing power for it. NEAR, World and Arkham are included because they are often grouped with AI projects, although AI is not their main service. Turbo, a meme coin made with a chatbot's instructions, is on the meme coin list instead.",
     "why": {
       "NEAR": "a general-purpose chain whose co-founder is a co-author of the 2017 paper that introduced the Transformer",
       "RENDER": "sells spare graphics-card time for 3D rendering and, since 2025, AI jobs",
@@ -139,9 +139,9 @@
       "Privacy"
     ],
     "name": "Privacy",
-    "title": "Privacy Coins List: Top Privacy Coins by Market Cap",
-    "h1": "Privacy coins list: top privacy coins by market cap",
-    "intro": "Privacy coins hide some or all transaction details, such as sender, receiver or amount, using techniques like ring signatures, stealth addresses or zero-knowledge proofs.",
+    "title": "Privacy Coins List by Market Cap, with 1-Year Returns",
+    "h1": "Privacy coins list by market cap, with 1-year returns",
+    "intro": "Privacy coins can hide some or all of a payment's details: who sent it, who received it and how much it was. Some do it for every payment, others only when the sender chooses.",
     "noun": "privacy coins",
     "listNoun": "privacy coins",
     "guideH": "How privacy coins differ",
@@ -169,7 +169,7 @@
     "listNoun": "gaming crypto coins",
     "guideH": "How gaming tokens differ",
     "guide": [
-      "Some of these tokens belong to a network that many games share. Immutable Chain, Beam, GalaChain and Flow were each built for games and collectibles, and their tokens pay the network's fees. Others belong to one world: AXS to Axie Infinity, SAND to The Sandbox and MANA to Decentraland. SUPER ties together a group of games, and FLOKI is a memecoin whose team added a browser game.",
+      "Some of these tokens belong to a network that many games share. Immutable Chain, Beam, GalaChain and Flow were each built for games and collectibles, and their tokens pay the network's fees. Others belong to one world: AXS to Axie Infinity, SAND to The Sandbox and MANA to Decentraland. SUPER ties together a group of games, and FLOKI is a meme coin whose team added a browser game.",
       "What a token does can change after launch. SAND used to earn staking rewards and carry votes, and both have stopped. Axie Infinity stopped paying its second token, SLP, for battles in January 2026 and now pays prizes in a bonded form of AXS. The Sandbox prices its newest product in an in-house currency, not in SAND.",
       "Supply rules differ as well. IMX, SAND, AXS and SUPER have a fixed maximum. FLOW has no cap, and in 2026 Gala's node owners replaced a 50 billion cap with yearly issuance that starts at 15% and falls to 1.5%. In December 2026 an attacker minted nearly 188 billion GALA through Gala's bridges, and the network was paused."
     ],
@@ -188,12 +188,12 @@
       "Meme"
     ],
     "name": "Memecoins",
-    "title": "Meme Coins List: Top Meme Coins by Market Cap",
-    "h1": "Meme coins list: top meme coins by market cap",
-    "intro": "Memecoins are tokens built around internet jokes, animals or communities rather than a product. Their prices are driven mostly by attention and sentiment, which makes them some of the most volatile assets on this site.",
-    "noun": "memecoins",
+    "title": "Meme Coins List by Market Cap, with 1-Year Returns",
+    "h1": "Meme coins list by market cap, with 1-year returns",
+    "intro": "Meme coins are tokens built around internet jokes, animals or communities rather than a product. Their prices are driven mostly by attention and mood, which makes them some of the most volatile assets on this site.",
+    "noun": "meme coins",
     "listNoun": "meme coins",
-    "guideH": "How memecoins differ",
+    "guideH": "How meme coins differ",
     "guide": [
       "Dogecoin is the only coin here that runs on its own blockchain. SHIB, PEPE, MOG and TURBO are tokens on Ethereum. WIF, BONK, POPCAT, MEW and BOME are on Solana, and FLOKI is on both Ethereum and BNB Chain.",
       "Dogecoin adds about 5 billion coins a year without end. The Solana tokens here, and SHIB, PEPE, MOG and TURBO, were each created in one go, and no more can be minted.",
@@ -202,7 +202,7 @@
     ],
     "rule": "A token is listed here when it began as a joke, a picture or a community theme and not as a service. Dogecoin is on the Layer 1 list as well, because it runs its own chain.",
     "why": {},
-    "each": "memecoin",
+    "each": "meme coin",
     "checked": "2026-12-28"
   },
   {
@@ -211,9 +211,9 @@
       "Stable"
     ],
     "name": "Stablecoins",
-    "title": "Stablecoin List by Market Cap: USDT, USDC & Peg Tracker",
-    "h1": "Stablecoin list by market cap, with peg tracker",
-    "intro": "Stablecoins aim to hold a steady value, usually one US dollar, backed by cash and short-term government debt, crypto collateral or hedged positions. Small moves away from $1.00 show how well each peg is holding.",
+    "title": "Stablecoin List by Market Cap: USDT, USDC & Peg History",
+    "h1": "Stablecoin list by market cap, with peg history",
+    "intro": "A stablecoin aims to stay at a steady value, usually one US dollar. It is backed by cash and short-term government debt, or by crypto put up as security. Small moves away from $1.00 show how well each peg is holding.",
     "noun": "stablecoins",
     "listNoun": "stablecoins",
     "guideH": "What keeps a stablecoin at one dollar",

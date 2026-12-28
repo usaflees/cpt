@@ -97,9 +97,12 @@ checks that would have caught our past failures, then features people search for
   labelled with its basis ("highest daily close on <exchange> since <first date>"), "—" where history is too short.
   "<coin> all time high" and "drawdown from ath" are the strongest phrases the pages lack; Coinbase, Binance and
   CoinDesk all show it. Done when: BTC, ETH and two small coins show a verified figure, seo-lint and full QA pass.
+- [ ] **Did the new titles and descriptions take? (28 Dec wording pass).** What: after 25 Jan 2027, read in Search Console which pages are indexed
+  and which title and description Google shows for them, against `docs/knowledge/research/2026-12-28-titles-readability.md`. Keep figures out of this
+  repo. Done when: the research note says kept, changed or too early for each page type. Needs: the owner's Search Console view.
 - [ ] **1-year overlay chart on compare pages (keyword research, 1 Dec).** What: an SVG drawn at build time from the
-  stored daily closes, both coins rebased to 100, space reserved; then switch compare titles from "Price & Performance"
-  to "Chart & Performance" and the index title to "Coin vs Coin Charts & Performance". "<a> vs <b> chart" and "chart
+  stored daily closes, both coins rebased to 100, space reserved; then switch compare titles from "Differences & Performance"
+  to "Differences & Chart" and the index title to "Coin vs Coin Charts & Performance". "<a> vs <b> chart" and "chart
   overlay" are the top modifiers after every pair. Done when: 20 pages show the chart in all three themes at 375 px, no
   layout shift, budgets hold, QA passes.
 - [x] **Server-rendered "$1,000 a year ago" line in the Time Machine (keyword research, 1 Dec).** Built 21 Dec (SEO plan step 11). What: one sentence

@@ -35,6 +35,7 @@ repository is what gets deployed, so run `node scripts/build-coin-pages.mjs` and
 | `sw.js` | Service worker: installable app + offline fallback (always network-first) |
 | `llms.txt`, `.well-known/security.txt`, `<key>.txt` | AI-crawler summary, security contact, IndexNow key |
 | `content/coin-about.json` | Short description of each coin, shown on its coin page |
+| `content/coin-lines.json` | One line per coin (up to 90 characters) for its meta description and the top of its page |
 | `content/coin-stats.json` | **Generated** performance figures (7d–1y change, 52-week range, monthly closes) |
 | `content/seo-overrides.json` | Optional per-coin `title` / `description` / `h1` overrides (the self-improving loop's only content lever) |
 | `content/experiments.json` | Log of every SEO change: hypothesis, pages, start and evaluation dates, result |
@@ -71,7 +72,7 @@ Cloudflare redeploys automatically.
 **Add, remove or rename a coin.**
 1. Edit `assets/coins.js`. To add a coin, append a line with `sym`, `name` and `sectors`, and set
    `supply: 0, price: 0, feeds: []`.
-2. Add a one- or two-sentence description to `content/coin-about.json` and a sourced background to
+2. Add a one- or two-sentence description to `content/coin-about.json`, one line to `content/coin-lines.json` and a sourced background to
    `content/coin-profiles.json` (its `_note` says how). For a renamed coin, also add the old name to `OLD_NAMES` in
    `scripts/build-coin-pages.mjs`, so old addresses keep redirecting.
 3. Run:
