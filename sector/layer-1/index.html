@@ -9,7 +9,7 @@
   <meta name="description" content="33 Layer 1 crypto coins ranked by market cap, led by Bitcoin, Ethereum and BNB: 7-day, 30-day and 1-year returns, and what each coin does." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/sector/layer-1/" />
-  <link rel="preload" href="/assets/app.min.css?v=3724ac38a8" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3ffccbbd55" as="style" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -44,7 +44,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=3724ac38a8" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=3ffccbbd55" />
   <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
   <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
@@ -443,6 +443,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section prose" aria-labelledby="each-h">
       <h2 id="each-h">What each Layer 1 coin does</h2>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg><span>One line on each of the 33 coins</span></summary>
+        <div class="fold-in">
       <ul class="brand-rules">
         <li><a href="/coin/btc/">Bitcoin (BTC)</a>: Bitcoin is digital money that runs on a public network with no central operator. <span class="muted">Supply: Hard cap of 21 million BTC; new coins halve every 210,000 blocks.</span></li>
         <li><a href="/coin/eth/">Ethereum (ETH)</a>: Ethereum is a proof-of-stake blockchain that runs programs called smart contracts. <span class="muted">Supply: No fixed cap: new ETH goes to validators and the base part of each fee is burned.</span></li>
@@ -479,6 +482,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <li><a href="/coin/flow/">Flow (FLOW)</a>: Flow is a blockchain made by Dapper Labs for games, collectibles and consumer apps such as NBA Top Shot. <span class="muted">Supply: No fixed cap; 1.25 billion at launch, plus rewards of 5% of supply a year less fees.</span></li>
       </ul>
       <p class="disclaimer">Checked on December 28, 2026. Each coin page lists the sources, key dates and how the project works.</p>
+        </div>
+      </details>
     </section>
 
 

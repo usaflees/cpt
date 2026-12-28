@@ -14,7 +14,7 @@ const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
     await p.goto(B + '/coin/btc/', { waitUntil: 'load' }); await p.waitForTimeout(1500);
     const h = await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } return document.documentElement.scrollHeight; });
     seen.push(`coin page ${h} px`);
-    check(h < 7600, `the Bitcoin page is ${h} px long on a phone (was 14,460 before it was folded)`);
+    check(h < 7600, `the Bitcoin page is ${h} px long on a phone (was 13,198 before it was folded)`);
     const loaded = urls.filter(u => /\/assets\/(flow|walls|depth|spikes|moves|moment|timemachine|claim-box|claim)\.min\.js/.test(u));
     check(!loaded.length, `closed boxes loaded ${loaded.join(', ')}`);
     // Tapping the same tool twice, with the box closed by hand in between

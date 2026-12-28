@@ -9,7 +9,7 @@
   <meta name="description" content="11 Layer 2 crypto tokens ranked by market cap, led by OKB, Arbitrum and Mantle: 7-day, 30-day and 1-year returns, and what each coin does." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/sector/layer-2/" />
-  <link rel="preload" href="/assets/app.min.css?v=3724ac38a8" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3ffccbbd55" as="style" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -42,7 +42,7 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=3724ac38a8" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=3ffccbbd55" />
   <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
   <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
@@ -243,6 +243,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section prose" aria-labelledby="each-h">
       <h2 id="each-h">What each Layer 2 token does</h2>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg><span>One line on each of the 11 coins</span></summary>
+        <div class="fold-in">
       <ul class="brand-rules">
         <li><a href="/coin/okb/">OKB</a>: OKB is the coin that pays transaction fees on X Layer, the blockchain run by the crypto exchange OKX. <span class="muted">Supply: Fixed at 21 million since August 2025; the contract can no longer mint or burn.</span></li>
         <li><a href="/coin/arb/">Arbitrum (ARB)</a>: Arbitrum One is a layer-2 network that processes transactions away from Ethereum and posts them back to it in batches. <span class="muted">Supply: 10 billion at launch; ARB holders can vote to mint up to 2% more a year.</span></li>
@@ -257,6 +260,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <li><a href="/coin/metis/">Metis (METIS)</a>: Metis runs Andromeda, a layer-2 network on Ethereum where a small group of operators take turns ordering transactions. <span class="muted">Supply: Hard cap of 10 million METIS.</span></li>
       </ul>
       <p class="disclaimer">Checked on December 28, 2026. Each coin page lists the sources, key dates and how the project works.</p>
+        </div>
+      </details>
     </section>
 
 

@@ -36,7 +36,7 @@ const versions0 = JSON.parse(/const VERSIONS = (\[[^\]]*\])/.exec(read("function
   const get = (accept, method = "GET") => onRequest({ request: new Request(`${SITE}/mcp`, { method, headers: accept ? { accept } : {} }), env: { ASSETS } });
   const page = await get("text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"), html = await page.text();
   check(page.status === 200 && /^text\/html/.test(page.headers.get("content-type")), "a browser gets a page");
-  check(html.includes(`${SITE}/mcp</code>`) && (html.match(/<li>/g) || []).length === 3, "the page gives the address and three steps");
+  check(html.replace("<wbr />", "").includes(`<code>${SITE}/mcp</code>`) && (html.match(/<li>/g) || []).length === 3, "the page gives the address and three steps");
   check(/noindex/.test(page.headers.get("x-robots-tag")) && !/<script|style=|onclick/.test(html) && /default-src 'none'/.test(page.headers.get("content-security-policy")), "the page stays out of search and runs nothing");
   check(page.headers.get("vary") === "accept", "caches keep the page apart from the 405");
   for (const [accept, method] of [["application/json, text/event-stream"], ["text/event-stream"], ["*/*"], [""], ["text/html", "HEAD"], ["text/html", "DELETE"]]) {

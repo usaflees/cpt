@@ -157,7 +157,6 @@ export function toolsSection() {
   return `<section class="feats" id="tools" aria-labelledby="feats-h">
         <h2 id="feats-h">Free crypto tools and how to use them</h2>
         ${group("Market pages", "also in the menu", PAGES.map(([href, icon, label, text]) => card(href, icon, label, text)))}
-        <p class="feat-lists"><span class="muted">Coin lists:</span> ${LISTS.map(([href, name]) => `<a href="${href}">${name}</a>`).join(" ")}</p>
         ${group("Live on this page", "scroll up, or tap one", [...HERE.map(([href, icon, label, text]) => card(href, icon, label, text)),
     btn('data-action="pip"', "popout", "Pop-out ticker", "Live prices on top of your other windows.")])}
         ${group("On every coin's page", "tap one to see it on Bitcoin's", COIN.filter(x => x[3]).map(([id, icon, , name, text]) => card(`/coin/btc/#${id}`, icon, name, text)))}

@@ -17,6 +17,10 @@ What's live now. Update it in the same pull request as the change (one line is e
   (`tests/controls.cjs`).
 - **Motion (since 28 Dec):** "Pause live prices" (`state` in `cpt_still`) stops `flush()` in `assets/app.js`; a script with its own timer asks `window.CPT.still()`
   before it redraws (`tests/motion.cjs`).
+- **Folds (since 28 Dec):** long text and tools on coin, comparison, report and home pages sit in `details.fold` (`scripts/lib/fold.mjs`); `assets/lazy.js` opens the
+  fold a link points into and loads its tool then (`tests/folds.cjs`). Text sizes come from the scale in the "Text you can scan" block of `assets/app.css`.
+- **Next steps (since 28 Dec):** alert links beside the coins (`alertLinks` in the build), "Compare any two coins" on /compare/, a two-coin chart on each comparison,
+  coin lists in every footer, and three steps for people who open `/mcp` in a browser (`tests/next-steps.cjs`).
 - **Layout (since 28 Dec):** the same five places on every page: Prices, Watchlist, Alerts, Tools, Menu; in the header on computers, a bar at the bottom of
   the screen on phones. The build writes the header, menu and tool lists from `scripts/lib/nav.mjs`; icons are in `assets/icons.svg` (`tests/nav.cjs`).
 - **Home:** live table (top 25 plus starred coins, "Show all"), movers over 24 h and 7 days, sector filters, plain-words filter, watchlist with
@@ -31,7 +35,7 @@ What's live now. Update it in the same pull request as the change (one line is e
   site-closed option, a test alert and the history; `/coin/btc/#price-alert` opens it directly), buttons for the watchlist, a widget and the pop-out, a grid of the page's 11 tools with a line of help under each heading, 24 h chart, dated key facts, performance table and monthly
   closes, spread and ±2% depth, big-order cost, buyers against sellers, hourly pattern, order-book walls, spike check, price at any minute
   (shareable link) and for a list of dates, Time Machine with "$1,000 a year ago" in the HTML, Claim Check, converter, similar projects, a
-  sourced background on all 114 coins (how it works, supply, key dates, sources) above the tools, related coins. The seven lower boxes load on scroll (`assets/lazy.js`).
+  sourced background on all 114 coins (how it works, supply, key dates, sources) above the tools, related coins. The tools load when their box opens (`assets/lazy.js`).
 - **Sector hubs:** dated lead, summary against Bitcoin, table, a written guide (how the coins differ, how the list is chosen), month by month, and one
   line per coin on what it does. **Comparison pages:** a written "What is the difference" section above the figures.
 - **Titles and descriptions:** patterns in `scripts/build-coin-pages.mjs` and `scripts/lib/compare-pages.mjs`. Each coin's description ends with its own line
@@ -77,7 +81,7 @@ Speed hasn't been measured since the redesign (PRs 91 and 93): cloud sessions ca
 | Site checks "Full QA" on the redesign (17 Dec) | `QA PASSED`: axe 0 violations on 19 pages × 3 themes, text at 130% and 200% on 10 pages, crawl of 158 pages with 0 problems |
 | seo-lint (27 Dec) | 154 pages, 0 errors, 6 warnings (files close to their size budget) |
 | Internal links (27 Dec) | 11,821 links in 156 files, 0 problems |
-| Size budgets (28 Dec) | `app.min.js` 87,900 of 88,000 bytes, `app.min.css` 79,322 of 79,500; the heatmap has its own `heatmap.min.js` and `heatmap.min.css` |
+| Size budgets (28 Dec) | `app.min.js` 86,564 of 88,000 bytes, `app.min.css` 76,947 of 78,000; the heatmap and the comparison pages have their own style files |
 | Live check (27 Dec) | 58 checks passed on production, 0 problems |
 | Lighthouse mobile, production, home (30 Nov) | 87; largest paint 2.1 s, blocking 470 ms, of which Google's tag is 313 ms |
 | Lighthouse mobile, production, home (24 Nov) | 93–95 performance, 100 for accessibility, best practices and SEO |

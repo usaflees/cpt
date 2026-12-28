@@ -9,7 +9,7 @@
   <meta name="description" content="XRP vs Ethereum: built to move value against built to run programs. How XRP and ETH differ in supply and first owners, and which did better over 1 year." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/compare/xrp-vs-eth/" />
-  <link rel="preload" href="/assets/app.min.css?v=3724ac38a8" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3ffccbbd55" as="style" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -44,11 +44,12 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=3724ac38a8" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=3ffccbbd55" />
   <link rel="stylesheet" href="/assets/compare.min.css?v=3826ac1a1e" />
   <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
   <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
+  <script src="/assets/lazy.min.js?v=abbc39ddba" defer></script>
 </head>
 <body data-page="compare">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -162,6 +163,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section" aria-labelledby="mon-h">
       <h2 id="mon-h">XRP and ETH monthly closing prices</h2>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><span>Show the last 12 months, prices and rate</span></summary>
+        <div class="fold-in">
       <div class="table-wrap">
         <table class="history-table month-table">
           <caption class="sr-only">Month-end closing prices of XRP and Ethereum in USD, the exchange rate between them, and which did better that month</caption>
@@ -183,6 +187,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </table>
       </div>
       <p class="disclaimer" style="margin-top:8px">“Better month” compares each coin's change over that calendar month; the latest month may still be running.</p>
+        </div>
+      </details>
     </section>
 
     <nav class="page-section" aria-labelledby="more-h">

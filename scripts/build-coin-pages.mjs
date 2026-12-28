@@ -695,7 +695,7 @@ function coinPage(c) {
         <h2 id="conv-h">Convert ${s} to USD</h2>
         ${converterHtml([c, ...RATE_COINS.filter(x => x !== c.sym).map(x => coins.find(o => o.sym === x))], c.sym, "USD", num(c.price), true)}
         ${fold({ id: "table-h", icon: "table", title: `${s} to USD table`, body: `        ${conversionTables(c)}` })}
-        <p class="disclaimer">Currencies other than USD use Coinbase's reference rates. <a href="/convert/?from=${slug(c.sym)}">Convert ${s} to any other coin →</a></p>
+        <p class="disclaimer">Currencies other than USD use Coinbase's reference rates. <a href="/convert/?from=${slug(c.sym)}">Convert ${s} to any other coin&nbsp;→</a></p>
       </section>
     </div>
 
@@ -965,10 +965,10 @@ ${history.sectorMonths(x)}
 
     ${coinLines ? `<section class="page-section prose" aria-labelledby="each-h">
       <h2 id="each-h">What each ${esc(x.each)} does</h2>
-      <ul class="brand-rules">
+      ${fold({ icon: "info", plain: true, title: `One line on each of the ${members.length} coins`, body: `      <ul class="brand-rules">
         ${coinLines}
       </ul>
-      <p class="disclaimer">Checked on ${longDate(x.checked)}. Each coin page lists the sources, key dates and how the project works.</p>
+      <p class="disclaimer">Checked on ${longDate(x.checked)}. Each coin page lists the sources, key dates and how the project works.</p>` })}
     </section>` : ""}
 ${issuerTable(x, members)}
 

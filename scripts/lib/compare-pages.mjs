@@ -4,7 +4,7 @@
 // Every figure comes from assets/coins.js and content/coin-stats.json (weekly data refresh),
 // so the pages are rebuilt with the rest of the site. The "What is the difference" section is hand-written
 // (content/compare-notes.json, checked against content/coin-profiles.json); a pair without notes just skips it.
-import { jumpNav } from "./fold.mjs";
+import { fold, jumpNav } from "./fold.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { ico, siteFooter } from "./nav.mjs";
 import { corrText } from "./format.mjs";
@@ -152,6 +152,7 @@ export function comparePages(pairs, h) {
   <link rel="stylesheet" href="/assets/compare.css" />
   <script src="/assets/coins.js" defer></script>
   <script src="/assets/app.js" defer></script>
+  <script src="/assets/lazy.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body data-page="compare">
@@ -332,7 +333,7 @@ ${chart}
 ${differenceSection(p)}${months.length ? `
     <section class="page-section" aria-labelledby="mon-h">
       <h2 id="mon-h">${A} and ${B} monthly closing prices</h2>
-      <div class="table-wrap">
+      ${fold({ id: "mon-t", icon: "table", plain: true, title: `Show the last ${months.length} months, prices and rate`, body: `      <div class="table-wrap">
         <table class="history-table month-table">
           <caption class="sr-only">Month-end closing prices of ${esc(na)} and ${esc(nb)} in USD, the exchange rate between them, and which ${stablePair ? "closed nearer $1.00" : "did better that month"}</caption>
           <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">${A} close</th><th scope="col">${B} close</th><th scope="col">Rate</th><th scope="col">${stablePair ? "Closer to $1.00" : "Better month"}</th></tr></thead>
@@ -341,7 +342,7 @@ ${differenceSection(p)}${months.length ? `
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">${stablePair ? "“Closer to $1.00” compares the two month-end closes before rounding; the latest month may still be running." : `“Better month” compares each coin's change over that calendar month; the latest month may still be running.`}</p>
+      <p class="disclaimer" style="margin-top:8px">${stablePair ? "“Closer to $1.00” compares the two month-end closes before rounding; the latest month may still be running." : `“Better month” compares each coin's change over that calendar month; the latest month may still be running.`}</p>` })}
     </section>
 ` : ""}
     <nav class="page-section" aria-labelledby="more-h">

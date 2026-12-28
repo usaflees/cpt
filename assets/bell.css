@@ -6,7 +6,9 @@
 .bell-box { position: relative; margin: 18px 0 12px; padding: 16px 16px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-secondary); overflow: hidden; isolation: isolate; }
 .bell-box::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--border); }
 .bell-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 16px; }
-.bell-head h2 { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bell-head h2 { margin: 0; }
+.bell-icon { display: inline-block; margin-right: 8px; }
+.bell-ed { display: block; margin-top: 4px; }
 .bell-icon { display: inline-flex; }
 @media (min-width: 641px) { .bell-ed::before { content: "· "; } }
 @media (max-width: 640px) { .bell-ed { flex-basis: 100%; font-size: .875rem; } }

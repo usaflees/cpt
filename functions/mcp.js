@@ -751,7 +751,7 @@ a:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 <p class="soft">This address is for AI apps, not for a browser. It's free, with no account and no key.</p>
 <ol>
 <li>In your AI app, open the settings for connectors. Some apps call them MCP servers.</li>
-<li>Add a custom connector and paste this address: <code>https://cryptopriceticker.com/mcp</code></li>
+<li>Add a custom connector and paste this address: <code>https://cryptopriceticker.com<wbr />/mcp</code></li>
 <li>Ask something like “What is Bitcoin's price right now?” or “Compare Bitcoin and Ethereum over a year.”</li>
 </ol>
 <p class="soft">Your app needs support for remote MCP connectors. Answers use this site's daily figures, live Coinbase and Kraken prices or US government futures reports, and each names its source.</p>

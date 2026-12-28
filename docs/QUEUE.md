@@ -71,7 +71,11 @@ to build these is off (no repository access), so threads do, on `claude/ai-<YYYY
   Open: right logos for BEAM, STRK and STX, and new share pictures for those three and the Gaming and Layer 2 pages (batch 6; until then they use the site-wide one).
 - [x] 2. Buttons that look like buttons (28 Dec). Test: `tests/controls.cjs`.
 - [x] 3. Calmer motion with a pause button (28 Dec). Test: `tests/motion.cjs`. Open: a pause button inside the scrolling widget.
-- [ ] 4. Shorter pages, answer first. 5. Text you can scan. 6. Graphics (heatmap, charts, share pictures). 7. Next steps on every page.
+- [x] 4. Shorter pages, answer first (28 Dec). Test: `tests/folds.cjs`. Going live also means redeploying the `cpt-bell` Worker from `main`: it stores ready-made
+  HTML from `scripts/lib/bell-html.mjs`, so the next edition would bring back the old heading and the "BTC —" pills. The same holds for batch 5.
+- [x] 5. Text you can scan (28 Dec). Test: `tests/textsize.cjs`.
+- [x] 6. Graphics (28 Dec). Tests: `tests/heatmap.cjs`, `tests/chart.mjs`. Open: the owner picks the share picture (two samples); then `scripts/build-og-images.cjs` redraws all of them.
+- [x] 7. Next steps on every page (28 Dec). Test: `tests/next-steps.cjs`. Open: a public contact email, which is the owner's choice.
 
 Ranked 27 Dec 2026 after the history review (`docs/knowledge/research/2026-12-27-history-review.md`): wrong numbers and privacy first, then
 checks that would have caught our past failures, then features people search for.

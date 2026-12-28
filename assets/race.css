@@ -1,6 +1,6 @@
 /* Coin Race (/race/): loaded only on that page, after app.css, using its theme tokens. */
 .race-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.race-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.race-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .race-add { max-width: 100%; }
 .race-lanes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .race-lane {
@@ -32,12 +32,12 @@
 @media (hover: hover) { .race-remove:hover:not(:disabled) { color: var(--down); border-color: var(--down); } }
 .race-board > .race-foot { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .875rem; color: var(--text-muted); }
 .race-foot b { color: var(--text-primary); font-weight: 700; }
-.race-board > .race-axis { display: flex; justify-content: space-between; margin: 0 -6px -8px calc(36px + 10px + clamp(110px, 24%, 170px) + 14px); padding-right: calc(76px + 96px + 44px + 40px); font: .8125rem var(--font-mono); color: var(--text-muted); }
+.race-board > .race-axis { display: flex; justify-content: space-between; max-width: none; margin: 0 257px -8px 237px; /* the bar column of .race-lane */ font: .8125rem var(--font-mono); color: var(--text-muted); }
 .race-lanes:empty { min-height: 260px; }
 @media (max-width: 640px) {
   .race-lane { grid-template-columns: 34px minmax(0, 1fr) 72px 44px; grid-template-areas: "place coin pct x" "track track track track"; row-gap: 6px; }
   .race-place { grid-area: place; } .race-coin { grid-area: coin; } .race-pct { grid-area: pct; } .race-remove { grid-area: x; }
   .race-track { grid-area: track; height: 22px; }
   .race-price { display: none; }
-  .race-board > .race-axis { margin: 0 0 -8px; padding: 0 10px; }
+  .race-board > .race-axis { margin: 0 10px -8px; }
 }
