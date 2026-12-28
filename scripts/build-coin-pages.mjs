@@ -734,7 +734,7 @@ ${c.feeds.length > 1 ? `      ${how("use", "pick a jump size and tap <strong>Che
     <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.js">
       <h2 id="walls-h">${s} order book: where are the big orders waiting?</h2>
       ${how("read", "these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.")}
-      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live ${s} order books load here.</p></div>
+      <div class="tm-out walls-out${c.price < 0.01 ? " is-long" : ""}" id="wallsOut"><p class="tm-msg">Live ${s} order books load here.</p></div>
     </section>
 
     <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.js">

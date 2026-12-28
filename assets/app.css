@@ -1578,11 +1578,11 @@ button.screen-chip:hover{outline:1px solid var(--accent)}
 .depth-table caption{text-align:left;padding:0 0 6px;font-size: .8125rem;color:var(--text-secondary)}
 .depth-best{margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--accent-glow);font: 600 .6875rem var(--font-mono);white-space:nowrap}
 /* Buyers vs sellers (assets/flow.js) and when it moves (assets/moves.js) on coin pages; space reserved for the script */
-.flow-out{min-height:280px}.moves-out{min-height:340px}.walls-out{min-height:420px}@media(max-width:560px){.flow-out{min-height:390px}.moves-out{min-height:430px}.walls-out{min-height:500px}}
+.flow-out{min-height:280px}.moves-out{min-height:340px}.walls-out{min-height:420px}@media(max-width:560px){.flow-out{min-height:408px}.moves-out{min-height:430px}.walls-out{min-height:500px}.walls-out.is-long{min-height:590px}}
 /* Spike check (coin pages, Dec 3): room for the summary lines before the minute prices arrive. */
 .spikes-out{min-height:200px}@media(max-width:560px){.spikes-out{min-height:290px}}
 .flow-table caption{text-align:left;padding:0 0 6px;font-size: .8125rem;color:var(--text-secondary)}
-@media(max-width:560px){.walls-table tr>:nth-child(n+5),.walls-wide{display:none}.walls-table td:nth-child(2){white-space:normal}}
+@media(max-width:560px){.walls-table tr>:nth-child(n+5),.walls-wide{display:none}.walls-table td:nth-child(2){white-space:normal}.walls-table tr>*{padding-inline:3px!important}}
 .flow-bar{display:inline-block;vertical-align:middle;width:72px;height:8px;border-radius:4px;background:var(--down);overflow:hidden}
 .flow-bar i{display:block;height:100%;background:var(--up)}
 .moves-chart{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;align-items:end;height:120px;max-width:640px;margin:6px 0 2px}
@@ -1738,7 +1738,7 @@ code, pre, kbd, samp { font-family: var(--font-code); }
 .hero-fact:empty { display: none; }
 
 /* Coin hero price: the page's one large element. min-width keeps the line steady when the live price arrives. */
-.hero-price { font-size: clamp(2.125rem, 6vw, 3rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; min-width: 8ch; }
+.hero-price { font-size: clamp(2.125rem, 6vw, 3rem); font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; min-width: 8ch; }
 
 /* Three exchange boxes under the coin price (filled by app.js; "—" until that exchange trades). */
 .ex-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; max-width: 520px; }
