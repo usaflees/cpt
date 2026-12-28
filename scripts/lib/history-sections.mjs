@@ -69,7 +69,7 @@ export function historySections(h) {
     <section class="page-section" aria-labelledby="peers-h">
       <h2 id="peers-h">How ${s} compares with other ${esc(hub.noun)}</h2>
       ${lines.length ? `<p class="prose">${lines.join(" ")}</p>` : ""}
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">
           <caption class="sr-only">${n} next to the median ${one} and the median non-stablecoin</caption>
           <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">${s}</th><th scope="col">${hn} median</th><th scope="col">Non-stablecoin median</th></tr></thead>

@@ -95,7 +95,7 @@ jobs:
       - name: Wait for production to serve this build
         # A newer push can supersede this one; the pages are live either way, so carry on after the timeout.
         # The warning stays on the run's page, because a green job here once hid eight unconfirmed deploys in a month.
-        run: bash tests/wait-deploy.sh https://cryptopriceticker.com 600 || echo "::warning title=IndexNow::Production did not serve this build within 10 minutes. The changed pages are sent anyway."
+        run: bash tests/wait-deploy.sh https://cryptopriceticker.com 600 || echo "::warning title=IndexNow::The build on production was not confirmed (the reason is in this step's log). The changed pages are sent anyway."
       - name: Submit changed pages
         env:
           BEFORE: ${{ github.event.before }}

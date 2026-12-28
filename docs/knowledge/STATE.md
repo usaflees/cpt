@@ -73,7 +73,7 @@ Speed hasn't been measured since the redesign (PRs 91 and 93): cloud sessions ca
 | Lighthouse mobile, production, Bitcoin page (30 Nov) | 98 |
 | Script size after minifying and lazy loading (PR 80, 13 Dec) | `app.js` 38.8 → 29.4 KB gzip; about 26 KB less per coin page |
 | Home main thread, steady state | ~110–130 ms per second, mostly price-flash paint; JavaScript ~4 ms/s |
-| Layout shift | Home 0.003; coin pages at phone width 0.12–0.18 before PR 46 (28 Nov), 0.004 after. No QA check covers it |
+| Layout shift | Home 0.003; coin pages at phone width 0.12–0.18 before PR 46 (28 Nov), 0.004 after. QA fails above 0.05 at 375 px on ten pages since 28 Dec (`tests/layout-shift.cjs`) |
 | seo-audit (27 Dec) | One page flagged as template-heavy (Lido DAO); coin pages average 1,441 visible words, sector hubs 1,262 |
 
 ## Owner actions still open

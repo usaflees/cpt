@@ -31,11 +31,14 @@ const BASE = process.argv[2] || 'http://localhost:8788', MAX = 0.05, AT_ONCE = 3
           if (e.value > 0.005) c.moved.push(`${e.value.toFixed(3)} at ${(e.startTime / 1000).toFixed(1)} s: ${(e.sources || []).slice(0, 3).map(s => name(s.node)).join(', ')}`);
         })).observe({ type: 'layout-shift', buffered: true });
       });
-      await page.goto(BASE + path, { waitUntil: 'load', timeout: 60000 });
+      const res = await page.goto(BASE + path, { waitUntil: 'load', timeout: 60000 });
+      if (!res || !res.ok()) throw new Error(`HTTP ${res && res.status()}`);
       await page.waitForTimeout(5000);
       const load = await page.evaluate(() => window.__cls.max);
-      const steps = await page.evaluate(() => Math.min(40, Math.ceil(document.documentElement.scrollHeight / innerHeight)));
-      for (let i = 0; i < steps; i++) { await page.evaluate(() => scrollBy(0, innerHeight)); await page.waitForTimeout(200); }
+      for (let i = 0; i < 60; i++) { // to the end, which moves down while late boxes grow
+        if (await page.evaluate(() => { scrollBy(0, innerHeight); return scrollY + innerHeight >= document.documentElement.scrollHeight - 2; })) break;
+        await page.waitForTimeout(200);
+      }
       await page.waitForTimeout(1500);
       return { load, ...(await page.evaluate(() => ({ all: window.__cls.max, moved: window.__cls.moved }))) };
     } finally { await ctx.close(); }
