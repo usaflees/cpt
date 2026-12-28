@@ -181,6 +181,23 @@ check(JSON.parse(r.json.result?.contents?.[0]?.text || "{}").symbol === "ETH" &&
 r = await legacy("resources/read", { uri: "cpt://coin/nope/stats" });
 check(r.json.error?.code === -32602, "resources/read unknown coin: -32602");
 
+// ---- Usage counts: one data point per answered request when the MCP_USAGE binding exists; nothing personal ----
+const points = [];
+const usageEnv = { ASSETS, MCP_USAGE: { writeDataPoint: p => points.push(p) } };
+const postWith = async (env, body, headers = {}) => { const r = await onRequest({ request: new Request("https://cryptopriceticker.com/mcp", { method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": `198.51.100.${++ipN % 250}`, ...headers }, body: JSON.stringify(body) }), env }); return r.status; };
+await postWith(usageEnv, { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_coin_stats", arguments: { symbol: "SOL" } } });
+await postWith(usageEnv, { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "get_coin_stats", arguments: { symbol: "NOTACOIN" } } });
+await postWith(usageEnv, { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "my secret text", arguments: {} } });
+await postWith(usageEnv, { jsonrpc: "2.0", id: 4, method: "tools/list", params: { _meta: meta() } }, { "mcp-protocol-version": V, "mcp-method": "tools/list" });
+await postWith(usageEnv, { jsonrpc: "2.0", id: 5, method: "resources/read", params: { uri: "cpt://coin/eth/stats" } });
+await postWith(usageEnv, { jsonrpc: "2.0", id: 6, method: "made/up" });
+await postWith(usageEnv, { jsonrpc: "2.0", method: "notifications/initialized" });
+const rows = points.map(p => [p.blobs.join("|"), p.doubles.join(",")].join(" "));
+check(rows.join(" / ") === "tools/call|get_coin_stats|legacy 1,0 / tools/call|get_coin_stats|legacy 1,1 / tools/call|unknown|legacy 1,1 / tools/list||2026-07-28 1,0 / resources/read|coin-stats|legacy 1,0 / other||legacy 1,1",
+  `usage points: ${rows.join(" / ")}`);
+check(points.every(p => p.indexes.length === 1 && p.blobs.length === 3 && !JSON.stringify(p).match(/SOL|NOTACOIN|secret|eth|198\.51/)), "usage points hold no arguments, symbols, client text or addresses");
+check(await postWith({ ASSETS, MCP_USAGE: { writeDataPoint: () => { throw new Error("down"); } } }, { jsonrpc: "2.0", id: 7, method: "ping" }) === 200, "a failing counter never breaks an answer");
+
 // Mcp-Name in the Base64 sentinel form decodes before the comparison.
 r = await modern("tools/call", { name: "list_coins", arguments: {} }, { "mcp-name": `=?base64?${btoa("list_coins")}?=` });
 check(r.status === 200 && r.json.result?.structuredContent?.coins?.length > 50, "Base64 Mcp-Name is decoded");
