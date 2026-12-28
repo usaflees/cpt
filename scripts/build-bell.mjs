@@ -40,7 +40,7 @@ if (!opt.now && !opt.edition && now < cutoff) {
 }
 
 let edition;
-try { edition = await buildEdition(job, now, m => console.warn(m)); }
+try { edition = await buildEdition(job, now, m => console.warn(m), previous); }
 catch (e) { console.error(`bell: ${e.message}`); process.exit(1); }
 const outJson = withEdition(previous, edition);
 console.log(`bell: ${edition.id} (cutoff ${cutoff.toISOString()}):\n${edition.items.map((it, i) => `  ${i + 1}. [${it.score}] ${it.source}: ${it.title.slice(0, 90)} (BTC ${it.btcChange ?? "—"}%)`).join("\n")}`);

@@ -23,7 +23,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Cloudflare Pages turns preload/preconnect links into 103 Early Hints automatically -->
-  <link rel="preload" href="/assets/app.min.css?v=fbd333f322" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=9091896f5f" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -96,10 +96,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=fbd333f322" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=9091896f5f" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
-  <script src="/assets/coins.min.js?v=c48e65aa6c" defer></script>
-  <script src="/assets/app.min.js?v=db4178c597" defer></script>
+  <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
+  <script src="/assets/app.min.js?v=450f71de57" defer></script>
   <script src="/assets/flash.min.js?v=3ae53dacef" defer></script>
   <script src="/assets/home-plus.min.js?v=252df57e50" defer></script>
   <script src="/assets/liq.min.js?v=b404b18f31" defer></script>
@@ -184,7 +184,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <p class="hero-links"><a href="/heatmap/">🟩 Market heatmap</a><a href="/market/">📰 Weekly report</a><a href="/compare/">⚖️ Compare</a><a href="/race/">🏁 Coin Race</a><a href="/convert/">🔁 Converter</a><a href="/widgets/">🧩 Free widget</a><a href="#bell-brief">🔔 Bell Brief</a><button type="button" data-action="pip">⧉ Pop-out ticker</button></p>
         <div class="hero-stats">
           <div class="stat"><span class="stat-label">Market cap</span><span class="stat-val" id="globalMcap">—</span></div>
-          <div class="stat"><span class="stat-label" title="Spot USD and USDT markets on Coinbase, Binance and Kraken only">24h volume<span class="hide-mobile"> (CB+BN+KR)</span></span><span class="stat-val" id="globalVol">—</span></div>
+          <div class="stat"><span class="stat-label" title="Spot USD and USDT markets on Coinbase and Binance, and on Kraken for coins Binance doesn't list">24h volume<span class="hide-mobile"> (CB+BN)</span></span><span class="stat-val" id="globalVol">—</span></div>
           <div class="stat"><span class="stat-label">BTC dominance</span><span class="stat-val" id="btcDom">—</span></div>
           <div class="stat stat-bag" id="heroBag" hidden><span class="stat-label">My bag</span><span class="stat-val" id="heroBagVal">—</span></div>
         </div>
@@ -301,7 +301,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
       <section class="gaps" aria-labelledby="gaps-h">
         <div class="section-head"><h2 id="gaps-h">Crypto price difference between exchanges <span class="muted">· live</span></h2></div>
-        <p class="gap-note">The same coin can cost a little more on one exchange than another. These are the widest gaps between Coinbase, Binance and Kraken right now, from quotes less than a minute old (Binance's USDT prices converted at Coinbase's USDT price). Fees and transfer times aren't included; this is a price comparison, not trading advice. <span class="muted">Updated <span id="gapTime">—</span></span></p>
+        <p class="gap-note">The same coin can cost a little more on one exchange than another. These are the widest gaps between Coinbase and Binance right now (Kraken for coins Binance doesn't list), from quotes less than a minute old (Binance's USDT prices converted at Coinbase's USDT price). Fees and transfer times aren't included; this is a price comparison, not trading advice. <span class="muted">Updated <span id="gapTime">—</span></span></p>
         <ol class="gap-list" id="gapList"><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li></ol>
       </section>
 
@@ -385,7 +385,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </section>
 
       <!-- claim-check:start (generated by scripts/build-coin-pages.mjs, same markup as coin pages — do not edit by hand) -->
-    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=c49d95bc37">
+    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=06d09e65cf">
       <h2 id="claim-h">Fact-check a crypto price claim</h2>
       <form class="tm-form claim-form" id="claimForm">
         <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="SOL is up 300% this year" required /></label>
@@ -411,11 +411,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="methodology-grid">
           <div>
             <h3>⚡ Straight from the exchanges</h3>
-            <p>Your browser opens WebSocket connections to <strong>Coinbase</strong>, <strong>Binance</strong> and <strong>Kraken</strong> and shows each trade as it happens. The small CB/BN/KR badge on every row shows which exchange sent the latest price.</p>
+            <p>Your browser opens WebSocket connections to <strong>Coinbase</strong>, <strong>Binance</strong> and <strong>Kraken</strong> and shows new prices as they arrive: about once a second from Binance, every five seconds from Coinbase, and trade by trade from Kraken. The small CB/BN/KR badge on every row shows which exchange sent the latest price.</p>
           </div>
           <div>
             <h3>📊 Market cap, volume &amp; depth</h3>
-            <p>Market cap is the live price × circulating supply (supply data last refreshed <span id="registryDate">recently</span>). Volume is the 24h total of the coin's USD/USDT markets on those three exchanges. Each coin's details panel and page show real order-book depth within ±2% of the price, measured live from Binance.</p>
+            <p>Market cap is the live price × circulating supply (supply data last refreshed <span id="registryDate">recently</span>). Volume is the 24h total of the coin's USD/USDT markets on Coinbase and Binance; Kraken counts for coins Binance doesn't list. Each coin's details panel and page show real order-book depth within ±2% of the price, measured live from Binance.</p>
           </div>
           <div>
             <h3>🔒 Privacy-first by design</h3>
@@ -432,7 +432,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <h2 id="faq-h">Frequently asked questions</h2>
         <details>
           <summary>Are these prices real-time?</summary>
-          <p>Yes. Prices update tick-by-tick from the exchanges' public WebSocket feeds, typically within a second of a trade. If a feed disconnects, its badge under <strong>Live</strong> at the top switches to RETRY and it reconnects automatically.</p>
+          <p>Yes. Prices update from the exchanges' public WebSocket feeds: about once a second from Binance, every five seconds from Coinbase. If a feed disconnects, its badge under <strong>Live</strong> at the top switches to RETRY and it reconnects automatically.</p>
         </details>
         <details>
           <summary>Why is a coin's price slightly different on each exchange?</summary>
@@ -573,10 +573,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/crv/">Curve DAO (CRV)</a>
           <a href="/coin/virtual/">Virtuals Protocol (VIRTUAL)</a>
           <a href="/coin/fet/">Artificial Superintelligence Alliance (FET)</a>
+          <a href="/coin/beam/">Beam (BEAM)</a>
           <a href="/coin/sei/">Sei (SEI)</a>
           <a href="/coin/ldo/">Lido DAO (LDO)</a>
           <a href="/coin/bonk/">Bonk (BONK)</a>
-          <a href="/coin/beam/">Beam (BEAM)</a>
           <a href="/coin/pendle/">Pendle (PENDLE)</a>
           <a href="/coin/wlfi/">World Liberty Financial (WLFI)</a>
           <a href="/coin/rune/">THORChain (RUNE)</a>

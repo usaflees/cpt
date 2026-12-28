@@ -45,7 +45,7 @@ Backlinks: none was earned by today's site. Never buy links, answer the spam sit
 - Strict CSP: no `on*` attributes and no inline scripts except the theme script the build inlines (allowed by its hash).
   Wire UI through `data-action` and the `actions` map in `assets/app.js`.
 - Pages load generated `*.min.css` and `*.min.js` with a content hash (`?v=…`): edit the normal file in `assets/`, then rebuild. seo-lint
-  enforces size budgets (4 KB left in app.js, 2 KB in app.css) and a CSP origin allowlist.
+  enforces size budgets (1.5 KB left in app.js, 2 KB in app.css) and a CSP origin allowlist.
 - Widgets (`/embed/`) run in narrow iframes: phone-width rules for the site must be scoped to `body:not(.is-embed)`.
 - Prices start as a build-time snapshot (`is-stale`) and go live in the browser. Don't put opacity on the largest
   element, and reserve space for anything JavaScript fills in (layout shift).

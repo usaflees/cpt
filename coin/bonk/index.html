@@ -19,7 +19,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=fbd333f322" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=9091896f5f" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -51,11 +51,11 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=fbd333f322" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=9091896f5f" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
-  <script src="/assets/coins.min.js?v=c48e65aa6c" defer></script>
-  <script src="/assets/app.min.js?v=db4178c597" defer></script>
-  <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
+  <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
+  <script src="/assets/app.min.js?v=450f71de57" defer></script>
+  <script src="/assets/chart.min.js?v=4230111a27" defer></script>
   <script src="/assets/flash.min.js?v=3ae53dacef" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
@@ -112,7 +112,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <p class="hero-price is-stale" id="cpPrice">$0.00000193</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
-          <span class="tag-badge">#67</span>
+          <span class="tag-badge">#68</span>
           <span class="tag-badge">Meme</span>
           <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
         </div>
@@ -128,7 +128,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">BONK/USD</span></div>
       </div>
-      <p class="hero-facts">Bonk closed at $0.00000194 on <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close). That is 75.4% lower than a year earlier and 84.0% below its 52-week high of $0.00001210. It ranks #67 by market cap of the 114 coins tracked here. <strong>BONK in short:</strong> A dog-themed Solana meme coin; half of it was given away to users.</p>
+      <p class="hero-facts">Bonk closed at $0.00000194 on <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close). That is 75.4% lower than a year earlier and 84.0% below its 52-week high of $0.00001210. It ranks #68 by market cap of the 114 coins tracked here. <strong>BONK in short:</strong> A dog-themed Solana meme coin; half of it was given away to users.</p>
       <div class="hero-actions">
         <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="BONK" aria-pressed="false">♡ Add to watchlist</button>
         <button type="button" class="action-btn" data-action="open-widget" data-sym="BONK">🧩 Embed BONK widget</button>
@@ -197,16 +197,16 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
     <section class="page-section" aria-labelledby="peers-h">
       <h2 id="peers-h">How BONK compares with other meme coins</h2>
-      <p class="prose">Over one year Bonk did worse than the typical meme coin: -75.38% against a median of -64.13%. It also did worse than the median of all 110 coins tracked here except stablecoins (-55.48%). $1,000 of Bonk bought at the daily close one year earlier was worth about $246 at the December 26, 2026 close, before fees.</p>
+      <p class="prose">Over one year Bonk did worse than the typical meme coin: -75.38% against a median of -64.13%. It also did worse than the median of all 110 coins tracked here except stablecoins (-55.66%). $1,000 of Bonk bought at the daily close one year earlier was worth about $246 at the December 26, 2026 close, before fees.</p>
       <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">
           <caption class="sr-only">Bonk next to the median meme coin and the median of all coins except stablecoins</caption>
           <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">BONK</th><th scope="col">Memecoins median</th><th scope="col">All-coin median</th></tr></thead>
           <tbody>
-          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">-10.60%</span></td><td><span class="chg-pill chg-down">-12.67%</span></td><td><span class="chg-pill chg-down">-15.17%</span></td></tr>
-          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">-48.13%</span></td><td><span class="chg-pill chg-down">-49.51%</span></td><td><span class="chg-pill chg-down">-50.83%</span></td></tr>
-          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">-75.38%</span></td><td><span class="chg-pill chg-down">-64.13%</span></td><td><span class="chg-pill chg-down">-55.48%</span></td></tr>
-          <tr><th scope="row" class="col-left">30-day volatility (scaled to a year)</th><td>87.5%</td><td>92.5%</td><td>92.9%</td></tr>
+          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">-10.60%</span></td><td><span class="chg-pill chg-down">-12.67%</span></td><td><span class="chg-pill chg-down">-15.37%</span></td></tr>
+          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">-48.13%</span></td><td><span class="chg-pill chg-down">-49.51%</span></td><td><span class="chg-pill chg-down">-50.99%</span></td></tr>
+          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">-75.38%</span></td><td><span class="chg-pill chg-down">-64.13%</span></td><td><span class="chg-pill chg-down">-55.66%</span></td></tr>
+          <tr><th scope="row" class="col-left">30-day volatility (scaled to a year)</th><td>87.5%</td><td>92.5%</td><td>92.7%</td></tr>
           <tr><th scope="row" class="col-left">Largest fall within the year</th><td>85.9%</td><td>77.0%</td><td>69.8%</td></tr>
           <tr><th scope="row" class="col-left">Months that closed higher</th><td>3 of 12 (25%)</td><td>25%</td><td>33%</td></tr>
           </tbody>
@@ -326,7 +326,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">⬇ Download CSV</button></p>
       </details>
     </section>
-    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=c49d95bc37" data-sym="BONK">
+    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="BONK">
       <h2 id="claim-h">Fact-check a claim about the BONK price</h2>
       <form class="tm-form claim-form" id="claimForm">
         <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="BONK is up 50% this year" required /></label>
@@ -416,12 +416,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>
       <h3>Similar market cap</h3>
       <div class="related-list">
-          <a href="/coin/fet/">FET <span>Artificial Superintelligence Alliance</span></a>
+          <a href="/coin/beam/">BEAM <span>Beam</span></a>
           <a href="/coin/sei/">SEI <span>Sei</span></a>
           <a href="/coin/ldo/">LDO <span>Lido DAO</span></a>
-          <a href="/coin/beam/">BEAM <span>Beam</span></a>
           <a href="/coin/pendle/">PENDLE <span>Pendle</span></a>
           <a href="/coin/wlfi/">WLFI <span>World Liberty Financial</span></a>
+          <a href="/coin/rune/">RUNE <span>THORChain</span></a>
       </div>
       <h3>More top coins</h3>
       <div class="related-list">

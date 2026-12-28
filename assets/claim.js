@@ -3,7 +3,7 @@
  *
  * One file for both places that answer, so they can't disagree: the box on coin pages and the home page
  * (assets/claim-box.js loads this file) and the /mcp tool check_price_claim (functions/mcp.js imports it).
- * Pure functions: no DOM, no network, no clock. "Now" is the newest stored close. No model reads the claim:
+ * Pure functions: no DOM, no network, no clock. "Now" is the date the caller passes, or the newest stored close. No model reads the claim:
  * a fixed parser does, and tests/claims.mjs runs a few hundred phrasings through it (tests/fixtures/claims.json).
  *
  * Verdicts: true, false, depends (the claim holds for some start dates within 15 days either side of the one it
@@ -271,14 +271,16 @@
   }
 
   // ---------- Periods against the stored history ----------
-  // The newest close is "now". Returns { start, end, label } or { reason }.
-  function resolvePeriod(spec, latest) {
-    const [ly, lm] = latest.split("-").map(Number);
-    const out = (start, end, label) => (start >= end ? { reason: "the period ends before it starts or has no length" } : end > latest ? { reason: `the period ends after the newest stored close (${nice(latest)})` } : { start, end, label });
-    const yearOf = (y, mo, d) => (y !== null ? y : iso(Date.UTC(ly, mo - 1, d)) <= latest ? ly : ly - 1);
+  // Periods end at the newest stored close, but "last year", "this month" and dates without a year are read from today:
+  // the closes are up to nine days old, so around a new year or month the two differ. Returns { start, end, label } or { reason }.
+  function resolvePeriod(spec, latest, today = latest) {
+    if (today < latest) today = latest;
+    const [ly, lm] = today.split("-").map(Number);
+    const out = (start, end, label) => (start >= latest ? { reason: `the stored closes run to ${nice(latest)}, so this period isn't covered yet` } : start >= end ? { reason: "the period ends before it starts or has no length" } : end > latest ? { reason: `the period ends after the newest stored close (${nice(latest)})` } : { start, end, label });
+    const yearOf = (y, mo, d) => (y !== null ? y : iso(Date.UTC(ly, mo - 1, d)) <= today ? ly : ly - 1);
     switch (spec.type) {
       case "ytd": return out(`${ly - 1}-12-31`, latest, `${ly} so far`);
-      case "mtd": return out(lastOfMonth(ly, lm - 1), latest, `${nice(latest).slice(0, 3)} ${ly} so far`);
+      case "mtd": return out(lastOfMonth(ly, lm - 1), latest, `${nice(today).slice(0, 3)} ${ly} so far`);
       case "year": {
         const y = spec.rel ? ly + spec.rel : spec.year;
         if (y > ly) return { reason: `${y} hasn't happened yet` };
@@ -358,7 +360,7 @@
    * Checks a parsed claim against one coin's stored closes. series: { source, first, closes } or null.
    * Returns the answer both the page and /mcp show: verdict, the closes and dates used, and the cherry-pick range.
    */
-  function evaluate(parsed, series, name) {
+  function evaluate(parsed, series, name, today) {
     const u = parsed.understood;
     const base = { verdict: "cant_check", verdict_text: "Can't check", understood: { ...u, claim: parsed.ok ? claimText(u) : null }, reason: parsed.reason, basis: null, start_dates: null, summary: "" };
     const cant = reason => ({ ...base, reason, summary: `Can't check: ${reason}.` });
@@ -366,7 +368,7 @@
     if (!series || !Array.isArray(series.closes) || !series.closes.length) return cant(`no daily closes are stored for ${u.coin} yet`);
     const latest = lastDate(series);
     if (!latest) return cant(`no daily closes are stored for ${u.coin} yet`);
-    const p = resolvePeriod(u.period, latest);
+    const p = resolvePeriod(u.period, latest, today);
     if (p.reason) return cant(p.reason);
     base.understood.period = { ...u.period, label: p.label, start: p.start, end: p.end };
     const first = series.first;
@@ -412,12 +414,12 @@
     return res;
   }
 
-  /** Parse and evaluate in one call. getSeries(sym) returns that coin's stored closes or null. */
-  function checkClaim(text, coins, defaultSym, getSeries) {
+  /** Parse and evaluate in one call. getSeries(sym) returns that coin's stored closes or null; today is "YYYY-MM-DD" (UTC). */
+  function checkClaim(text, coins, defaultSym, getSeries, today) {
     const parsed = parseClaim(text, coins, defaultSym);
     const coin = parsed.understood.coin && (coins || []).find(c => c.sym === parsed.understood.coin);
     const series = parsed.ok ? getSeries(parsed.understood.coin) : null;
-    return evaluate(parsed, series, coin && coin.name);
+    return evaluate(parsed, series, coin && coin.name, today);
   }
 
   root.CPTClaim = { parseClaim, resolvePeriod, evaluate, checkClaim, holds, maxFall, closeOn, lastDate, nice, fmtPct, fmtUsd, WINDOW };

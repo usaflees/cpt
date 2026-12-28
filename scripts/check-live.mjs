@@ -11,6 +11,7 @@ import { dataAge, MAX_AGE_DAYS } from "./lib/data-age.mjs";
 const BASE = (process.argv[2] || "https://cryptopriceticker.com").replace(/\/$/, "");
 const IS_PROD = BASE === "https://cryptopriceticker.com";
 const problems = [];
+const notes = []; // worth knowing, not a failure
 const ok = [];
 
 async function check(path, { status = 200, headers = {}, body } = {}) {
@@ -124,7 +125,10 @@ try {
   else {
     const j = r.status === 200 ? await r.json() : null, ed = j?.editions?.[0];
     if (!ed?.cutoff || !String(j.html).includes(`data-cutoff="${ed.cutoff}"`)) problems.push(`/bell: HTTP ${r.status}, not an edition with its html`);
-    else ok.push(`/bell (${ed.id})`);
+    else {
+      ok.push(`/bell (${ed.id})`);
+      if (ed.items?.length && ed.items.every(i => i.btcChange === null)) notes.push(`/bell: no Bitcoin figure for any release in ${ed.id}`);
+    }
   }
 } catch (e) { problems.push(`/bell: request failed (${e.message})`); }
 await check("/.well-known/security.txt");
@@ -146,4 +150,5 @@ if (sitemap) {
 
 console.log(`${BASE}: ${ok.length} checks passed, ${problems.length} problem(s)`);
 for (const p of problems) console.log("PROBLEM " + p);
+for (const n of notes) console.log("NOTE " + n);
 process.exit(problems.length ? 1 : 0);

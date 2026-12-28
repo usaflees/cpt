@@ -21,6 +21,7 @@ import { createHash } from "node:crypto";
 import { ROOT, loadRegistry } from "./lib/registry.mjs";
 import { loadComparePairs, comparePages, compareLinksHtml } from "./lib/compare-pages.mjs";
 import { buildMarketReport, WEBSUB_HUB } from "./lib/market-report.mjs";
+import { median } from "./lib/median.mjs";
 import { buildSprite } from "./lib/sprite.mjs";
 import { esc, usd, pctText, pctClass } from "./lib/format.mjs";
 import { minifyCss } from "./lib/minify-css.mjs";
@@ -850,10 +851,11 @@ function weeklyMovesHtml(headingId) {
 function sectorPage(x) {
   const members = byCap.filter(c => c.sectors.some(k => x.keys.includes(k)));
   const withStats = members.filter(c => stats[c.sym]);
-  const median = arr => { const v = arr.filter(n => n !== null && n !== undefined).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
-  const m30 = median(withStats.map(c => stats[c.sym].change30d));
-  const m1y = median(withStats.map(c => stats[c.sym].change1y));
   const risky = withStats.filter(c => !c.sectors.includes("Stable"));
+  // A dollar coin in a sector (DAI in DeFi) is listed but left out of its medians, as on /market/.
+  const measured = x.keys.includes("Stable") ? withStats : risky;
+  const m30 = median(measured.map(c => stats[c.sym].change30d));
+  const m1y = median(measured.map(c => stats[c.sym].change1y));
   const mCorr = median(risky.map(c => stats[c.sym].corrBtc90d));
   const mFall = median(risky.map(c => stats[c.sym].maxDrawdown1y));
   const by30 = withStats.filter(c => stats[c.sym].change30d !== null).sort((a, b) => stats[b.sym].change30d - stats[a.sym].change30d);

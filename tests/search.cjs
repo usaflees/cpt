@@ -42,8 +42,9 @@ const B = process.argv[2] || 'http://localhost:8788';
   const nc = await b.newContext({ permissions: ['notifications'] }); const np = await nc.newPage();
   await np.addInitScript(() => { window.__notes = []; const N = window.Notification; window.Notification = function (t, o) { window.__notes.push(t + ' | ' + o.body); }; window.Notification.permission = 'granted'; window.Notification.requestPermission = N.requestPermission.bind(N); Object.defineProperty(navigator, 'serviceWorker', { value: undefined }); });
   await np.goto(B + '/coin/btc/'); await np.waitForFunction(() => !document.getElementById('cpPrice').classList.contains('is-stale'), null, { timeout: 20000 });
-  // The alert fires only when the live price crosses the target, so try just above, then just below, the current price.
-  const nowPrice = () => np.evaluate(() => parseFloat(document.getElementById('cpPrice').textContent.replace(/[^0-9.]/g, '')));
+  // Alerts follow the leading exchange, so try just above, then just below, its price. The price on screen can come from
+  // another exchange tens of dollars away, a gap the market may not cross in 80 s (failed that way on 28 Dec 2026).
+  const nowPrice = () => np.evaluate(() => { const c = window.CPT.state.coins.get('BTC'); return c.leadPrice || c.price; });
   for (const delta of [0.01, -0.01, 0.01, -0.01]) {
     await np.fill('#cp-alert', ((await nowPrice()) + delta).toFixed(2)); await np.click('[data-action=save-alert]');
     if (await np.waitForFunction(() => window.__notes.length > 0, null, { timeout: 20000 }).then(() => true, () => false)) break;

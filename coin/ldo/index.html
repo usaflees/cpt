@@ -19,7 +19,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=fbd333f322" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=9091896f5f" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -51,11 +51,11 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=fbd333f322" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=9091896f5f" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
-  <script src="/assets/coins.min.js?v=c48e65aa6c" defer></script>
-  <script src="/assets/app.min.js?v=db4178c597" defer></script>
-  <script src="/assets/chart.min.js?v=ac4b0ec7e5" defer></script>
+  <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
+  <script src="/assets/app.min.js?v=450f71de57" defer></script>
+  <script src="/assets/chart.min.js?v=4230111a27" defer></script>
   <script src="/assets/flash.min.js?v=3ae53dacef" defer></script>
   <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
@@ -112,7 +112,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <p class="hero-price is-stale" id="cpPrice">$0.2165</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
-          <span class="tag-badge">#66</span>
+          <span class="tag-badge">#67</span>
           <span class="tag-badge">DeFi</span>
           <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
         </div>
@@ -128,7 +128,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">LDO/USD</span></div>
       </div>
-      <p class="hero-facts">Lido DAO closed at $0.2177 on <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close). That is 61.3% lower than a year earlier and 67.3% below its 52-week high of $0.6651. It ranks #66 by market cap of the 114 coins tracked here. <strong>LDO in short:</strong> The voting token of Lido, which stakes pooled ETH and issues stETH.</p>
+      <p class="hero-facts">Lido DAO closed at $0.2177 on <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close). That is 61.3% lower than a year earlier and 67.3% below its 52-week high of $0.6651. It ranks #67 by market cap of the 114 coins tracked here. <strong>LDO in short:</strong> The voting token of Lido, which stakes pooled ETH and issues stETH.</p>
       <div class="hero-actions">
         <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="LDO" aria-pressed="false">♡ Add to watchlist</button>
         <button type="button" class="action-btn" data-action="open-widget" data-sym="LDO">🧩 Embed LDO widget</button>
@@ -197,16 +197,16 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
     <section class="page-section" aria-labelledby="peers-h">
       <h2 id="peers-h">How LDO compares with other DeFi and RWA tokens</h2>
-      <p class="prose">Over one year Lido DAO did worse than the typical DeFi and RWA token: -61.27% against a median of -35.82%. It also did worse than the median of all 110 coins tracked here except stablecoins (-55.48%). $1,000 of Lido DAO bought at the daily close one year earlier was worth about $387 at the December 26, 2026 close, before fees.</p>
+      <p class="prose">Over one year Lido DAO did worse than the typical DeFi and RWA token: -61.27% against a median of -36.94%. It also did worse than the median of all 110 coins tracked here except stablecoins (-55.66%). $1,000 of Lido DAO bought at the daily close one year earlier was worth about $387 at the December 26, 2026 close, before fees.</p>
       <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">
           <caption class="sr-only">Lido DAO next to the median DeFi and RWA token and the median of all coins except stablecoins</caption>
           <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">LDO</th><th scope="col">DeFi &amp; real-world assets median</th><th scope="col">All-coin median</th></tr></thead>
           <tbody>
-          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">-7.32%</span></td><td><span class="chg-pill chg-down">-14.26%</span></td><td><span class="chg-pill chg-down">-15.17%</span></td></tr>
-          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">-55.96%</span></td><td><span class="chg-pill chg-down">-49.91%</span></td><td><span class="chg-pill chg-down">-50.83%</span></td></tr>
-          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">-61.27%</span></td><td><span class="chg-pill chg-down">-35.82%</span></td><td><span class="chg-pill chg-down">-55.48%</span></td></tr>
-          <tr><th scope="row" class="col-left">30-day volatility (scaled to a year)</th><td>101.2%</td><td>98.0%</td><td>92.9%</td></tr>
+          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">-7.32%</span></td><td><span class="chg-pill chg-down">-14.26%</span></td><td><span class="chg-pill chg-down">-15.37%</span></td></tr>
+          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">-55.96%</span></td><td><span class="chg-pill chg-down">-49.91%</span></td><td><span class="chg-pill chg-down">-50.99%</span></td></tr>
+          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">-61.27%</span></td><td><span class="chg-pill chg-down">-36.94%</span></td><td><span class="chg-pill chg-down">-55.66%</span></td></tr>
+          <tr><th scope="row" class="col-left">30-day volatility (scaled to a year)</th><td>101.2%</td><td>98.0%</td><td>92.7%</td></tr>
           <tr><th scope="row" class="col-left">Largest fall within the year</th><td>72.7%</td><td>63.6%</td><td>69.8%</td></tr>
           <tr><th scope="row" class="col-left">Months that closed higher</th><td>5 of 12 (42%)</td><td>33%</td><td>33%</td></tr>
           </tbody>
@@ -337,7 +337,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">⬇ Download CSV</button></p>
       </details>
     </section>
-    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=c49d95bc37" data-sym="LDO">
+    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="LDO">
       <h2 id="claim-h">Fact-check a claim about the LDO price</h2>
       <form class="tm-form claim-form" id="claimForm">
         <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="LDO is up 50% this year" required /></label>
@@ -431,11 +431,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>
       <h3>Similar market cap</h3>
       <div class="related-list">
-          <a href="/coin/virtual/">VIRTUAL <span>Virtuals Protocol</span></a>
           <a href="/coin/fet/">FET <span>Artificial Superintelligence Alliance</span></a>
+          <a href="/coin/beam/">BEAM <span>Beam</span></a>
           <a href="/coin/sei/">SEI <span>Sei</span></a>
           <a href="/coin/bonk/">BONK <span>Bonk</span></a>
-          <a href="/coin/beam/">BEAM <span>Beam</span></a>
           <a href="/coin/pendle/">PENDLE <span>Pendle</span></a>
       </div>
       <h3>More top coins</h3>

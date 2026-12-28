@@ -148,8 +148,10 @@ async function main() {
         try {
           const candles = await loaders[ex](c);
           const s = summarize(candles);
-          if (s && (!best || s.historyDays > best.historyDays)) best = { source: SOURCE_NAMES[ex], ...s, _candles: candles };
-          if (best?.historyDays >= 365) break;
+          // A delisted pair still answers with its old closes: an exchange that reaches this week comes first.
+          const fresh = x => x.asOf >= new Date(Date.now() - 4 * DAY).toISOString().slice(0, 10);
+          if (s && (!best || (fresh(s) !== fresh(best) ? fresh(s) : s.historyDays > best.historyDays))) best = { source: SOURCE_NAMES[ex], ...s, _candles: candles };
+          if (best?.historyDays >= 365 && fresh(best)) break;
         } catch (_) { /* try the next exchange */ }
       }
       if (best) out[c.sym] = best; else failed.push(c.sym);
