@@ -13,6 +13,8 @@
 // Each data point is one answered request and holds only: method, tool or prompt name (or the resource kind),
 // protocol version, and whether the answer was an error. Analytics Engine samples at high volume; the query weights
 // each row by _sample_interval, so totals stay right. Data points are kept for three months.
+// Requests refused before they reach a method (rate limit 429, header mismatch 400, too large 413, invalid JSON)
+// and notifications are not counted, so error totals cover answered requests only.
 import { readFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
@@ -31,12 +33,12 @@ if (!from) { console.error("mcp-usage: give --print-query or --from rows.json (s
 const parsed = JSON.parse(readFileSync(from, "utf8"));
 const rows = (Array.isArray(parsed) ? parsed : parsed.data || []).map(r => ({ method: String(r.method || ""), name: String(r.name || ""), era: String(r.era || ""), calls: Math.round(Number(r.calls) || 0), errors: Math.round(Number(r.errors) || 0) }));
 const sum = (list, k) => list.reduce((a, r) => a + r[k], 0);
-const by = key => { const m = new Map(); for (const r of rows) { const k = key(r); const o = m.get(k) || { calls: 0, errors: 0 }; o.calls += r.calls; o.errors += r.errors; m.set(k, o); } return [...m].sort((a, b) => b[1].calls - a[1].calls); };
+const by = (key, list = rows) => { const m = new Map(); for (const r of list) { const k = key(r); const o = m.get(k) || { calls: 0, errors: 0 }; o.calls += r.calls; o.errors += r.errors; m.set(k, o); } return [...m].sort((a, b) => b[1].calls - a[1].calls); };
 const report = {
   requests: sum(rows, "calls"), errors: sum(rows, "errors"),
   methods: Object.fromEntries(by(r => r.method)),
-  tools: Object.fromEntries(by(r => r.name).filter(([k]) => k && rows.some(r => r.method === "tools/call" && r.name === k))),
-  prompts: Object.fromEntries(by(r => r.name).filter(([k]) => k && rows.some(r => r.method === "prompts/get" && r.name === k))),
+  tools: Object.fromEntries(by(r => r.name, rows.filter(r => r.method === "tools/call"))),
+  prompts: Object.fromEntries(by(r => r.name, rows.filter(r => r.method === "prompts/get"))),
   eras: Object.fromEntries(by(r => r.era))
 };
 if (args.includes("--json")) { console.log(JSON.stringify(report, null, 2)); process.exit(0); }
