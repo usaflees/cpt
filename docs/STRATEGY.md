@@ -132,7 +132,7 @@ Effort: **S** < 1 day · **M** 1–3 days · **L** > 3 days. "Owner" means you; 
 - **Success:** no change in INP, and the converter is easier to use.
 
 **A5. Widget growth, M.**
-- **Effect:** widgets are our backlink and brand engine, since every embed credits us with a brand-only link (link-spam rules respected).
+- **Effect:** widgets bring visitors and brand mentions: every embed credits us with a brand-only link. Since 28 Dec 2026 that link is `nofollow`, so it no longer counts as a backlink.
 - **Additions:**
   - a "Copy for WordPress / Notion / Ghost" snippet set; ✅ 9 Nov 2026: per-platform steps on /widgets/, plus a "Copy link" for Notion and Google Sites, which take a URL rather than HTML;
   - a dark/light auto theme; ✅ 4 Nov 2026;

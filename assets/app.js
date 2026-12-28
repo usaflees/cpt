@@ -265,7 +265,7 @@
     const link = c => (c.hasPage ? SITE + coinUrl(c.sym) : SITE + "/");
 
     if (cfg.layout === "marquee") {
-      const items = picked.map(c => `<a ${hrefAttr(link(c))} target="_blank" rel="noopener" class="tape-item">
+      const items = picked.map(c => `<a ${hrefAttr(link(c))} target="_blank" rel="noopener nofollow" class="tape-item">
           ${HAS_LOGO.has(c.sym) ? logoImg(c.sym, 14, "tape-logo") : ""}<span class="tape-sym">${esc(c.sym)}</span>
           <span class="tape-price" data-wg-price="${esc(c.sym)}">${fmtPrice(c.price, curr)}</span>
           <span data-wg-chg="${esc(c.sym)}">${chgPill(c, "padding:1px 5px;font-size:12px")}</span>
@@ -274,7 +274,7 @@
           <div class="ticker-tape-wrap" style="border:none;flex:1;background:transparent">
             <div class="ticker-tape" style="animation-duration:28s">${items}<span aria-hidden="true" style="display:contents">${items.replace(/<a /g, "<a tabindex=\"-1\" ")}</span></div>
           </div>
-          <a ${hrefAttr(SITE + "/")} target="_blank" rel="noopener" class="embed-brand-dock"><img src="/brand/mark.svg" width="14" height="14" alt="" style="border-radius:3px" />CryptoPriceTicker.com</a>
+          <a ${hrefAttr(SITE + "/")} target="_blank" rel="noopener nofollow" class="embed-brand-dock"><img src="/brand/mark.svg" width="14" height="14" alt="" style="border-radius:3px" />CryptoPriceTicker.com</a>
         </div>`;
     }
 
@@ -305,12 +305,12 @@
           </div>
           <div class="embed-footer-bar" style="border-radius:4px">
             <span class="embed-live"><span class="pulse-dot" aria-hidden="true"></span>Live exchange feed</span>
-            <a ${hrefAttr(link(c))} target="_blank" rel="noopener" class="embed-credit"><img src="/brand/mark.svg" width="14" height="14" alt="" />CryptoPriceTicker.com ↗</a>
+            <a ${hrefAttr(link(c))} target="_blank" rel="noopener nofollow" class="embed-credit"><img src="/brand/mark.svg" width="14" height="14" alt="" />CryptoPriceTicker.com ↗</a>
           </div>
         </div>`;
     }
 
-    const cards = picked.slice(0, 8).map(c => `<a ${hrefAttr(link(c))} target="_blank" rel="noopener" class="embed-card">
+    const cards = picked.slice(0, 8).map(c => `<a ${hrefAttr(link(c))} target="_blank" rel="noopener nofollow" class="embed-card">
           <div style="display:flex;justify-content:space-between;align-items:center">
             <strong style="font-family:var(--font-mono);font-size:12.5px;display:inline-flex;align-items:center;gap:6px">${HAS_LOGO.has(c.sym) ? logoImg(c.sym, 14, "tape-logo") : ""}${esc(c.sym)}</strong>
             <span data-wg-chg="${esc(c.sym)}">${chgPill(c, "font-size:12px;padding:1px 5px")}</span>
@@ -325,7 +325,7 @@
         <div class="embed-grid-wrap">${cards}</div>
         <div class="embed-footer-bar">
           <span class="embed-live"><span class="pulse-dot" aria-hidden="true"></span>Live multi-exchange prices</span>
-          <a ${hrefAttr(SITE + "/")} target="_blank" rel="noopener" class="embed-credit"><img src="/brand/mark.svg" width="14" height="14" alt="" />CryptoPriceTicker.com ↗</a>
+          <a ${hrefAttr(SITE + "/")} target="_blank" rel="noopener nofollow" class="embed-credit"><img src="/brand/mark.svg" width="14" height="14" alt="" />CryptoPriceTicker.com ↗</a>
         </div>
       </div>`;
   }
@@ -1411,14 +1411,14 @@
 
     const height = { marquee: 54, grid: 225, single: 180 }[layout];
     const embedUrl = `${SITE}/embed/?layout=${layout}&coins=${encodeURIComponent(coins.join(","))}&theme=${theme}&curr=${curr}`;
-    // Brand-only credit text: Google treats keyword-rich links inside distributed widgets as link spam.
+    // Brand-only credit text and rel=nofollow, here and in buildWidgetMarkup: Google lists links in distributed widgets as link spam.
     const href = layout === "single" ? SITE + coinUrl(coins[0]) : SITE + "/";
     const title = layout === "single" ? `Live ${coins[0]} price` : "Live crypto prices";
     $("wgEmbedCode").value = `<!-- CryptoPriceTicker.com live price widget -->
 <div class="cpt-widget-embed" style="width:100%;max-width:100%;overflow:hidden;border-radius:8px;font-family:sans-serif;">
   <iframe src="${embedUrl}" width="100%" height="${height}" style="border:0;display:block;width:100%;height:${height}px;" loading="lazy" title="${title} — CryptoPriceTicker.com"></iframe>
   <div style="text-align:right;font-size:11px;padding:3px 4px;opacity:0.85;">
-    <a ${hrefAttr(href)} target="_blank" rel="noopener" style="color:#7c3aed;text-decoration:none;font-weight:600;">${anchor}</a>
+    <a ${hrefAttr(href)} target="_blank" rel="noopener nofollow" style="color:#7c3aed;text-decoration:none;font-weight:600;">${anchor}</a>
   </div>
 </div>
 <!-- End CryptoPriceTicker.com widget -->`;
