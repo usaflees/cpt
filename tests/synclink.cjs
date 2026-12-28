@@ -9,8 +9,9 @@ const issues = []; const check = (ok, msg) => { if (!ok) issues.push(msg); };
 const SEED = { cpt_watch: '["KAS","SOL"]', cpt_bag: '{"BTC":0.137913,"ETH":3}', cpt_cost: '{"BTC":41234.5}' };
 (async () => {
   const b = await chromium.launch();
-  const open = async seed => {
+  const open = async (seed, hidden) => {
     const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } }); await feeds(ctx);
+    if (hidden) await ctx.addInitScript(() => { window.__hidden = true; Object.defineProperty(document, 'hidden', { get: () => window.__hidden }); });
     const p = await ctx.newPage(); const sent = []; const asked = [];
     p.on('request', r => sent.push(`${r.url()} ${r.headers().referer || ''} ${r.postData() || ''}`));
     p.on('pageerror', e => issues.push(`pageerror: ${e.message}`));
@@ -33,7 +34,7 @@ const SEED = { cpt_watch: '["KAS","SOL"]', cpt_bag: '{"BTC":0.137913,"ETH":3}', 
 
   // A new device: loads at once, and nothing that leaves the browser carries the holdings.
   const n = await open(); await n.go(link); await n.p.waitForTimeout(2500); same(await n.saved(), 'new link on a new device'); check(!n.asked.length, 'a first visit was asked before loading');
-  const leaks = n.sent.filter(r => /0\.137913|41234\.5|[?&#]b=/.test(r)); check(!leaks.length, `requests carried the holdings: ${leaks.join(' | ').slice(0, 300)}`);
+  const leaky = x => x.sent.filter(r => /0\.137913|41234\.5|[?&#]b=/.test(r)); const leaks = leaky(n); check(!leaks.length, `requests carried the holdings: ${leaks.join(' | ').slice(0, 300)}`);
   check(await n.p.isVisible('#row-BTC') && /2/.test(await n.p.textContent('#watchlistCountVal')), 'the page did not redraw with the loaded list');
   console.log(`new link, new device: ${n.sent.length} requests, ${leaks.length} with holdings`);
 
@@ -49,7 +50,13 @@ const SEED = { cpt_watch: '["KAS","SOL"]', cpt_bag: '{"BTC":0.137913,"ETH":3}', 
   }
   // Pasted while the home page is open: only the part after "#" changes, so the page doesn't reload.
   const h = await open(mine); await h.go(B + '/'); h.answer(true); await h.p.evaluate(u => { location.href = u; }, link); await h.p.waitForTimeout(600); same(await h.saved(), 'link opened in the same tab');
+  check(!leaky(h).length, 'a link opened in the same tab was sent somewhere');
+  // Opened in a background tab: browsers answer "Cancel" there without showing the question, so it waits until the tab is seen.
+  const t = await open(mine, true); await t.go(link); let r = await t.saved();
+  check(!t.asked.length && r.bag === mine.cpt_bag && r.url === B + '/', `background tab, before it is seen: ${t.asked.length} questions, ${JSON.stringify(r)}`);
+  t.answer(true); await t.p.evaluate(() => { window.__hidden = false; document.dispatchEvent(new Event('visibilitychange')); }); await t.p.waitForTimeout(300);
+  same(await t.saved(), 'background tab, once seen'); check(t.asked.length === 1, `background tab: asked ${t.asked.length} times`);
   // Links that aren't sync links change nothing.
   await h.p.evaluate(() => { location.hash = '#movers'; }); await h.p.waitForTimeout(200); check((await h.saved()).watch === SEED.cpt_watch, 'an ordinary # link changed the list');
   console.log(`ISSUES (${issues.length})`, issues.join('\n')); process.exitCode = issues.length ? 1 : 0; await b.close();
-})().catch(e => { console.error(e); process.exitCode = 1; });
+})().catch(e => { console.error(e); process.exit(1); });

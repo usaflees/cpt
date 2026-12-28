@@ -63,7 +63,7 @@ Speed hasn't been measured since the redesign (PRs 91 and 93): cloud sessions ca
 | Site checks "Full QA" on the redesign (17 Dec) | `QA PASSED`: axe 0 violations on 19 pages × 3 themes, text at 130% and 200% on 10 pages, crawl of 158 pages with 0 problems |
 | seo-lint (27 Dec) | 154 pages, 0 errors, 6 warnings (files close to their size budget) |
 | Internal links (27 Dec) | 11,821 links in 156 files, 0 problems |
-| Size budgets (28 Dec) | `app.min.js` 90,123 of 92,000 bytes, `app.min.css` 79,499 of 80,000: make room before adding to either |
+| Size budgets (28 Dec) | `app.min.js` 90,281 of 92,000 bytes, `app.min.css` 79,499 of 80,000: make room before adding to either |
 | Live check (27 Dec) | 58 checks passed on production, 0 problems |
 | Lighthouse mobile, production, home (30 Nov) | 87; largest paint 2.1 s, blocking 470 ms, of which Google's tag is 313 ms |
 | Lighthouse mobile, production, home (24 Nov) | 93–95 performance, 100 for accessibility, best practices and SEO |
@@ -91,7 +91,7 @@ Ordered by what they unlock. `node scripts/kb.mjs --status owner` has the detail
 11. **When Google's tag loads,** AdSense steps and news decisions: `docs/QUEUE.md` "Waiting on the owner", `docs/NEWS-AND-MONETIZATION.md` §9.
 
 ## Known trade-offs
-- A coin's 24 h change, flashes and alerts follow one exchange (the busiest heard from, until 2 quiet minutes), while its price is the latest trade on any of the
+- A coin's 24 h change, flashes and alerts follow one exchange (the busiest one sending prices), while its price is the latest trade on any of the
   three, so the two can differ slightly.
 - 24 h volume is the sum of the three exchanges' USD and USDT markets, far lower than "global" figures, and it drops at weekends.
 - Heatmap: the smallest boxes are below the 24 px target size. Coins without a Binance market have no 7-day sparkline.

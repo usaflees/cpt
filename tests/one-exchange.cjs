@@ -49,7 +49,17 @@ const issues = []; const check = (ok, msg) => { if (!ok) issues.push(msg); };
     f.CB('BTC', 50063, 1.4, { vol: 3e8 }); check(/1\.40/.test(await shown()), `${path}: no other exchange took over after 2 quiet minutes`);
     f.BN('BTC', 50033, -0.6, { vol: 2e9 }); check(/0\.60/.test(await shown()), `${path}: the busiest exchange did not take the lead back`);
     f.CB('BTC', 50064, 1.4, { vol: 3e8 }); check(/0\.60/.test(await shown()), `${path}: the lead flipped again after the return`);
+    // The busiest exchange comes back beyond an alert it was below before: that is a crossing (a laptop waking from sleep).
+    await p.evaluate(() => { window.CPT.state.alerts.BTC = 50200; window.__skew += 121e3; });
+    f.CB('BTC', 50066, 1.4, { vol: 3e8 }); await p.waitForTimeout(100); f.BN('BTC', 50300, -0.1, { vol: 2e9 }); await p.waitForTimeout(300);
+    check((await btc()).alert === undefined, `${path}: the alert was lost when the busiest exchange came back beyond it`);
+    // Three exchanges, the busiest goes quiet: the next busiest leads, even when the smallest trades first.
+    if (three) {
+      f.CB('BTC', 50070, 1.4, { vol: 3e8 }); await p.evaluate(() => { window.__skew += 119.5e3; }); f.CB('BTC', 50071, 1.4, { vol: 3e8 }); await p.waitForTimeout(50);
+      await p.evaluate(() => { window.__skew += 2e3; }); f.KR('BTC', 50040, 2.9, { vol: 1e8 }); await p.waitForTimeout(50);
+      f.CB('BTC', 50072, 1.4, { vol: 3e8 }); f.KR('BTC', 50041, 2.9, { vol: 1e8 }); check(/1\.40/.test(await shown()), `${path}: a small exchange took the lead from a busier one`);
+    }
     await ctx.close();
   }
   console.log(`ISSUES (${issues.length})`, issues.join('\n')); process.exitCode = issues.length ? 1 : 0; await b.close();
-})().catch(e => { console.error(e); process.exitCode = 1; });
+})().catch(e => { console.error(e); process.exit(1); });

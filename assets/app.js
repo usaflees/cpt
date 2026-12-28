@@ -596,31 +596,34 @@
   /* ------------------------------------------------------------------
    * Live updates
    * ------------------------------------------------------------------ */
-  // One exchange leads each coin: the busiest one heard from, until it has been quiet for LEAD_QUIET_MS. The 24 h
-  // change and range, the direction flashes and the price alerts follow it. Each exchange measures its 24 h from
-  // its own open, so taking every tick's figure made the change jump between them. The price shown is still the
-  // latest trade on any exchange, and the range stretches to hold it.
+  // One exchange leads each coin: the busiest one sending a 24 h change. Another takes over when it has been quiet for
+  // LEAD_QUIET_MS or when a busier one starts sending. The change and range, the flashes and the price alerts follow
+  // it. Each exchange measures its 24 h from its own open, so taking every tick's figure made the change jump between
+  // them. The price shown is still the latest trade on any exchange, and the range stretches to hold it.
   const LEAD_QUIET_MS = 120e3;
   function applyTick(sym, price, source, o = {}) {
     const c = state.coins.get(sym);
     if (!c || !(price > 0)) return;
     const prev = c.price, wasLive = c.live, now = Date.now();
-    const at = c.exAt || (c.exAt = {}); // read by assets/agent.js to skip stale quotes
-    const quiet = ex => !(now - at[ex] < LEAD_QUIET_MS);
+    (c.exAt || (c.exAt = {}))[source] = now; // read by assets/agent.js to skip stale quotes
+    const heard = c.heard || (c.heard = {}); // when each exchange last sent a 24 h change
+    const quiet = ex => !(now - heard[ex] < LEAD_QUIET_MS);
     if (o.quoteVol > 0) {
       // Volume = sum of the tracked exchanges' USD/USDT markets (Coinbase + Binance + Kraken).
       c.exVol[source] = o.quoteVol;
       c.vol24h = c.exVol.CB + c.exVol.BN + c.exVol.KR;
     }
-    // Volumes are compared only when an exchange appears or comes back, so two of a similar size don't take turns.
-    // That handover isn't a move: forget the old lead's price, or the gap between two exchanges could set off an alert.
     if (isFinite(o.change24h)) {
-      if (quiet(c.lead)) c.lead = source;
-      else if (quiet(source) && c.exVol[source] > c.exVol[c.lead]) { c.lead = source; c.leadPrice = undefined; }
+      const back = quiet(source);
+      heard[source] = now;
+      // The old lead's last price stays the reference for alerts, so a move made while it was quiet still counts.
+      if (quiet(c.lead)) c.lead = Object.keys(heard).reduce((a, ex) => (!quiet(ex) && c.exVol[ex] > c.exVol[a] ? ex : a), source);
+      // Compared only when an exchange appears or comes back, so two of a similar size don't take turns. Its own earlier
+      // price becomes the reference: the gap between two exchanges isn't a move.
+      else if (back && c.exVol[source] > c.exVol[c.lead]) { c.lead = source; c.leadPrice = c.exPrices[source] || undefined; }
     }
     // A backup price without a 24 h change can't lead, but it stands in while the lead is quiet.
     const leads = source === c.lead || quiet(c.lead);
-    at[source] = now;
     c.price = price;
     c.lastSource = source;
     c.exPrices[source] = price;

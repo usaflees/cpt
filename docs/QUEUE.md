@@ -68,7 +68,7 @@ Ranked 27 Dec 2026 after the history review (`docs/knowledge/research/2026-12-27
 checks that would have caught our past failures, then features people search for.
 
 - [x] **1. One exchange decides a coin's 24 h change.** Live 28 Dec (PR 102). The busiest exchange heard from sets the change and range, the
-  flashes and the alerts, until it has been quiet for 2 minutes (`applyTick` in `assets/app.js`, `tests/one-exchange.cjs`); /about/ says so. PR 59 and 67
+  flashes and the alerts, until it has been quiet for 2 minutes or a busier one starts sending (`applyTick` in `assets/app.js`, `tests/one-exchange.cjs`); /about/ says so. PR 59 and 67
   touch alerts and must merge `main` first.
 - [x] **2. Sync link: carry the portfolio after `#`.** Live 28 Dec (PR 102), in `assets/home-plus.js` with `tests/synclink.cjs`. Asks before replacing
   saved holdings; old `?w=&b=` links still work.
@@ -78,7 +78,7 @@ checks that would have caught our past failures, then features people search for
 - [ ] **4. Layout-shift and phone checks in the QA run.** What: a test loads home, five coin pages with the longest names, a hub, a compare page and /market/ at 375 px and
   fails above 0.05 layout shift; `tests/axe.cjs` also runs at 375 px. Shift of 0.12 to 0.18 went unseen for weeks. Done when: both run in
   "Full QA" and pass on `main`.
-- [ ] **5. Make room in `app.min.js` and `app.min.css`.** What: 1.8 KB and 0.5 KB are left, so most new features can't land. Move the heatmap code (about 5 KB
+- [ ] **5. Make room in `app.min.js` and `app.min.css`.** What: 1.7 KB and 0.5 KB are left, so most new features can't land. Move the heatmap code (about 5 KB
   minified) out of `app.js` into a file only `/heatmap/` loads, and page-only styles (heatmap, Market TV) out of `app.css`; no behaviour change. Done when: at least 4 KB of
   `app.min.js` is free, budgets are lowered to match, QA passes.
 - [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** Built: PR 67, after PR 59; the owner said to put both live (26 Dec). What: every alert that fires leaves a receipt

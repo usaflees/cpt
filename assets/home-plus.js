@@ -148,7 +148,11 @@
   function readSync() {
     const q = [location.hash.slice(1), location.search].map(s => new URLSearchParams(s)).find(u => u.has("w") && u.has("b"));
     if (!q) return;
-    history.replaceState(null, "", location.pathname); // keep the private link out of the address bar (and analytics, which load later)
+    history.replaceState(null, "", location.pathname); // keep the private link out of the address bar
+    // Chrome answers a question from a background tab with "Cancel" without showing it, so wait until the tab is seen.
+    if (document.hidden) document.addEventListener("visibilitychange", () => applySync(q), { once: true }); else applySync(q);
+  }
+  function applySync(q) {
     const w = q.get("w").split(",").map(s => renamed(s.trim().toUpperCase())).filter(s => state.coins.has(s));
     const b = {}, cost = {};
     q.get("b").split(",").forEach(entry => {
