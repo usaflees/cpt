@@ -32,7 +32,7 @@
   let ref = new Map();     // sym -> start price
   let hourReq = 0;         // bumps to ignore stale 1-hour requests
   let t0 = Date.now();
-  let leader = null, leadChanges = 0;
+  let leader = null, leadChanges = 0, sorted = false;
 
   function syncUrl() {
     // Built by hand so the commas stay readable in a pasted link (URLSearchParams writes %2C).
@@ -63,6 +63,7 @@
     $("raceFromLabel").textContent = FROMS[from];
     syncUrl();
     renderLanes();
+    sorted = from === "now"; // everyone starts level: nothing to sort by
     tickClock();
   }
   function startPrice(c) {
@@ -86,6 +87,7 @@
       </li>`;
     }).join("");
     fillAdd();
+    sorted = false;
     draw();
   }
   const NICE = [0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 500];
@@ -98,6 +100,8 @@
     const top = Math.max(0, ...known.map(r => Math.abs(r.pct))) * 1.1;
     const scale = NICE.find(n => n >= top) || NICE[NICE.length - 1];
     const order = known.slice().sort((a, b) => b.pct - a.pct);
+    // Lanes stand in order of place once, when every coin has its figure; after that they stay put and only the bars move.
+    if (!sorted && known.length === rows.length) { sorted = true; lanesEl.append(...order.map(r => $(`rl-${r.s}`))); }
     rows.forEach(r => {
       const e = r.s, bar = $(`rb-${e}`);
       if (!bar) return;
@@ -119,7 +123,7 @@
       $(`rp-${e}`).textContent = place + (["st", "nd", "rd"][place - 1] || "th");
       lane.classList.toggle("is-lead", place === 1 && known.length > 1);
     });
-    $("raceScale").textContent = `±${scale}%`;
+    $("raceLow").textContent = `−${scale}%`; $("raceHigh").textContent = `+${scale}%`;
     if (order.length > 1 && order[0].s !== leader) {
       if (leader) leadChanges++;
       leader = order[0].s;
@@ -136,7 +140,7 @@
   }
   function tickClock() {
     const s = Math.floor((Date.now() - t0) / 1000);
-    $("raceClock").textContent = from === "now" ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : FROMS[from].replace(" ago", "");
+    $("raceClock").textContent = from === "now" ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "last " + FROMS[from].replace(" ago", "").replace("1 hour", "hour");
   }
 
   // Picker ------------------------------------------------------------------

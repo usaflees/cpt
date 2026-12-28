@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=943fafad0d" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=19b8c5f935" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -52,11 +52,11 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=943fafad0d" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=19b8c5f935" />
   <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=6387996d4e" defer></script>
-  <script src="/assets/chart.min.js?v=de8bd3041f" defer></script>
+  <script src="/assets/app.min.js?v=dc7442baf8" defer></script>
+  <script src="/assets/chart.min.js?v=20b881edec" defer></script>
   <script src="/assets/flash.min.js?v=2d3c84587a" defer></script>
   <script src="/assets/lazy.min.js?v=0e63c32691" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
@@ -118,7 +118,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
-        <div class="coin-title"><span class="coin-avatar" aria-hidden="true">MEW</span><h1 id="coin-h">cat in a dogs world (MEW) price today in USD</h1></div>
+        <div class="coin-title"><span class="coin-avatar" aria-hidden="true">M</span><h1 id="coin-h">cat in a dogs world (MEW) price today in USD</h1></div>
         <p class="hero-price is-stale" id="cpPrice">$0.000267</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
@@ -158,12 +158,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </div>
       </div>
       <div class="hero-chart">
-        <div class="seg chart-ranges" role="group" aria-label="Chart range">
+        <div class="chart-top"><div class="seg chart-ranges" role="group" aria-label="Chart range">
           <button type="button" class="seg-btn" data-range="1d" aria-pressed="true">24h</button>
           <button type="button" class="seg-btn" data-range="7d" aria-pressed="false">7d</button>
           <button type="button" class="seg-btn" data-range="30d" aria-pressed="false">30d</button>
           <button type="button" class="seg-btn" data-range="1y" aria-pressed="false">1y</button>
-        </div>
+        </div><strong id="cpChartChg"></strong></div>
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">MEW/USD</span></div>
       </div>
@@ -175,10 +175,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$23.73M</div></div>
         <div class="metric-box"><div class="metric-label">24h volume, Kraken</div><div class="metric-val" id="cpVol">—</div></div>
         <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">88.89B MEW</div></div>
-        <div class="metric-box">
-          <div class="metric-label">24h low / high</div>
-          <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
-          <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+        <div class="metric-box range-box">
+          <div class="metric-label">24h range: low, now, high</div>
+          <div class="range-line"><span id="cpLow">—</span><span class="range-now" aria-hidden="true"><i id="cpRange" style="left:50%"></i></span><span id="cpHigh">—</span></div>
         </div>
       </div>
       <p class="flash-market" id="flashMarket"></p>

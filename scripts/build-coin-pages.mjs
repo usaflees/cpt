@@ -231,7 +231,7 @@ function conversionTables(c) {
 // first visit doesn't download the whole sprite for one logo.
 const avatarHtml = (c, eager = false) => c.logo
   ? `<span class="coin-avatar has-logo" aria-hidden="true"><img${c.mono ? ` class="mono-${c.mono}"` : ""} src="${eager ? `/coin-icons/${slug(c.sym)}.svg` : `${SPRITE}#c-${slug(c.sym)}`}" alt="" width="20" height="20"${eager ? "" : ' loading="lazy"'} decoding="async" /></span>`
-  : `<span class="coin-avatar" aria-hidden="true">${esc(c.sym.slice(0, 4))}</span>`;
+  : `<span class="coin-avatar" aria-hidden="true">${esc(c.sym[0])}</span>`;
 
 // Three themes since Nov 28 (theme-init.js maps the old names). The menu (scripts/lib/nav.mjs) shows them by name.
 const THEMES = [["light", "Light"], ["kali", "Kali style"], ["parrot", "Parrot style"]];
@@ -656,12 +656,12 @@ function coinPage(c) {
         </div>
       </div>
       <div class="hero-chart">
-        <div class="seg chart-ranges" role="group" aria-label="Chart range">
+        <div class="chart-top"><div class="seg chart-ranges" role="group" aria-label="Chart range">
           <button type="button" class="seg-btn" data-range="1d" aria-pressed="true">24h</button>
           <button type="button" class="seg-btn" data-range="7d" aria-pressed="false">7d</button>
           <button type="button" class="seg-btn" data-range="30d" aria-pressed="false">30d</button>
           <button type="button" class="seg-btn" data-range="1y" aria-pressed="false">1y</button>
-        </div>
+        </div><strong id="cpChartChg"></strong></div>
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">${s}/USD</span></div>
       </div>
@@ -673,10 +673,9 @@ function coinPage(c) {
         <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">${compact(mcap)}</div></div>
         <div class="metric-box"><div class="metric-label">24h volume, ${c.feeds.length > 1 ? `${c.feeds.length} exchanges` : exNames[0]}</div><div class="metric-val" id="cpVol">—</div></div>
         <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">${supplyText} ${s}</div></div>
-        <div class="metric-box">
-          <div class="metric-label">24h low / high</div>
-          <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
-          <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+        <div class="metric-box range-box">
+          <div class="metric-label">24h range: low, now, high</div>
+          <div class="range-line"><span id="cpLow">—</span><span class="range-now" aria-hidden="true"><i id="cpRange" style="left:50%"></i></span><span id="cpHigh">—</span></div>
         </div>
       </div>
       <p class="flash-market" id="flashMarket"></p>
@@ -1172,23 +1171,25 @@ function heatmapPage() {
           <button type="button" class="seg-btn" data-action="hm-group" data-group="sector" aria-pressed="false">By sector</button>
         </div>
         <div class="seg" role="group" aria-label="Box size">
-          <button type="button" class="seg-btn" data-action="hm-size" data-size="balanced" aria-pressed="true">Balanced</button>
-          <button type="button" class="seg-btn" data-action="hm-size" data-size="cap" aria-pressed="false">True market cap</button>
+          <button type="button" class="seg-btn" data-action="hm-size" data-size="balanced" aria-pressed="true">Readable sizes</button>
+          <button type="button" class="seg-btn" data-action="hm-size" data-size="cap" aria-pressed="false">True sizes</button>
         </div>
         <button type="button" class="action-btn" data-action="hm-stables" aria-pressed="false">Include stablecoins</button>
+        <button type="button" class="action-btn" data-action="hm-colors" aria-pressed="false">Blue and orange</button>
       </div>
     </section>
     <p class="hm-summary" id="hmSummary">Connecting to the exchanges…</p>
     <div class="hm-box" id="heatmap" role="group" aria-label="Crypto heatmap: coins sized by market cap and colored by 24-hour change"></div>
-    <div class="hm-legend" aria-hidden="true"><span>−8%</span><span class="hm-scale"></span><span>+8%</span></div>
+    <div class="hm-legend" aria-hidden="true"><span>24h change</span><span class="hm-key"><span class="hm-scale"></span><span class="hm-ticks"><span>−8%</span><span>−4%</span><span>0</span><span>+4%</span><span>+8%</span></span></span></div>
+    ${fold({ box: "hmList", icon: "rows", plain: true, title: "See this as a list", body: `      <div class="table-wrap" tabindex="0" role="group" aria-label="Coins by 24-hour change"><table class="history-table"><caption class="sr-only">Every coin on this site, biggest 24-hour move first</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">24h change</th><th scope="col">Price</th></tr></thead><tbody id="hmRows"></tbody></table></div>` })}
 
     ${weeklyMovesHtml("moves-h")}
 ${history.sectorHeat()}
 
     <section class="page-section prose" aria-labelledby="read-h">
       <h2 id="read-h">How to read the crypto heat map</h2>
-      <p><strong>Size</strong> is market cap: the live price multiplied by the coins in circulation. The map opens in “Balanced” view, where a box's area follows the square root of market cap and has a minimum size. That keeps the order but leaves small coins big enough to read and tap. “True market cap” shows the real proportions, including how much of the market is Bitcoin.</p>
-      <p><strong>Color</strong> is the price change over the last 24 hours. It runs from deep red at −8% or worse, through gray, to deep green at +8% or better.</p>
+      <p><strong>Size</strong> is market cap: the live price multiplied by the coins in circulation. The map opens in “Readable sizes”, where a box's area follows the square root of market cap and has a minimum size. That keeps the order but leaves small coins big enough to read and tap. “True sizes” shows the real proportions, including how much of the market is Bitcoin.</p>
+      <p><strong>Color</strong> is the price change over the last 24 hours. It runs from deep red at −8% or worse, through gray, to deep green at +8% or better. “Blue and orange” swaps the two for colors that are easier to tell apart if you see red and green alike. A phone shows the 30 largest coins and a computer 80; “See this as a list” has all of them.</p>
       <p><strong>“By sector”</strong> groups coins by their main category, so you can see when a whole group, such as AI tokens or meme coins, moves together. Stablecoins are hidden at first because they barely move; switch them on to see their share of the market. Tap any box for that coin's live price page.</p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
     </section>

@@ -88,10 +88,10 @@
     const area = `M0,${H} L${line.replace(/ /g, " L")} L${W},${H} Z`;
     const first = closes[0], last = closes[n - 1];
     const mid = Math.round((n - 1) / 2);
-    const grid = [PAD, H / 2, H - PAD].map(y => `<line x2="${W}" y1="${y}" y2="${y}"/>`).join("");
+    const grid = [PAD, H - PAD].map(y => `<line x2="${W}" y1="${y}" y2="${y}"/>`).join("") + `<line class="cx-from" x2="${W}" y1="${yAt(first)}" y2="${yAt(first)}"/>`;
     const label = `${c.name} price over ${d.name}: from ${usd(first)} to ${usd(last)}, high ${usd(max)}, low ${usd(min)}`;
     box.innerHTML = `<div class="cx ${last >= first ? "cx-up" : "cx-down"}" role="img" aria-label="${esc(label)}">
-      <div class="cx-plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${grid}<path class="cx-area" d="${area}"/><polyline class="cx-line" points="${line}"/></svg><div class="cx-cross" hidden><span class="cx-dot"></span></div><div class="cx-tip" hidden></div></div>
+      <div class="cx-plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${grid}<path class="cx-area" d="${area}"/><polyline class="cx-line" points="${line}"/></svg><span class="cx-start${yAt(first) < H / 2 ? " is-under" : ""}" style="top:${(yAt(first) / H * 100).toFixed(1)}%">Start ${axisPrice(first)}</span><div class="cx-cross" hidden><span class="cx-dot"></span></div><div class="cx-tip" hidden></div></div>
       <div class="cx-y" aria-hidden="true">${(flat ? ["", min, ""] : [max, min + span / 2, min]).map(v => `<span>${v === "" ? "" : axisPrice(v)}</span>`).join("")}</div>
       <div class="cx-x" aria-hidden="true"><span>${fmtTime(times[0], key)}</span><span>${n > 2 ? fmtTime(times[mid], key) : ""}</span><span>${fmtTime(times[n - 1], key)}</span></div>
     </div>`;
@@ -114,7 +114,9 @@
     plot.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") cross.hidden = tip.hidden = true; });
     // No % on 24h: the ticker's 24h change already sits by the price.
     const chg = ((last - first) / first) * 100;
-    note.textContent = (key === "1d" ? "24h · " : `${chg >= 0 ? "+" : "−"}${Math.abs(chg).toFixed(2)}% over ${d.name} · `) + `${d.step} · ${d.label}`;
+    const big = $("cpChartChg");
+    if (big) { big.textContent = key === "1d" ? "" : `${chg >= 0 ? "+" : "−"}${Math.abs(chg).toFixed(2)}% over ${d.name}`; big.className = chg >= 0 ? "chg-up" : "chg-down"; }
+    note.textContent = `${key === "1d" ? "24h" : d.name} · ${d.step} · ${d.label}`;
   }
 
   let want = "1d";

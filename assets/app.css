@@ -45,7 +45,7 @@
   --text-muted: #a3adbd;
   --accent: #7fb0ff;
   --accent-glow: rgba(54, 123, 240, 0.18);
-  --up: #3fb950;
+  --up: #5ee08a;
   --up-bg: rgba(63, 185, 80, 0.14);
   --down: #ff6b61;
   --down-bg: rgba(255, 107, 97, 0.14);
@@ -289,7 +289,7 @@ td {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: .625rem;
+  font-size: .8125rem;
   font-weight: 800;
   color: var(--accent);
   flex-shrink: 0;
@@ -646,7 +646,7 @@ button.coin-cell { background: none; border: 0; color: inherit; text-align: left
 }
 
 .coin-hero h1 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.coin-hero .coin-avatar { width: 38px; height: 38px; font-size: .75rem; }
+.coin-hero .coin-avatar { width: 38px; height: 38px; font-size: 1.0625rem; }
 .hero-price { display: inline-block; margin-top: 8px; padding: 0 6px; margin-left: -6px; border-radius: 6px; }
 .hero-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; font-size: .8125rem; color: var(--text-secondary); }
 .chart-box { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 6px; padding: 8px; min-height: 150px; }
@@ -757,7 +757,7 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .mc-head strong { display: block; font-size: .8438rem; }
 .mc-name { display: block; font-size: .75rem; color: var(--text-muted); max-width: 11ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mc-price { font-weight: 700; font-size: .9375rem; }
-.coin-avatar.sm { width: 26px; height: 26px; font-size: .5625rem; }
+.coin-avatar.sm { width: 26px; height: 26px; }
 .skeleton { background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-tertiary) 50%, var(--bg-secondary) 75%); background-size: 200% 100%; animation: shimmer 1.4s 6 linear; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
@@ -791,7 +791,7 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
 .col-more { width: 44px; }
 .col-price { font-weight: 700; }
 .coin-cell { gap: 11px; }
-.coin-cell .coin-avatar { width: 32px; height: 32px; font-size: .625rem; }
+.coin-cell .coin-avatar { width: 32px; height: 32px; font-size: .9375rem; }
 .coin-cell .coin-name { font-size: .875rem; font-weight: 700; color: var(--text-primary); }
 .coin-sym-row { gap: 6px; }
 .coin-cell .coin-sym { font-size: .8125rem; font-weight: 600; color: var(--text-muted); }
@@ -1183,7 +1183,7 @@ img.mono-light, .coin-avatar.has-logo img.mono-light { filter: var(--mono-light)
 .pip-body { margin: 0; padding: 10px 12px; background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-sans); }
 .pip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .pip-row { display: grid; grid-template-columns: 22px 1fr auto auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: var(--bg-secondary); border: 1px solid var(--border); }
-.pip-row .coin-avatar { width: 22px; height: 22px; font-size: .5rem; }
+.pip-row .coin-avatar { width: 22px; height: 22px; font-size: .75rem; }
 .pip-sym { font-weight: 800; font-size: .8125rem; color: var(--text-primary); text-decoration: none; }
 .pip-price { font-family: var(--font-mono); font-weight: 700; font-size: .8125rem; text-align: right; }
 .pip-price.is-stale { color: var(--text-muted); }
@@ -1487,7 +1487,6 @@ main :not(pre) > code { overflow-wrap: anywhere; }
 @media (max-width: 640px) { .sector-table .coin-cell .coin-name { hyphens: auto; } }
 /* Row labels (coin names, months) read better in the text font; numbers stay monospaced so they line up. */
 /* Coins without a logo show their ticker in the circle; four letters didn't fit the 26px phone avatar ("ASTE"). */
-@media (max-width: 640px) { .sector-table .coin-cell .coin-avatar:not(.has-logo) { font-size: .5rem; letter-spacing: -.02em; } }
 /* Long paragraphs on wide screens ran past 100 characters a line. 68ch (ch is a digit's width, wider than most
    letters) gives about 80 characters, easier to read. */
 .page-section > p, .page-section.prose p, .flash-box > p { max-width: 68ch; }
@@ -1903,3 +1902,25 @@ body:not(.is-embed) :is(.chg-pill, .metric-label, .tag-badge) { font-size: .8125
 .foot-cols :is(a, .link-btn):hover { color: var(--text-primary); text-decoration: underline; }
 .notfound .search-box { max-width: 420px; margin: 0 auto 18px; display: flex; gap: 8px; }
 .notfound .search-box input { flex: 1; min-width: 0; }
+
+/* ---------- Graphics (batch 6, Dec 28, 2026) ---------- */
+.coin-avatar:not(.has-logo) { background: var(--bg-tertiary); }
+.range-box { grid-column: 1 / -1; }
+.range-line { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.range-now { position: relative; flex: 1; height: 6px; margin: 0 4px; border-radius: 3px; background: var(--line); opacity: .9; }
+.range-now i { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg-tertiary); }
+.chart-top { display: flex; align-items: center; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; min-height: 40px; }
+#cpChartChg { font-size: .875rem; font-variant-numeric: tabular-nums; }
+#cpChartChg.chg-up { color: var(--up); } #cpChartChg.chg-down { color: var(--down); }
+.cx-plot .cx-from { stroke: var(--text-muted); stroke-dasharray: 5 4; }
+.cx-start { position: absolute; left: 0; transform: translateY(-115%); padding: 0 4px; border-radius: 3px; background: var(--bg-primary); color: var(--text-secondary); font: .75rem/1.3 var(--font-mono); pointer-events: none; }
+.cx-start.is-under { transform: translateY(15%); }
+.chg-up.s2, .chg-down.s2, .chg-up.s3, .chg-down.s3 { color: var(--text-primary); }
+.chg-up.s2 { background: color-mix(in srgb, var(--up) 24%, var(--bg-secondary)); }
+.chg-down.s2 { background: color-mix(in srgb, var(--down) 24%, var(--bg-secondary)); }
+.chg-up.s3 { background: color-mix(in srgb, var(--up) 42%, var(--bg-secondary)); }
+.chg-down.s3 { background: color-mix(in srgb, var(--down) 42%, var(--bg-secondary)); }
+/* Widgets: the cards fill the frame; in a narrow frame the third line goes, so that all eight fit. */
+body.is-embed #embedWidgetRoot > div:has(> .embed-grid-wrap) { display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
+body.is-embed .embed-grid-wrap { flex: 1; grid-auto-rows: 1fr; }
+@media (max-width: 480px) { body.is-embed .embed-card > div:last-child { display: none !important; } }

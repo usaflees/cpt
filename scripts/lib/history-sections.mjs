@@ -11,6 +11,8 @@ export function historySections(h) {
   const isNum = v => typeof v === "number" && Number.isFinite(v);
   const membersOf = x => byCap.filter(c => c.sectors.some(k => x.keys.includes(k)));
   const pill = v => `<span class="chg-pill ${pctClass(v)}">${pctText(v)}</span>`;
+  // Months side by side: three strengths of colour, under 5%, 5 to 15%, and over 15%.
+  const stepPill = v => `<span class="chg-pill ${pctClass(v)}${Math.abs(v) > 15 ? " s3" : Math.abs(v) >= 5 ? " s2" : ""}">${pctText(v)}</span>`;
   const coinLink = c => `<a href="/coin/${slug(c.sym)}/">${esc(c.sym)}</a>`;
   const changeOf = (c, month) => { const m = stats[c.sym]?.monthly?.find(x => x.month === month); return m && isNum(m.change) ? m.change : null; };
   // Complete calendar months with a monthly change for at least 3 coins, oldest first (at most the last 12).
@@ -92,7 +94,7 @@ export function historySections(h) {
     const name = esc(x.name);
     const upMonths = rows.filter(r => r.med > 0).length;
     const best = rows.slice().sort((a, b) => b.med - a.med)[0], worst = rows.slice().sort((a, b) => a.med - b.med)[0];
-    const tr = r => `<tr><td class="col-left">${monthName(r.month)}</td><td>${pill(r.med)}</td><td class="hide-mobile">${r.up} of ${r.n}</td><td>${coinLink(r.best.c)} ${pill(r.best.v)}</td><td>${coinLink(r.worst.c)} ${pill(r.worst.v)}</td></tr>`;
+    const tr = r => `<tr><td class="col-left">${monthName(r.month)}</td><td>${stepPill(r.med)}</td><td class="hide-mobile">${r.up} of ${r.n}</td><td>${coinLink(r.best.c)} ${pill(r.best.v)}</td><td>${coinLink(r.worst.c)} ${pill(r.worst.v)}</td></tr>`;
     return `
     <section class="page-section" aria-labelledby="months-h">
       <h2 id="months-h">${name} month by month</h2>
@@ -144,7 +146,7 @@ export function historySections(h) {
     if (hubs.length < 3 || months.length < 3) return "";
     // Months as rows (newest first) keep the table narrow enough for a phone; sectors as columns.
     const head = hubs.map(s => `<th scope="col"><a href="/sector/${s.x.slug}/">${esc(s.x.name)}</a></th>`).join("");
-    const rows = months.slice().reverse().map(m => `<tr><th scope="row" class="col-left">${monthName(m)}</th>${hubs.map(s => { const r = s.rows.get(m); return `<td>${r ? pill(r.med) : "—"}</td>`; }).join("")}</tr>`).join("\n          ");
+    const rows = months.slice().reverse().map(m => `<tr><th scope="row" class="col-left">${monthName(m)}</th>${hubs.map(s => { const r = s.rows.get(m); return `<td>${r ? stepPill(r.med) : "—"}</td>`; }).join("")}</tr>`).join("\n          ");
     // Which sector led most often.
     const lead = new Map();
     for (const m of months) {

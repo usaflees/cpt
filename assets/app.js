@@ -91,7 +91,7 @@
   function avatar(sym, cls = "", style = "") {
     const logo = HAS_LOGO.has(sym);
     return `<span class="coin-avatar${cls ? " " + cls : ""}${logo ? " has-logo" : ""}" aria-hidden="true"${style ? ` style="${style}"` : ""}>` +
-      (logo ? logoImg(sym, 20, "", true) : esc(sym.slice(0, 4))) + `</span>`;
+      (logo ? logoImg(sym, 20, "", true) : esc(sym[0])) + `</span>`;
   }
 
   const state = {
@@ -253,6 +253,7 @@
   const byDir = (v, up, down, none = "") => (Math.abs(v) < .005 ? none : v > 0 ? up : down);
   const chgClass = c => (c.live ? byDir(c.change24h, "chg-up", "chg-down") : "");
   const chgPill = (c, style = "") => `<span class="chg-pill ${chgClass(c)}"${style ? ` style="${style}"` : ""}>${fmtChange(c)}</span>`;
+  const lohi = (c, curr) => (c.live && c.low24h ? `${fmtPrice(c.low24h, curr)} – ${fmtPrice(c.high24h, curr)}` : "—");
   const rangePct = c => Math.max(2, Math.min(98, ((c.price - c.low24h) / ((c.high24h - c.low24h) || 1)) * 100));
 
   // Tick charts need enough ticks to show a shape (a 2-point line looks like a trend).
@@ -329,7 +330,7 @@
           <div class="bento-metrics embed-metrics">
             <div class="metric-box"><div class="metric-label">Market Cap</div><div class="metric-val" style="font-size:12px" data-wg-cap="${esc(c.sym)}">${fmtCompact(c.mcap, curr)}</div></div>
             <div class="metric-box"><div class="metric-label">24h Volume</div><div class="metric-val" style="font-size:12px" data-wg-vol="${esc(c.sym)}">${fmtCompact(c.vol24h, curr)}</div></div>
-            <div class="metric-box"><div class="metric-label">24h Low / High</div><div class="range-track" style="margin-top:5px"><div class="range-fill" data-wg-range="${esc(c.sym)}" style="width:${rangePct(c).toFixed(0)}%"></div></div></div>
+            <div class="metric-box"><div class="metric-label">24h low – high</div><div style="font-size:12px;white-space:nowrap" data-wg-lohi="${esc(c.sym)}">${lohi(c, curr)}</div><div class="range-track" style="margin-top:3px"><div class="range-fill" data-wg-range="${esc(c.sym)}" style="width:${rangePct(c).toFixed(0)}%"></div></div></div>
           </div>
           <div class="embed-footer-bar" style="border-radius:4px">
             ${status("Live exchange feed")}
@@ -372,6 +373,7 @@
     const each = (name, fn) => scope.querySelectorAll(`[data-wg-${name}="${sym}"]`).forEach(fn);
     each("cap", el => { el.textContent = fmtCompact(c.mcap, curr); });
     each("vol", el => { el.textContent = fmtCompact(c.vol24h, curr); });
+    each("lohi", el => { el.textContent = lohi(c, curr); });
     each("range", el => { el.style.width = rangePct(c).toFixed(0) + "%"; });
     each("price", el => {
       el.classList.toggle("is-stale", !c.live);
@@ -1543,7 +1545,7 @@
     $("cpHigh").textContent = fmtPrice(c.high24h);
     $("cpMcap").textContent = fmtCompact(c.mcap);
     $("cpVol").textContent = fmtCompact(c.vol24h);
-    $("cpRange").style.width = rangePct(c).toFixed(0) + "%";
+    $("cpRange").style.left = rangePct(c).toFixed(0) + "%";
     // No candles (yet): draw live ticks once there are enough.
     if (!coinChart.loaded && liveTicks(c).length) $("cpChart").innerHTML = buildSparkline(liveTicks(c), c.change24h >= 0, 600, 140, { fluid: true, label: `${c.name} live price ticks` });
     // Exchange boxes under the price: "—" until that exchange's first tick; unlisted ones keep the build's "Not listed".
