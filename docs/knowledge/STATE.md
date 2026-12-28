@@ -67,6 +67,7 @@ Speed hasn't been measured since the redesign (PRs 91 and 93): cloud sessions ca
 | Check | Result |
 | --- | --- |
 | Site checks "Full QA" on the redesign (17 Dec) | `QA PASSED`: axe 0 violations on 19 pages × 3 themes, text at 130% and 200% on 10 pages, crawl of 158 pages with 0 problems |
+| Time for the "Full QA" on a pull request (28 Dec) | 4.1 minutes in three parts side by side, 10.6 before (PR 117) |
 | seo-lint (27 Dec) | 154 pages, 0 errors, 6 warnings (files close to their size budget) |
 | Internal links (27 Dec) | 11,821 links in 156 files, 0 problems |
 | Size budgets (28 Dec) | `app.min.js` 86,513 of 88,000 bytes, `app.min.css` 76,992 of 79,000; the heatmap has its own `heatmap.min.js` and `heatmap.min.css` |

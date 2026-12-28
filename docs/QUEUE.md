@@ -142,8 +142,11 @@ checks that would have caught our past failures, then features people search for
 - [ ] **Read checked supplies automatically.** What: about 30 of the sources in `content/supply-overrides.json` are JSON endpoints; let the weekly refresh read them
   (one small parser per coin, keep the old figure when a source fails or moves more than 10%) and update `supply` and `asOf`. Done when: a dry run updates at
   least 25 coins, a broken source leaves the old figure, `check-refresh` and QA pass.
-- [ ] **Small clean-ups, one pull request.** Delete four unlinked images from the repo root that the site serves (`gaps.png`, `tm375.png`, `tv.png`, `tv375.png`, 385 KB), and have the
-  crawl test ignore a dropped connection to Google's tag hosts, which failed one run.
+- [x] **Small clean-ups, one pull request.** Built 28 Dec (failed-checks pull request): four unlinked images left the repo root (385 KB), and the crawl test answers
+  Google's tag itself.
+- [ ] **Load Google's tag only on the live site.** What: in `assets/consent.js`, make `loadGtm()` return early unless `location.hostname` is `cryptopriceticker.com`, as
+  `loadCfBeacon()` already does; localhost and previews load the real tag today. It restamps every page, so do it when no other pull request touches `assets/`. Done
+  when: a preview requests nothing from googletagmanager.com, the live site still does, QA passes.
 
 ## Ideas parked
 Offered in earlier sessions and never picked. Kept so nobody re-invents or re-offers them; an idea moves to Ready when the owner picks it.
