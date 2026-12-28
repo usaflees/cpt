@@ -1,8 +1,10 @@
 # Security policy
 
-CryptoPriceTicker.com is a static site: no accounts, logins, payments or wallets, and no server code that handles visitor data (a small edge rule only hides the repository's working files from the public site).
-Prices load in your browser straight from public exchange feeds; watchlists and alerts stay in your
-browser's local storage. See the [trust page](https://cryptopriceticker.com/trust/) for details.
+CryptoPriceTicker.com is a static site: no accounts, logins, payments or wallets (a small edge rule hides the repository's working files from the public site).
+Prices load in your browser straight from public exchange feeds; watchlists, holdings and alerts stay in your
+browser's local storage. The one exception is opt-in: a visitor who turns on alerts with the site closed sends that browser's
+push address and each alert's coin and USD price to `/push` (`functions/push.js`), which keeps them in a Cloudflare D1
+database until the alert is sent, the visitor turns it off, or 180 days pass. See the [trust page](https://cryptopriceticker.com/trust/) for details.
 
 ## Reporting a vulnerability
 

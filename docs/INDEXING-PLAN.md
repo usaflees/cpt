@@ -3,6 +3,13 @@
 Written from the owner's first Search Console exports (Page indexing and Crawl stats, to 9 Nov). The figures
 themselves stay out of this public repo; this file records what they mean and what to do.
 
+## Update 28 Dec: A1 and A3 are done; requests started
+- **Sitemaps (A3) are done.** The owner's Search Console screenshot (27 Dec) lists only the four https sitemaps, submitted
+  25 Nov and read 26–27 Dec with status Success; there is no `http://` entry. The Domain property (A1) exists. The notes
+  of 24 Nov, 6 Dec and 14 Dec below that ask for the sitemap swap are out of date.
+- **Request indexing (B) started 27 Dec:** 10 pages a day from a 16-day list, most important first (sector hubs and the
+  converter on day 1).
+
 ## Update 21 Dec: deep pass, same answer
 - **Checked:** Cloudflare zone (Bot Fight Mode, AI-bot blocking, crawler protection, managed robots.txt all off;
   security level low; no custom WAF, managed or rate-limit rules; only the www and old-host redirects), the live
@@ -25,7 +32,8 @@ themselves stay out of this public repo; this file records what they mean and wh
   301s to the `/en/` form and on to our coin page, so the URLs Google already wants lead it to current pages.
 - **Template-heavy coin pages fixed:** 34 coin pages were under 35% own wording (seo-audit), now none. The
   converter's 58 currency options (the same on every coin page) moved out of the page text into a template the
-  script fills, and 71 coins got a "How it works" section with dated key facts (`content/coin-profiles.json`).
+  script fills, and 71 coins got a "How it works" section with dated key facts (`content/coin-profiles.json`). On 28 Dec all
+  114 got a sourced background, which took coin pages from 38% to 51% own wording and sector hubs from 63% to 75%.
 - **Owner steps are still the lever:** A3 (sitemap swap), B (Request indexing), A4 (Bing import), C (first links).
 
 ## Update 6 Dec: robots.txt, sitemaps and crawler logs checked
@@ -65,9 +73,9 @@ themselves stay out of this public repo; this file records what they mean and wh
   to now redirect; reindex `/market/`. Analysis, disavow draft and rules: `docs/BACKLINKS.md`.
 - **Links:** the site has 0 referring domains. LiveCoinWatch has 500 in the same export, but 10 of them supply 74% of
   its 34,385 links: small exchanges and coin projects that link site-wide (footers, price widgets on every market
-  page), plus Telegram, Bitcointalk and blogs. Our widget's credit link works the same way, so the cheapest first
-  links are widget embeds on small exchanges, coin projects and crypto blogs (queued: a "price data by" badge for
-  them on /widgets/), and the GitHub repo link (A7).
+  page), plus Telegram, Bitcointalk and blogs. Our widget and badge links are `nofollow` since 28 Dec (link-spam
+  policy), so embeds on small exchanges, coin projects and crypto blogs bring visitors, not ranking credit. Links that
+  count are ones a site writes itself, such as a quoted figure, and the GitHub repo link (A7).
 
 ## What the exports say
 - **Only the home page is indexed.** Every other sitemap URL is "Discovered – currently not indexed": Google
@@ -140,7 +148,7 @@ Never buy links or use link exchanges: on a domain with an old footprint that is
   scripts and styles before it gets to pages.
 
 ## E. Hold for now
-- **No new URL families** (comparison pages, category hubs, per-currency pages, PR #16) until at least half of
+- **No new URL families** (comparison pages, category hubs, per-currency pages; PR #16, closed 6 Dec) until at least half of
   today's pages are indexed. Google has not crawled the pages that exist; more templated URLs lengthen the queue and
   raise the risk that the site is judged as mass-produced.
 - **Don't `noindex` or remove coin pages yet.** If the indexed count hasn't moved four weeks after steps A–C,

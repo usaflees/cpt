@@ -3,11 +3,15 @@
 //
 //   GET  /push  → 200 {"key": VAPID public key} once the alerts engine is set up; 204 until then (the site then
 //                 doesn't offer it)
-//   POST /push  {"sub": PushSubscription JSON, "alerts": [{"sym","target"}]} → replaces this browser's alerts;
+//   POST /push  {"sub": PushSubscription JSON, "alerts": [{"sym","target","dir"?}]} → replaces this browser's alerts;
 //                 an empty list deletes the browser's sign-up. Same-site requests only.
 //   POST /push  {"sub": PushSubscription JSON, "test": 1} → the alert history's self-test (assets/receipts.js):
 //                 one test alert, sent by the Worker on its next minute check. One waiting test per browser.
 //
+// A browser signing up for the first time gets one confirmation notification, sent by the cron Worker through the
+// SENDER service binding: a push address that the push service refuses is not stored (it can't receive alerts).
+// "dir" ("up" or "down") is the side the visitor's live price was on when they saved the alert; without it the Worker
+// sets it from its own next price.
 // Stores only what sending needs (push address, its two keys, coin, USD price, direction) in D1 (bound as ALERTS).
 // No IP, cookie or account; nothing is logged. Runs only for /push (listed in /_routes.json).
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^web\.push\.apple\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/];
@@ -30,8 +34,9 @@ export function validate(body) {
     if (!a || typeof a.sym !== "string" || !/^[A-Z0-9]{1,12}$/.test(a.sym) || seen.has(a.sym)) return null;
     const target = Number(a.target);
     if (!(target > 0 && target < 1e12)) return null;
+    if (a.dir !== undefined && a.dir !== "up" && a.dir !== "down") return null;
     seen.add(a.sym);
-    list.push({ sym: a.sym, target });
+    list.push({ sym: a.sym, target, dir: a.dir || "new" });
   }
   return { endpoint: sub.endpoint, p256dh: keys.p256dh, auth: keys.auth, alerts: list };
 }
@@ -67,6 +72,16 @@ export async function onRequest({ request, env }) {
   if (!known) {
     const n = await db.prepare("SELECT COUNT(*) AS n FROM subs").first();
     if (n && n.n >= MAX_SUBS) return json({ error: "full" }, 503, { "retry-after": "86400" });
+    // Proof that the address is real: the push service must take a confirmation notification for it.
+    if (env.SENDER) {
+      let status = 0;
+      try {
+        const r = await env.SENDER.fetch("https://cpt-alerts/verify", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: v.endpoint, p256dh: v.p256dh, auth: v.auth }) });
+        status = (await r.json()).status || 0;
+      } catch (e) { status = 0; }
+      if (status === 404 || status === 410 || status === 400 || status === 403) return json({ error: "push address" }, 400);
+      if (!(status >= 200 && status < 300)) return json({ error: "try later" }, 503, { "retry-after": "60" });
+    }
   }
   const upsert = db.prepare("INSERT INTO subs (id, endpoint, p256dh, auth, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth, created = excluded.created").bind(id, v.endpoint, v.p256dh, v.auth, now);
   if (test) {
@@ -77,11 +92,11 @@ export async function onRequest({ request, env }) {
     upsert,
     db.prepare(`DELETE FROM alerts WHERE sub_id = ? AND sym NOT IN (${v.alerts.map(() => "?").join(", ")}, ?)`).bind(id, ...v.alerts.map(a => a.sym), TEST)
   ];
-  // The Worker sets a new or changed alert's direction from its own next price ('new' until then); an unchanged
+  // A new or changed alert takes the page's direction (or 'new' until the Worker's next price sets it); an unchanged
   // alert keeps its direction.
   for (const a of v.alerts) stmts.push(db.prepare(
-    "INSERT INTO alerts (sub_id, sym, target, dir, created) VALUES (?, ?, ?, 'new', ?) ON CONFLICT (sub_id, sym) DO UPDATE SET dir = CASE WHEN alerts.target = excluded.target THEN alerts.dir ELSE 'new' END, created = CASE WHEN alerts.target = excluded.target THEN alerts.created ELSE excluded.created END, target = excluded.target"
-  ).bind(id, a.sym, a.target, now));
+    "INSERT INTO alerts (sub_id, sym, target, dir, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (sub_id, sym) DO UPDATE SET dir = CASE WHEN alerts.target = excluded.target THEN alerts.dir ELSE excluded.dir END, created = CASE WHEN alerts.target = excluded.target THEN alerts.created ELSE excluded.created END, target = excluded.target"
+  ).bind(id, a.sym, a.target, a.dir, now));
   await db.batch(stmts);
   return json({ ok: true, alerts: v.alerts.length });
 }

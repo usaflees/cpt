@@ -59,8 +59,9 @@ export function historySections(h) {
     const lines = [];
     const p1y = median(peers.map(o => stats[o.sym].change1y)), m1y = median(risky.map(o => stats[o.sym].change1y));
     if (st.historyDays >= 365 && isNum(st.change1y) && isNum(p1y) && isNum(m1y)) {
-      const cmp = (a, b, who) => (a > b ? `did better than ${who}` : a < b ? `did worse than ${who}` : `matched ${who}`);
-      lines.push(`Over one year ${n} ${cmp(st.change1y, p1y, `the median ${one}`)} (${pctText(st.change1y)} against ${pctText(p1y)}) and ${cmp(st.change1y, m1y, `the median of the ${risky.length} non-stablecoins tracked here`)} (${pctText(m1y)}).`);
+      const verb = b => (st.change1y > b ? "did better than" : st.change1y < b ? "did worse than" : "matched");
+      const vPeers = verb(p1y), vAll = verb(m1y);
+      lines.push(`Over one year ${n} (${pctText(st.change1y)}) ${vPeers} the median ${one} (${pctText(p1y)}) and ${vAll === vPeers ? "" : `${vAll} `}the median of all ${risky.length} non-stablecoins tracked here (${pctText(m1y)}).`);
       const worth = v => "$" + Math.round(1000 * (1 + v / 100)).toLocaleString("en-US");
       lines.push(`$1,000 of ${n} bought at the daily close one year earlier was worth about ${worth(st.change1y)} at the ${longDate(st.asOf)} close, before fees.`);
     }

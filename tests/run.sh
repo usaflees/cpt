@@ -25,6 +25,7 @@ if [ -z "$BASE" ]; then
   step "knowledge store";              run node scripts/kb.mjs --check
   step "minified scripts mean the same"; run node tests/minify.cjs
   step "coin identity watch (fixtures)"; run node tests/identity.mjs
+  step "data refresh gate (simulated refresh)"; run node tests/classify.mjs
   step "spend guard Worker (fake usage)"; run node tests/spend-guard.mjs
   step "MCP Registry listing and feed hub"; run node tests/mcp-registry.mjs
   step "Claim Check parser and verdicts (fixtures)"; run node tests/claims.mjs
@@ -39,6 +40,8 @@ step "smoke (home, coin, sector, widgets, embed, 404, mobile)"; run node tests/s
 step "converter";                     run node tests/converter.cjs "$BASE"
 step "heatmap";                       run node tests/heatmap.cjs "$BASE"
 step "search, theme, notifications";  run node tests/search.cjs "$BASE"
+step "one exchange decides the 24 h change (made-up feeds)"; run node tests/one-exchange.cjs "$BASE"
+step "sync link (home)";              run node tests/synclink.cjs "$BASE"
 step "backup and restore";            run node tests/backup.cjs "$BASE"
 step "Bell Brief (/bell edition swap)"; run node tests/bell.cjs "$BASE"
 step "alerts with the site closed (/push)"; run node tests/push.cjs "$BASE"

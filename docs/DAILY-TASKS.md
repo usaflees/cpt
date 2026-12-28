@@ -1,5 +1,9 @@
 # The daily scheduled tasks (and how to keep usage low)
 
+> **27 Dec 2026: none of the three Claude tasks below ships work.** Build and SEO never had the repository attached and were refused at
+> their first step from mid-November; the owner was asked on 2 Dec to switch all three off. What replaced them: "Live check" and "Weekly
+> data refresh" in GitHub Actions, and threads that build from `docs/QUEUE.md`. The prompts are kept in case the repository gets attached.
+
 Created 12 Nov 2026 (SEO task 16 Nov). Each runs in a fresh session each day, so they start with a small context and cost little.
 The prompts stored on the tasks are copied below; if they differ, the stored ones win.
 
@@ -29,9 +33,9 @@ job to the daily SEO task.
 - Long chats get more expensive with every message, because the whole history is re-read.
 
 ## Rules of thumb
-1. **One chat at a time.** Start a new chat for a new topic (it reads `docs/knowledge/HANDOFF.md`) and let the old
+1. **Few chats at a time:** at most three, never two on the same files. Start a new chat for a new topic (it reads `docs/knowledge/HANDOFF.md`) and let the old
    one go.
-2. **Queue, don't chat, for builds.** Add a line to `docs/QUEUE.md`; the daily build ships one item a day.
+2. **Queue, don't chat, for builds.** Add a line to `docs/QUEUE.md`; a thread builds one item at a time.
 3. **Research only before a real decision,** and ask for a "quick check" unless you need the full report.
 4. **Smaller model for routine work.** Use the largest models for hard bugs, audits and redesigns only.
 5. **Drop Search Console or other exports into one short chat** once a week (see `docs/INDEXING-PLAN.md` §F).

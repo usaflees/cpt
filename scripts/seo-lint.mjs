@@ -61,6 +61,15 @@ for (const p of pages) {
   if (/\son[a-z]+="/i.test(h)) err(`${p}: inline event handler attribute (blocked by the CSP)`);
 }
 
+// ---------- 1b. Credit links we hand out carry rel=nofollow (Google lists links in distributed widgets as link spam) ----------
+for (const [tag] of read("widgets/index.html").matchAll(/&lt;a href="https:\/\/cryptopriceticker\.com.*?&gt;/g))
+  if (!/rel="[^"]*\bnofollow\b/.test(tag)) err("widgets/index.html: a copy-paste credit link has no rel=nofollow");
+{ const js = read("assets/app.js"), part = name => js.slice(js.indexOf(`function ${name}`), js.indexOf("\n  }\n", js.indexOf(`function ${name}`)));
+  for (const name of ["buildWidgetMarkup", "updateWidgetBuilder"]) {
+    const links = part(name).match(/<a \$\{hrefAttr[^>]*>/g) || [];
+    if (!links.length || links.some(a => !/rel="[^"]*\bnofollow\b/.test(a))) err(`assets/app.js ${name}: every link in a widget needs rel="noopener nofollow"`);
+  } }
+
 // ---------- 2. Internal links resolve ----------
 const redirects = existsSync(join(ROOT, "_redirects"))
   ? new Set(read("_redirects").split("\n").filter(l => l.trim() && !l.startsWith("#")).map(l => l.split(/\s+/)[0])) : new Set();
@@ -245,7 +254,9 @@ for (const c of coins) {
 // moment.js 8.5 KB (Dec 3; 6.5 KB minified, loaded by lazy.js since Dec 6): "Link to a moment" box on coin pages; fetches only on Show or a #at= link.
 // Dec 6: scripts are served minified too (scripts/lib/minify-js.mjs), so the budgets apply to the .min.js copies, each the
 // old source budget scaled by its file's minified/source ratio (app.js 126 KB source = 92 KB minified).
-const BUDGET = { "assets/app.min.js": 92_000, "assets/app.min.css": 80_000, "assets/coins.min.js": 19_500, "assets/consent.min.js": 4_000, "assets/flash.min.js": 14_500, "assets/bell.min.js": 4_000, "assets/bell.min.css": 5_000, "assets/race.min.js": 7_000, "assets/race.min.css": 4_000, "assets/agent.min.js": 10_500, "assets/ondevice.min.js": 10_500, "assets/chart.min.js": 6_000, "assets/home-plus.min.js": 6_500, "assets/timemachine.min.js": 5_500, "assets/pricelist.min.js": 8_500, "assets/moment.min.js": 6_500, "assets/spikes.min.js": 8_500, "assets/screener.min.js": 17_000, "assets/depth.min.js": 5_500, "assets/flow.min.js": 9_000, "assets/moves.min.js": 5_500, "assets/walls.min.js": 9_000, "assets/liq.min.js": 8_500, "assets/liq.min.css": 3_500, "assets/lazy.min.js": 2_000, "assets/claim.min.js": 26_000, "assets/claim-box.min.js": 4_500, "assets/push.min.js": 5_500, "assets/receipts.min.js": 7_000 };
+// home-plus.js 6.5 → 9 KB (Dec 28): the sync link moved here from app.js (home page only) and asks before replacing saved holdings;
+// app.min.js is 1.5 KB smaller after both Dec 28 changes.
+const BUDGET = { "assets/app.min.js": 92_000, "assets/app.min.css": 80_000, "assets/coins.min.js": 19_500, "assets/consent.min.js": 4_000, "assets/flash.min.js": 14_500, "assets/bell.min.js": 4_000, "assets/bell.min.css": 5_000, "assets/race.min.js": 7_000, "assets/race.min.css": 4_000, "assets/agent.min.js": 10_500, "assets/ondevice.min.js": 10_500, "assets/chart.min.js": 6_000, "assets/home-plus.min.js": 9_000, "assets/timemachine.min.js": 5_500, "assets/pricelist.min.js": 8_500, "assets/moment.min.js": 6_500, "assets/spikes.min.js": 8_500, "assets/screener.min.js": 17_000, "assets/depth.min.js": 5_500, "assets/flow.min.js": 9_000, "assets/moves.min.js": 5_500, "assets/walls.min.js": 9_000, "assets/liq.min.js": 8_500, "assets/liq.min.css": 3_500, "assets/lazy.min.js": 2_000, "assets/claim.min.js": 26_000, "assets/claim-box.min.js": 4_500, "assets/push.min.js": 5_500, "assets/receipts.min.js": 7_000 };
 for (const [f, max] of Object.entries(BUDGET)) {
   const size = statSync(join(ROOT, f)).size;
   if (size > max) err(`budget: ${f} is ${size} bytes (budget ${max})`);
@@ -255,7 +266,8 @@ for (const p of pages) {
   if (!existsSync(join(ROOT, p))) continue;
   const size = statSync(join(ROOT, p)).size;
   // The home page carries the top-25 table snapshot (~21 KB raw, ~3 KB Brotli) for crawlers.
-  const max = p === "index.html" ? 75_000 : 60_000;
+  // Dec 28: the market report gained the year-to-date section (two five-row tables, ~3.7 KB raw), so it gets 64 KB.
+  const max = p === "index.html" ? 75_000 : p === "market/index.html" ? 64_000 : 60_000;
   if (size > max) err(`budget: ${p} is ${size} bytes of HTML (budget ${max})`);
 }
 // Pages link the minified stylesheets the build makes from the source files; a stale copy would ship old styles.
@@ -308,7 +320,7 @@ if (baseIdx > 0) {
   // Compare the working tree (committed + uncommitted) with the point where this branch left the base.
   const fork = execSync(`git merge-base ${base} HEAD`, { cwd: ROOT, encoding: "utf8" }).trim();
   const changed = execSync(`git diff --name-only ${fork}`, { cwd: ROOT, encoding: "utf8" }).trim().split("\n").filter(Boolean);
-  const FORBIDDEN = [/^_headers$/, /^_redirects$/, /^\.github\//, /^assets\/app\.(js|css)$/, /^assets\/theme-init\.js$/, /^scripts\//, /^tests\//, /^\.claude\//, /^CLAUDE\.md$/, /\.mcp\.json$/, /^content\/coin-about\.json$/];
+  const FORBIDDEN = [/^_headers$/, /^_redirects$/, /^\.github\//, /^assets\/app\.(js|css)$/, /^assets\/theme-init\.js$/, /^scripts\//, /^tests\//, /^\.claude\//, /^CLAUDE\.md$/, /^REVIEW\.md$/, /\.mcp\.json$/, /^content\/coin-about\.json$/];
   for (const f of changed) if (FORBIDDEN.some(r => r.test(f))) err(`agent rules: ${f} may not be changed by the automated loop (needs a human-authored PR)`);
   const before = (() => { try { return JSON.parse(execSync(`git show ${fork}:content/seo-overrides.json`, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })); } catch { return {}; } })();
   const touched = Object.keys({ ...before, ...overrides }).filter(s => JSON.stringify(before[s]) !== JSON.stringify(overrides[s]));

@@ -16,7 +16,12 @@
     return key;
   };
   const bytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
-  const list = () => Object.entries(CPT.state.alerts).map(([sym, t]) => ({ sym, target: Number(t) })).filter(a => a.target > 0).slice(0, MAX);
+  // dir: the side of the alert the live price is on now (just after a save), so an alert that crosses before the
+  // server's next check still fires. A coin still showing its build-time snapshot sends none.
+  const list = () => Object.entries(CPT.state.alerts).map(([sym, t]) => {
+    const target = Number(t), c = CPT.state.coins.get(sym);
+    return c && c.live && c.price > 0 && c.price !== target ? { sym, target, dir: c.price < target ? "up" : "down" } : { sym, target };
+  }).filter(a => a.target > 0).slice(0, MAX);
   const timeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("timeout")), ms))]);
 
   async function subscription(create) {

@@ -21,8 +21,23 @@ export const TEST = "_TEST"; // the self-test's alert row (functions/push.js); n
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(run(env, { now: event.scheduledTime }).then(r => console.log(JSON.stringify(r))));
+  },
+  // Reached only through the Pages project's SENDER service binding (this Worker has no route or workers.dev address).
+  async fetch(request, env) {
+    if (request.method !== "POST" || new URL(request.url).pathname !== "/verify") return new Response(null, { status: 404 });
+    return Response.json({ status: await verify(env, await request.json().catch(() => null)) });
   }
 };
+
+// A new sign-up's confirmation notification (functions/push.js): proves the push service takes this address.
+// Returns the push service's HTTP status (201 sent; 404/410 no such address), or 0 when it couldn't be tried.
+export async function verify(env, sub, fetchFn = fetch) {
+  if (!sub || typeof sub.endpoint !== "string" || !env.VAPID_PUBLIC || !env.VAPID_PRIVATE_JWK) return 0;
+  const vapid = { publicKey: env.VAPID_PUBLIC, privateJwk: JSON.parse(env.VAPID_PRIVATE_JWK), subject: env.VAPID_SUBJECT || SITE };
+  const payload = JSON.stringify({ title: "Price alerts are on", body: "Your CryptoPriceTicker alerts will reach this device even with the site closed.", url: "/" });
+  try { return (await sendPush(sub, payload, vapid, { topic: "verify", fetchFn })).status; }
+  catch (e) { console.log("verify:", e.message); return 0; }
+}
 
 // Registry from the live site's coins.js (one object per line), cached per isolate for an hour.
 let registry = null;

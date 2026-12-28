@@ -94,7 +94,7 @@
     bar.setAttribute("aria-label", "Cookie consent");
     bar.innerHTML =
       '<p class="consent-text"><strong>Help us improve the site?</strong> We would like to use Google Analytics cookies to see which pages people use. ' +
-      'They are only set if you agree. Your watchlist, portfolio and alerts never leave this browser either way. ' +
+      'They are only set if you agree. Your watchlist and portfolio never leave this browser either way. ' +
       '<a href="/about/#privacy-h">Privacy</a></p>' +
       '<div class="consent-actions"><button type="button" class="action-btn" data-consent="denied">Decline</button>' +
       '<button type="button" class="action-btn btn-accent" data-consent="granted">Accept</button></div>';

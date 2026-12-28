@@ -8,7 +8,8 @@
 #   3. node scripts/alerts-worker/vapid-keys.mjs              → prints the key pair; then
 #      npx wrangler secret put VAPID_PRIVATE_JWK --config scripts/alerts-worker/wrangler.toml
 #      and set VAPID_PUBLIC below and on the Pages project (Settings → Variables) to the printed public key
-#   4. Pages project → Settings → Bindings: D1 database cpt-alerts as ALERTS (production and preview)
+#   4. Pages project → Settings → Bindings: D1 database cpt-alerts as ALERTS, and service binding SENDER → Worker
+#      cpt-alerts (production and preview; SENDER sends a new sign-up's confirmation through this Worker's fetch handler)
 #   5. npx wrangler deploy --config scripts/alerts-worker/wrangler.toml
 # Without steps 3–4, /push answers 204 and the site doesn't offer alerts with the site closed.
 # The private key was made inside Cloudflare and exists only as the Worker's secret; it was never written down.

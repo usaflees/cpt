@@ -133,6 +133,26 @@ async function decrypt(body, ua) {
   if (nSubs() !== 1 || rows() !== '_TEST:1:up') issues.push('function: an empty list should keep only the waiting test: ' + rows());
   db.raw.exec('DELETE FROM alerts; DELETE FROM subs');
 
+  // The page's direction is kept for a new alert; anything but up or down is refused.
+  await call('POST', { sub, alerts: [{ sym: 'BTC', target: 50000, dir: 'down' }, { sym: 'ETH', target: 9000, dir: 'up' }] });
+  if (rows() !== 'BTC:50000:down ETH:9000:up') issues.push('function: page direction not stored: ' + rows());
+  if (validate({ sub, alerts: [{ sym: 'BTC', target: 1, dir: 'sideways' }] })) issues.push('validate: accepted a bad direction');
+  await call('POST', { sub, alerts: [] });
+  // A first sign-up is confirmed with a notification through the Worker (SENDER binding): an address the push service
+  // refuses isn't stored, a push service that can't be reached means try later, and a known browser isn't asked again.
+  const verifyCalls = [];
+  const senderEnv = st => ({ ...env, SENDER: { fetch: async (u, init) => { verifyCalls.push(JSON.parse(init.body)); return Response.json({ status: st }); } } });
+  const subV = { endpoint: 'https://fcm.googleapis.com/fcm/send/verify-1', keys: sub.keys };
+  const nV = () => db.raw.prepare("SELECT COUNT(*) AS n FROM subs WHERE endpoint = ?").get(subV.endpoint).n;
+  if ((await call('POST', { sub: subV, alerts: alerts1 }, undefined, senderEnv(410))).status !== 400 || nV()) issues.push('function: a refused push address was stored');
+  if ((await call('POST', { sub: subV, test: 1 }, undefined, senderEnv(404))).status !== 400 || nV()) issues.push('function: a refused push address was stored by a test request');
+  if ((await call('POST', { sub: subV, alerts: alerts1 }, undefined, senderEnv(500))).status !== 503 || nV()) issues.push('function: an unreachable push service should be 503');
+  if ((await call('POST', { sub: subV, alerts: alerts1 }, undefined, senderEnv(201))).status !== 200 || nV() !== 1) issues.push('function: a confirmed sign-up was not stored');
+  const asked = verifyCalls.length;
+  if ((await call('POST', { sub: subV, alerts: [{ sym: 'BTC', target: 1 }] }, undefined, senderEnv(410))).status !== 200 || verifyCalls.length !== asked) issues.push('function: a known browser was asked to confirm again');
+  if (verifyCalls[0] && (verifyCalls[0].endpoint !== subV.endpoint || verifyCalls[0].p256dh !== sub.keys.p256dh || verifyCalls[0].auth !== sub.keys.auth)) issues.push('function: confirmation sent ' + JSON.stringify(verifyCalls[0]));
+  await call('POST', { sub: subV, alerts: [] });
+
   // ---------- 3. The cron Worker ----------
   const coinsJs = fs.readFileSync(path.join(ROOT, 'assets/coins.js'), 'utf8');
   await call('POST', { sub, alerts: [{ sym: 'BTC', target: 60000 }, { sym: 'ETH', target: 9000 }, { sym: 'XMR', target: 400 }, { sym: 'KAS', target: 1 }] });
@@ -182,6 +202,16 @@ async function decrypt(body, ua) {
     const m = pushed[0] && JSON.parse(await decrypt(pushed[0].init.body, ua));
     if (!m || m.test !== 1 || !(m.at > 0) || m.url !== '/' || !/Test alert/.test(m.title)) issues.push('worker: test message ' + JSON.stringify(m));
   } catch (e) { issues.push('worker: test message does not decrypt: ' + e.message); }
+  // The sign-up confirmation (the Worker's /verify, reached through the Pages project's SENDER binding).
+  pushed.length = 0;
+  const vs = await worker.verify(wenv, { endpoint: ep, p256dh: ua.p256dh, auth: ua.authB64 }, fakeFetch);
+  try {
+    const m = pushed[0] && JSON.parse(await decrypt(pushed[0].init.body, ua));
+    if (vs !== 201 || !m || m.title !== 'Price alerts are on' || m.sym || m.test) issues.push('worker: verify ' + vs + ' ' + JSON.stringify(m));
+  } catch (e) { issues.push('worker: verify message does not decrypt: ' + e.message); }
+  if (await worker.verify(wenv, { endpoint: 'https://updates.push.services.mozilla.com/wpush/v2/gone', p256dh: ua.p256dh, auth: ua.authB64 }, fakeFetch) !== 410) issues.push('worker: verify should pass on a gone address');
+  const vr = await worker.default.fetch(new Request('https://cpt-alerts/other', { method: 'POST' }), wenv);
+  if (vr.status !== 404) issues.push('worker: fetch should answer only /verify');
 
   // ---------- 4. The site ----------
   const b = await chromium.launch();
@@ -232,7 +262,7 @@ async function decrypt(body, ua) {
     await offer.click();
     await page.waitForFunction(() => /Also sent to this device/.test(document.getElementById('cp-push')?.textContent || ''), null, { timeout: 8000 }).catch(() => issues.push('site: line did not change after turning on'));
     const last = posts[posts.length - 1];
-    if (!last || last.sub.endpoint !== 'https://fcm.googleapis.com/fcm/send/page-test' || JSON.stringify(last.alerts) !== '[{"sym":"BTC","target":777777}]') issues.push('site: sent ' + JSON.stringify(last));
+    if (!last || last.sub.endpoint !== 'https://fcm.googleapis.com/fcm/send/page-test' || !(last.alerts.length === 1 && last.alerts[0].sym === 'BTC' && last.alerts[0].target === 777777 && (last.alerts[0].dir === undefined || last.alerts[0].dir === 'up'))) issues.push('site: sent ' + JSON.stringify(last));
     if (await page.evaluate(() => localStorage.getItem('cpt_push')) !== '1') issues.push('site: choice not remembered');
     // Changing the alert sends the new list.
     await page.fill('#cp-alert', '888888');
