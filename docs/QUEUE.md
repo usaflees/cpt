@@ -73,9 +73,8 @@ checks that would have caught our past failures, then features people search for
   touch alerts and must merge `main` first.
 - [x] **2. Sync link: carry the portfolio after `#`.** Live 28 Dec (PR 102), in `assets/home-plus.js` with `tests/synclink.cjs`. Asks before replacing
   saved holdings; old `?w=&b=` links still work.
-- [ ] **3. Checks that notice stale data and jobs that did nothing.** What: `scripts/check-live.mjs` fails when the live coin pages' data date is more than 9 days
-  old (the 21 Dec refresh was refused, and every check stayed green); the mirror and IndexNow jobs end with a warning when they publish or confirm
-  nothing. Done when: a fixture with an old date fails, today's data passes.
+- [x] **3. Checks that notice stale data and jobs that did nothing.** Built 28 Dec. The Live check fails when the first coin page's data date is more than 9 days
+  old (PR 107; the Bell Brief run skips it); the mirror and IndexNow jobs warn when they publish or confirm nothing (PR 108).
 - [x] **4. Layout-shift and phone checks in the QA run.** Built 28 Dec. `tests/layout-shift.cjs` loads ten pages at 375 px with a slow phone's processor and network,
   scrolls to the end and fails above 0.05, naming what moved; `tests/axe.cjs` also scans every page type at 375 px.
 - [ ] **6. Confirm the Bell Brief's figures.** The fixes for missing Bitcoin figures and BLS release times (28 Dec) are in `scripts/lib/bell-core.mjs`, which the
@@ -183,6 +182,7 @@ Offered in earlier sessions and never picked. Kept so nobody re-invents or re-of
   "ad-free" argument under Binance's terms).
 
 ## Done
+- [x] 2026-12-28 **Live check fails on stale data** (half of Ready item 3). `scripts/check-live.mjs` reads the first coin page's "As of" date and fails when it is more than 9 days old (`scripts/lib/data-age.mjs`, fixtures in `tests/data-age.mjs`, a step in `tests/run.sh`). Freshness matters more from the January 2027 core update on.
 - [x] 2026-12-28 **`nofollow` on widget and badge credit links** (owner: "Yes, add the tag"). The builder's snippet, the two on /widgets/ and the links inside the widget; seo-lint checks them.
 - [x] 2026-12-28 **Year-to-date section on /market/** (growth research, 28 Dec). The calendar year so far from the previous year's last daily close (the full year through January): Bitcoin and Ethereum, how many coins rose, the median coin, best and worst five, Bitcoin's highest and lowest close of the year, best and worst sector median. HTML budget for /market/ raised to 64 KB.
 - [x] 2026-12-06 **Price at any moment, list mode** (PR #62, owner said merge all that pass). A closed panel in the Time Machine box: up to 50 pasted dates or date-times, each line's price or "—" with the reason, and a CSV made on the device (`assets/pricelist.js`, `tests/pricelist.cjs`). Left for later: a local-time option in the single-minute "Link to a moment" box (UTC only there).

@@ -2,7 +2,8 @@
 //
 // Lets AI apps that support remote MCP connectors (Claude, ChatGPT, IDE agents) ask the site for its own
 // computed coin data and a live two-exchange quote. Stateless Streamable HTTP: each POST is one JSON-RPC
-// message answered with one JSON body; no sessions, no auth, no storage, no cookies, no logging.
+// message answered with one JSON body; no sessions, no auth, no cookies, no request logs. The one thing kept is a
+// count of calls per tool, written to Workers Analytics Engine when the MCP_USAGE binding exists (see Usage counts).
 // Hand-written (no SDK) so the site keeps having no build step and no dependencies.
 //
 // Data:
@@ -667,6 +668,27 @@ function checkModern(request, body) {
   return null;
 }
 
+// ---------- Usage counts (optional MCP_USAGE binding, Workers Analytics Engine dataset cpt_mcp_usage) ----------
+// One data point per answered request, so the owner and sponsors can see which tools are used: the method, the tool
+// or prompt name for tools/call and prompts/get (the resource kind for resources/read), the protocol version and
+// whether the answer was an error. Never an IP address, user agent, argument, coin symbol or answer. Names the server
+// doesn't serve are written as "unknown", so a client can't put its own text in the dataset. Cloudflare keeps data
+// points for three months. Without the binding (local tests, previews) nothing is written.
+const COUNTED_METHODS = ["initialize", "server/discover", "ping", "tools/list", "tools/call", "prompts/list", "prompts/get", "resources/list", "resources/templates/list", "resources/read", "skills/list", "skills/get"];
+function usageName(body) {
+  const m = body?.method, p = body?.params || {};
+  if (m === "tools/call") return TOOLS.some(t => t.name === p.name) ? p.name : "unknown";
+  if (m === "prompts/get") return PROMPTS.some(x => x.name === p.name) ? p.name : "unknown";
+  if (m === "resources/read") return p.uri === SKILL_URI ? "skill" : STATS_URI.test(typeof p.uri === "string" ? p.uri : "") ? "coin-stats" : "unknown";
+  return "";
+}
+function countUse(env, body, era, isError) {
+  const ds = env && env.MCP_USAGE;
+  if (!ds || typeof ds.writeDataPoint !== "function") return;
+  const method = COUNTED_METHODS.includes(body?.method) ? body.method : "other";
+  try { ds.writeDataPoint({ indexes: [method], blobs: [method, usageName(body), era], doubles: [1, isError ? 1 : 0] }); } catch { /* counting never breaks an answer */ }
+}
+
 // ---------- Rate limit (best effort, per isolate) ----------
 // Each visitor (CF-Connecting-IP) gets 60 requests a minute, and 20 of them may be get_live_price or
 // get_futures_positioning, the tools that reach an outside service (their answers are edge-cached for 20 s and 6 h). Counters live in this isolate's
@@ -727,6 +749,7 @@ export async function onRequest({ request, env }) {
   if (body?.method === "tools/call" && ["get_live_price", "get_futures_positioning"].includes(body.params?.name) && (wait = overLimit(ip, "live"))) return tooMany(body.id, wait);
   const out = await handle(body, env, origin, modern ? said : null);
   if (out === null) return new Response(null, { status: 202, headers: CORS });
+  countUse(env, body, modern ? String(said) : "legacy", Boolean(out.status || out.error || out.result?.isError));
   if (out.status) return json(out.body, out.status, { "mcp-protocol-version": said });
   if (modern) return json(out, 200, { "mcp-protocol-version": said });
   return json(out, 200, body?.method === "initialize" ? { "mcp-protocol-version": out.result?.protocolVersion || VERSIONS[1] } : {});
