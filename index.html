@@ -12,9 +12,9 @@
   <meta name="google-adsense-account" content="ca-pub-3149203932367096" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="cpt-agent" content="/assets/agent.min.js?v=528d1a7801" />
-  <meta name="cpt-push" content="/assets/push.min.js?v=39b4cef58e" />
-  <meta name="cpt-screener" content="/assets/screener.min.js?v=0813ff3a6d" />
+  <meta name="cpt-agent" content="/assets/agent.min.js?v=8a62169d8c" />
+  <meta name="cpt-push" content="/assets/push.min.js?v=e26874157b" />
+  <meta name="cpt-screener" content="/assets/screener.min.js?v=770ff17db5" />
   <meta name="color-scheme" content="dark light" />
 
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -23,7 +23,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Cloudflare Pages turns preload/preconnect links into 103 Early Hints automatically -->
-  <link rel="preload" href="/assets/app.min.css?v=94a12561ad" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3ffccbbd55" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -96,15 +96,16 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=94a12561ad" />
-  <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
-  <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=cf1821af03" defer></script>
-  <script src="/assets/flash.min.js?v=483472fdfe" defer></script>
-  <script src="/assets/home-plus.min.js?v=ec3536d3d4" defer></script>
-  <script src="/assets/liq.min.js?v=b404b18f31" defer></script>
-  <script src="/assets/bell.min.js?v=878dee29f1" defer></script>
-  <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
+  <meta name="cpt-widget" content="/assets/widget.min.js?v=238f1bca97" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=3ffccbbd55" />
+  <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
+  <script src="/assets/coins.min.js?v=67624e244b" defer></script>
+  <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
+  <script src="/assets/flash.min.js?v=80f3d56f50" defer></script>
+  <script src="/assets/home-plus.min.js?v=b8f3487e76" defer></script>
+  <script src="/assets/liq.min.js?v=6af051a3ce" defer></script>
+  <script src="/assets/bell.min.js?v=9381743be8" defer></script>
+  <script src="/assets/lazy.min.js?v=abbc39ddba" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#prices">Skip to prices</a>
@@ -118,35 +119,37 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <header class="topbar">
     <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
     <nav class="mainnav" aria-label="Main">
-      <a href="#prices" aria-current="page" data-action="nav-prices"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg><span>Prices</span></a>
-      <a href="#watchlist" data-action="nav-watch"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Watchlist</span></a>
-      <a href="#alerts"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Alerts</span></a>
-      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>Tools</span></a>
+      <a href="#prices" aria-current="page" data-action="nav-prices"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><span>Prices</span></a>
+      <a href="#watchlist" data-action="nav-watch"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg><span>Watchlist</span></a>
+      <a href="#alerts"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Alerts</span></a>
+      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>Tools</span></a>
       <details class="pop menu-pop">
-        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#menu"/></svg><span>Menu</span></summary>
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#menu"/></svg><span>Menu</span></summary>
         <div class="pop-panel menu-list">
           <p class="menu-title">Go to</p>
           <div class="menu-grid">
-            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a>
-            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg>Weekly report</a>
-            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg>Compare coins</a>
-            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg>Coin Race</a>
-            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a>
-            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg>Website widget</a>
-            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#info"/></svg>About and data</a>
-            <a class="menu-item" href="#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#help"/></svg>Help and questions</a>
+            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#heatmap"/></svg>Market heatmap</a>
+            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg>Weekly report</a>
+            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg>Compare coins</a>
+            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#race"/></svg>Coin Race</a>
+            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Converter</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg>Free website widget</a>
+            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg>About and data</a>
+            <a class="menu-item" href="#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#help"/></svg>Help and questions</a>
           </div>
+          <p class="menu-title">Live prices</p>
+          <button type="button" class="menu-item" data-action="still"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#pause"/></svg>Pause live prices</button>
           <p class="menu-title">Your data, saved in this browser</p>
           <div class="menu-grid">
-            <button type="button" class="menu-item" id="syncBtn"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#copy"/></svg>Copy to another device</button>
-            <button type="button" class="menu-item" id="backupExport"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#download"/></svg>Back up to a file</button>
-            <button type="button" class="menu-item" id="backupImport"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#upload"/></svg>Restore a backup</button>
-            <button type="button" class="menu-item" data-action="csv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#table"/></svg>Download table (CSV)</button>
+            <button type="button" class="menu-item" id="syncBtn"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy to another device</button>
+            <button type="button" class="menu-item" id="backupExport"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Back up to a file</button>
+            <button type="button" class="menu-item" id="backupImport"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#upload"/></svg>Restore a backup</button>
+            <button type="button" class="menu-item" data-action="csv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg>Download table (CSV)</button>
           </div>
           <p class="menu-title">Price table</p>
           <div class="menu-grid">
-            <button type="button" class="menu-item" id="densityBtn" data-action="density" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#rows"/></svg>Compact rows</button>
-            <button type="button" class="menu-item" id="tvBtn"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tv"/></svg>Market TV (full screen)</button>
+            <button type="button" class="menu-item" id="densityBtn" data-action="density" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg>Compact rows</button>
+            <button type="button" class="menu-item" id="tvBtn"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tv"/></svg>Market TV (full screen)</button>
           </div>
           <fieldset class="col-picks"><legend>Columns</legend>
             <label><input type="checkbox" data-col="c7" checked /> 7-day change</label>
@@ -160,7 +163,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </details>
     </nav>
     <div class="search-box">
-      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span>
+      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#search"/></svg></span>
       <input type="search" id="searchInput" placeholder="Search coins" aria-label="Search coins by name, ticker or sector, or filter them in plain words" autocomplete="off" />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
     </div>
@@ -172,6 +175,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
           <p><span class="feed-badge" id="badgeBN">BN: INIT</span> Binance</p>
           <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
+          <button type="button" class="action-btn" data-action="still"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#pause"/></svg>Pause live prices</button>
+          <p class="pop-note" id="stillNote" hidden></p>
           <p class="pop-note"><strong id="tickCounter">0</strong> price updates • <strong id="assetCountTop">0</strong> coins • your watchlist stays in your browser</p>
         </div>
       </details>
@@ -179,17 +184,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </div>
   </header>
 
-    <div class="ticker-tape-wrap" aria-hidden="true">
+    <div class="ticker-tape-wrap" aria-hidden="true" tabindex="-1">
       <div class="ticker-tape" id="tickerTape"></div>
     </div>
 
     <main class="container" id="main">
       <section class="hero" aria-labelledby="hero-h">
         <h1 id="hero-h" class="hero-title">Live crypto prices from Coinbase, Binance &amp; Kraken</h1>
-        <p class="hero-sub">Prices straight from the exchanges, updated as often as every second. Privacy-first: no login, no ads, nothing to install, and your watchlist never leaves your browser.</p>
-        <!-- week-fact:start (generated by scripts/build-coin-pages.mjs from content/coin-stats.json — do not edit by hand) -->
-        <p class="hero-fact">In the week to <time datetime="2026-12-26">December 26, 2026</time>, 2 of the 10 largest coins (stablecoins aside) fell. <a href="/coin/strk/">Starknet</a> did best of the 110 tracked here, up 37.45%. <a href="/market/">Weekly report</a></p>
-        <!-- week-fact:end -->
+        <p class="hero-sub">Updated as often as every second. Free, no login, no ads.</p>
         <div class="hero-stats">
           <div class="stat"><span class="stat-label">Market cap</span><span class="stat-val" id="globalMcap">—</span></div>
           <div class="stat"><span class="stat-label" title="Spot USD and USDT markets on Coinbase and Binance, and on Kraken for coins Binance doesn't list">24h volume</span><span class="stat-val" id="globalVol">—</span></div>
@@ -198,17 +200,17 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </div>
       </section>
 
-      <p class="table-hint">Tap <span aria-hidden="true">☆</span><span class="sr-only">the star</span> to watch a coin, its name for charts and tools, or <span aria-hidden="true">⋯</span><span class="sr-only">the more button</span> to set an alert or type what you hold.</p>
+      <p class="table-hint">Tap <span aria-hidden="true">☆</span><span class="sr-only">the star</span> to watch, a name for tools, <span aria-hidden="true">⋯</span><span class="sr-only">the more button</span> for alerts and holdings.</p>
       <div class="chips" id="watchlist" role="group" aria-label="Filter coins">
         <button type="button" class="chip active" data-action="sector" data-sector="ALL" aria-pressed="true">All <span class="count" id="cnt-ALL">0</span></button>
-        <button type="button" class="chip" data-action="sector" data-sector="WATCH" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg>Watchlist <span class="count" id="cnt-WATCH">0</span></button>
-        <button type="button" class="chip" data-action="sector" data-sector="BAG" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bag"/></svg>My holdings <span class="count" id="cnt-BAG">0</span></button>
+        <button type="button" class="chip" data-action="sector" data-sector="WATCH" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg>Watchlist <span class="count" id="cnt-WATCH">0</span></button>
+        <button type="button" class="chip" data-action="sector" data-sector="BAG" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bag"/></svg>My holdings <span class="count" id="cnt-BAG">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="L1" aria-pressed="false">Layer 1 <span class="count" id="cnt-L1">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="AI" aria-pressed="false">AI <span class="count" id="cnt-AI">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="DePIN" aria-pressed="false">DePIN <span class="count" id="cnt-DePIN">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="DeFi" aria-pressed="false">DeFi &amp; RWA <span class="count" id="cnt-DeFi">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="L2" aria-pressed="false">Layer 2 <span class="count" id="cnt-L2">0</span></button>
-        <button type="button" class="chip" data-action="sector" data-sector="Meme" aria-pressed="false">Memes <span class="count" id="cnt-Meme">0</span></button>
+        <button type="button" class="chip" data-action="sector" data-sector="Meme" aria-pressed="false">Meme coins <span class="count" id="cnt-Meme">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="Privacy" aria-pressed="false">Privacy <span class="count" id="cnt-Privacy">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="Gaming" aria-pressed="false">Gaming <span class="count" id="cnt-Gaming">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="Stable" aria-pressed="false">Stablecoins <span class="count" id="cnt-Stable">0</span></button>
@@ -220,9 +222,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div><span class="stat-label">Profit vs your buy price</span><strong id="bagCostPnlVal">—</strong></div>
         <div><span class="stat-label">Watchlist / alerts</span><strong id="watchlistCountVal">0 / 0</strong></div>
         <p class="muted">Type how much you hold in the <em>Holdings</em> column, and your average buy price if you want your profit or loss. It's saved only in this browser.</p>
-        <button type="button" class="action-btn" data-action="reset-bag">Clear holdings</button>
+        <button type="button" class="action-btn btn-danger" data-action="reset-bag">Clear holdings</button>
       </div>
 
+      <h2 class="sr-only">Crypto prices by market cap</h2>
+      <div class="phone-sort">
+        <label for="phoneSort">Sort<select id="phoneSort" class="form-select"><option value="rank+">Market cap</option><option value="change24h-">Biggest 24h gain</option><option value="change24h+">Biggest 24h fall</option><option value="price-">Highest price</option><option value="name+">Name</option></select></label>
+        <span class="muted">Price and 24h change</span>
+      </div>
       <div class="table-wrap" id="prices">
         <table id="cryptoTable">
           <caption class="sr-only">Live cryptocurrency prices, ranked by market cap. Prices shown before live data loads are from December 27, 2026. Select a column header to sort.</caption>
@@ -242,31 +249,31 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
             </tr>
           </thead>
           <tbody id="tableBody">
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">1</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/btc/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-btc" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Bitcoin</span><span class="coin-sym-row"><span class="coin-sym">BTC</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$49,234.20</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$991.11B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">2</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/eth/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-eth" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Ethereum</span><span class="coin-sym-row"><span class="coin-sym">ETH</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$1,578.08</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$193.12B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">3</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/usdt/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-usdt" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Tether</span><span class="coin-sym-row"><span class="coin-sym">USDT</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.9991</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$169.69B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">4</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/usdc/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-usdc" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">USD Coin</span><span class="coin-sym-row"><span class="coin-sym">USDC</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$1.001</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$67.85B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">5</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/bnb/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-bnb" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">BNB</span><span class="coin-sym-row"><span class="coin-sym">BNB</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$466.10</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$61.30B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">6</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/xrp/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-light" src="/coin-icons/sprite.svg?v=e4ff608e95#c-xrp" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">XRP</span><span class="coin-sym-row"><span class="coin-sym">XRP</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.7998</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$47.81B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">7</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/sol/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-sol" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Solana</span><span class="coin-sym-row"><span class="coin-sym">SOL</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$59.63</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$35.58B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">8</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/trx/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-trx" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">TRON</span><span class="coin-sym-row"><span class="coin-sym">TRX</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.2866</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$27.13B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">9</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/hype/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-hype" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Hyperliquid</span><span class="coin-sym-row"><span class="coin-sym">HYPE</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$68.99</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$20.72B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">10</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/zec/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-zec" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Zcash</span><span class="coin-sym-row"><span class="coin-sym">ZEC</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$802.30</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$13.67B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">11</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/doge/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-doge" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Dogecoin</span><span class="coin-sym-row"><span class="coin-sym">DOGE</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.0484</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$7.61B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">12</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/xmr/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-xmr" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Monero</span><span class="coin-sym-row"><span class="coin-sym">XMR</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$385.78</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$7.27B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">13</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/link/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-link" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Chainlink</span><span class="coin-sym-row"><span class="coin-sym">LINK</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$7.772</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$6.05B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">14</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/ada/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-ada" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Cardano</span><span class="coin-sym-row"><span class="coin-sym">ADA</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.1261</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$4.51B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">15</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/dai/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-dai" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Dai</span><span class="coin-sym-row"><span class="coin-sym">DAI</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.9997</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$4.28B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">16</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/xlm/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-dark" src="/coin-icons/sprite.svg?v=e4ff608e95#c-xlm" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Stellar</span><span class="coin-sym-row"><span class="coin-sym">XLM</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.1150</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$4.11B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">17</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/bch/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-bch" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Bitcoin Cash</span><span class="coin-sym-row"><span class="coin-sym">BCH</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$184.40</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$3.71B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">18</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/ltc/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-ltc" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Litecoin</span><span class="coin-sym-row"><span class="coin-sym">LTC</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$41.83</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$3.26B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">19</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/near/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-near" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">NEAR Protocol</span><span class="coin-sym-row"><span class="coin-sym">NEAR</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$2.225</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.93B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">20</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/uni/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-uni" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Uniswap</span><span class="coin-sym-row"><span class="coin-sym">UNI</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$4.508</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.84B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">21</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/avax/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-avax" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Avalanche</span><span class="coin-sym-row"><span class="coin-sym">AVAX</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$5.725</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.56B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">22</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/sui/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-sui" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Sui</span><span class="coin-sym-row"><span class="coin-sym">SUI</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.5629</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.34B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">23</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/tao/"><span class="coin-avatar" aria-hidden="true">TAO</span><span class="coin-main"><span class="coin-name">Bittensor</span><span class="coin-sym-row"><span class="coin-sym">TAO</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$182.80</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.17B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">24</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/hbar/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-light" src="/coin-icons/sprite.svg?v=e4ff608e95#c-hbar" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Hedera</span><span class="coin-sym-row"><span class="coin-sym">HBAR</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.0463</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.05B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
-<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">25</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/gram/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=e4ff608e95#c-gram" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Gram (formerly Toncoin)</span><span class="coin-sym-row"><span class="coin-sym">GRAM</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.7190</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.04B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">1</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/btc/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-btc" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Bitcoin</span><span class="coin-sym-row"><span class="coin-sym">BTC</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$49,234.20</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$991.11B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">2</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/eth/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-eth" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Ethereum</span><span class="coin-sym-row"><span class="coin-sym">ETH</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$1,578.08</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$193.12B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">3</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/usdt/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-usdt" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Tether</span><span class="coin-sym-row"><span class="coin-sym">USDT</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.9991</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$169.69B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">4</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/usdc/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-usdc" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">USD Coin</span><span class="coin-sym-row"><span class="coin-sym">USDC</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$1.001</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$67.85B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">5</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/bnb/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-bnb" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">BNB</span><span class="coin-sym-row"><span class="coin-sym">BNB</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$466.10</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$61.30B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">6</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/xrp/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-light" src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-xrp" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">XRP</span><span class="coin-sym-row"><span class="coin-sym">XRP</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.7998</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$47.81B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">7</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/sol/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-sol" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Solana</span><span class="coin-sym-row"><span class="coin-sym">SOL</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$59.63</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$35.58B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">8</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/trx/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-trx" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">TRON</span><span class="coin-sym-row"><span class="coin-sym">TRX</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.2866</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$27.13B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">9</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/hype/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-hype" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Hyperliquid</span><span class="coin-sym-row"><span class="coin-sym">HYPE</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$68.99</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$20.72B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">10</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/zec/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-zec" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Zcash</span><span class="coin-sym-row"><span class="coin-sym">ZEC</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$802.30</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$13.67B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">11</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/doge/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-doge" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Dogecoin</span><span class="coin-sym-row"><span class="coin-sym">DOGE</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.0484</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$7.61B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">12</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/xmr/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-xmr" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Monero</span><span class="coin-sym-row"><span class="coin-sym">XMR</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$385.78</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$7.27B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">13</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/link/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-link" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Chainlink</span><span class="coin-sym-row"><span class="coin-sym">LINK</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$7.772</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$6.05B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">14</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/ada/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-ada" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Cardano</span><span class="coin-sym-row"><span class="coin-sym">ADA</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.1261</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$4.51B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">15</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/dai/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-dai" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Dai</span><span class="coin-sym-row"><span class="coin-sym">DAI</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.9997</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$4.28B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">16</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/xlm/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-dark" src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-xlm" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Stellar</span><span class="coin-sym-row"><span class="coin-sym">XLM</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.1150</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$4.11B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">17</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/bch/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-bch" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Bitcoin Cash</span><span class="coin-sym-row"><span class="coin-sym">BCH</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$184.40</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$3.71B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">18</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/ltc/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-ltc" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Litecoin</span><span class="coin-sym-row"><span class="coin-sym">LTC</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$41.83</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$3.26B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">19</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/near/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-near" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">NEAR Protocol</span><span class="coin-sym-row"><span class="coin-sym">NEAR</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$2.225</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.93B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">20</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/uni/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-uni" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Uniswap</span><span class="coin-sym-row"><span class="coin-sym">UNI</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$4.508</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.84B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">21</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/avax/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-avax" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Avalanche</span><span class="coin-sym-row"><span class="coin-sym">AVAX</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$5.725</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.56B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">22</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/sui/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-sui" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Sui</span><span class="coin-sym-row"><span class="coin-sym">SUI</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.5629</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.34B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">23</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/tao/"><span class="coin-avatar" aria-hidden="true">T</span><span class="coin-main"><span class="coin-name">Bittensor</span><span class="coin-sym-row"><span class="coin-sym">TAO</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$182.80</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.17B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">24</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/hbar/"><span class="coin-avatar has-logo" aria-hidden="true"><img class="mono-light" src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-hbar" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Hedera</span><span class="coin-sym-row"><span class="coin-sym">HBAR</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.0463</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.05B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
+<tr class="snap-row"><td class="col-center col-star"></td><td class="col-center col-rank">25</td><td class="col-left col-coin"><a class="coin-cell" href="/coin/gram/"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sprite.svg?v=0ccc1c05c1#c-gram" alt="" width="20" height="20" loading="lazy" decoding="async" /></span><span class="coin-main"><span class="coin-name">Gram (formerly Toncoin)</span><span class="coin-sym-row"><span class="coin-sym">GRAM</span><span class="ex-badge">…</span></span></span></a></td><td class="col-price is-stale">$0.7190</td><td class="col-chg"><span class="chg-pill">—</span></td><td class="hide-mobile"><span class="muted">—</span></td><td class="col-center hide-mobile col-spark"></td><td class="hide-mobile">$2.04B</td><td class="hide-tablet muted">—</td><td class="col-bag"></td><td class="col-center col-more"></td></tr>
           </tbody>
         </table>
       </div>
@@ -274,8 +281,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="table-footer">
         <span class="muted">Showing <strong id="showingCount">0</strong> coins</span>
         <span class="table-footer-actions">
-          <button type="button" class="action-btn btn-accent" id="showAllBtn" data-action="show-all" hidden>Show all coins</button>
-          <button type="button" class="action-btn" data-action="expand">+ Show ~100 more Binance pairs</button>
+          <button type="button" class="action-btn" id="showAllBtn" data-action="show-all" hidden>Show all coins</button>
+          <button type="button" class="action-btn" data-action="expand">Show more coins from Binance</button>
         </span>
       </div>
 
@@ -292,10 +299,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </div>
         </div>
         <div class="mover-cards" id="moversList"><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div><div class="mover-card skeleton" aria-hidden="true"></div></div>
+        <!-- week-fact:start (generated by scripts/build-coin-pages.mjs from content/coin-stats.json — do not edit by hand) -->
+        <p class="hero-fact">In the week to <time datetime="2026-12-26">December 26, 2026</time>, 2 of the 10 largest coins (stablecoins aside) fell. <a href="/coin/strk/">Starknet</a> did best of the 110 tracked here, up 37.45%. <a href="/market/">Weekly report</a></p>
+        <!-- week-fact:end -->
       </section>
 
-      <section class="page-section alerts" id="alerts" aria-labelledby="alerts-h" data-lazy-script="/assets/receipts.min.js?v=74604eb979">
-        <h2 id="alerts-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg>Price alerts</h2>
+      <section class="page-section alerts" id="alerts" aria-labelledby="alerts-h" data-lazy-script="/assets/receipts.min.js?v=312b164476">
+        <h2 id="alerts-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg>Price alerts</h2>
         <p>Pick a coin and a price. You get a beep and a notification when the coin crosses it. No account needed.</p>
         <div class="alert-grid">
           <div>
@@ -348,51 +358,67 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
       <section class="gaps" aria-labelledby="gaps-h">
         <div class="section-head"><h2 id="gaps-h">Crypto price difference between exchanges <span class="muted">· live</span></h2></div>
-        <p class="gap-note">The same coin can cost a little more on one exchange than another. These are the widest gaps between Coinbase and Binance right now (Kraken for coins Binance doesn't list), from quotes less than a minute old (Binance's USDT prices converted at Coinbase's USDT price). Fees and transfer times aren't included; this is a price comparison, not trading advice. <span class="muted">Updated <span id="gapTime">—</span></span></p>
-        <ol class="gap-list" id="gapList"><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li></ol>
+        <p class="gap-note">The widest gaps right now between Coinbase, Binance and Kraken, before fees. <span class="muted">Updated <span id="gapTime">—</span></span></p>
+        <ol class="gap-list" id="gapList"><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li><li class="gap-row gap-wait" aria-hidden="true"><span class="gap-sym">—</span><span class="gap-mid"></span><span class="gap-pct">—</span></li></ol>
+        <details class="fold">
+          <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#help"/></svg><h3>How the gaps are measured</h3></summary>
+          <div class="fold-in"><p>The same coin can cost a little more on one exchange than another. These are the widest gaps between Coinbase and Binance right now (Kraken for coins Binance doesn't list), from quotes less than a minute old (Binance's USDT prices converted at Coinbase's USDT price). Prices under $0.0001 that an exchange rounds to one or two digits are left out. Fees and transfer times aren't included; this is a price comparison, not trading advice.</p></div>
+        </details>
       </section>
 
-      <link rel="stylesheet" href="/assets/liq.min.css?v=24432a992f" />
+      <link rel="stylesheet" href="/assets/liq.min.css?v=75ef8670a4" />
       <section class="liq" id="liqBox" aria-labelledby="liq-h">
         <div class="section-head"><h2 id="liq-h">Crypto liquidations <span class="muted">· live</span></h2></div>
-        <p class="liq-note">When a leveraged futures trade loses too much, the exchange closes it by force. These are the forced closes Kraken, OKX, Bybit and Binance publish, as they happen, in US dollars. The Rekt scale works like an earthquake magnitude: 5.0 is $100K closed within one minute, 6.0 is $1M, 7.0 is $10M. Exchanges don't publish every liquidation, so treat the totals as a floor.</p>
+        <p class="liq-note">Futures trades closed by force, as four exchanges publish them, in US dollars. Counted from when this section came on screen. Exchanges don't publish every one, so the real total is higher.</p>
         <div class="liq-stats">
-          <div class="liq-stat"><span class="liq-label">Rekt scale, last minute</span><span class="liq-num" id="liqMag">—</span><span class="liq-sub" id="liqMagUsd">Starts when you scroll here</span></div>
+          <div class="liq-stat"><span class="liq-label">Last minute (Rekt scale)</span><span class="liq-num" id="liqMag">—</span><span class="liq-sub" id="liqMagUsd">Starts when you scroll here</span></div>
           <div class="liq-stat"><span class="liq-label">Biggest minute so far</span><span class="liq-num" id="liqBest">—</span><span class="liq-sub" id="liqBestUsd">None yet</span></div>
-          <div class="liq-stat liq-sides"><span class="liq-label">Closed so far</span><span class="liq-pair"><span class="liq-l-txt">Longs <b id="liqLong">—</b></span><span class="liq-s-txt">Shorts <b id="liqShort">—</b></span></span><span class="liq-split" id="liqSplit" role="img" aria-label="No forced closes yet"></span></div>
+          <div class="liq-stat liq-sides"><span class="liq-label">Closed so far</span><span class="liq-pair"><span class="liq-l-txt"><span>Longs (bets on a rise)</span> <b id="liqLong">—</b></span><span class="liq-s-txt"><span>Shorts (bets on a fall)</span> <b id="liqShort">—</b></span></span><span class="liq-split" id="liqSplit" role="img" aria-label="No forced closes yet"></span></div>
         </div>
-        <ol class="liq-tape" id="liqTape" aria-live="off"><li class="liq-row liq-wait">The stream starts when this section is on screen.</li></ol>
         <p class="liq-feeds muted" id="liqFeeds">Not started.</p>
+        <details class="fold">
+          <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3>Show each forced close as it happens</h3></summary>
+          <div class="fold-in">
+          <ol class="liq-tape" id="liqTape" aria-live="off"><li class="liq-row liq-wait">The stream starts when this section is on screen.</li></ol>
+          </div>
+        </details>
+        <details class="fold">
+          <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#help"/></svg><h3>What the Rekt scale means</h3></summary>
+          <div class="fold-in">
+          <p>When a leveraged futures trade loses too much, the exchange closes it by force. The Rekt scale works like an earthquake magnitude: 5.0 is $100K closed within one minute, 6.0 is $1M, 7.0 is $10M. Exchanges don't publish every liquidation, so treat the totals as a floor.</p>
+          </div>
+        </details>
       </section>
 
       <!-- bell-brief:start (generated by scripts/build-coin-pages.mjs from content/bell.json — do not edit by hand) -->
-      <link rel="stylesheet" href="/assets/bell.min.css?v=2d4d643c6f" />
+      <link rel="stylesheet" href="/assets/bell.min.css?v=4354ab574a" />
       <section class="bell-box" id="bell-brief" aria-labelledby="bell-h" data-cutoff="2026-12-24T18:05:00.000Z" data-btc="49238.7" data-next='[{&quot;edition&quot;:&quot;open&quot;,&quot;at&quot;:&quot;2026-12-28T14:25:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;close&quot;,&quot;at&quot;:&quot;2026-12-28T21:05:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;open&quot;,&quot;at&quot;:&quot;2026-12-29T14:25:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;close&quot;,&quot;at&quot;:&quot;2026-12-29T21:05:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;open&quot;,&quot;at&quot;:&quot;2026-12-30T14:25:00.000Z&quot;,&quot;early&quot;:false},{&quot;edition&quot;:&quot;close&quot;,&quot;at&quot;:&quot;2026-12-30T21:05:00.000Z&quot;,&quot;early&quot;:false}]'>
         <div class="bell-head">
-          <h2 id="bell-h"><span class="bell-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#landmark"/></svg></span>Bell Brief <span class="muted bell-ed">Early closing bell, Thu, Dec 24</span></h2>
-          <p class="bell-clock"><span id="bellNext">Next: opening bell, Dec 28, 9:25 am ET</span><span class="bell-bar" aria-hidden="true"><span id="bellBar"></span></span></p>
+          <h2 id="bell-h"><span class="bell-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#landmark"/></svg></span>Bell Brief: US reports that can move crypto <span class="muted bell-ed">Early closing bell, Thu, Dec 24</span></h2>
+          <p class="bell-clock"><span id="bellNext">Next: opening bell, Dec 28, 9:25 AM ET</span><span class="bell-bar" aria-hidden="true"><span id="bellBar"></span></span></p>
         </div>
-        <p class="bell-lede">Up to three official releases most likely to move crypto, published 5 minutes before the NYSE opening bell and 5 minutes after the close (this edition: Dec 24, 1:05 pm ET).</p>
+        <p class="bell-lede">Up to three official releases most likely to move crypto, published 5 minutes before the NYSE opening bell and 5 minutes after the close (this edition: Dec 24, 1:05 PM ET).</p>
         <ol class="bell-list">
           <li class="bell-item" style="--i:0">
             <span class="bell-rank" aria-hidden="true">1</span>
             <span class="bell-body"><a class="bell-title" href="https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026" rel="noopener">Personal Income and Outlays, November 2026</a>
-              <span class="bell-meta">Bureau of Economic Analysis · <time datetime="2026-12-23T13:30:00.000Z">Dec 23, 8:30 am ET</time></span></span>
-            <span class="bell-move muted">BTC —</span>
+              <span class="bell-meta">Bureau of Economic Analysis · <time datetime="2026-12-23T13:30:00.000Z">Dec 23, 8:30 AM ET</time></span></span>
+            
           </li>
           <li class="bell-item" style="--i:1">
             <span class="bell-rank" aria-hidden="true">2</span>
             <span class="bell-body"><a class="bell-title" href="https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd" rel="noopener">GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026</a>
-              <span class="bell-meta">Bureau of Economic Analysis · <time datetime="2026-12-23T13:30:00.000Z">Dec 23, 8:30 am ET</time></span></span>
-            <span class="bell-move muted">BTC —</span>
+              <span class="bell-meta">Bureau of Economic Analysis · <time datetime="2026-12-23T13:30:00.000Z">Dec 23, 8:30 AM ET</time></span></span>
+            
           </li>
           <li class="bell-item" style="--i:2">
             <span class="bell-rank" aria-hidden="true">3</span>
             <span class="bell-body"><a class="bell-title" href="https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm" rel="noopener">Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect</a>
-              <span class="bell-meta">Federal Reserve · Banking and Consumer Regulatory Policy · <time datetime="2026-12-21T21:00:00.000Z">Dec 21, 4:00 pm ET</time></span></span>
-            <span class="bell-move muted">BTC —</span>
+              <span class="bell-meta">Federal Reserve · Banking and Consumer Regulatory Policy · <time datetime="2026-12-21T21:00:00.000Z">Dec 21, 4:00 PM ET</time></span></span>
+            
           </li>
         </ol>
+        <p class="bell-meta">Bitcoin's move wasn't recorded for these releases.</p>
         <p class="bell-live"><span>BTC at this bell: $49,238.70 (Coinbase)</span><span>Since then: <span id="bellSince">—</span></span></p>
         <details class="bell-how">
           <summary>How the Bell Brief is chosen</summary>
@@ -403,29 +429,29 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
       <section class="flash-box" aria-labelledby="flash-h">
         <div class="section-head">
-          <h2 id="flash-h">Newsflash <span class="muted">· live, from exchange prices</span></h2>
+          <h2 id="flash-h">Unusual price moves <span class="muted">· live</span></h2>
         </div>
         <ol class="flash-list" id="flashList" aria-live="polite"><li class="flash-empty">Watching every coin for sharp moves against the market and new 24-hour highs or lows.</li></ol>
-        <p class="disclaimer">Newsflash lines are computed automatically from live Coinbase, Binance and Kraken prices while this page is open, and from Coinbase's public market list (checked at most every 6 hours): measured facts, not news reports or advice.</p>
+        <p class="disclaimer">These lines are computed automatically from live Coinbase, Binance and Kraken prices while this page is open, and from Coinbase's public market list (checked at most every 6 hours): measured facts, not news reports or advice.</p>
       </section>
 
       <!-- claim-check:start (generated by scripts/build-coin-pages.mjs, same markup as coin pages — do not edit by hand) -->
-    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=06d09e65cf">
+    <section class="page-section claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=22faa59066" data-core="/assets/claim.min.js?v=06d09e65cf">
       <h2 id="claim-h">Fact-check a crypto price claim</h2>
       <form class="tm-form claim-form" id="claimForm">
-        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="SOL is up 300% this year" required /></label>
-        <button type="submit" class="action-btn btn-accent">Check</button>
+        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="For example: SOL is up 300% this year" required /></label>
+        <button type="submit" class="action-btn">Check this claim</button>
       </form>
       <div class="claim-out" id="claimOut" aria-live="polite">
-        <p class="claim-verdict" id="claimVerdict">—</p>
-        <p class="tm-line claim-read" id="claimRead">Try “SOL is up 300% this year” or “BTC never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
-        <table class="history-table claim-table"><caption class="sr-only">Closes the answer uses</caption><tbody>
+        <p class="claim-verdict" id="claimVerdict" hidden></p>
+        <p class="tm-line claim-read" id="claimRead">You can also try “BTC never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
+        <table class="history-table claim-table" id="claimTable" hidden><caption class="sr-only">Closes the answer uses</caption><tbody>
           <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
           <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
           <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
           <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
         </tbody></table>
-        <p class="tm-line claim-range" id="claimRange">Cherry-pick check: the same claim from every start date up to 15 days either side.</p>
+        <p class="tm-line claim-range" id="claimRange" hidden></p>
       </div>
       <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
     </section>
@@ -436,69 +462,51 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <h2 id="feats-h">Free crypto tools and how to use them</h2>
         <h3>Market pages <span class="muted">also in the menu</span></h3>
         <ul class="feat-grid">
-          <li><a class="feat" href="/heatmap/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg></span><strong>Market heatmap</strong><span class="feat-txt">See the whole market. Tap a box to open it.</span></a></li>
-          <li><a class="feat" href="/market/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg></span><strong>Weekly report</strong><span class="feat-txt">Every Monday: what rose, fell and led.</span></a></li>
-          <li><a class="feat" href="/compare/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg></span><strong>Compare coins</strong><span class="feat-txt">Pick two coins to see which did better.</span></a></li>
-          <li><a class="feat" href="/race/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg></span><strong>Coin Race</strong><span class="feat-txt">Pick up to six coins and watch who gains.</span></a></li>
-          <li><a class="feat" href="/convert/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg></span><strong>Converter</strong><span class="feat-txt">Type an amount in any coin or currency.</span></a></li>
-          <li><a class="feat" href="/widgets/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg></span><strong>Website widget</strong><span class="feat-txt">Pick coins, copy the HTML to your site.</span></a></li>
+          <li><a class="feat" href="/heatmap/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#heatmap"/></svg></span><strong>Market heatmap</strong><span class="feat-txt">See the whole market. Tap a box to open it.</span></a></li>
+          <li><a class="feat" href="/market/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg></span><strong>Weekly report</strong><span class="feat-txt">Every Monday: what rose, fell and led.</span></a></li>
+          <li><a class="feat" href="/compare/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg></span><strong>Compare coins</strong><span class="feat-txt">Pick two coins to see which did better.</span></a></li>
+          <li><a class="feat" href="/race/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#race"/></svg></span><strong>Coin Race</strong><span class="feat-txt">Pick up to six coins and watch who gains.</span></a></li>
+          <li><a class="feat" href="/convert/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg></span><strong>Converter</strong><span class="feat-txt">Type an amount in any coin or currency.</span></a></li>
+          <li><a class="feat" href="/widgets/"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg></span><strong>Free website widget</strong><span class="feat-txt">Pick coins, copy the HTML to your site.</span></a></li>
         </ul>
         <h3>Live on this page <span class="muted">scroll up, or tap one</span></h3>
         <ul class="feat-grid">
-          <li><a class="feat" href="#gaps-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#gap"/></svg></span><strong>Exchange price gaps</strong><span class="feat-txt">Where one coin costs more than elsewhere.</span></a></li>
-          <li><a class="feat" href="#liqBox"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bolt"/></svg></span><strong>Live liquidations</strong><span class="feat-txt">Futures bets closed by force, live.</span></a></li>
-          <li><a class="feat" href="#bell-brief"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#landmark"/></svg></span><strong>Bell Brief</strong><span class="feat-txt">US releases that can move crypto.</span></a></li>
-          <li><a class="feat" href="#flash-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#flash"/></svg></span><strong>Newsflash</strong><span class="feat-txt">Sharp moves and new 24-hour highs or lows.</span></a></li>
-          <li><a class="feat" href="#claim"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#check"/></svg></span><strong>Fact-check a claim</strong><span class="feat-txt">Type a claim: True, False or Depends.</span></a></li>
-          <li><a class="feat" href="#prices"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span><strong>Search in plain words</strong><span class="feat-txt">Type “AI coins up 5% today” in the box.</span></a></li>
-          <li><button type="button" class="feat" data-action="pip"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#popout"/></svg></span><strong>Pop-out ticker</strong><span class="feat-txt">Live prices on top of your other windows.</span></button></li>
+          <li><a class="feat" href="#gaps-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#gap"/></svg></span><strong>Exchange price gaps</strong><span class="feat-txt">Where one coin costs more than elsewhere.</span></a></li>
+          <li><a class="feat" href="#liqBox"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bolt"/></svg></span><strong>Live liquidations</strong><span class="feat-txt">Futures bets closed by force, live.</span></a></li>
+          <li><a class="feat" href="#bell-brief"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#landmark"/></svg></span><strong>Bell Brief</strong><span class="feat-txt">US releases that can move crypto.</span></a></li>
+          <li><a class="feat" href="#flash-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flash"/></svg></span><strong>Unusual moves</strong><span class="feat-txt">Sharp moves and new 24-hour highs or lows.</span></a></li>
+          <li><a class="feat" href="#claim"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg></span><strong>Fact-check a claim</strong><span class="feat-txt">Type a claim: True, False or Depends.</span></a></li>
+          <li><a class="feat" href="#prices"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#search"/></svg></span><strong>Search in plain words</strong><span class="feat-txt">Type “AI coins up 5% today” in the box.</span></a></li>
+          <li><button type="button" class="feat" data-action="pip"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#popout"/></svg></span><strong>Pop-out ticker</strong><span class="feat-txt">Live prices on top of your other windows.</span></button></li>
         </ul>
         <h3>On every coin's page <span class="muted">tap one to see it on Bitcoin's</span></h3>
         <ul class="feat-grid">
-          <li><a class="feat" href="/coin/btc/#price-alert"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg></span><strong>Price alert</strong><span class="feat-txt">Type a price and get told when it's hit.</span></a></li>
-          <li><a class="feat" href="/coin/btc/#ex-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#exchange"/></svg></span><strong>Exchange prices</strong><span class="feat-txt">One coin on Coinbase, Binance and Kraken.</span></a></li>
-          <li><a class="feat" href="/coin/btc/#spikes-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#spike"/></svg></span><strong>Spike check</strong><span class="feat-txt">Did a jump happen on every exchange?</span></a></li>
-          <li><a class="feat" href="/coin/btc/#flow-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#flow"/></svg></span><strong>Buyers vs sellers</strong><span class="feat-txt">Above 50% means buyers took more.</span></a></li>
-          <li><a class="feat" href="/coin/btc/#depth-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#cost"/></svg></span><strong>Big-order cost</strong><span class="feat-txt">Type an order size to see its real price.</span></a></li>
-          <li><a class="feat" href="/coin/btc/#walls-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#walls"/></svg></span><strong>Order book walls</strong><span class="feat-txt">Where the biggest orders are waiting.</span></a></li>
-          <li><a class="feat" href="/coin/btc/#moves-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#calendar"/></svg></span><strong>Busy hours</strong><span class="feat-txt">The hours when a coin usually moves most.</span></a></li>
-          <li><a class="feat" href="/coin/btc/#moment-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#clock"/></svg></span><strong>Price at any minute</strong><span class="feat-txt">Pick a past minute to see each price.</span></a></li>
-          <li><a class="feat" href="/coin/btc/#tm-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#back"/></svg></span><strong>What if I’d bought</strong><span class="feat-txt">Pick an amount and a past date.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#price-alert"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg></span><strong>Price alert</strong><span class="feat-txt">Type a price and get told when it's hit.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#ex-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#exchange"/></svg></span><strong>Exchange prices</strong><span class="feat-txt">One coin on Coinbase, Binance and Kraken.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#spikes-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg></span><strong>Spike check</strong><span class="feat-txt">Did a jump happen on every exchange?</span></a></li>
+          <li><a class="feat" href="/coin/btc/#flow-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg></span><strong>Buyers vs sellers</strong><span class="feat-txt">Above 50% means buyers took more.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#depth-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg></span><strong>Big-order cost</strong><span class="feat-txt">Type an order size to see its real price.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#walls-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg></span><strong>Order book walls</strong><span class="feat-txt">Where the biggest orders are waiting.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#moves-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg></span><strong>Busy hours</strong><span class="feat-txt">The hours when a coin usually moves most.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#moment-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg></span><strong>Price at any minute</strong><span class="feat-txt">Pick a past minute to see each price.</span></a></li>
+          <li><a class="feat" href="/coin/btc/#tm-h"><span class="feat-ico"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg></span><strong>What if I’d bought</strong><span class="feat-txt">Pick an amount and a past date.</span></a></li>
         </ul>
       </section>
       <!-- tools:end -->
 
-      <section class="page-section prose" aria-labelledby="how-h">
-        <h2 id="how-h">How CryptoPriceTicker.com works</h2>
-        <div class="methodology-grid">
-          <div>
-            <h3>Straight from the exchanges</h3>
-            <p>Your browser opens WebSocket connections to <strong>Coinbase</strong>, <strong>Binance</strong> and <strong>Kraken</strong> and shows new prices as they arrive: about once a second from Binance, every five seconds from Coinbase, and trade by trade from Kraken. On wider screens, a small CB, BN or KR badge on each row shows which exchange sent the latest price.</p>
-          </div>
-          <div>
-            <h3>Market cap, volume &amp; depth</h3>
-            <p>Market cap is the live price × circulating supply (supply data last refreshed <span id="registryDate">recently</span>). Volume is the 24h total of the coin's USD/USDT markets on Coinbase and Binance; Kraken counts for coins Binance doesn't list. Each coin's details panel and page show real order-book depth within ±2% of the price, measured live from Binance.</p>
-          </div>
-          <div>
-            <h3>Privacy-first by design</h3>
-            <p>No account and no ads. Your watchlist, holdings and alerts are saved only in this browser, unless you turn on alerts with the site closed: then your browser's push address and each alert's coin and price are kept on our server until the alert is sent. A sync link copies your watchlist and quantities to another device, and anyone with that link can see them.</p>
-          </div>
-          <div id="history">
-            <h3>Back and live since October 2026</h3>
-            <p>The original CryptoPriceTicker.com went offline in 2022. Its owner relaunched it on October 23, 2026 as a new, privacy-first live price site with <a href="https://github.com/usaflees/cpt">public source code</a>. It is maintained and updated every week; see the <a href="/about/#history-h">history</a>.</p>
-          </div>
-        </div>
-      </section>
-
       <section class="page-section prose faq" id="faq" aria-labelledby="faq-h">
-        <h2 id="faq-h">Frequently asked questions</h2>
+        <h2 id="faq-h">How it works, and common questions</h2>
         <details>
           <summary>Are these prices real-time?</summary>
-          <p>Yes. Prices update from the exchanges' public WebSocket feeds: about once a second from Binance, every five seconds from Coinbase. If a feed disconnects, its badge under <strong>Live</strong> at the top switches to RETRY and it reconnects automatically.</p>
+          <p>Yes. Your browser connects straight to <strong>Coinbase</strong>, <strong>Binance</strong> and <strong>Kraken</strong> (over WebSocket) and shows new prices as they arrive: about once a second from Binance, every five seconds from Coinbase, and trade by trade from Kraken. On a computer, a small badge on each row names the exchange that sent the latest price (CB, BN or KR). If a feed disconnects, its badge under <strong>Live</strong> at the top switches to RETRY and it reconnects automatically.</p>
         </details>
         <details>
           <summary>Why is a coin's price slightly different on each exchange?</summary>
           <p>Every exchange has its own order book, so prices differ a little; Binance also quotes in USDT rather than US dollars. Tap <span aria-hidden="true">⋯</span> next to a coin, or open its page, to see each exchange's price and the cross-exchange spread.</p>
+        </details>
+        <details>
+          <summary>How are market cap, volume and depth worked out?</summary>
+          <p>Market cap is the live price × circulating supply (supply data last refreshed <span id="registryDate">recently</span>). Volume is the 24h total of the coin's USD/USDT markets on Coinbase and Binance; Kraken counts for coins Binance doesn't list. Each coin's details panel and page show real order-book depth within ±2% of the price, measured live from Binance.</p>
         </details>
         <details>
           <summary>How do price alerts work?</summary>
@@ -506,7 +514,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </details>
         <details>
           <summary>Can I add a live crypto ticker to my own website?</summary>
-          <p>Yes, for free. Open <strong>Menu</strong> and choose <a href="/widgets/">Website widget</a> to pick a scrolling bar, a card grid or a single-coin card, then paste the HTML snippet into your page. The widget runs in its own frame, so it adds no scripts to your site.</p>
+          <p>Yes, for free. Open <strong>Menu</strong> and choose <a href="/widgets/">Free website widget</a> to pick a scrolling bar, a card grid or a single-coin card, then paste the HTML snippet into your page. The widget runs in its own frame, so it adds no scripts to your site.</p>
         </details>
         <details>
           <summary>Can I keep a crypto ticker on my desktop?</summary>
@@ -515,6 +523,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <details>
           <summary>Can I see crypto prices in EUR, GBP, INR and more?</summary>
           <p>Yes. Pick a currency from the list at the top: EUR, GBP, CAD, AUD, JPY, INR, BRL or KRW, or BTC, ETH and SOL. Prices are still streamed in US dollars and converted at Coinbase's public reference rates, fetched when the page loads. The <a href="/convert/">crypto converter</a> covers 20 currencies.</p>
+        </details>
+        <details>
+          <summary>What do you know about me?</summary>
+          <p>No account and no ads. Google Analytics and Cloudflare count page views, and Google's cookies are set only if you accept them. Your watchlist, holdings and alerts are saved only in this browser, unless you turn on alerts with the site closed: then your browser's push address and each alert's coin and price are kept on our server until the alert is sent. A sync link copies your watchlist and quantities to another device, and anyone with that link can see them. A claim you type into Fact-check goes to our server to be checked. More under <a href="/about/#privacy-h">Privacy</a>.</p>
+        </details>
+        <details id="history">
+          <summary>Who runs CryptoPriceTicker.com, and since when?</summary>
+          <p>The original CryptoPriceTicker.com went offline in 2022. Its owner relaunched it on October 23, 2026 as a new, privacy-first live price site with <a href="https://github.com/usaflees/cpt">public source code</a>. It is maintained and updated every week; see the <a href="/about/#history-h">history</a>.</p>
         </details>
         <details>
           <summary>Is this investment advice?</summary>
@@ -541,6 +557,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
       <nav class="page-section" aria-labelledby="compare-h">
         <h2 id="compare-h">Compare coins: price and performance</h2>
+        <p><a class="action-btn" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg>Compare any two coins</a></p>
+        <details class="fold">
+          <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><span>Show every comparison page</span></summary>
+          <div class="fold-in">
         <div class="coin-index">
 <!-- compare-index:start (generated by scripts/build-coin-pages.mjs — do not edit by hand) -->
           <a href="/compare/btc-vs-eth/">Bitcoin vs Ethereum</a>
@@ -565,10 +585,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/compare/usdt-vs-usdc/">Tether vs USD Coin</a>
 <!-- compare-index:end -->
         </div>
+          </div>
+        </details>
       </nav>
 
       <nav class="page-section" aria-labelledby="coins-h">
-        <h2 id="coins-h">Live price pages</h2>
+        <h2 id="coins-h">All coin price pages</h2>
         <div class="coin-index" id="coinIndex">
 <!-- coin-index:start (generated by scripts/build-coin-pages.mjs — do not edit by hand) -->
           <a href="/coin/btc/">Bitcoin (BTC)</a>
@@ -691,13 +713,15 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </nav>
     </main>
 
-    <footer class="container site-footer" style="padding-top:0">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
-        <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" />CryptoPriceTicker.com — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Crypto converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
-        <span class="kbd-hint">Shortcut: press <kbd>/</kbd> to search</span>
-      </div>
-      <p class="disclaimer">Not financial advice. Prices come from Coinbase, Binance and Kraken public market-data feeds and may be delayed or inaccurate.</p>
-    </footer>
+    <footer class="container site-footer">
+    <p><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" />CryptoPriceTicker.com: live crypto prices from Coinbase, Binance and Kraken. No login, no ads.</p>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="menu-title">Tools</p><ul><li><a href="/heatmap/">Market heatmap</a></li><li><a href="/market/">Weekly report</a></li><li><a href="/compare/">Compare coins</a></li><li><a href="/race/">Coin Race</a></li><li><a href="/convert/">Converter</a></li><li><a href="/widgets/">Free website widget</a></li></ul></div>
+      <div><p class="menu-title">Coin lists</p><ul><li><a href="/sector/layer-1/">Layer 1</a></li><li><a href="/sector/layer-2/">Layer 2</a></li><li><a href="/sector/ai/">AI</a></li><li><a href="/sector/depin/">DePIN</a></li><li><a href="/sector/defi/">DeFi &amp; real-world assets</a></li><li><a href="/sector/privacy/">Privacy</a></li><li><a href="/sector/gaming/">Gaming</a></li><li><a href="/sector/memecoins/">Memecoins</a></li><li><a href="/sector/stablecoins/">Stablecoins</a></li></ul></div>
+      <div><p class="menu-title">Site</p><ul><li><a href="/about/">About and data</a></li><li><a href="/trust/">Trust and safety</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/brand/">Brand kit</a></li><li><a href="https://github.com/usaflees/cpt">Public source code</a></li><li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li></ul></div>
+    </nav>
+    <p class="disclaimer">Not financial advice. Prices come from the exchanges' public feeds and may be delayed or wrong.</p>
+  </footer>
   </div>
 </body>
 </html>

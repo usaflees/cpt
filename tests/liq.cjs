@@ -80,6 +80,7 @@ async function fill(p, r, extra = 0) {
   p.on('console', m => { if (m.type() === 'error') issues.push(`console: ${m.text()}`); });
   await p.goto(B + '/'); await p.waitForTimeout(2500);
   check(!r.opened.length, `opened before the box came into view: ${r.opened.join(',')}`);
+  await p.evaluate(() => { document.getElementById('liqTape').closest('details').open = true; });
   const h0 = await p.evaluate(() => document.getElementById('liqBox').offsetHeight);
   await p.locator('#liqBox').scrollIntoViewIfNeeded();
   await fill(p, r);
@@ -121,6 +122,7 @@ async function fill(p, r, extra = 0) {
     const mr = await rig(mc); const m = await mc.newPage();
     m.on('pageerror', e => issues.push(`${w} pageerror: ${e.message}`));
     await m.goto(B + '/'); await m.waitForTimeout(1500);
+    await m.evaluate(() => { document.getElementById('liqTape').closest('details').open = true; });
     const m0 = await m.evaluate(() => document.getElementById('liqBox').offsetHeight);
     await m.locator('#liqBox').scrollIntoViewIfNeeded();
     await fill(m, mr, 3);
@@ -130,7 +132,7 @@ async function fill(p, r, extra = 0) {
     check(mm.over <= 0, `sideways scroll at ${w} px: ${mm.over} px`);
     check(Math.abs(mm.h - m0) <= 1, `${w} px box height changed when it filled: ${m0} → ${mm.h} px`);
     check(!mm.cut, `an amount is cut off at ${w} px`);
-    check(mm.pair < 30, `longs and shorts wrapped onto two lines at ${w} px (${mm.pair} px)`);
+    check(mm.pair < 48, `longs and shorts take more than a label and an amount each at ${w} px (${mm.pair} px)`);
     seen.push(`${w}: ${m0}/${mm.h} px`);
   }
 

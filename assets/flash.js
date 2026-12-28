@@ -30,7 +30,7 @@
   const PAGE_SYM = MODE === "coin" ? state.coinPageSym : null;
   const usd = v => api.fmtPrice(v, "USD");
   const pct = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}%`;
-  const clock = t => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  const clock = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   const isStable = c => (c.sectors || []).includes("Stable");
 
   const samples = new Map(); // sym → [[time, price], …], oldest first
@@ -56,9 +56,11 @@
 
   const TAGS = { move: "Move", market: "Market", high: "24h high", low: "24h low", snapshot: "Snapshot", listing: "Listing" };
   function render() {
+    if (api.still() && list.querySelector(".flash-item")) return; // paused: new lines wait for "Resume"
     const shown = PAGE_SYM ? items.filter(i => i.sym === PAGE_SYM || i.kind === "market") : items;
+    if (PAGE_SYM) { if ($("flashBox")) $("flashBox").hidden = !shown.length; if (!shown.length) return; } // a coin page shows the box only with news in it
     if (!shown.length) {
-      list.innerHTML = `<li class="flash-empty">${PAGE_SYM ? `Watching ${esc(PAGE_SYM)} for sharp moves and new 24-hour highs or lows while this page is open.` : "Watching every coin for sharp moves against the market and new 24-hour highs or lows. Nothing unusual yet."}</li>`;
+      list.innerHTML = `<li class="flash-empty">Watching every coin for sharp moves against the market and new 24-hour highs or lows. Nothing unusual yet.</li>`;
       return;
     }
     list.innerHTML = shown.slice(0, PAGE_SYM ? 5 : 8).map(i =>
@@ -197,6 +199,7 @@
     const el = $("bagAlertStatus");
     if (!el) return;
     const t = bagTotal();
+    if (api.still() && /Now /.test(el.textContent)) return;
     const when = [bagRule.above && `above ${usd(bagRule.above)}`, bagRule.below && `below ${usd(bagRule.below)}`].filter(Boolean).join(" or ");
     $("bagAlertOn").textContent = when ? "on" : "off";
     el.textContent = !when ? "Off. Type an amount to turn it on." : `On: ${when}. ${t !== null ? `Now ${usd(t)}.` : Object.values(state.bag || {}).some(q => q > 0) ? "Waiting for your holdings' live prices." : "First tap ⋯ next to a coin in the price table and type how much you hold."}`;
@@ -210,7 +213,7 @@
       const msg = `Your holdings are ${side} ${usd(bagRule[side])}: now ${usd(t)}`;
       api.beep();
       api.showToast(`🚨 ${msg}`);
-      api.notify(msg, "Portfolio alert from CryptoPriceTicker.com", "bag");
+      api.notify(msg, "Holdings alert from CryptoPriceTicker.com", "bag");
       api.bumpAppBadge();
       logAlert(msg, null);
     }
@@ -271,8 +274,9 @@
       const mkt = median(others);
       if (mkt === null || !isFinite(mine) || isStable(c)) { el.textContent = ""; return; }
       const gap = mine - mkt;
-      const verdict = Math.abs(gap) < Math.max(1, Math.abs(mkt) * 0.5) ? "moving with the market" : gap > 0 ? "outperforming the market" : "underperforming the market";
-      el.innerHTML = `<strong>${esc(c.sym)} vs the market, 24h:</strong> ${esc(c.sym)} ${pct(mine)}; the median of the ${others.length} largest coins ${pct(mkt)}. ${esc(c.name)} is ${verdict}. <span class="muted">Binance USDT markets, as of ${clock(Date.now())}.</span>`;
+      const verdict = Math.abs(gap) < Math.max(1, Math.abs(mkt) * 0.5) ? "Moving with the market" : gap > 0 ? "Doing better than the market" : "Doing worse than the market";
+      const src = c.feeds.includes("BN") ? "" : `${{ CB: "Coinbase", KR: "Kraken" }[c.lastSource] || "Exchange"} and `;
+      el.innerHTML = `<strong>${verdict}.</strong> ${esc(c.sym)} ${pct(mine)} in 24 hours, the typical large coin ${pct(mkt)}. <span class="muted">${src}Binance prices, ${clock(Date.now())}</span>`;
     } catch (_) {
       el.textContent = "";
     }
@@ -346,6 +350,7 @@
   render();
   setInterval(sample, SAMPLE_MS);
   setTimeout(sample, 5e3);
-  if (MODE === "coin") { setTimeout(marketLine, 2e3); setInterval(marketLine, 5 * 60e3); }
+  document.addEventListener("cpt-still", () => { if (!api.still()) render(); });
+  if (MODE === "coin") { setTimeout(marketLine, 2e3); setInterval(() => { if (!api.still()) marketLine(); }, 5 * 60e3); }
   if (MODE === "home") setTimeout(coinbaseListings, 8e3);
 })();

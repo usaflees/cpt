@@ -4,6 +4,8 @@
 // "Tools" go to that coin's own alert box and tools; everywhere else they go to the home page's.
 // Rules (docs/knowledge/DECISIONS.md, 28 Dec 2026): five places, in the same order everywhere (Prices, Watchlist,
 // Alerts, Tools, Menu); every icon has a visible label; one icon, one meaning (the bell is price alerts only).
+import { readFileSync } from "node:fs";
+
 export const ico = name => `<svg class="ico" aria-hidden="true"><use href="/assets/icons.svg#${name}"/></svg>`;
 
 // Pages of the site, in menu order: [path, icon, menu label, tools-section line].
@@ -13,14 +15,14 @@ const PAGES = [
   ["/compare/", "compare", "Compare coins", "Pick two coins to see which did better."],
   ["/race/", "race", "Coin Race", "Pick up to six coins and watch who gains."],
   ["/convert/", "convert", "Converter", "Type an amount in any coin or currency."],
-  ["/widgets/", "widget", "Website widget", "Pick coins, copy the HTML to your site."]
+  ["/widgets/", "widget", "Free website widget", "Pick coins, copy the HTML to your site."]
 ];
 // On the home page itself.
 const HERE = [
   ["#gaps-h", "gap", "Exchange price gaps", "Where one coin costs more than elsewhere."],
   ["#liqBox", "bolt", "Live liquidations", "Futures bets closed by force, live."],
   ["#bell-brief", "landmark", "Bell Brief", "US releases that can move crypto."],
-  ["#flash-h", "flash", "Newsflash", "Sharp moves and new 24-hour highs or lows."],
+  ["#flash-h", "flash", "Unusual moves", "Sharp moves and new 24-hour highs or lows."],
   ["#claim", "check", "Fact-check a claim", "Type a claim: True, False or Depends."],
   ["#prices", "search", "Search in plain words", "Type “AI coins up 5% today” in the box."]
 ];
@@ -50,7 +52,9 @@ const FEEDS = `
           <p class="pop-title">Streaming from the exchanges</p>
           <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
           <p><span class="feed-badge" id="badgeBN">BN: INIT</span> Binance</p>
-          <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>{NOTE}
+          <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
+          <button type="button" class="action-btn" data-action="still">${ico("pause")}Pause live prices</button>
+          <p class="pop-note" id="stillNote" hidden></p>{NOTE}
         </div>
       </details>`;
 const HOME_NOTE = `
@@ -71,7 +75,7 @@ const SEARCH = `<div class="search-box quick-search">
 
 // page: "home" (own search, table settings, saved data), "coin" (own alert box and tools), "bare" (the 404 page: no
 // scripts, so no search or theme) or neither.
-// feeds, currency: the page streams prices.
+// feeds, currency: the page streams prices. "Pause live prices" (assets/app.js) is in the Live panel and in the menu.
 export function siteHeader({ page = "", feeds = false, currency = false, themeButtons }) {
   const home = page === "home", coin = page === "coin", bare = page === "bare";
   const own = home ? `
@@ -108,7 +112,9 @@ export function siteHeader({ page = "", feeds = false, currency = false, themeBu
             ${PAGES.map(([href, icon, label]) => item(href, icon, label)).join("\n            ")}
             ${item("/about/", "info", "About and data")}
             ${item(home ? "#faq" : "/#faq", "help", "Help and questions")}
-          </div>${own}${bare ? "" : `
+          </div>${feeds || page === "race" ? `
+          <p class="menu-title">Live prices</p>
+          ${act('data-action="still"', "pause", "Pause live prices")}` : ""}${own}${bare ? "" : `
           <p class="menu-title">Theme</p>
           ${themes(themeButtons)}`}
         </div>
@@ -119,6 +125,18 @@ ${bare ? "" : `    ${home ? HOME_SEARCH : SEARCH}
     </div>
 ` : ""}  </header>`;
 }
+
+// The footer of every page: the tools, then what there is to know about the site.
+const LISTS = JSON.parse(readFileSync(new URL("../../content/sectors.json", import.meta.url), "utf8")).map(x => [`/sector/${x.slug}/`, x.name.replace("&", "&amp;")]);
+const FOOT = [["Tools", PAGES.map(([href, , label]) => [href, label])], ["Coin lists", LISTS],
+  ["Site", [["/about/", "About and data"], ["/trust/", "Trust and safety"], ["/accessibility/", "Accessibility"], ["/brand/", "Brand kit"], ["https://github.com/usaflees/cpt", "Public source code"]]]];
+export const siteFooter = (home = false) => `<footer class="container site-footer">
+    <p><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" />${home ? "CryptoPriceTicker.com" : `<a href="/">CryptoPriceTicker.com</a>`}: live crypto prices from Coinbase, Binance and Kraken. No login, no ads.</p>
+    <nav class="foot-cols" aria-label="Footer">${FOOT.map(([title, links]) => `
+      <div><p class="menu-title">${title}</p><ul>${links.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join("")}${title === "Site" ? `<li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li>` : ""}</ul></div>`).join("")}
+    </nav>
+    <p class="disclaimer">Not financial advice. Prices come from the exchanges' public feeds and may be delayed or wrong.</p>
+  </footer>`;
 
 // Coin pages: links to the page's own tools, all visible at once, on phones too. #price-alert opens the alert box
 // (assets/app.js initCoinPage).

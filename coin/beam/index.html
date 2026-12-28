@@ -12,14 +12,15 @@
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="cpt-agent" content="/assets/agent.min.js?v=528d1a7801" />
-  <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3cf78e391f" />
-  <meta name="cpt-push" content="/assets/push.min.js?v=39b4cef58e" />
+  <meta name="cpt-agent" content="/assets/agent.min.js?v=8a62169d8c" />
+  <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3f4fb35140" />
+  <meta name="cpt-push" content="/assets/push.min.js?v=e26874157b" />
+  <meta name="cpt-widget" content="/assets/widget.min.js?v=238f1bca97" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=94a12561ad" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3ffccbbd55" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -29,7 +30,7 @@
   <meta property="og:title" content="Beam (BEAM) live price" />
   <meta property="og:description" content="Beam (BEAM) price today in USD: live chart, 52-week range and supply. The token of Beam, a blockchain for games once called Merit Circle." />
   <meta property="og:url" content="https://cryptopriceticker.com/coin/beam/" />
-  <meta property="og:image" content="https://cryptopriceticker.com/og/beam.jpg" />
+  <meta property="og:image" content="https://cryptopriceticker.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -51,13 +52,13 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=94a12561ad" />
-  <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
-  <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=cf1821af03" defer></script>
-  <script src="/assets/chart.min.js?v=4230111a27" defer></script>
-  <script src="/assets/flash.min.js?v=483472fdfe" defer></script>
-  <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
+  <link rel="stylesheet" href="/assets/app.min.css?v=3ffccbbd55" />
+  <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
+  <script src="/assets/coins.min.js?v=67624e244b" defer></script>
+  <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
+  <script src="/assets/chart.min.js?v=20b881edec" defer></script>
+  <script src="/assets/flash.min.js?v=80f3d56f50" defer></script>
+  <script src="/assets/lazy.min.js?v=abbc39ddba" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
 <body data-page="coin" data-sym="BEAM">
@@ -65,31 +66,33 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <header class="topbar">
     <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
     <nav class="mainnav" aria-label="Main">
-      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg><span>Prices</span></a>
-      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Watchlist</span></a>
-      <a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Alerts</span></a>
-      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>Tools</span></a>
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><span>Prices</span></a>
+      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg><span>Watchlist</span></a>
+      <a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Alerts</span></a>
+      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>Tools</span></a>
       <details class="pop menu-pop">
-        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#menu"/></svg><span>Menu</span></summary>
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#menu"/></svg><span>Menu</span></summary>
         <div class="pop-panel menu-list">
           <p class="menu-title">Go to</p>
           <div class="menu-grid">
-            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a>
-            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg>Weekly report</a>
-            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg>Compare coins</a>
-            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg>Coin Race</a>
-            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a>
-            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg>Website widget</a>
-            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#info"/></svg>About and data</a>
-            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#help"/></svg>Help and questions</a>
+            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#heatmap"/></svg>Market heatmap</a>
+            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg>Weekly report</a>
+            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg>Compare coins</a>
+            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#race"/></svg>Coin Race</a>
+            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Converter</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg>Free website widget</a>
+            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg>About and data</a>
+            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#help"/></svg>Help and questions</a>
           </div>
+          <p class="menu-title">Live prices</p>
+          <button type="button" class="menu-item" data-action="still"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#pause"/></svg>Pause live prices</button>
           <p class="menu-title">Theme</p>
           <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" aria-pressed="false"><span class="swatch sw-light" aria-hidden="true"></span>Light</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" aria-pressed="false"><span class="swatch sw-kali" aria-hidden="true"></span>Kali style</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" aria-pressed="false"><span class="swatch sw-parrot" aria-hidden="true"></span>Parrot style</button></div>
         </div>
       </details>
     </nav>
     <div class="search-box quick-search">
-      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span>
+      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#search"/></svg></span>
       <input type="search" id="quickSearch" placeholder="Search coins" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
@@ -102,6 +105,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
           <p><span class="feed-badge" id="badgeBN">BN: INIT</span> Binance</p>
           <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
+          <button type="button" class="action-btn" data-action="still"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#pause"/></svg>Pause live prices</button>
+          <p class="pop-note" id="stillNote" hidden></p>
         </div>
       </details>
       <select class="cur-select" aria-label="Show prices in"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option><option value="BTC">₿ BTC</option><option value="ETH">Ξ ETH</option><option value="SOL">◎ SOL</option></select>
@@ -113,23 +118,23 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="coin-hero" aria-labelledby="coin-h">
       <div class="hero-head">
-        <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/beam.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="coin-h">Beam (BEAM) price today in USD</h1></div>
+        <div class="coin-title"><span class="coin-avatar" aria-hidden="true">B</span><h1 id="coin-h">Beam (BEAM) price today in USD</h1></div>
         <p class="hero-price is-stale" id="cpPrice">$0.003332</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
-          <span class="tag-badge">#65</span>
+          <span class="tag-badge">#65 by market cap</span>
           <span class="tag-badge">Gaming</span>
-          <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
+          <span id="cpSource">Saved price from December 27, 2026, connecting</span>
         </div>
         <dl class="ex-strip"><div><dt>Coinbase</dt><dd id="cpEx-CB">—</dd></div><div><dt>Binance</dt><dd id="cpEx-BN" class="is-unlisted">Not listed</dd></div><div><dt>Kraken</dt><dd id="cpEx-KR">—</dd></div></dl>
-        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=74604eb979">
-          <summary class="action-btn btn-accent"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span id="cpAlertBtn">Set a BEAM price alert</span></summary>
+        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=312b164476">
+          <summary class="action-btn btn-accent"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span id="cpAlertBtn">Set a BEAM price alert</span></summary>
           <div class="alert-panel">
             <label for="cp-alert">Alert me when BEAM reaches this price in USD</label>
             <div class="alert-row">
               <input type="number" step="any" min="0" inputmode="decimal" id="cp-alert" class="bag-input" />
               <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="BEAM" data-input="cp-alert">Save alert</button>
-              <button type="button" class="action-btn" data-action="clear-alert" data-sym="BEAM" id="cp-clear" hidden>Clear</button>
+              <button type="button" class="action-btn" data-action="clear-alert" data-sym="BEAM" id="cp-clear" hidden>Remove alert</button>
             </div>
             <p class="push-line" id="cp-push" data-sym="BEAM">Kept in this browser. Works while the home page or the coin's page is open.</p>
             <p class="alert-h">How it works</p>
@@ -147,259 +152,44 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </div>
         </details>
         <div class="hero-actions">
-          <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="BEAM" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Add to watchlist</span></button>
-          <button type="button" class="action-btn" data-action="open-widget" data-sym="BEAM"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg><span>BEAM widget</span></button>
-          <button type="button" class="action-btn" data-action="pip" data-sym="BEAM"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#popout"/></svg><span>Pop-out ticker</span></button>
+          <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="BEAM" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg><span>Add to watchlist</span></button>
+          <button type="button" class="action-btn" data-action="open-widget" data-sym="BEAM"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg><span>BEAM widget</span></button>
+          <button type="button" class="action-btn" data-action="pip" data-sym="BEAM"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#popout"/></svg><span>Pop-out ticker</span></button>
         </div>
       </div>
       <div class="hero-chart">
-        <div class="seg chart-ranges" role="group" aria-label="Chart range">
+        <div class="chart-top"><div class="seg chart-ranges" role="group" aria-label="Chart range">
           <button type="button" class="seg-btn" data-range="1d" aria-pressed="true">24h</button>
           <button type="button" class="seg-btn" data-range="7d" aria-pressed="false">7d</button>
           <button type="button" class="seg-btn" data-range="30d" aria-pressed="false">30d</button>
           <button type="button" class="seg-btn" data-range="1y" aria-pressed="false">1y</button>
-        </div>
+        </div><strong id="cpChartChg"></strong></div>
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">BEAM/USD</span></div>
       </div>
       <p class="hero-facts">Beam closed at $0.003353 on <time datetime="2026-12-26">December 26, 2026</time> (Kraken daily close). That is 19.8% higher than a year earlier and 39.3% below its 52-week high of $0.005527. It ranks #65 by market cap of the 114 coins tracked here. <strong>BEAM in short:</strong> The token of Beam, a blockchain for games once called Merit Circle.</p>
     </section>
 
-    <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$191.54M</div></div>
-      <div class="metric-box"><div class="metric-label">24h volume (CB+KR)</div><div class="metric-val" id="cpVol">—</div></div>
-      <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">57.49B BEAM</div></div>
-      <div class="metric-box">
-        <div class="metric-label">24h low / high</div>
-        <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
-        <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+    <div class="coin-side">
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$191.54M</div></div>
+        <div class="metric-box"><div class="metric-label">24h volume, 2 exchanges</div><div class="metric-val" id="cpVol">—</div></div>
+        <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">57.49B BEAM</div></div>
+        <div class="metric-box range-box">
+          <div class="metric-label">24h range: low, now, high</div>
+          <div class="range-line"><span id="cpLow">—</span><span class="range-now" aria-hidden="true"><i id="cpRange" style="left:50%"></i></span><span id="cpHigh">—</span></div>
+        </div>
       </div>
-    </div>
+      <p class="flash-market" id="flashMarket"></p>
 
-    <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
+      <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
       <h2 id="tools-h">BEAM tools <span class="muted">· tap one to go to it</span></h2>
-      <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>All site tools</span></a></div>
+      <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>All site tools</span></a></div>
     </nav>
 
-    <section class="flash-box" aria-labelledby="flash-h">
-      <h2 id="flash-h">BEAM newsflash <span class="muted">· live, from exchange prices</span></h2>
-      <p class="flash-market" id="flashMarket"></p>
-      <ol class="flash-list" id="flashList" aria-live="polite"><li class="flash-empty">Watching BEAM for sharp moves and new 24-hour highs or lows while this page is open.</li></ol>
-      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
-    </section>
-
-    
-    <section class="page-section" aria-labelledby="perf-h">
-      <h2 id="perf-h">BEAM price performance and 52-week range</h2>
-      <p class="prose">Beam's 52-week high is $0.005527, set on November 1, 2026, and its 52-week low is $0.001285, set on August 18, 2026 (daily closes). Its change over one year ranks 1st of the 6 <a href="/sector/gaming/">gaming tokens</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 82.6% when scaled to a full year.</p>
-      <p class="prose">In the last 12 months Beam's best full month was Oct 2026 (+157.93%) and its worst was Nov 2026 (-35.57%). Over the last 90 days its daily moves were loosely tied to Bitcoin's (correlation 0.34, where 1 means moving in step). Its largest fall within the year (drawdown) was 61.2%, from the close on January 27, 2026 to the one on August 18, 2026.</p>
-      <div class="stat-grid">
-        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-down">-6.29%</span></div></div>
-        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-up">+1.64%</span></div></div>
-        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-up">+55.59%</span></div></div>
-        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-up">+19.75%</span></div></div>
-        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$0.005527</div><div class="metric-label">November 1, 2026</div></div>
-        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.001285</div><div class="metric-label">August 18, 2026</div></div>
-        <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.34</div><div class="metric-label">90 days, daily moves</div></div>
-      </div>
-      <h3>BEAM monthly returns and closing prices</h3>
-      <div class="table-wrap">
-        <table class="history-table">
-          <caption class="sr-only">Beam month-end closing price in USD and monthly change</caption>
-          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
-          <tbody>
-          <tr><td class="col-left">Nov 2026</td><td>$0.003299</td><td><span class="chg-pill chg-down">-35.57%</span></td></tr>
-          <tr><td class="col-left">Oct 2026</td><td>$0.005120</td><td><span class="chg-pill chg-up">+157.93%</span></td></tr>
-          <tr><td class="col-left">Sep 2026</td><td>$0.001985</td><td><span class="chg-pill chg-up">+32.16%</span></td></tr>
-          <tr><td class="col-left">Aug 2026</td><td>$0.001502</td><td><span class="chg-pill chg-up">+4.82%</span></td></tr>
-          <tr><td class="col-left">Jul 2026</td><td>$0.001433</td><td><span class="chg-pill chg-up">+1.63%</span></td></tr>
-          <tr><td class="col-left">Jun 2026</td><td>$0.001410</td><td><span class="chg-pill chg-down">-18.21%</span></td></tr>
-          <tr><td class="col-left">May 2026</td><td>$0.001724</td><td><span class="chg-pill chg-down">-9.50%</span></td></tr>
-          <tr><td class="col-left">Apr 2026</td><td>$0.001905</td><td><span class="chg-pill chg-up">+13.66%</span></td></tr>
-          <tr><td class="col-left">Mar 2026</td><td>$0.001676</td><td><span class="chg-pill chg-down">-11.74%</span></td></tr>
-          <tr><td class="col-left">Feb 2026</td><td>$0.001899</td><td><span class="chg-pill chg-down">-25.94%</span></td></tr>
-          <tr><td class="col-left">Jan 2026</td><td>$0.002564</td><td><span class="chg-pill chg-down">-5.04%</span></td></tr>
-          <tr><td class="col-left">Dec 2025</td><td>$0.002700</td><td><span class="chg-pill chg-down">-20.35%</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Kraken, as of December 26, 2026. Updated weekly. See how BEAM ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Beam (BEAM) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/beam/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#copy"/></svg>Copy citation</button></p>
-    </section>
-    <section class="page-section" aria-labelledby="peers-h">
-      <h2 id="peers-h">How BEAM compares with other gaming tokens</h2>
-      <p class="prose">Over one year Beam did better than the typical gaming token: +19.75% against a median of -61.86%. It also did better than the median of all 110 coins tracked here except stablecoins (-55.66%). $1,000 of Beam bought at the daily close one year earlier was worth about $1,198 at the December 26, 2026 close, before fees.</p>
-      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
-        <table class="history-table peers-table">
-          <caption class="sr-only">Beam next to the median gaming token and the median of all coins except stablecoins</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">BEAM</th><th scope="col">Gaming median</th><th scope="col">All-coin median</th></tr></thead>
-          <tbody>
-          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-up">+1.64%</span></td><td><span class="chg-pill chg-down">-16.98%</span></td><td><span class="chg-pill chg-down">-15.37%</span></td></tr>
-          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-up">+55.59%</span></td><td><span class="chg-pill chg-down">-50.27%</span></td><td><span class="chg-pill chg-down">-50.99%</span></td></tr>
-          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-up">+19.75%</span></td><td><span class="chg-pill chg-down">-61.86%</span></td><td><span class="chg-pill chg-down">-55.66%</span></td></tr>
-          <tr><th scope="row" class="col-left">30-day volatility (scaled to a year)</th><td>82.6%</td><td>85.2%</td><td>92.7%</td></tr>
-          <tr><th scope="row" class="col-left">Largest fall within the year</th><td>61.2%</td><td>77.7%</td><td>69.8%</td></tr>
-          <tr><th scope="row" class="col-left">Months that closed higher</th><td>5 of 12 (42%)</td><td>25%</td><td>33%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Medians of the 9 coins on the <a href="/sector/gaming/">Gaming page</a> and of all 110 coins here except stablecoins; daily closes (UTC) to December 26, 2026.</p>
-    </section>
-    <section class="page-section" aria-labelledby="chain-h">
-      <h2 id="chain-h">BEAM on-chain activity</h2>
-      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the Beam network held $1.3 million of users' deposits. That figure, called total value locked (TVL), is down 0.5% over 30 days and down 4.4% over a year. It is 90% below the highest DefiLlama has recorded, $13.6 million on March 10, 2024. Its decentralized exchanges handled $3.1 million of trades in the last 30 days, down 60.8% on the 30 days before.</p>
-      <div class="stat-grid">
-        <div class="metric-box"><div class="metric-label">Value locked (TVL)</div><div class="metric-val">$1.3 million</div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-down">-0.54%</span></div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-down">-4.36%</span></div></div>
-        <div class="metric-box"><div class="metric-label">Record TVL</div><div class="metric-val">$13.6 million</div><div class="metric-label">March 10, 2024</div></div>
-        <div class="metric-box"><div class="metric-label">DEX volume, 30 days</div><div class="metric-val">$3.1 million</div><div class="metric-label">-60.81% on the previous 30</div></div>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of December 26, 2026. Updated weekly. TVL counts tokens that users have deposited in apps on Beam; it is not BEAM's market cap.</p>
-    </section>
-
-    <section class="page-section" aria-labelledby="ex-h">
-      <h2 id="ex-h">Beam price on Coinbase and Kraken</h2>
-      <p class="tool-how"><strong>How to read it:</strong> the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.</p>
-      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
-    </section>
-
-    <section class="page-section prose" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">What is Beam (BEAM)?</h2>
-      <p>Beam is a blockchain network for games and other apps, run by the Beam Foundation and formerly known as Merit Circle. BEAM pays its transaction fees, is staked to secure the chain and carries votes.</p>
-      <h3>How Beam works</h3>
-      <p>Another coin shares this name: a privacy coin launched in 2019. This BEAM belongs to a chain built by the gaming group Merit Circle using Avalanche's software. Each transaction costs a little BEAM, and those fees are paid out to the people who secure the chain. To become a validator you lock at least 20,000 BEAM and one Node Token, an NFT that works as an entry pass; smaller holders can delegate to a validator instead. Some games and apps on the chain take BEAM as payment. By late 2026 the foundation's home page spoke less of games and more of AI, trading and blockchain.</p>
-      <ul class="brand-rules">
-        <li><strong>Launched:</strong> October 2023, replacing Merit Circle's MC token of November 2021</li>
-        <li><strong>Built by:</strong> Merit Circle, a gaming DAO (member-run organization), now the Beam Foundation</li>
-        <li><strong>Network:</strong> Its own proof-of-stake chain on Avalanche technology; token also on Ethereum and BNB Smart Chain</li>
-        <li><strong>Supply rule:</strong> About 57.5 billion BEAM as of November 2026, all unlocked; burns reduce it</li>
-      </ul>
-      <h3>BEAM supply and issuance</h3>
-      <p>BEAM was created only by swapping MC tokens, at 100 BEAM for each MC, from October 2023 to October 2024. Burns have cut the total since. In September 2026 the foundation held 12.4 billion BEAM, about a fifth of all supply, and its reports say token holders do not control its treasury. Its docs call the supply fixed, yet a foundation wallet can grant itself powers over the token, as it did to burn stolen coins in October 2026.</p>
-      <h3>Beam history: key dates</h3>
-      <ul class="brand-rules">
-        <li><strong>October 2023:</strong> Holders of Merit Circle's MC began swapping it for BEAM at 1 to 100. Binance lists the new token as BEAMX.</li>
-        <li><strong>December 2024:</strong> Beam became a standalone chain on December 16. In early 2025 it opened block production to anyone who staked enough, in an upgrade called Horizon.</li>
-        <li><strong>April 2026:</strong> An attack on another project's bridge, for the ATH token, also touched Beam. Node reward claims were paused and did not return until September.</li>
-        <li><strong>October 2026:</strong> Thieves who hacked Binance on October 29 took 984 million BEAM. Within about an hour a Beam Foundation wallet burned the coins inside the thieves' address.</li>
-        <li><strong>December 2026:</strong> Binance asked holders to approve a one-off issue of 984 million BEAM to replace the burned coins. None had been minted by December 20.</li>
-      </ul>
-      <h3>Sources</h3>
-      <ul class="brand-rules">
-        <li><a href="https://docs.onbeam.com/token" rel="noopener">Beam docs: what is BEAM</a></li>
-        <li><a href="https://docs.onbeam.com/token/distribution" rel="noopener">Beam docs: BEAM distribution</a></li>
-        <li><a href="https://docs.onbeam.com/nodes/requirements" rel="noopener">Beam docs: running a validator</a></li>
-        <li><a href="https://onbeam.substack.com/p/62-treasury-report-q3-2026" rel="noopener">Beam: treasury report, third quarter 2026</a></li>
-        <li><a href="https://gov.onbeam.com/t/one-time-replacement-mint-for-beam-burned-following-the-binance-security-incident/586" rel="noopener">Beam governance: replacement mint proposal</a></li>
-        <li><a href="https://onbeam.substack.com/p/45-november-2024-development-update" rel="noopener">Beam newsletter: end of the MC to BEAM swap, 2024</a></li>
-      </ul>
-      <p class="disclaimer">Checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
-      <h3>Where this BEAM price comes from</h3>
-      <p>The price updates live in your browser from Coinbase (BEAM-USD) and Kraken (BEAM/USD). Market cap is that price × about 57.49B BEAM in circulation, from <a href="https://docs.onbeam.com/token/distribution" rel="noopener">docs.onbeam.com</a>, as of November 25, 2026.</p>
-      
-      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
-    </section>
-
-    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
-      <h2 id="spikes-h">Did that BEAM spike happen on every exchange?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.</p>
-      <form class="tm-form" id="spikesForm">
-        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
-        <button type="submit" class="action-btn">Check again</button>
-      </form>
-      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares BEAM's price on Coinbase and Kraken, minute by minute, over the last 12 hours.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=2a086d77b1" data-lazy-hash="#from-alert">
-      <h2 id="flow-h">BEAM buy and sell pressure: who's buying right now?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
-      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live BEAM trades load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=d014dbecd9">
-      <h2 id="depth-h">BEAM slippage: what would a big order cost?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
-      <form class="tm-form" id="depthForm">
-        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
-        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
-        <button type="submit" class="action-btn btn-accent">Check order books</button>
-      </form>
-      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase and Kraken order books. Exchange fees are not included.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=83ec1161fe">
-      <h2 id="walls-h">BEAM order book: where are the big orders waiting?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
-      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live BEAM order books load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
-      <h2 id="moves-h">BEAM price by hour: when does it usually move?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when BEAM has moved more in recent weeks. The hours are in your time zone.</p>
-      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">BEAM's hourly moves load here.</p></div>
-    </section>
-
-    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
-      <h2 id="moment-h">What did BEAM trade at in a given minute?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.</p>
-      <form class="tm-form" id="momentForm">
-        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
-        <button type="submit" class="action-btn btn-accent">Show</button>
-      </form>
-      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows BEAM's open, high, low, close and volume on each exchange in that minute.</p></div>
-      <div class="tm-form" id="momentShare" hidden>
-        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
-        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#link"/></svg><span>Copy link</span></button>
-      </div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
-      <h2 id="tm-h">If you had invested in Beam: what would it be worth now?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
-      <p class="tm-year">$1,000 of Beam bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $1,197.50 at the <time datetime="2026-12-26">December 26, 2026</time> close (+19.75%, Kraken daily closes).</p>
-      <form class="tm-form" id="tmForm">
-        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
-        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
-        <button type="submit" class="action-btn btn-accent">Calculate</button>
-      </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
-      <details class="plist" id="plist">
-        <summary>Prices for a list of dates and times (CSV for your records)</summary>
-        <form class="tm-form" id="plistForm" data-lazy-skip>
-          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional BEAM amount
-            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
-          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
-          <label for="plistEx">Exchange<select id="plistEx"><option value="CB">Coinbase</option><option value="KR">Kraken</option></select></label>
-          <button type="submit" class="action-btn btn-accent">Look up</button>
-        </form>
-        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute BEAM price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
-        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#download"/></svg>Download CSV</button></p>
-      </details>
-    </section>
-    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="BEAM">
-      <h2 id="claim-h">Fact-check a claim about the BEAM price</h2>
-      <form class="tm-form claim-form" id="claimForm">
-        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="BEAM is up 50% this year" required /></label>
-        <button type="submit" class="action-btn btn-accent">Check</button>
-      </form>
-      <div class="claim-out" id="claimOut" aria-live="polite">
-        <p class="claim-verdict" id="claimVerdict">—</p>
-        <p class="tm-line claim-read" id="claimRead">Try “BEAM is up 50% this year” or “BEAM never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
-        <table class="history-table claim-table"><caption class="sr-only">Closes the answer uses</caption><tbody>
-          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
-          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
-          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
-          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
-        </tbody></table>
-        <p class="tm-line claim-range" id="claimRange">Cherry-pick check: the same claim from every start date up to 15 days either side.</p>
-      </div>
-      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
-    </section>
-
-    <section class="page-section" id="convert" aria-labelledby="conv-h">
-      <h2 id="conv-h">Convert BEAM to USD</h2>
-      <template id="cvOpts"><optgroup label="Cryptocurrencies"><option value="BEAM">BEAM · Beam</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></template>
+      <section class="page-section" id="convert" aria-labelledby="conv-h">
+        <h2 id="conv-h">Convert BEAM to USD</h2>
+        <template id="cvOpts"><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup><optgroup label="Cryptocurrencies"><option value="BEAM">BEAM · Beam</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup></template>
         <div class="converter is-stale" id="converter">
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
@@ -412,9 +202,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.003332" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 BEAM = $0.003332</strong> <span id="cvInverse"></span></p>
+        <p class="conv-total"><strong id="cvTotal">1 BEAM = $0.003332</strong> <button type="button" class="action-btn" data-action="cv-copy"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy result</button></p>
+        <p class="conv-rate"><span id="cvRate" hidden>1 BEAM = $0.003332</span> <span id="cvInverse"></span> <span class="conv-wait">Saved price, connecting to the exchanges</span></p>
+        <p class="sr-only" id="cvSay" role="status"></p>
       </div>
-      <div class="conv-tables">
+        <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="table-h">BEAM to USD table</h3></summary>
+        <div class="fold-in">
+        <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>BEAM to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">BEAM</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
@@ -444,7 +239,281 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </tbody>
         </table>
       </div>
-      <p class="disclaimer">Uses the live BEAM price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=beam">Convert BEAM to any other coin →</a></p>
+        </div>
+      </details>
+        <p class="disclaimer">Currencies other than USD use Coinbase's reference rates. <a href="/convert/?from=beam">Convert BEAM to any other coin&nbsp;→</a></p>
+      </section>
+    </div>
+
+    <section class="flash-box" id="flashBox" aria-labelledby="flash-h" hidden>
+      <h2 id="flash-h">Unusual BEAM moves <span class="muted">· live</span></h2>
+      <ol class="flash-list" id="flashList" aria-live="polite"></ol>
+      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
+    </section>
+
+    
+    <section class="page-section" aria-labelledby="perf-h">
+      <h2 id="perf-h">BEAM price performance and 52-week range</h2>
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-down">−6.29%</span></div></div>
+        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-up">+1.64%</span></div></div>
+        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-up">+55.59%</span></div></div>
+        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-up">+19.75%</span></div></div>
+        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$0.005527</div><div class="metric-label">November 1, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.001285</div><div class="metric-label">August 18, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.34</div><div class="metric-label">90 days, daily moves</div></div>
+      </div>
+      <p class="disclaimer">Daily closes (UTC) from Kraken, as of December 26, 2026. Updated weekly. See how BEAM ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg><h3 id="said-h">These figures in words</h3></summary>
+        <div class="fold-in">
+      <p class="prose">Beam's 52-week high is $0.005527, set on November 1, 2026, and its 52-week low is $0.001285, set on August 18, 2026 (daily closes). Its change over one year ranks 1st of the 6 <a href="/sector/gaming/">gaming tokens</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 82.6% when scaled to a full year.</p>
+      <p class="prose">In the last 12 months Beam's best full month was Oct 2026 (+157.93%) and its worst was Nov 2026 (−35.57%). Over the last 90 days its daily moves were loosely tied to Bitcoin's (correlation 0.34, where 1 means moving in step). Its largest fall within the year (drawdown) was 61.2%, from the close on January 27, 2026 to the one on August 18, 2026.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="months-h">BEAM monthly returns and closing prices</h3></summary>
+        <div class="fold-in">
+      <div class="table-wrap">
+        <table class="history-table">
+          <caption class="sr-only">Beam month-end closing price in USD and monthly change</caption>
+          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+          <tr><td class="col-left">Nov 2026</td><td>$0.003299</td><td><span class="chg-pill chg-down">−35.57%</span></td></tr>
+          <tr><td class="col-left">Oct 2026</td><td>$0.005120</td><td><span class="chg-pill chg-up">+157.93%</span></td></tr>
+          <tr><td class="col-left">Sep 2026</td><td>$0.001985</td><td><span class="chg-pill chg-up">+32.16%</span></td></tr>
+          <tr><td class="col-left">Aug 2026</td><td>$0.001502</td><td><span class="chg-pill chg-up">+4.82%</span></td></tr>
+          <tr><td class="col-left">Jul 2026</td><td>$0.001433</td><td><span class="chg-pill chg-up">+1.63%</span></td></tr>
+          <tr><td class="col-left">Jun 2026</td><td>$0.001410</td><td><span class="chg-pill chg-down">−18.21%</span></td></tr>
+          <tr><td class="col-left">May 2026</td><td>$0.001724</td><td><span class="chg-pill chg-down">−9.50%</span></td></tr>
+          <tr><td class="col-left">Apr 2026</td><td>$0.001905</td><td><span class="chg-pill chg-up">+13.66%</span></td></tr>
+          <tr><td class="col-left">Mar 2026</td><td>$0.001676</td><td><span class="chg-pill chg-down">−11.74%</span></td></tr>
+          <tr><td class="col-left">Feb 2026</td><td>$0.001899</td><td><span class="chg-pill chg-down">−25.94%</span></td></tr>
+          <tr><td class="col-left">Jan 2026</td><td>$0.002564</td><td><span class="chg-pill chg-down">−5.04%</span></td></tr>
+          <tr><td class="col-left">Dec 2025</td><td>$0.002700</td><td><span class="chg-pill chg-down">−20.35%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg><h3 id="cite-h">Quote these figures</h3></summary>
+        <div class="fold-in">
+      <p class="disclaimer">Please link this page and give the date.</p>
+      <div class="cite"><textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Beam (BEAM) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/beam/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy citation</button></div>
+        </div>
+      </details>
+    </section>
+    <section class="page-section" aria-labelledby="peers-h">
+      <h2 id="peers-h">BEAM vs other gaming tokens</h2>
+      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
+        <table class="history-table peers-table">
+          <caption class="sr-only">Beam next to the median gaming token and the median of all coins except stablecoins</caption>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">BEAM</th><th scope="col">Gaming</th><th scope="col">All coins</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-up">+1.64%</span></td><td><span class="chg-pill chg-down">−16.98%</span></td><td><span class="chg-pill chg-down">−15.37%</span></td></tr>
+          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-up">+55.59%</span></td><td><span class="chg-pill chg-down">−50.27%</span></td><td><span class="chg-pill chg-down">−51.00%</span></td></tr>
+          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-up">+19.75%</span></td><td><span class="chg-pill chg-down">−61.86%</span></td><td><span class="chg-pill chg-down">−55.66%</span></td></tr>
+          <tr><th scope="row" class="col-left">Volatility, 30 days</th><td>82.6%</td><td>85.2%</td><td>92.7%</td></tr>
+          <tr><th scope="row" class="col-left">Largest fall, 1 year</th><td>61.2%</td><td>77.7%</td><td>69.8%</td></tr>
+          <tr><th scope="row" class="col-left">Months up</th><td>42%</td><td>25%</td><td>33%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) to December 26, 2026.</p>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg><h3 id="peers-said-h">What this comparison says</h3></summary>
+        <div class="fold-in">
+      <p class="prose">Over one year Beam did better than the typical gaming token: +19.75% against a median of −61.86%. It also did better than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of Beam bought at the daily close one year earlier was worth about $1,198 at the December 26, 2026 close, before fees.</p>
+      <p class="disclaimer">Gaming and All coins show the middle value (the median) of the 9 coins on the <a href="/sector/gaming/">Gaming page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (BEAM: 5 of 12).</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="page-section prose" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">What is Beam (BEAM)?</h2>
+      <p>Beam is a blockchain network for games and other apps, run by the Beam Foundation and formerly known as Merit Circle. BEAM pays its transaction fees, is staked to secure the chain and carries votes.</p>
+      <ul class="brand-rules">
+        <li><strong>Launched:</strong> October 2023, replacing Merit Circle's MC token of November 2021</li>
+        <li><strong>Built by:</strong> Merit Circle, a gaming DAO (member-run organization), now the Beam Foundation</li>
+        <li><strong>Network:</strong> Its own proof-of-stake chain on Avalanche technology; token also on Ethereum and BNB Smart Chain</li>
+        <li><strong>Supply rule:</strong> About 57.5 billion BEAM as of November 2026, all unlocked; burns reduce it</li>
+      </ul>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg><h3 id="works-h">How Beam works</h3></summary>
+        <div class="fold-in">
+      <p>Another coin shares this name: a privacy coin launched in 2019. This BEAM belongs to a chain built by the gaming group Merit Circle using Avalanche's software. Each transaction costs a little BEAM, and those fees are paid out to the people who secure the chain. To become a validator you lock at least 20,000 BEAM and one Node Token, an NFT that works as an entry pass; smaller holders can delegate to a validator instead. Some games and apps on the chain take BEAM as payment. By late 2026 the foundation's home page spoke less of games and more of AI, trading and blockchain.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="supply-h">BEAM supply and issuance</h3></summary>
+        <div class="fold-in">
+      <p>BEAM was created only by swapping MC tokens, at 100 BEAM for each MC, from October 2023 to October 2024. Burns have cut the total since. In September 2026 the foundation held 12.4 billion BEAM, about a fifth of all supply, and its reports say token holders do not control its treasury. Its docs call the supply fixed, yet a foundation wallet can grant itself powers over the token, as it did to burn stolen coins in October 2026.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="dates-h">Beam history: key dates</h3></summary>
+        <div class="fold-in">
+      <ul class="brand-rules">
+        <li><strong>October 2023:</strong> Holders of Merit Circle's MC began swapping it for BEAM at 1 to 100. Binance lists the new token as BEAMX.</li>
+        <li><strong>December 2024:</strong> Beam became a standalone chain on December 16. In early 2025 it opened block production to anyone who staked enough, in an upgrade called Horizon.</li>
+        <li><strong>April 2026:</strong> An attack on another project's bridge, for the ATH token, also touched Beam. Node reward claims were paused and did not return until September.</li>
+        <li><strong>October 2026:</strong> Thieves who hacked Binance on October 29 took 984 million BEAM. Within about an hour a Beam Foundation wallet burned the coins inside the thieves' address.</li>
+        <li><strong>December 2026:</strong> Binance asked holders to approve a one-off issue of 984 million BEAM to replace the burned coins. None had been minted by December 20.</li>
+      </ul>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><h3 id="source-h">Sources and where this price comes from</h3></summary>
+        <div class="fold-in">
+      <p>The price updates live in your browser from Coinbase (BEAM-USD) and Kraken (BEAM/USD). Market cap is that price × about 57.49B BEAM in circulation, from <a href="https://docs.onbeam.com/token/distribution" rel="noopener">docs.onbeam.com</a>, as of November 25, 2026.</p>
+      <ul class="brand-rules">
+        <li><a href="https://docs.onbeam.com/token" rel="noopener">Beam docs: what is BEAM</a></li>
+        <li><a href="https://docs.onbeam.com/token/distribution" rel="noopener">Beam docs: BEAM distribution</a></li>
+        <li><a href="https://docs.onbeam.com/nodes/requirements" rel="noopener">Beam docs: running a validator</a></li>
+        <li><a href="https://onbeam.substack.com/p/62-treasury-report-q3-2026" rel="noopener">Beam: treasury report, third quarter 2026</a></li>
+        <li><a href="https://gov.onbeam.com/t/one-time-replacement-mint-for-beam-burned-following-the-binance-security-incident/586" rel="noopener">Beam governance: replacement mint proposal</a></li>
+        <li><a href="https://onbeam.substack.com/p/45-november-2024-development-update" rel="noopener">Beam newsletter: end of the MC to BEAM swap, 2024</a></li>
+      </ul>
+      <p class="disclaimer">Background checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
+        </div>
+      </details>
+    </section>
+
+    <section class="page-section" aria-labelledby="chain-h">
+      <h2 id="chain-h">Activity on the Beam network (on-chain)</h2>
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">Value locked (TVL)</div><div class="metric-val">$1.3 million</div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-down">−0.54%</span></div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-down">−4.36%</span></div></div>
+        <div class="metric-box"><div class="metric-label">Record TVL</div><div class="metric-val">$13.6 million</div><div class="metric-label">March 10, 2024</div></div>
+        <div class="metric-box"><div class="metric-label">DEX volume, 30 days</div><div class="metric-val">$3.1 million</div><div class="metric-label">−60.81% on the previous 30</div></div>
+      </div>
+      <p class="disclaimer">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of December 26, 2026. Updated weekly.</p>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg><h3 id="chain-said-h">What these figures mean</h3></summary>
+        <div class="fold-in">
+      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the Beam network held $1.3 million of users' deposits. That figure, called total value locked (TVL), is down 0.5% over 30 days and down 4.4% over a year. It is 90% below the highest DefiLlama has recorded, $13.6 million on March 10, 2024. Its decentralized exchanges handled $3.1 million of trades in the last 30 days, down 60.8% on the 30 days before.</p>
+      <p class="disclaimer">TVL counts tokens that users have deposited in apps on Beam; it is not BEAM's market cap.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="page-section" aria-labelledby="ex-h">
+      <h2 id="ex-h">Beam price on Coinbase and Kraken</h2>
+      <p class="tool-how"><strong>How to read it:</strong> the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.</p>
+      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+      <details class="fold" data-lazy-script="/assets/walls.min.js?v=9a878c2752">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><h3 id="walls-h">BEAM order book: where big orders wait</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
+      <div class="tm-out walls-out is-long" id="wallsOut"><p class="tm-msg">Live BEAM order books load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/depth.min.js?v=34a963799b">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><h3 id="depth-h">BEAM slippage: what would a big order cost?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
+      <form class="tm-form" id="depthForm">
+        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
+        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+        <button type="submit" class="action-btn">Check order books</button>
+      </form>
+      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase and Kraken order books. Exchange fees are not included.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/flow.min.js?v=5bb8e1fca0" data-lazy-hash="#from-alert">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><h3 id="flow-h">BEAM buy and sell pressure right now</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
+      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live BEAM trades load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="spikes" data-lazy-script="/assets/spikes.min.js?v=93d6c6ac35">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><h3 id="spikes-h">Spike check: was it on every exchange?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.</p>
+      <form class="tm-form" id="spikesForm">
+        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
+        <button type="submit" class="action-btn">Check again</button>
+      </form>
+      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares BEAM's price on Coinbase and Kraken, minute by minute, over the last 12 hours.</p></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="page-section" id="past" aria-labelledby="past-h">
+      <h2 id="past-h">Past BEAM prices</h2>
+      <p class="tm-year">$1,000 of Beam bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $1,197.50 at the <time datetime="2026-12-26">December 26, 2026</time> close (+19.75%, Kraken daily closes).</p>
+      <details class="fold" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><h3 id="tm-h">If you had invested in Beam</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
+      <form class="tm-form" id="tmForm">
+        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="1000" inputmode="decimal" /></label>
+        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
+        <button type="submit" class="action-btn">Calculate</button>
+      </form>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="moment" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><h3 id="moment-h">BEAM price at any minute</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show the price</strong>. You also get a link to the answer.</p>
+      <form class="tm-form" id="momentForm">
+        <label for="momentAt">Date and time (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
+        <button type="submit" class="action-btn">Show the price</button>
+      </form>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows BEAM's open, high, low, close and volume on each exchange in that minute.</p></div>
+      <div class="tm-form" id="momentShare" hidden>
+        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><span>Copy link</span></button>
+      </div>
+        </div>
+      </details>
+      <details class="fold plist" id="plist">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="plist-h">BEAM prices for a list of dates (CSV for your records)</h3></summary>
+        <div class="fold-in">
+        <form class="tm-form" id="plistForm" data-lazy-skip>
+          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional BEAM amount
+            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
+          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
+          <label for="plistEx">Exchange<select id="plistEx"><option value="CB">Coinbase</option><option value="KR">Kraken</option></select></label>
+          <button type="submit" class="action-btn">Look up prices</button>
+        </form>
+        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute BEAM price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Download CSV</button></p>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="moves-h">BEAM price by hour: when it moves most</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when BEAM has moved more in recent weeks. The hours are in your time zone.</p>
+      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">BEAM's hourly moves load here.</p></div>
+        </div>
+      </details>
+      <details class="fold claim" id="claim" data-lazy-script="/assets/claim-box.min.js?v=22faa59066" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="BEAM">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><h3 id="claim-h">Fact-check a price claim</h3></summary>
+        <div class="fold-in">
+      <form class="tm-form claim-form" id="claimForm">
+        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="For example: BEAM is up 50% this year" required /></label>
+        <button type="submit" class="action-btn">Check this claim</button>
+      </form>
+      <div class="claim-out" id="claimOut" aria-live="polite">
+        <p class="claim-verdict" id="claimVerdict" hidden></p>
+        <p class="tm-line claim-read" id="claimRead">You can also try “BEAM never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
+        <table class="history-table claim-table" id="claimTable" hidden><caption class="sr-only">Closes the answer uses</caption><tbody>
+          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
+          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
+          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
+          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
+        </tbody></table>
+        <p class="tm-line claim-range" id="claimRange" hidden></p>
+      </div>
+      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
+        </div>
+      </details>
     </section>
 
     <nav class="page-section" aria-labelledby="rel-h">
@@ -459,7 +528,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/gala/">GALA <span>Gala</span></a>
           <a href="/coin/flow/">FLOW <span>Flow</span></a>
       </div>
-      <h3>Similar projects</h3>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg><h3 id="similar-h">Similar projects</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/atom/">ATOM <span>Cosmos</span></a>
           <a href="/coin/hbar/">HBAR <span>Hedera</span></a>
@@ -468,7 +539,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/arkm/">ARKM <span>Arkham</span></a>
       </div>
       <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>
-      <h3>Similar market cap</h3>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="near-h">Similar market cap</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/crv/">CRV <span>Curve DAO</span></a>
           <a href="/coin/virtual/">VIRTUAL <span>Virtuals Protocol</span></a>
@@ -477,18 +552,30 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/ldo/">LDO <span>Lido DAO</span></a>
           <a href="/coin/bonk/">BONK <span>Bonk</span></a>
       </div>
-      <h3>More top coins</h3>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><h3 id="top-h">More top coins</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/btc/">BTC <span>Bitcoin</span></a>
           <a href="/coin/eth/">ETH <span>Ethereum</span></a>
           <a href="/coin/usdt/">USDT <span>Tether</span></a>
           <a href="/coin/usdc/">USDC <span>USD Coin</span></a>
       </div>
+        </div>
+      </details>
     </nav>
   </main>
 
-  <footer class="container site-footer" style="padding-top:0">
-    <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a> — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
+  <footer class="container site-footer">
+    <p><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a>: live crypto prices from Coinbase, Binance and Kraken. No login, no ads.</p>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="menu-title">Tools</p><ul><li><a href="/heatmap/">Market heatmap</a></li><li><a href="/market/">Weekly report</a></li><li><a href="/compare/">Compare coins</a></li><li><a href="/race/">Coin Race</a></li><li><a href="/convert/">Converter</a></li><li><a href="/widgets/">Free website widget</a></li></ul></div>
+      <div><p class="menu-title">Coin lists</p><ul><li><a href="/sector/layer-1/">Layer 1</a></li><li><a href="/sector/layer-2/">Layer 2</a></li><li><a href="/sector/ai/">AI</a></li><li><a href="/sector/depin/">DePIN</a></li><li><a href="/sector/defi/">DeFi &amp; real-world assets</a></li><li><a href="/sector/privacy/">Privacy</a></li><li><a href="/sector/gaming/">Gaming</a></li><li><a href="/sector/memecoins/">Memecoins</a></li><li><a href="/sector/stablecoins/">Stablecoins</a></li></ul></div>
+      <div><p class="menu-title">Site</p><ul><li><a href="/about/">About and data</a></li><li><a href="/trust/">Trust and safety</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/brand/">Brand kit</a></li><li><a href="https://github.com/usaflees/cpt">Public source code</a></li><li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li></ul></div>
+    </nav>
+    <p class="disclaimer">Not financial advice. Prices come from the exchanges' public feeds and may be delayed or wrong.</p>
   </footer>
 </body>
 </html>

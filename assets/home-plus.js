@@ -15,9 +15,9 @@
   "use strict";
   const api = window.CPT;
   if (!api || api.MODE !== "home") return;
-  const { state, fmtPrice, esc, coinUrl, hrefAttr, getRate, currSymbol, store, renamed, showToast } = api;
-  // Gap prices need enough digits to show the gap: 4 significant digits below one cent.
-  const gapPrice = usd => { const r = getRate(); if (!r) return "—"; const v = usd / r; return v >= 0.01 ? fmtPrice(usd) : currSymbol() + v.toFixed(Math.min(14, 3 - Math.floor(Math.log10(v)))); };
+  const { state, fmtPrice, esc, coinUrl, hrefAttr, getRate, currSymbol, store, renamed, showToast, rounded, byDir } = api;
+  // Five significant digits, so the two prices give the percentage shown beside them.
+  const gapPrice = usd => { const r = getRate(); if (!r) return "—"; const v = usd / r; return v >= 100 ? fmtPrice(usd) : currSymbol() + v.toFixed(Math.min(14, 4 - Math.floor(Math.log10(v)))); };
   const $ = id => document.getElementById(id);
   const EX = { CB: "Coinbase", BN: "Binance", KR: "Kraken" };
   const FRESH_MS = 60e3;
@@ -31,14 +31,14 @@
     const out = [];
     for (const ex of ["CB", "BN", "KR"]) {
       const p = c.exPrices[ex], at = c.exAt && c.exAt[ex];
-      if (!(p > 0) || !at || now - at > FRESH_MS) continue;
+      if (!(p > 0) || !at || now - at > FRESH_MS || rounded(c, ex)) continue;
       if (ex === "BN") { if (usdtUsd > 0) out.push([ex, p * usdtUsd]); } else out.push([ex, p]);
     }
     return out;
   }
   function drawGaps() {
     // Don't rebuild under keyboard focus (it would drop focus and a screen reader's place).
-    if (!gapList || document.hidden || gapList.contains(document.activeElement)) return;
+    if (document.hidden || gapList.contains(document.activeElement)) return 0;
     const now = Date.now();
     const rows = [];
     state.coins.forEach(c => {
@@ -50,19 +50,22 @@
       rows.push({ c, lo, hi, pct: (hi[1] / lo[1] - 1) * 100 });
     });
     rows.sort((a, b) => b.pct - a.pct);
-    const top = rows.slice(0, 8);
-    if (!top.length) return; // keep the placeholders until two exchanges have reported
+    const top = rows.slice(0, 5);
+    if (!top.length) return 0; // keep the placeholders until two exchanges have reported
     const max = Math.max(top[0].pct, 0.05);
     gapList.innerHTML = top.map(r => `<li class="gap-row">
         <a class="gap-sym" ${hrefAttr(coinUrl(r.c.sym))}>${esc(r.c.sym)}</a>
         <span class="gap-mid"><span class="gap-bar" style="width:${Math.max(2, (r.pct / max) * 100).toFixed(1)}%"></span>
-          <span class="gap-where">cheapest ${EX[r.lo[0]]} ${gapPrice(r.lo[1])} · dearest ${EX[r.hi[0]]} ${gapPrice(r.hi[1])}</span></span>
+          <span class="gap-where">Lowest: ${EX[r.lo[0]]} ${gapPrice(r.lo[1])}</span><span class="gap-where">Highest: ${EX[r.hi[0]]} ${gapPrice(r.hi[1])}</span></span>
         <span class="gap-pct">${r.pct.toFixed(2)}%</span>
       </li>`).join("");
     const t = $("gapTime");
     if (t) t.textContent = new Date().toLocaleTimeString();
+    return top.length;
   }
-  if (gapList) { setInterval(drawGaps, 2000); setTimeout(drawGaps, 1500); }
+  // Every 10 s, so a row doesn't move away from a finger; every 2 s while the first quotes come in.
+  const loopGaps = () => setTimeout(loopGaps, (api.still() && gapList.querySelectorAll("a").length >= 5) || gapList.matches(":hover, :focus-within") || drawGaps() < 5 || performance.now() < 15e3 ? 2000 : 10000);
+  if (gapList) setTimeout(loopGaps, 1500);
 
   /* ---------------- Market TV ---------------- */
   let tv = null, wake = null, tvQueued = false;
@@ -91,13 +94,13 @@
       const p = $(`tvp-${c.sym}`), ch = $(`tvc-${c.sym}`);
       if (!p) return;
       p.textContent = fmtPrice(c.price);
-      ch.textContent = c.live ? `${c.change24h >= 0 ? "▲ +" : "▼ −"}${Math.abs(c.change24h).toFixed(2)}%` : "—";
-      ch.className = "tv-chg " + (!c.live ? "" : c.change24h >= 0 ? "txt-up" : "txt-down");
+      ch.textContent = c.live ? `${byDir(c.change24h, "▲ +", "▼ −")}${Math.abs(c.change24h).toFixed(2)}%` : "—";
+      ch.className = "tv-chg " + (c.live ? byDir(c.change24h, "txt-up", "txt-down") : "");
     });
     const movers = Array.from(state.coins.values()).filter(c => c.live && c.hasPage && !c.sectors.includes("Stable"))
       .sort((a, b) => Math.abs(b.change24h) - Math.abs(a.change24h)).slice(0, 12);
     const tape = $("tvTape");
-    if (tape && movers.length) tape.textContent = movers.map(c => `${c.sym} ${c.change24h >= 0 ? "+" : "−"}${Math.abs(c.change24h).toFixed(1)}%`).join("   ·   ");
+    if (tape && movers.length) tape.textContent = movers.map(c => `${c.sym} ${byDir(c.change24h, "+", "−")}${Math.abs(c.change24h).toFixed(1)}%`).join("   ·   ");
   }
   function clock() { const el = $("tvClock"); if (el) el.textContent = new Date().toLocaleTimeString(); }
   let clockTimer = 0;
@@ -109,7 +112,7 @@
     tv.setAttribute("role", "region");
     tv.setAttribute("aria-label", "Market TV: live prices for your watchlist");
     const coins = tvCoins();
-    tv.innerHTML = `<div class="tv-top"><span class="tv-brand">CryptoPriceTicker · live</span><span class="tv-clock" id="tvClock"></span>
+    tv.innerHTML = `<div class="tv-top"><span class="tv-brand">CryptoPriceTicker · <span data-live>${document.documentElement.classList.contains("is-still") ? "paused" : "live"}</span></span><span class="tv-clock" id="tvClock"></span>
         <button type="button" class="action-btn" id="tvFull">Full screen</button><button type="button" class="action-btn" id="tvExit">Exit TV (Esc)</button></div>
       <div class="tv-grid tv-n${Math.min(coins.length, 9)}">${coins.map(tile).join("")}</div>
       <p class="tv-tape" id="tvTape" aria-hidden="true">Connecting to the exchanges…</p>`;
@@ -181,7 +184,7 @@
     if (!$("syncModal")) document.body.insertAdjacentHTML("beforeend", `<div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
         <div class="modal-card">
           <div class="modal-head"><h2 id="syncTitle">Copy my list to another device</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
-          <p style="color:var(--text-secondary);font-size:.7813rem">Open this link on another device to copy your watchlist, bag quantities and buy prices there. They sit after the # sign, which browsers don't send to any website. Anyone with the link can see them, so keep it private.</p>
+          <p style="color:var(--text-secondary);font-size:.7813rem">Open this link on another device to copy your watchlist, holdings and buy prices there. They sit after the # sign, which browsers don't send to any website. Anyone with the link can see them, so keep it private.</p>
           <input type="text" class="sync-input" id="syncUrlInput" readonly aria-label="Sync link" />
           <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="action-btn btn-accent" data-action="copy" data-target="syncUrlInput" data-msg="Link copied.">Copy the link</button></div>
         </div>

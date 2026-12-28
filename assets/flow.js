@@ -3,7 +3,7 @@
  * Counts each trade on the exchanges the page streams (Coinbase and Kraken against USD, Binance against USDT) by the
  * side that crossed the spread: a buyer taking an ask, or a seller hitting a bid. Each exchange's last 1,000 trades
  * come over its public REST API, then new ones arrive on its public trade stream. A window (1, 5 or 15 minutes) only
- * counts an exchange once its trades cover the whole window; until then the row says it is still filling. Runs while
+ * counts an exchange once its trades cover the whole window; until then the row says it is collecting. Runs while
  * the box has been seen and the tab is visible; stores nothing. self.cptFlow is for tests.
  */
 (function () {
@@ -50,13 +50,13 @@
     if (!document.querySelector(".flow-alert")) box.insertAdjacentHTML("beforebegin", `<p class="tm-line flow-alert" role="status">You opened this page from a ${esc(c.sym)} alert. Below: who has been buying and who has been selling over the last few minutes.</p>`);
     // Boxes above can still change height after the first scroll, so land again until the visitor scrolls.
     let held = false;
-    const go = () => held || box.parentElement.scrollIntoView({ block: "start" });
+    const go = () => held || box.closest("details, section").scrollIntoView({ block: "start" });
     ["wheel", "touchstart", "keydown", "pointerdown"].forEach(e => addEventListener(e, () => { held = true; }, { once: true, passive: true }));
     [0, 500, 1500, 3000].forEach(t => setTimeout(go, t));
   };
   fromAlert();
   addEventListener("hashchange", fromAlert);
-  const WINDOWS = [[60e3, "1 minute"], [300e3, "5 minutes"], [900e3, "15 minutes"]];
+  const WINDOWS = [[60e3, "1 min"], [300e3, "5 min"], [900e3, "15 min"]];
   const KEEP = 900e3, CAP = 60000;
   let trades, ids, cover, socks, timer, running = false, gen = 0; // gen: the run a socket or fetch is for
 
@@ -155,7 +155,6 @@
   const usd = v => v >= 1e9 ? `$${(v / 1e9).toFixed(2)}B` : v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : v >= 1e3 ? `$${(v / 1e3).toFixed(1)}K` : `$${v.toFixed(0)}`;
   const share = (b, s) => (b + s ? Math.round(b / (b + s) * 100) : null);
   const clock = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
-  const mmss = ms => `${Math.floor(ms / 60e3)}:${String(Math.floor(ms / 1e3) % 60).padStart(2, "0")}`;
 
   function render() {
     const now = Date.now();
@@ -163,23 +162,24 @@
     const first = Math.min(...feeds.map(ex => cover[ex]));
     const rows = WINDOWS.map(([ms, label]) => {
       const r = tally(trades, cover, now, ms), n = Object.keys(r.ex).length;
-      if (!n) return `<tr><th scope="row" class="col-left">Last ${label}</th><td colspan="3" class="muted">Still filling: ${first < now ? mmss(Math.min(now - first, ms)) : "0:00"} of ${mmss(ms)} collected</td></tr>`;
+      if (!n) return `<tr><th scope="row" class="col-left">${label}</th><td colspan="3" class="muted col-left">Collecting: ${first < now ? Math.floor(Math.min(now - first, ms) / 60e3) : 0} of ${label}</td></tr>`;
       const p = share(r.buy, r.sell);
-      const part = n < feeds.length ? ` <span class="muted">(${Object.keys(r.ex).map(ex => NAME[ex]).join(", ")})</span>` : "";
-      return `<tr><th scope="row" class="col-left">Last ${label}${part}</th><td>${usd(r.buy)}</td><td>${usd(r.sell)}</td>
-        <td><span class="flow-bar" role="img" aria-label="${p === null ? "No trades" : p + "% bought"}"><i style="width:${p === null ? 0 : p}%"></i></span> ${p === null ? "—" : p + "%"}</td></tr>`;
+      const part = n < feeds.length ? `<br><span class="muted">${Object.keys(r.ex).map(ex => NAME[ex]).join(", ")} only</span>` : "";
+      // Nobody traded: say so. An empty bar is all sellers' red and reads as "everyone is selling".
+      return `<tr><th scope="row" class="col-left">${label}${part}</th>${p === null ? `<td colspan="3" class="muted col-left">No trades</td>`
+        : `<td><span class="flow-bar" role="img" aria-label="${p}% bought"><i style="width:${p}%"></i></span> ${p}%</td><td>${usd(r.buy)}</td><td>${usd(r.sell)}</td>`}</tr>`;
     }).join("");
     const five = tally(trades, cover, now, 300e3);
-    const per = Object.entries(five.ex).map(([ex, v]) => `${NAME[ex]} ${share(v.buy, v.sell) ?? "—"}${share(v.buy, v.sell) === null ? "" : "%"}`).join(", ");
+    const per = Object.entries(five.ex).map(([ex, v]) => { const p = share(v.buy, v.sell); return `${NAME[ex]} ${p === null ? "no trades" : p + "%"}`; }).join(", ");
     const [bigMs, bigLabel] = WINDOWS.slice().reverse().find(([ms]) => Object.keys(tally(trades, cover, now, ms).ex).length) || [];
     const bigT = bigMs && tally(trades, cover, now, bigMs), big = bigT && bigT.big;
     const bigEx = bigT && Object.keys(bigT.ex).length < feeds.length ? ` on ${Object.keys(bigT.ex).map(ex => NAME[ex]).join(" and ")}` : "";
     box.innerHTML = `<div class="depth-scroll"><table class="history-table flow-table">
-        <caption>${esc(c.sym)} trades by the side that crossed the spread, updated ${esc(clock(now))}</caption>
-        <thead><tr><th scope="col" class="col-left">Window</th><th scope="col">Bought</th><th scope="col">Sold</th><th scope="col">Buyers' share</th></tr></thead>
+        <caption>${esc(c.sym)} trades started by buyers and by sellers, updated ${esc(clock(now))}</caption>
+        <thead><tr><th scope="col" class="col-left">Last</th><th scope="col">Buyers' share</th><th scope="col">Bought</th><th scope="col">Sold</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
       <p class="tm-line">${per ? `Buyers' share over 5 minutes by exchange: ${esc(per)}.` : `Collecting trades from ${esc(feeds.map(ex => NAME[ex]).join(", "))}…`}${big ? ` Biggest trade in the last ${bigLabel}${bigEx}: ${usd(big.usd)} ${big.buy ? "bought" : "sold"} on ${NAME[big.ex]} at ${esc(clock(big.t))}.` : ""}</p>
-      <p class="tm-line">"Bought" is volume where a buyer took the lowest ask, "sold" is volume where a seller hit the highest bid. Binance trades are in USDT, counted as dollars. A share above 50% means buyers were paying up; it is a count of past trades, not a forecast.</p>`;
+      <p class="tm-line">Bought: the buyer accepted a seller's price. Sold: the seller accepted a buyer's price. Binance trades are in USDT, counted as dollars. This counts past trades and is not a forecast.</p>`;
   }
 
   function start() {
@@ -189,7 +189,8 @@
     trades = {}; ids = {}; cover = {}; socks = {};
     feeds.forEach(ex => { trades[ex] = []; ids[ex] = new Set(); cover[ex] = Infinity; stream(ex, true, g); });
     render();
-    timer = setInterval(render, 2000);
+    const t0 = Date.now(); // paused prices: the first answer still fills the box
+    timer = setInterval(() => { if (!api.still() || Date.now() - t0 < 8e3) render(); }, 2000);
   }
   function stop() {
     running = false;
@@ -197,7 +198,12 @@
     clearInterval(timer);
     Object.values(socks || {}).forEach(ws => { try { ws.close(); } catch (_) {} });
   }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (seen) start(); });
+  // Paused prices: a box that has its figures keeps them, and starts again on "Resume".
+  const back = () => { if (seen && !document.hidden && (!fold || fold.open) && !(api.still() && box.querySelector("td"))) start(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else back(); });
+  document.addEventListener("cpt-still", back);
+  const fold = box.closest("details"); // closed again: no streams for a box nobody sees
+  if (fold) fold.addEventListener("toggle", () => (fold.open ? back() : stop()));
   let seen = false;
   const go = () => { seen = true; if (!document.hidden) start(); };
   if ("IntersectionObserver" in window) {

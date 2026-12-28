@@ -18,7 +18,8 @@ const issues = []; const check = (ok, msg) => { if (!ok) issues.push(msg); };
     // Kraken streams BTC on coin pages only (on the home page it covers coins Binance lacks).
     const three = path !== '/';
     for (let i = 0; i < 100 && !(f.socks.BN && f.socks.CB && f.socks.KR); i++) await p.waitForTimeout(100);
-    const shown = async () => { await p.waitForTimeout(300); return (await p.textContent(cell)).trim(); };
+    // Pages redraw once a second.
+    const shown = async () => { await p.waitForTimeout(1500); return (await p.textContent(cell)).trim(); };
     const btc = () => p.evaluate(() => { const c = window.CPT.state.coins.get('BTC'); return { price: c.price, chg: +c.change24h.toFixed(2), hi: c.high24h, dir: c.lastDir, src: c.lastSource, alert: window.CPT.state.alerts.BTC }; });
     const seen = new Set();
     // The smaller exchange answers first; the busiest one takes over when it appears.

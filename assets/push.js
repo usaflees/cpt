@@ -76,7 +76,7 @@
     lines.forEach(el => {
       const sym = el.dataset.sym, btn = document.createElement("button");
       btn.type = "button";
-      btn.className = on ? "link-btn" : "action-btn btn-accent";
+      btn.className = on ? "link-btn" : "action-btn";
       if (on) {
         el.textContent = "📱 Also sent to this device when the site is closed. ";
         btn.textContent = "Turn off";

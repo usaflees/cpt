@@ -83,7 +83,7 @@ function routes(page, R, hits) {
   await routes(p, R, hits);
   await p.goto(B + '/coin/btc/'); await p.waitForTimeout(2500);
   check(hits.length === 0, `minute candles read before the box came into view: ${hits.join(', ')}`);
-  await p.locator('#spikesOut').scrollIntoViewIfNeeded();
+  await p.click('summary:has(#spikes-h)');
   await p.waitForFunction(() => /Checked [\d,]+ minutes/.test(document.getElementById('spikesOut').textContent), null, { timeout: 20000 })
     .catch(() => issues.push('spike check never finished in 20 s'));
   const text = () => p.evaluate(() => document.getElementById('spikesOut').textContent.replace(/\s+/g, ' '));
@@ -98,7 +98,7 @@ function routes(page, R, hits) {
   await p.selectOption('#spikesMin', '5');
   await p.waitForTimeout(300);
   const t2 = await text();
-  check(/No one-exchange spikes of that size\. The furthest any exchange went beyond the others was 4\.0% \(Coinbase's high/.test(t2) && /No minute moved that much/.test(t2), `5% threshold: ${t2.slice(0, 500)}`);
+  check(/No spike of that size on just one exchange\. The furthest any exchange went beyond the others was 4\.0% \(Coinbase's high/.test(t2) && /No minute moved that much/.test(t2), `5% threshold: ${t2.slice(0, 500)}`);
   check(hits.length === before, 'changing the threshold fetched again');
   await p.click('#spikesForm button[type=submit]'); await p.waitForTimeout(800);
   await p.waitForFunction(n => document.querySelectorAll('#spikesOut tbody tr').length === 0 && /Checked/.test(document.getElementById('spikesOut').textContent), null, { timeout: 15000 }).catch(() => {});
@@ -109,7 +109,7 @@ function routes(page, R, hits) {
     m.on('pageerror', e => issues.push(`pageerror (${theme}, 375): ${e.message}`));
     await m.addInitScript(t => { try { localStorage.setItem('cpt_theme', t); } catch (_) {} }, theme);
     await routes(m, R, []);
-    await m.goto(B + '/coin/btc/'); await m.locator('#spikesOut').scrollIntoViewIfNeeded();
+    await m.goto(B + '/coin/btc/'); await m.click('summary:has(#spikes-h)');
     await m.waitForFunction(() => document.querySelectorAll('#spikesOut tbody tr').length === 1, null, { timeout: 20000 }).catch(() => issues.push(`spike row never showed at 375 px (${theme})`));
     check(await m.getAttribute('html', 'data-theme') === theme, `theme ${theme} not applied`);
     check(await m.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `sideways scroll at 375 px (${theme})`);

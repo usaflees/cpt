@@ -9,7 +9,7 @@
   <meta name="description" content="Solana vs Sui: two fast chains that have both stopped more than once. How SOL and SUI differ in design and supply, and which did better over 1 year." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/compare/sol-vs-sui/" />
-  <link rel="preload" href="/assets/app.min.css?v=94a12561ad" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3ffccbbd55" as="style" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -44,33 +44,35 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=94a12561ad" />
-  <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
-  <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=cf1821af03" defer></script>
+  <link rel="stylesheet" href="/assets/app.min.css?v=3ffccbbd55" />
+  <link rel="stylesheet" href="/assets/compare.min.css?v=3826ac1a1e" />
+  <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
+  <script src="/assets/coins.min.js?v=67624e244b" defer></script>
+  <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
+  <script src="/assets/lazy.min.js?v=abbc39ddba" defer></script>
 </head>
 <body data-page="compare">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
     <nav class="mainnav" aria-label="Main">
-      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg><span>Prices</span></a>
-      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Watchlist</span></a>
-      <a href="/#alerts"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Alerts</span></a>
-      <a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>Tools</span></a>
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><span>Prices</span></a>
+      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg><span>Watchlist</span></a>
+      <a href="/#alerts"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Alerts</span></a>
+      <a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>Tools</span></a>
       <details class="pop menu-pop">
-        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#menu"/></svg><span>Menu</span></summary>
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#menu"/></svg><span>Menu</span></summary>
         <div class="pop-panel menu-list">
           <p class="menu-title">Go to</p>
           <div class="menu-grid">
-            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a>
-            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg>Weekly report</a>
-            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg>Compare coins</a>
-            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg>Coin Race</a>
-            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a>
-            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg>Website widget</a>
-            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#info"/></svg>About and data</a>
-            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#help"/></svg>Help and questions</a>
+            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#heatmap"/></svg>Market heatmap</a>
+            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg>Weekly report</a>
+            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg>Compare coins</a>
+            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#race"/></svg>Coin Race</a>
+            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Converter</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg>Free website widget</a>
+            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg>About and data</a>
+            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#help"/></svg>Help and questions</a>
           </div>
           <p class="menu-title">Theme</p>
           <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" aria-pressed="false"><span class="swatch sw-light" aria-hidden="true"></span>Light</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" aria-pressed="false"><span class="swatch sw-kali" aria-hidden="true"></span>Kali style</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" aria-pressed="false"><span class="swatch sw-parrot" aria-hidden="true"></span>Parrot style</button></div>
@@ -78,7 +80,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </details>
     </nav>
     <div class="search-box quick-search">
-      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span>
+      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#search"/></svg></span>
       <input type="search" id="quickSearch" placeholder="Search coins" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
@@ -90,9 +92,62 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="hero" aria-labelledby="cmp-h">
       <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sol.svg" alt="" width="20" height="20" decoding="async" /></span><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/sui.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="cmp-h" class="hero-title">Solana vs Sui (SOL vs SUI)</h1></div>
       <p class="hero-facts">As of <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close): Solana closed at $59.98 and Sui at $0.5707, so 1 SOL = 105.1 SUI.</p>
-      <p class="hero-actions"><a class="action-btn btn-accent" href="/coin/sol/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg>Live SOL price</a> <a class="action-btn btn-accent" href="/coin/sui/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg>Live SUI price</a> <a class="action-btn" href="/convert/?from=sol&amp;to=sui"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Convert SOL to SUI</a></p>
+      <p class="hero-actions"><a class="action-btn" href="/coin/sol/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg>Live SOL price</a> <a class="action-btn" href="/coin/sui/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg>Live SUI price</a> <a class="action-btn" href="/convert/?from=sol&amp;to=sui"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Convert SOL to SUI</a></p>
+      <nav class="jump" aria-label="On this page"><a href="#chart-h">Chart</a><a href="#tbl-h">Table</a><a href="#sum-h">Which did better</a><a href="#diff-h">Differences</a><a href="#mon-h">Month by month</a></nav>
     </section>
 
+    <section class="page-section" aria-labelledby="chart-h">
+      <h2 id="chart-h">SOL vs SUI chart, 1 year</h2>
+      <figure class="cmp-chart">
+        <p class="cmp-keys"><span class="key-a">SOL <strong>−50.94%</strong></span><span class="key-b">SUI <strong>−59.18%</strong></span></p>
+        <div class="cmp-plot" role="img" aria-label="Line chart of the change in price from December 26, 2025 to December 26, 2026: SOL −50.94%, SUI −59.18%.">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 0H100"/><path class="grid" d="M0 20H100"/><path class="zero" d="M0 40H100"/><path class="grid" d="M0 60H100"/><path class="grid" d="M0 80H100"/><path class="grid" d="M0 100H100"/><path class="line-b" d="M0 40L0.3 37L2.2 24.7L4.1 17.3L6 17.8L7.9 35.1L9.9 54L11.8 62.5L13.7 61.1L15.6 65.7L17.5 68.3L19.5 68.8L21.4 62.7L23.3 66.6L25.2 70.8L27.1 70.1L29 66.1L31 65.3L32.9 66.3L34.8 66.9L36.7 58.8L38.6 59.3L40.5 58.9L42.5 68L44.4 78.9L46.3 76L48.2 79.1L50.1 80.8L52.1 76.4L54 78.3L55.9 77.5L57.8 79.3L59.7 81.3L61.6 80.4L63.6 81.2L65.5 73.4L67.4 77.4L69.3 74.5L71.2 78.5L73.2 70.9L75.1 53.4L77 52.3L78.9 56.3L80.8 64.1L82.7 66.3L84.7 68.5L86.6 71L88.5 79.9L90.4 82.9L92.3 82.5L94.2 87.9L96.2 86.9L98.1 85.1L100 87.3"/><path class="line-a" d="M0 40L0.3 38.4L2.2 32.7L4.1 31.1L6 26L7.9 36.8L9.9 50.9L11.8 62.7L13.7 62.4L15.6 64.3L17.5 64.8L19.5 65.5L21.4 62.4L23.3 62.7L25.2 66.3L27.1 67.1L29 64.4L31 63.6L32.9 63.6L34.8 64.9L36.7 59.1L38.6 63.4L40.5 63.9L42.5 65.9L44.4 79.3L46.3 74.9L48.2 72.1L50.1 73.9L52.1 66.5L54 69.8L55.9 70.6L57.8 71.2L59.7 72.9L61.6 70.3L63.6 70.7L65.5 58.6L67.4 50.9L69.3 52.5L71.2 53.4L73.2 47.3L75.1 40.6L77 41.7L78.9 48L80.8 52.3L82.7 53L84.7 57.5L86.6 61.2L88.5 74L90.4 74L92.3 73.8L94.2 82.9L96.2 82.6L98.1 80.5L100 80.8"/></svg>
+          <span style="top:0%">+50%</span><span style="top:20%">+25%</span><span style="top:40%">0%</span><span style="top:60%">−25%</span><span style="top:80%">−50%</span><span style="top:100%">−75%</span>
+        </div>
+        <p class="cmp-dates"><span>Dec 2025</span><span>Jun 2026</span><span>Dec 2026</span></p>
+        <figcaption class="disclaimer">Change in price since December 26, 2025, when both lines start at 0%. One point a week, daily closes (UTC) to <time datetime="2026-12-26">December 26, 2026</time>.</figcaption>
+      </figure>
+      <p class="hero-actions next-steps"><a class="action-btn btn-accent" href="/race/?c=sol,sui"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#race"/></svg>Race them live</a> <a class="action-btn" href="/coin/sol/#price-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg>Set SOL alert</a> <a class="action-btn" href="/coin/sui/#price-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg>Set SUI alert</a></p>
+    </section>
+
+    <section class="page-section" aria-labelledby="tbl-h">
+      <h2 id="tbl-h">SOL vs SUI market cap, volatility and 52-week range</h2>
+      <p class="cmp-key">✓ marks the better figure: the bigger market cap, the better return, the coin nearer its high, the steadier price, the smaller fall.</p>
+      <div class="table-wrap">
+        <table class="history-table compare-table">
+          <caption class="sr-only">Solana and Sui compared: price, market cap, performance, range, volatility and correlation</caption>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">Solana (SOL)</th><th scope="col">Sui (SUI)</th></tr></thead>
+          <tbody>
+            <tr class="cmp-group"><th scope="colgroup" colspan="3" class="col-left">Size</th></tr>
+            <tr><th scope="row" class="col-left">Price (daily close)</th><td>$59.98</td><td>$0.5707</td></tr>
+            <tr><th scope="row" class="col-left">Market cap</th><td class="cmp-lead">$35.58B<span class="sr-only"> (leads)</span></td><td>$2.34B</td></tr>
+            <tr><th scope="row" class="col-left">Market-cap rank</th><td>#7</td><td>#22</td></tr>
+            <tr><th scope="row" class="col-left">Circulating supply</th><td>596,691,000 SOL</td><td>4.16B SUI</td></tr>
+            <tr class="cmp-group"><th scope="colgroup" colspan="3" class="col-left">Returns</th></tr>
+            <tr><th scope="row" class="col-left">7 days</th><td class="cmp-lead"><span class="chg-pill chg-down">−0.53%</span><span class="sr-only"> (leads)</span></td><td><span class="chg-pill chg-down">−6.50%</span></td></tr>
+            <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">−15.56%</span></td><td class="cmp-lead"><span class="chg-pill chg-down">−14.63%</span><span class="sr-only"> (leads)</span></td></tr>
+            <tr><th scope="row" class="col-left">90 days</th><td class="cmp-lead"><span class="chg-pill chg-down">−50.83%</span><span class="sr-only"> (leads)</span></td><td><span class="chg-pill chg-down">−54.85%</span></td></tr>
+            <tr><th scope="row" class="col-left">1 year</th><td class="cmp-lead"><span class="chg-pill chg-down">−50.94%</span><span class="sr-only"> (leads)</span></td><td><span class="chg-pill chg-down">−59.18%</span></td></tr>
+            <tr class="cmp-group"><th scope="colgroup" colspan="3" class="col-left">52-week range</th></tr>
+            <tr><th scope="row" class="col-left">52-week high</th><td>$146.69<br><span class="muted">January 14, 2026</span></td><td>$1.904<br><span class="muted">January 6, 2026</span></td></tr>
+            <tr><th scope="row" class="col-left">52-week low</th><td>$54.21<br><span class="muted">December 16, 2026</span></td><td>$0.5275<br><span class="muted">December 16, 2026</span></td></tr>
+            <tr><th scope="row" class="col-left">Below 52-week high</th><td class="cmp-lead">59.1%<span class="sr-only"> (leads)</span></td><td>70.0%</td></tr>
+            <tr class="cmp-group"><th scope="colgroup" colspan="3" class="col-left">Risk</th></tr>
+            <tr><th scope="row" class="col-left">30-day volatility (scaled to a year)</th><td>84.7%</td><td class="cmp-lead">77.6%<span class="sr-only"> (leads)</span></td></tr>
+            <tr><th scope="row" class="col-left">Largest fall within the year</th><td class="cmp-lead">63.0%<span class="sr-only"> (leads)</span></td><td>72.3%</td></tr>
+            <tr><th scope="row" class="col-left">Correlation with BTC (90 days)</th><td>0.85</td><td>0.72</td></tr>
+            <tr><th scope="row" class="col-left">Sector</th><td>Layer 1</td><td>Layer 1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Binance, as of December 26, 2026. Market cap uses the snapshot price × circulating supply. Updated weekly.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="sum-h">
+      <h2 id="sum-h">Which performed better over 1 year: Solana or Sui?</h2>
+      <p class="prose">Solana did better over the past year. It fell 50.9%, while Sui fell 59.2%. Solana also did better in 9 of the last 12 complete months. In the 30 days to December 26, 2026, Solana fell 15.6% and Sui fell 14.6%. Solana's market cap of about $35.58B is 15 times Sui's ($2.34B). Solana ranks #7 and Sui #22 of the 114 coins tracked here.</p>
+      <p class="prose">Solana's price swung more over the last 30 days: its volatility, scaled to a full year, was 84.7% against 77.6% for Sui. The largest fall within the year was 63.0% for Solana and 72.3% for Sui. On December 26, 2026, Solana was 59.1% below its 52-week high and Sui 70.0% below its own. Of the last 12 complete months, Solana's worst was Nov 2026 (−24.04%) and Sui's was Nov 2026 (−25.46%). Measured against Bitcoin's daily moves over 90 days, Solana had a correlation of 0.85 and Sui 0.72, where 1 means moving in step.</p>
+    </section>
 
     <section class="page-section prose" aria-labelledby="diff-h">
       <h2 id="diff-h">What is the difference between Solana and Sui?</h2>
@@ -106,47 +161,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <p class="disclaimer">Checked on December 28, 2026. The sources are on the <a href="/coin/sol/#about">Solana</a> and <a href="/coin/sui/#about">Sui</a> pages.</p>
     </section>
 
-    <section class="page-section" aria-labelledby="sum-h">
-      <h2 id="sum-h">Which performed better over 1 year: Solana or Sui?</h2>
-      <p class="prose">Solana did better over the past year. It fell 50.9%, while Sui fell 59.2%. Solana also did better in 9 of the last 12 complete months. In the 30 days to December 26, 2026, Solana fell 15.6% and Sui fell 14.6%. Solana's market cap of about $35.58B is 15 times Sui's ($2.34B). Solana ranks #7 and Sui #22 of the 114 coins tracked here.</p>
-      <p class="prose">Solana's price swung more over the last 30 days: its volatility, scaled to a full year, was 84.7% against 77.6% for Sui. The largest fall within the year was 63.0% for Solana and 72.3% for Sui. On December 26, 2026, Solana was 59.1% below its 52-week high and Sui 70.0% below its own. Of the last 12 complete months, Solana's worst was Nov 2026 (-24.04%) and Sui's was Nov 2026 (-25.46%). Measured against Bitcoin's daily moves over 90 days, Solana had a correlation of 0.85 and Sui 0.72, where 1 means moving in step.</p>
-    </section>
-
-    <section class="page-section" aria-labelledby="tbl-h">
-      <h2 id="tbl-h">SOL vs SUI market cap, volatility and 52-week range</h2>
-      <div class="table-wrap">
-        <table class="history-table compare-table">
-          <caption class="sr-only">Solana and Sui compared: price, market cap, performance, range, volatility and correlation</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">Solana (SOL)</th><th scope="col">Sui (SUI)</th></tr></thead>
-          <tbody>
-            <tr class="cmp-group"><th scope="colgroup" colspan="3" class="col-left">Size</th></tr>
-            <tr><th scope="row" class="col-left">Price (daily close)</th><td>$59.98</td><td>$0.5707</td></tr>
-            <tr><th scope="row" class="col-left">Market cap</th><td class="cmp-lead">$35.58B<span class="sr-only"> (leads)</span></td><td>$2.34B</td></tr>
-            <tr><th scope="row" class="col-left">Market-cap rank</th><td>#7</td><td>#22</td></tr>
-            <tr><th scope="row" class="col-left">Circulating supply</th><td>596,691,000 SOL</td><td>4.16B SUI</td></tr>
-            <tr class="cmp-group"><th scope="colgroup" colspan="3" class="col-left">Returns</th></tr>
-            <tr><th scope="row" class="col-left">7 days</th><td class="cmp-lead"><span class="chg-pill chg-down">-0.53%</span><span class="sr-only"> (leads)</span></td><td><span class="chg-pill chg-down">-6.50%</span></td></tr>
-            <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">-15.56%</span></td><td class="cmp-lead"><span class="chg-pill chg-down">-14.63%</span><span class="sr-only"> (leads)</span></td></tr>
-            <tr><th scope="row" class="col-left">90 days</th><td class="cmp-lead"><span class="chg-pill chg-down">-50.83%</span><span class="sr-only"> (leads)</span></td><td><span class="chg-pill chg-down">-54.85%</span></td></tr>
-            <tr><th scope="row" class="col-left">1 year</th><td class="cmp-lead"><span class="chg-pill chg-down">-50.94%</span><span class="sr-only"> (leads)</span></td><td><span class="chg-pill chg-down">-59.18%</span></td></tr>
-            <tr class="cmp-group"><th scope="colgroup" colspan="3" class="col-left">52-week range</th></tr>
-            <tr><th scope="row" class="col-left">52-week high</th><td>$146.69<br><span class="muted">January 14, 2026</span></td><td>$1.904<br><span class="muted">January 6, 2026</span></td></tr>
-            <tr><th scope="row" class="col-left">52-week low</th><td>$54.21<br><span class="muted">December 16, 2026</span></td><td>$0.5275<br><span class="muted">December 16, 2026</span></td></tr>
-            <tr><th scope="row" class="col-left">Below 52-week high</th><td class="cmp-lead">59.1%<span class="sr-only"> (leads)</span></td><td>70.0%</td></tr>
-            <tr class="cmp-group"><th scope="colgroup" colspan="3" class="col-left">Risk</th></tr>
-            <tr><th scope="row" class="col-left">30-day volatility (scaled to a year)</th><td>84.7%</td><td class="cmp-lead">77.6%<span class="sr-only"> (leads)</span></td></tr>
-            <tr><th scope="row" class="col-left">Largest fall within the year</th><td class="cmp-lead">63.0%<span class="sr-only"> (leads)</span></td><td>72.3%</td></tr>
-            <tr><th scope="row" class="col-left">Correlation with BTC (90 days)</th><td>0.85</td><td>0.72</td></tr>
-            <tr><th scope="row" class="col-left">Sector</th><td>Layer 1</td><td>Layer 1</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="cmp-key muted"><span class="cmp-swatch" aria-hidden="true"></span> Shaded: the bigger market cap, the better return, the coin nearer its high, the steadier price and the smaller fall.</p>
-      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Binance, as of December 26, 2026. Market cap uses the snapshot price × circulating supply. Updated weekly.</p>
-    </section>
-
     <section class="page-section" aria-labelledby="mon-h">
       <h2 id="mon-h">SOL and SUI monthly closing prices</h2>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><span>Show the last 12 months, prices and rate</span></summary>
+        <div class="fold-in">
       <div class="table-wrap">
         <table class="history-table month-table">
           <caption class="sr-only">Month-end closing prices of Solana and Sui in USD, the exchange rate between them, and which did better that month</caption>
@@ -168,6 +187,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </table>
       </div>
       <p class="disclaimer" style="margin-top:8px">“Better month” compares each coin's change over that calendar month; the latest month may still be running.</p>
+        </div>
+      </details>
     </section>
 
     <nav class="page-section" aria-labelledby="more-h">
@@ -183,9 +204,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </nav>
   </main>
 
-  <footer class="container site-footer" style="padding-top:0">
-    <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a> — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
-    <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
+  <footer class="container site-footer">
+    <p><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a>: live crypto prices from Coinbase, Binance and Kraken. No login, no ads.</p>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="menu-title">Tools</p><ul><li><a href="/heatmap/">Market heatmap</a></li><li><a href="/market/">Weekly report</a></li><li><a href="/compare/">Compare coins</a></li><li><a href="/race/">Coin Race</a></li><li><a href="/convert/">Converter</a></li><li><a href="/widgets/">Free website widget</a></li></ul></div>
+      <div><p class="menu-title">Coin lists</p><ul><li><a href="/sector/layer-1/">Layer 1</a></li><li><a href="/sector/layer-2/">Layer 2</a></li><li><a href="/sector/ai/">AI</a></li><li><a href="/sector/depin/">DePIN</a></li><li><a href="/sector/defi/">DeFi &amp; real-world assets</a></li><li><a href="/sector/privacy/">Privacy</a></li><li><a href="/sector/gaming/">Gaming</a></li><li><a href="/sector/memecoins/">Memecoins</a></li><li><a href="/sector/stablecoins/">Stablecoins</a></li></ul></div>
+      <div><p class="menu-title">Site</p><ul><li><a href="/about/">About and data</a></li><li><a href="/trust/">Trust and safety</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/brand/">Brand kit</a></li><li><a href="https://github.com/usaflees/cpt">Public source code</a></li><li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li></ul></div>
+    </nav>
+    <p class="disclaimer">Not financial advice. Prices come from the exchanges' public feeds and may be delayed or wrong.</p>
   </footer>
 </body>
 </html>

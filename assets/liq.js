@@ -142,7 +142,7 @@
     bar.classList.toggle("is-empty", !all);
     bar.setAttribute("aria-label", all ? `${Math.round(longs / all * 100)}% of the dollars closed were longs` : "No forced closes yet");
     tick();
-    if (!dirty) return;
+    if (!dirty || $("liqTape").matches(":hover, :focus-within")) return; // no row moves away under a finger
     dirty = false;
     const rows = list.filter(e => e.usd >= MIN_TAPE).slice(-TAPE).reverse();
     $("liqTape").innerHTML = rows.length ? rows.map(e => {
@@ -167,7 +167,8 @@
     if (since) paused = true; else since = Date.now();
     box.classList.add("is-live");
     ["KF", "BY", "BN"].forEach(ex => open(ex, g, 0));
-    timers.push(setInterval(render, 1000));
+    const t0 = Date.now(); // paused prices: the first figures still come in
+    timers.push(setInterval(() => { if (!api.still() || Date.now() - t0 < 8e3) render(); }, 1000));
     render();
     okCt = okCt || await loadCt();
     if (g !== gen) return;
@@ -180,7 +181,10 @@
     Object.values(socks || {}).forEach(ws => { try { ws.close(); } catch (_) {} });
   }
   let seen = false;
-  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (seen) start(); });
+  // Paused prices: a box that has its figures keeps them, and starts again on "Resume".
+  const back = () => { if (seen && !document.hidden && !(api.still() && since)) start(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else back(); });
+  document.addEventListener("cpt-still", back);
   const go = () => { seen = true; if (!document.hidden) start(); };
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "200px" });

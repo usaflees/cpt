@@ -78,7 +78,7 @@
   // Pages with many logos draw them from one sprite (one request instead of one per coin; the hash is
   // stamped by scripts/build-coin-pages.mjs). Widgets and coin pages show only a few, so they use the
   // per-coin files (~1 KB each) instead of the ~50 KB (compressed) sprite.
-  const LOGO_SPRITE = "/coin-icons/sprite.svg?v=e4ff608e95";
+  const LOGO_SPRITE = "/coin-icons/sprite.svg?v=0ccc1c05c1";
   const FEW_LOGOS = IS_EMBED || PAGE === "coin";
   const logoSrc = sym => FEW_LOGOS ? `/coin-icons/${sym.toLowerCase()}.svg` : `${LOGO_SPRITE}#c-${sym.toLowerCase()}`;
   const logoImg = (sym, size, cls, lazy) => {
@@ -91,7 +91,7 @@
   function avatar(sym, cls = "", style = "") {
     const logo = HAS_LOGO.has(sym);
     return `<span class="coin-avatar${cls ? " " + cls : ""}${logo ? " has-logo" : ""}" aria-hidden="true"${style ? ` style="${style}"` : ""}>` +
-      (logo ? logoImg(sym, 20, "", true) : esc(sym.slice(0, 4))) + `</span>`;
+      (logo ? logoImg(sym, 20, "", true) : esc(sym[0])) + `</span>`;
   }
 
   const state = {
@@ -116,6 +116,8 @@
       coins: (params.get("coins") || DEFAULT_WIDGET_COINS).split(",").map(s => renamed(s.trim().toUpperCase())).filter(Boolean).slice(0, 24)
     }
   };
+
+  const allCoins = () => Array.from(state.coins.values());
 
   // What the visitor saved, by storage key: [name in state, how it is read]. Every open tab shares it, so an edit starts
   // from what is stored now: an older tab used to write its whole copy over what a newer one had just saved.
@@ -245,9 +247,13 @@
     return sym + val.toFixed(2);
   }
 
-  const fmtChange = c => (c.live ? `${c.change24h >= 0 ? "+" : ""}${c.change24h.toFixed(2)}%` : "—");
-  const chgClass = c => (!c.live ? "" : c.change24h >= 0 ? "chg-up" : "chg-down");
+  // "+1.23%", "−1.23%" with a real minus sign, and "0.00%" without a sign (pctText in scripts/lib/format.mjs).
+  const pct = v => { const n = Math.abs(v).toFixed(2); return (+n ? (v > 0 ? "+" : "−") : "") + n + "%"; };
+  const fmtChange = c => (c.live ? pct(c.change24h) : "—");
+  const byDir = (v, up, down, none = "") => (Math.abs(v) < .005 ? none : v > 0 ? up : down);
+  const chgClass = c => (c.live ? byDir(c.change24h, "chg-up", "chg-down") : "");
   const chgPill = (c, style = "") => `<span class="chg-pill ${chgClass(c)}"${style ? ` style="${style}"` : ""}>${fmtChange(c)}</span>`;
+  const lohi = (c, curr) => (c.live && c.low24h ? `${fmtPrice(c.low24h, curr)} – ${fmtPrice(c.high24h, curr)}` : "—");
   const rangePct = c => Math.max(2, Math.min(98, ((c.price - c.low24h) / ((c.high24h - c.low24h) || 1)) * 100));
 
   // Tick charts need enough ticks to show a shape (a 2-point line looks like a trend).
@@ -257,9 +263,11 @@
     if (!history || history.length < 2) {
       return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="var(--border)" stroke-dasharray="3 3"/></svg>`;
     }
-    const min = Math.min(...history);
+    let min = Math.min(...history);
     const max = Math.max(...history);
-    const span = max - min || 1;
+    // 7-day lines fill their height only from a 2% range up, so a stablecoin looks flat next to Bitcoin.
+    const span = opts.flat ? Math.max(max - min, max * .02) : max - min || 1;
+    min -= (span - max + min) / 2;
     const pts = history.map((v, i) => {
       const x = ((i / (history.length - 1)) * w).toFixed(1);
       const y = (h - 3 - ((v - min) / span) * (h - 6)).toFixed(1);
@@ -269,6 +277,9 @@
     const size = opts.fluid ? `preserveAspectRatio="none"` : `width="${w}" height="${h}"`;
     return `<svg ${size} viewBox="0 0 ${w} ${h}" ${opts.label ? `role="img" aria-label="${esc(opts.label)}"` : `aria-hidden="true"`}><polyline fill="none" stroke="${stroke}" stroke-width="${opts.fluid ? 1.5 : 1.75}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
   }
+
+  // Widgets: the last 7 days, coloured by their own change, or a neutral placeholder for a coin without Binance candles.
+  const spark7wg = (c, w, h) => (c.spark7 ? `<small class="muted">7d</small> ${buildSparkline(c.spark7.concat(c.price), (change7d(c) || 0) >= 0, w, h, { flat: true })}` : buildSparkline([], true, w, h));
 
   /* ------------------------------------------------------------------
    * Embed widget markup (used by /embed/ and the live preview)
@@ -314,12 +325,12 @@
                 </div>
               </div>
             </div>
-            <div data-wg-spark="${esc(c.sym)}">${buildSparkline(liveTicks(c), c.change24h >= 0, 120, 34)}</div>
+            <div data-wg-spark="${esc(c.sym)}">${spark7wg(c, 120, 34)}</div>
           </div>
           <div class="bento-metrics embed-metrics">
             <div class="metric-box"><div class="metric-label">Market Cap</div><div class="metric-val" style="font-size:12px" data-wg-cap="${esc(c.sym)}">${fmtCompact(c.mcap, curr)}</div></div>
             <div class="metric-box"><div class="metric-label">24h Volume</div><div class="metric-val" style="font-size:12px" data-wg-vol="${esc(c.sym)}">${fmtCompact(c.vol24h, curr)}</div></div>
-            <div class="metric-box"><div class="metric-label">24h Low / High</div><div class="range-track" style="margin-top:5px"><div class="range-fill" data-wg-range="${esc(c.sym)}" style="width:${rangePct(c).toFixed(0)}%"></div></div></div>
+            <div class="metric-box"><div class="metric-label">24h low – high</div><div style="font-size:12px" data-wg-lohi="${esc(c.sym)}">${lohi(c, curr)}</div><div class="range-track" style="margin-top:3px"><div class="range-fill" data-wg-range="${esc(c.sym)}" style="width:${rangePct(c).toFixed(0)}%"></div></div></div>
           </div>
           <div class="embed-footer-bar" style="border-radius:4px">
             ${status("Live exchange feed")}
@@ -335,8 +346,8 @@
           </div>
           <div class="${stale(c)}" style="font-family:var(--font-mono);font-size:14px;font-weight:800" data-wg-price="${esc(c.sym)}">${fmtPrice(c.price, curr)}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px">
-            <span style="font-size:12px;color:var(--text-muted)">MCap <span data-wg-cap="${esc(c.sym)}">${fmtCompact(c.mcap, curr)}</span></span>
-            <span data-wg-spark="${esc(c.sym)}">${buildSparkline(liveTicks(c), c.change24h >= 0, 56, 18)}</span>
+            <span style="font-size:12px;color:var(--text-muted);white-space:nowrap">MCap <span data-wg-cap="${esc(c.sym)}">${fmtCompact(c.mcap, curr)}</span></span>
+            <span data-wg-spark="${esc(c.sym)}" style="white-space:nowrap">${spark7wg(c, 36, 18)}</span>
           </div>
         </a>`).join("");
     return `<div style="border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg-primary)">
@@ -348,9 +359,12 @@
       </div>`;
   }
 
+  // The scrolling bar has no chart; the single card shows one coin and the grid up to eight.
+  const loadWidgetSparks = (layout, coins) => coins.slice(0, { marquee: 0, single: 1 }[layout] ?? 8).forEach(s => queueSpark(s));
   function renderEmbed() {
     const root = $("embedWidgetRoot");
     if (root) root.innerHTML = buildWidgetMarkup({ layout: state.embed.layout, coins: state.embed.coins, curr: state.currency });
+    loadWidgetSparks(state.embed.layout, state.embed.coins);
   }
 
   // Patch live values inside a rendered widget (embed page and builder preview).
@@ -359,6 +373,7 @@
     const each = (name, fn) => scope.querySelectorAll(`[data-wg-${name}="${sym}"]`).forEach(fn);
     each("cap", el => { el.textContent = fmtCompact(c.mcap, curr); });
     each("vol", el => { el.textContent = fmtCompact(c.vol24h, curr); });
+    each("lohi", el => { el.textContent = lohi(c, curr); });
     each("range", el => { el.style.width = rangePct(c).toFixed(0) + "%"; });
     each("price", el => {
       el.classList.toggle("is-stale", !c.live);
@@ -368,8 +383,10 @@
     });
     each("chg", el => { el.innerHTML = chgPill(c, el.firstElementChild?.getAttribute("style") || ""); });
     each("spark", el => {
-      const svg = el.querySelector("svg");
-      el.innerHTML = buildSparkline(liveTicks(c), c.change24h >= 0, +svg.getAttribute("width"), +svg.getAttribute("height"));
+      const svg = el.querySelector("svg"), at = c.spark7 && Math.floor(Date.now() / 1e4); // a 7-day line barely moves: every 10 s
+      if (el._at === at) return;
+      el._at = at;
+      el.innerHTML = spark7wg(c, +svg.getAttribute("width"), +svg.getAttribute("height"));
     });
   }
 
@@ -380,7 +397,7 @@
   const inSector = (c, sector) => c.sectors.includes(sector) || (sector === "DeFi" && c.sectors.includes("RWA"));
 
   function recomputeRanks() {
-    const all = Array.from(state.coins.values()).sort((a, b) => b.mcap - a.mcap);
+    const all = allCoins().sort((a, b) => b.mcap - a.mcap);
     all.forEach((c, i) => { c.rank = i + 1; });
     return all;
   }
@@ -414,7 +431,9 @@
       rank: c => c.rank, price: c => c.price, change24h: c => c.change24h, change7d: c => change7d(c) ?? -1e9,
       mcap: c => c.mcap, vol24h: c => c.vol24h, bagVal: c => (state.bag[c.sym] || 0) * c.price
     }[sortBy] || (c => c.rank);
-    list.sort((a, b) => (sortBy === "name" ? a.name.localeCompare(b.name) : key(a) - key(b)) * dir);
+    // Coins without a market cap come last in both directions.
+    const noCap = c => /^(rank|mcap)$/.test(sortBy) && !c.mcap;
+    list.sort((a, b) => noCap(a) - noCap(b) || (sortBy === "name" ? a.name.localeCompare(b.name) : key(a) - key(b)) * dir);
     if (scr?.limit) list.length = Math.min(list.length, scr.limit);
     // Watchlist in the default sort: the visitor's own order first (▲▼ buttons), the rest by rank.
     if (!scr && state.sector === "WATCH" && state.sortBy === "rank" && state.sortAsc) {
@@ -439,7 +458,7 @@
       : `<button type="button" class="coin-cell" data-action="open-coin" data-sym="${s}">${ident}</button>`;
     return `<tr id="row-${s}" data-sym="${s}" style="--vtn:r-${s}">
           <td class="col-center col-star"><button type="button" class="star-btn${isFav ? " on" : ""}" data-action="toggle-fav" data-sym="${s}" aria-pressed="${isFav}" aria-label="${isFav ? "Remove" : "Add"} ${s} ${isFav ? "from" : "to"} watchlist">${isFav ? "★" : "☆"}</button></td>
-          <td class="col-center col-rank">${c.rank}</td>
+          <td class="col-center col-rank">${c.mcap ? c.rank : "—"}</td>
           <td class="col-left col-coin">${coinCell}</td>
           <td id="price-${s}" class="col-price${c.live ? "" : " is-stale"}">${fmtPrice(c.price)}</td>
           <td id="chg-${s}" class="col-chg">${chgPill(c)}</td>
@@ -464,7 +483,7 @@
     const qty = state.bag[c.sym] || 0, cost = state.cost[c.sym] || 0;
     return qty > 0 && cost > 0 && c.price > 0 ? { usd: qty * (c.price - cost), pct: (c.price / cost - 1) * 100 } : null;
   };
-  const pnlText = p => (p && getRate() ? `${p.usd >= 0 ? "+" : "−"}${fmtPrice(Math.abs(p.usd))} (${p.pct >= 0 ? "+" : "−"}${Math.abs(p.pct).toFixed(1)}%)` : "");
+  const pnlText = p => (p && getRate() ? `${byDir(p.usd, "+", "−")}${fmtPrice(Math.abs(p.usd))} (${byDir(p.pct, "+", "−")}${Math.abs(p.pct).toFixed(1)}%)` : "");
   const pnlClass = p => (p ? (p.usd >= 0 ? "bag-pnl txt-up" : "bag-pnl txt-down") : "bag-pnl");
 
   /* 7-day trend: 4-hour Binance candles, fetched lazily (4 at a time) for rows that scroll into view.
@@ -473,10 +492,10 @@
   const change7d = c => (c.open7 > 0 ? ((c.price - c.open7) / c.open7) * 100 : c.spark7 && c.spark7[0] > 0 ? ((c.price - c.spark7[0]) / c.spark7[0]) * 100 : null);
   const pct7 = c => {
     const v = change7d(c);
-    return v === null ? `<span class="muted">—</span>` : `<span class="${v >= 0 ? "txt-up" : "txt-down"}">${v >= 0 ? "+" : ""}${v.toFixed(2)}%</span>`;
+    return v === null ? `<span class="muted">—</span>` : `<span class="${byDir(v, "txt-up", "txt-down")}">${pct(v)}</span>`;
   };
   const spark7 = c => (c.spark7
-    ? buildSparkline(c.spark7.concat(c.price), (change7d(c) || 0) >= 0, 110, 32, { label: `${c.sym} last 7 days` })
+    ? buildSparkline(c.spark7.concat(c.price), (change7d(c) || 0) >= 0, 110, 32, { flat: true, label: `${c.sym} last 7 days` })
     : buildSparkline([], true, 110, 32)); // no 7-day candles (yet): neutral placeholder, never a few live ticks
   let sparkObserver = null;
   const sparkQueue = [];
@@ -493,9 +512,11 @@
       if (c && !c.spark7 && c.feeds.includes("BN")) sparkObserver.observe(tr);
     });
   }
-  function queueSpark(sym) {
+  // A page left open (a stream overlay, a status screen) asks again every 4 hours, so 7 days stay 7 days.
+  setInterval(() => allCoins().forEach(c => { if (c.spark7) queueSpark(c.sym, true); }), 4 * 3600e3);
+  function queueSpark(sym, again) {
     const c = state.coins.get(sym);
-    if (!c || c.spark7 || c.sparkLoading || !c.feeds.includes("BN")) return;
+    if (!c || (c.spark7 && again !== true) || c.sparkLoading || !c.feeds.includes("BN")) return;
     c.sparkLoading = true;
     sparkQueue.push(c);
     pumpSparks();
@@ -506,9 +527,9 @@
       sparkActive++;
       fetch(`${BINANCE_REST}/uiKlines?symbol=${tickerOf(c, "BN")}USDT&interval=4h&limit=43`)
         .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then(k => { c.spark7 = k.slice(0, -1).map(x => +x[4]); c.sparkDrawn = undefined; state.dirty.add(c.sym); state.moversDirty = true; })
-        .catch(() => { c.sparkLoading = false; })
-        .finally(() => { sparkActive--; pumpSparks(); });
+        .then(k => { c.spark7 = k.slice(0, -1).map(x => +x[4]); c.sparkDrawn = undefined; state.dirty.add(c.sym); const el = $(`spark-${c.sym}`); if (el) el.innerHTML = spark7(c); })
+        .catch(() => {})
+        .finally(() => { c.sparkLoading = false; sparkActive--; pumpSparks(); });
     }
   }
 
@@ -517,6 +538,7 @@
   // shorter list never hides what this visitor follows.
   const DEFAULT_ROWS = 25;
   function renderTable() {
+    if (isStill()) { heldAt = Date.now(); showStill(); } // a sort or a filter draws the newest prices
     const all = filteredSorted();
     const capped = !state.showAll && state.sector === "ALL" && !state.search.trim() && all.length > DEFAULT_ROWS + 10;
     const list = capped ? all.filter((c, i) => i < DEFAULT_ROWS || state.watchlist.has(c.sym)) : all;
@@ -533,16 +555,17 @@
       const col = th.getAttribute("data-sort");
       th.setAttribute("aria-sort", col === state.sortBy ? (state.sortAsc ? "ascending" : "descending") : "none");
     });
+    if ($("phoneSort")) $("phoneSort").value = state.sortBy + (state.sortAsc ? "+" : "-");
     observeSparks();
     updateSummary(true);
     renderTape();
   }
 
-  let lastMovers = 0, lastMood = 0, shownMood = 0.5;
+  let lastMovers = 0;
   function updateSummary(force) {
     let mcap = 0, vol = 0, bagTotal = 0, bagPnl = 0, costPnl = 0, invested = 0;
     state.coins.forEach(c => {
-      if (c.estimated) return; // "Load more pairs" coins have guessed market caps
+      if (!c.hasPage) return; // the totals cover the coins tracked here, not the pairs added with "expand"
       mcap += c.mcap || 0;
       vol += c.vol24h || 0;
     });
@@ -562,11 +585,9 @@
     $("heroBag").hidden = !(bagTotal > 0);
     $("heroBagVal").textContent = fmtPrice(bagTotal);
     $("bagTotalVal").textContent = fmtPrice(bagTotal);
-    const pct = bagTotal > bagPnl ? (bagPnl / (bagTotal - bagPnl)) * 100 : 0;
-    const sign = bagPnl >= 0 ? "+" : "-";
     const pnlEl = $("bagPnlVal");
-    pnlEl.textContent = `${sign}${fmtPrice(Math.abs(bagPnl))} (${sign}${Math.abs(pct).toFixed(2)}%)`;
-    pnlEl.style.color = bagPnl >= 0 ? "var(--up)" : "var(--down)";
+    pnlEl.textContent = `${byDir(bagPnl, "+", "−")}${fmtPrice(Math.abs(bagPnl))} (${pct(bagTotal > bagPnl ? (bagPnl / (bagTotal - bagPnl)) * 100 : 0)})`;
+    pnlEl.style.color = byDir(bagPnl, "var(--up)", "var(--down)");
     const costEl = $("bagCostPnlVal");
     if (costEl) {
       costEl.textContent = invested > 0 ? pnlText({ usd: costPnl, pct: (costPnl / invested) * 100 }) : "—";
@@ -574,48 +595,42 @@
     }
     $("watchlistCountVal").textContent = `${state.watchlist.size} / ${Object.keys(state.alerts).length}`;
 
-    // Market mood: the hero glow leans green or red with the share of live coins up over 24h
-    // (stablecoins excluded). At most every 30 s and only on a real change: it repaints the glow.
-    if (Date.now() - lastMood > 30000) {
-      const live = Array.from(state.coins.values()).filter(c => c.live && !c.estimated && !c.sectors.includes("Stable"));
-      if (live.length >= 20) {
-        const mood = live.filter(c => c.change24h >= 0).length / live.length;
-        if (Math.abs(mood - shownMood) >= 0.03) { document.documentElement.style.setProperty("--mood", mood.toFixed(2)); shownMood = mood; }
-        lastMood = Date.now();
-      }
-    }
-
     // Movers cards re-render at most every 3s so they don't jump around under the cursor.
     if (!force && Date.now() - lastMovers < 3000) return;
     lastMovers = Date.now();
     const wk = state.moverTf === "7d";
     const mv = c => (wk ? (c.open7 > 0 ? (c.price / c.open7 - 1) * 100 : null) : c.change24h);
-    const movers = Array.from(state.coins.values())
+    const movers = allCoins()
       .filter(c => c.live && c.hasPage && !c.sectors.includes("Stable") && mv(c) !== null)
       .sort((a, b) => (state.moverMode === "gainers" ? mv(b) - mv(a) : mv(a) - mv(b)))
       .slice(0, 6);
-    const pill7 = c => { const v = mv(c); return `<span class="chg-pill ${v >= 0 ? "chg-up" : "chg-down"}">${v >= 0 ? "+" : ""}${v.toFixed(2)}%</span>`; };
-    $("moversList").innerHTML = movers.length ? movers.map(m => `<a class="mover-card" ${hrefAttr(coinUrl(m.sym))}>
+    const pill7 = c => { const v = mv(c); return `<span class="chg-pill ${byDir(v, "chg-up", "chg-down")}">${pct(v)}</span>`; };
+    const pill = m => (wk ? pill7(m) : chgPill(m)), box = $("moversList"), cards = Array.from(box.querySelectorAll("a"));
+    // Same coins, or a finger, mouse or focus on the list: only the numbers change, so no card moves away under it.
+    if (cards.length && ((!force && box.matches(":hover, :focus-within")) || cards.map(a => a.dataset.sym).join() === movers.map(m => m.sym).join())) {
+      return cards.forEach(a => { const m = state.coins.get(a.dataset.sym); a.querySelector(".mc-price").textContent = fmtPrice(m.price); a.lastElementChild.outerHTML = pill(m); });
+    }
+    box.innerHTML = movers.length ? movers.map(m => `<a class="mover-card" data-sym="${esc(m.sym)}" ${hrefAttr(coinUrl(m.sym))}>
           <span class="mc-head">${avatar(m.sym, "sm")}<span><strong>${esc(m.sym)}</strong><span class="mc-name">${esc(m.name)}</span></span></span>
           <span class="mc-price">${fmtPrice(m.price)}</span>
-          ${wk ? pill7(m) : chgPill(m)}
+          ${pill(m)}
         </a>`).join("") : Array.from({ length: 6 }, () => `<div class="mover-card skeleton" aria-hidden="true"></div>`).join("");
   }
 
   // The tape repeats the top coins twice for a seamless loop; it is decorative (the table has the same
   // data), so it is hidden from screen readers and its links are skipped by Tab.
   function renderTape() {
-    const top = Array.from(state.coins.values()).filter(c => c.hasPage).sort((a, b) => a.rank - b.rank).slice(0, 16);
+    const top = allCoins().filter(c => c.hasPage).sort((a, b) => a.rank - b.rank).slice(0, 16);
     const html = top.map(c => `<a class="tape-item" ${hrefAttr(coinUrl(c.sym))} tabindex="-1">
           ${HAS_LOGO.has(c.sym) ? logoImg(c.sym, 14, "tape-logo") : ""}<span class="tape-sym">${esc(c.sym)}</span>
-          <span class="tape-price" data-tape="${esc(c.sym)}">${fmtPrice(c.price)}</span>
-          <span style="color:${c.change24h >= 0 ? "var(--up)" : "var(--down)"}">${c.live ? (c.change24h >= 0 ? "▲ " : "▼ ") + Math.abs(c.change24h).toFixed(2) + "%" : ""}</span>
+          <span data-tape="${esc(c.sym)}">${tapeText(c)}</span>
         </a>`).join("");
-    $("tickerTape").innerHTML = html + html;
+    $("tickerTape").innerHTML = `${html}<span class="tape-again">${html}</span>`;
     tapeEls.clear();
     document.querySelectorAll("[data-tape]").forEach(el => tapeEls.set(el.dataset.tape, (tapeEls.get(el.dataset.tape) || []).concat(el)));
   }
   const tapeEls = new Map();
+  const tapeText = c => `<span class="tape-price">${fmtPrice(c.price)}</span> <span class="${byDir(c.change24h, "txt-up", "txt-down")}">${c.live ? byDir(c.change24h, "▲ ", "▼ ") + Math.abs(c.change24h).toFixed(2) + "%" : ""}</span>`;
 
   /* ------------------------------------------------------------------
    * Live updates
@@ -625,6 +640,10 @@
   // it. Each exchange measures its 24 h from its own open, so taking every tick's figure made the change jump between
   // them. The price shown is still the latest trade on any exchange, and the range stretches to hold it.
   const LEAD_QUIET_MS = 120e3;
+  // An exchange that quotes a very small price with one or two digits moves in steps of several percent: a difference
+  // from another exchange is then rounding, not a gap. Read by the coin page, assets/home-plus.js and assets/agent.js.
+  const rounded = (c, ex) => c.exPrices[ex] < 1e-4 && !(c.digits?.[ex] > 2);
+  let firstDraw = 0;
   function applyTick(sym, price, source, o = {}) {
     const c = state.coins.get(sym);
     if (!c || !(price > 0)) return;
@@ -651,6 +670,10 @@
     c.price = price;
     c.lastSource = source;
     c.evAt = o.at; // exchange's time (alert receipts)
+    // When this price was set: a backup poll that finds the price it already had says nothing new.
+    if (!o.poll || price !== c.exPrices[source]) (c.pxAt || (c.pxAt = {}))[source] = o.at || now;
+    // How many digits this exchange has shown (see rounded).
+    if (price < 1e-4) (c.digits || (c.digits = {}))[source] = Math.max(c.digits[source] || 0, price.toExponential().replace(/e.*|\D/g, "").length);
     c.exPrices[source] = price;
     c.mcap = price * c.supply;
     c.live = true;
@@ -671,6 +694,7 @@
       if (c.history.length > 40) c.history.shift();
       state.tickCount++;
       state.dirty.add(sym);
+      if (!wasLive && !firstDraw) firstDraw = setTimeout(() => { firstDraw = 0; flush(); }, 150); // a coin's first price shows at once
     }
     if (leads && ref && MODE !== "embed") checkAlert(c, ref, price);
   }
@@ -709,43 +733,62 @@
     el.classList.toggle("alt", alt);
   }
 
-  // The header logo breathes with the market: a short gold glow when BTC ticks up, magenta when it
-  // ticks down. At most once every 3 s, same restart-without-layout trick as flash().
-  let logoEl = null, lastPulse = 0;
-  function pulseLogo(dirty) {
-    const now = Date.now();
-    if (now - lastPulse < 3000 || !dirty.includes("BTC")) return;
-    const dir = state.coins.get("BTC")?.lastDir;
-    if (!dir) return;
-    logoEl = logoEl || document.querySelector(".topbar-brand .brand-logo");
-    if (!logoEl) return;
-    lastPulse = now;
-    const alt = !logoEl.classList.contains("alt");
-    logoEl.classList.remove("pulse-up", "pulse-down");
-    logoEl.classList.add(dir === "up" ? "pulse-up" : "pulse-down");
-    logoEl.classList.toggle("alt", alt);
-  }
-
   // Skip DOM writes that would not change anything (most ticks only move the price).
   const setText = (el, v) => { if (el && el.textContent !== v) el.textContent = v; };
   const setHtml = (el, v) => { if (el && el._html !== v) { el.innerHTML = v; el._html = v; } };
 
+  // "Pause live prices" (Live panel, menu, Coin Race): numbers and the strip stand still until the visitor resumes, on
+  // the next page too, which first draws today's prices for 5 s. applyTick goes on, so alerts still fire. Scripts with a
+  // timer of their own ask CPT.still(), and hear "cpt-still" when it changes. Widgets have no pause.
+  const wantsStill = () => !IS_EMBED && store.get("cpt_still", "") === "1";
+  let still = wantsStill(), heldAt = 0, holdSoon = 0; // the visitor's choice; since when the numbers are held
+  const isStill = () => heldAt > 0;
+  function hold(on) {
+    clearTimeout(holdSoon);
+    holdSoon = 0;
+    heldAt = on ? Date.now() : 0;
+    showStill();
+    document.dispatchEvent(new Event("cpt-still"));
+  }
+  function showStill() {
+    document.documentElement.classList.toggle("is-still", still);
+    document.querySelectorAll("[data-action=still]").forEach(b => { b.innerHTML = `${ico(still ? "play" : "pause")}${still ? "Resume" : "Pause"} live prices`; });
+    const word = document.querySelector(".live-pop > summary > span:last-child"), note = $("stillNote");
+    if (word) word.textContent = still ? "Paused" : "Live";
+    if (note) { note.hidden = !still; note.textContent = `Paused at ${new Date(heldAt || Date.now()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}. Alerts still work.`; }
+    [document, pip.win && pip.win.document].forEach(d => d && d.querySelectorAll("[data-live]").forEach(e => { e.textContent = still ? "paused" : "live"; }));
+    feedHealth();
+  }
+  // The choice can change while this page is out of sight: another tab, or the page before it in the history.
+  function readStill() {
+    if (wantsStill() === still) return;
+    still = !still;
+    if (!still) hold(false); else showStill(); // flush() holds once it has drawn
+  }
+
+  // Which way a coin's number went since it was last drawn. Only when the leading exchange's price moved the same way (as in
+  // applyTick): another exchange's quote, or a new rate, isn't a move.
+  function drift(c, rate = 1) {
+    const now = { v: c.price / rate, by: c.lead, p: c.leadPrice }, was = c.drawn;
+    c.drawn = c.live ? now : null;
+    return was && c.live && was.by === now.by && (now.v - was.v) * (now.p - was.p) > 0 ? (now.v > was.v ? "up" : "down") : null;
+  }
+
+  // Runs once a second, so a busy price can be read between two updates.
   function flush() {
-    if (!state.dirty.size || (document.hidden && !pip.win)) return;
+    if (!state.dirty.size || (document.hidden && !pip.win) || isStill()) return;
     const dirty = Array.from(state.dirty);
     state.dirty.clear();
     if (pip.win) updatePip(dirty);
     if (document.hidden) return; // only the pop-out window is visible
+    if (still && !holdSoon && dirty.some(s => state.coins.get(s)?.live)) holdSoon = setTimeout(hold, 5000, true);
 
     if (MODE === "embed") {
       dirty.forEach(sym => patchWidget(document, sym, state.currency));
       return;
     }
-    pulseLogo(dirty);
 
-    if (MODE === "coin") {
-      if (dirty.includes(state.coinPageSym) || dirty.some(s => RATE_COINS.includes(s))) updateCoinPage();
-    }
+    if (MODE === "coin" && dirty.some(s => s === state.coinPageSym || RATE_COINS.includes(s))) updateCoinPage();
     if (MODE === "heatmap" && window.CPT_HEAT) window.CPT_HEAT(dirty);
     if (MODE === "race" && window.CPT_RACE) window.CPT_RACE(dirty);
     if ((MODE === "coin" || MODE === "convert") && (dirty.includes(conv.from) || dirty.includes(conv.to) || dirty.includes(pageCoin))) updateConverter();
@@ -760,7 +803,7 @@
         if (!priceEl) return;
         priceEl.textContent = fmtPrice(c.price);
         priceEl.classList.remove("is-stale");
-        flash(priceEl, c.lastDir);
+        flash(priceEl, drift(c));
         setText($(`src-${sym}`), c.lastSource);
         setHtml($(`chg-${sym}`), chgPill(c));
         setHtml($(`chg7-${sym}`), pct7(c));
@@ -773,7 +816,7 @@
           const pe = $(`bagpnl-${sym}`), p = pnlOf(c);
           if (pe && p) { pe.textContent = pnlText(p); pe.className = pnlClass(p); }
         }
-        (tapeEls.get(sym) || []).forEach(el => { el.textContent = fmtPrice(c.price); });
+        (tapeEls.get(sym) || []).forEach(el => { el.innerHTML = tapeText(c); });
       });
       updateSummary();
     }
@@ -795,8 +838,8 @@
   }
 
   // Timer-driven (not requestAnimationFrame) so the pinned tab title updates in background tabs.
-  setInterval(() => { flush(); updateTabTitle(); }, 200);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && MODE === "home") renderTable(); });
+  setInterval(() => { flush(); if (!isStill()) updateTabTitle(); }, 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && MODE === "home" && !isStill()) renderTable(); });
 
   const CANONICAL_TITLE = document.title;
   let lastTitle = "";
@@ -838,7 +881,7 @@
     const up = started.filter(b => b.classList.contains("online")).length;
     sum.classList.toggle("feeds-partial", up > 0 && up < started.length);
     sum.classList.toggle("feeds-down", up === 0);
-    sum.setAttribute("aria-label", up === started.length ? "Live feed status" : `Live feed status: ${up} of ${started.length} exchanges connected`);
+    sum.setAttribute("aria-label", (still ? "Paused. " : "") + (up === started.length ? "Live feed status" : `Live feed status: ${up} of ${started.length} exchanges connected`));
   }
 
   // Reconnect with capped exponential backoff; reset after a healthy connection.
@@ -920,6 +963,7 @@
   addEventListener("pageshow", e => {
     if (!e.persisted || !feedsPaused) return;
     feedsPaused = false;
+    readStill();
     if (!IS_EMBED && store.ok) showSaved();
     feeds.forEach(f => f.open());
     bootstrapBinance(Array.from(subscribed));
@@ -1038,6 +1082,7 @@
 
   const subscribed = new Set();
   function startFeeds() {
+    readStill(); // a prerendered page may have read the choice long ago
     const syms = activeSymbols();
     syms.forEach(s => subscribed.add(s));
     bootstrapBinance(syms);
@@ -1056,7 +1101,7 @@
   const BACKUP_FIRST_MS = 20e3, BACKUP_EVERY_MS = 45e3, BACKUP_STALE_MS = 40e3, BACKUP_CB_MAX = 6, BACKUP_KR_MAX = 30;
   const lastLive = c => Math.max(0, ...Object.values(c.exAt || {}));
   // A socket tick during the request wins over the older REST price.
-  const backupTick = (c, t0, price, src, o) => lastLive(c) <= t0 && (applyTick(c.sym, price, src, o), true);
+  const backupTick = (c, t0, price, src, o) => lastLive(c) <= t0 && (applyTick(c.sym, price, src, { ...o, poll: true }), true);
   async function backupKraken(coins, t0) {
     const names = coins.map(c => { const t = tickerOf(c, "KR"); return [c, KRAKEN_REST_NAME[t] || t]; });
     if (!names.length) return [];
@@ -1137,9 +1182,9 @@
     return `
       <div class="bento-metrics">${ex("CB", "Coinbase (USD)")}${ex("BN", "Binance (USDT)")}${ex("KR", "Kraken (USD)")}</div>
       <div class="bento-metrics">
-        <div class="metric-box"><div class="metric-label">Cross-exchange spread</div><div class="metric-val" id="${p}-spread" style="color:var(--accent)">—</div></div>
-        <div class="metric-box"><div class="metric-label">24h volume / market cap</div><div class="metric-val" id="${p}-turnover">—</div></div>
-        <div class="metric-box"><div class="metric-label">Order-book depth ±2%</div><div id="${p}-depth" class="metric-val${c.feeds.includes("BN") ? `" title="Measured from the Binance order book">…` : ` metric-note">Not on Binance`}</div></div>
+        <div class="metric-box"><div class="metric-label">Biggest gap between exchanges (spread)</div><div class="metric-val" id="${p}-spread" style="color:var(--accent)">—</div></div>
+        <div class="metric-box"><div class="metric-label">24h volume as % of market cap</div><div class="metric-val" id="${p}-turnover">—</div></div>
+        <div class="metric-box"><div class="metric-label">Orders within 2% of price (depth)</div><div id="${p}-depth" class="metric-val${c.feeds.includes("BN") ? `" title="Measured from the Binance order book">…` : ` metric-note">Not on Binance`}</div></div>
       </div>` + (queueMicrotask(pushAlerts), "");
   }
   // Quick view: the price alert, above everything else you can do there. Coin pages have their own box (#price-alert).
@@ -1150,8 +1195,8 @@
         <label class="metric-label" for="md-alert">${ico("bell")}Alert me when ${s} reaches this price in USD</label>
         <div class="alert-row">
           <input type="number" step="any" min="0" id="md-alert" class="bag-input" inputmode="decimal" placeholder="e.g. ${(c.price * 1.05).toPrecision(5)}" value="${state.alerts[sym] || ""}" />
-          <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="${s}" data-input="md-alert">Save alert</button>
-          <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="md-clear" ${state.alerts[sym] ? "" : "hidden"}>Clear</button>
+          <button type="button" class="action-btn" data-action="save-alert" data-sym="${s}" data-input="md-alert">Save alert</button>
+          <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="md-clear" ${state.alerts[sym] ? "" : "hidden"}>Remove alert</button>
         </div>
         <div class="push-line metric-label" id="md-push" data-sym="${s}">Kept in this browser. Works while the home page or the coin's page is open.</div>
       </div>`;
@@ -1163,8 +1208,8 @@
     ["CB", "BN", "KR"].forEach(ex => {
       $(`${p}-${ex}`).textContent = c.exPrices[ex] ? fmtPrice(c.exPrices[ex]) : c.feeds.includes(ex) ? "…" : "not listed";
     });
-    const valid = Object.values(c.exPrices).filter(v => v > 0);
-    $(`${p}-spread`).textContent = valid.length >= 2 ? (((Math.max(...valid) - Math.min(...valid)) / Math.min(...valid)) * 100).toFixed(3) + "%" : "single feed";
+    const quoted = Object.keys(c.exPrices).filter(ex => c.exPrices[ex] > 0), valid = quoted.filter(ex => !rounded(c, ex)).map(ex => c.exPrices[ex]);
+    $(`${p}-spread`).textContent = quoted.length > 1 && valid.length < 2 ? "Rounded prices" : valid.length >= 2 ? (((Math.max(...valid) - Math.min(...valid)) / Math.min(...valid)) * 100).toFixed(2) + "%" : "single feed";
     $(`${p}-turnover`).textContent = c.mcap > 0 && c.vol24h > 0 ? ((c.vol24h / c.mcap) * 100).toFixed(2) + "%" : "—";
   }
 
@@ -1196,58 +1241,8 @@
           <div id="modalCoinBody" style="display:flex;flex-direction:column;gap:12px"></div>
         </div>
       </div>
-      <div class="modal-backdrop" id="widgetModal" role="dialog" aria-modal="true" aria-labelledby="widgetTitle">
-        <div class="modal-card modal-wide">
-          <div class="modal-head"><h2 id="widgetTitle">Free live crypto ticker widget</h2><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
-          <p style="color:var(--text-secondary);font-size:.7813rem;margin-bottom:12px">Add a live, ad-free price ticker to your blog, docs or portal. Pick a layout, coins and theme, then paste the snippet into your HTML.</p>
-          <div class="form-grid">
-            <div class="form-group"><label for="wgLayout">1. Layout</label>
-              <select id="wgLayout" class="form-select">
-                <option value="marquee">Scrolling ticker bar (full width × 54px)</option>
-                <option value="grid">Coin cards grid (× 225px)</option>
-                <option value="single">Single coin card (× 180px)</option>
-              </select></div>
-            <div class="form-group"><label for="wgTheme">2. Theme</label>
-              <select id="wgTheme" class="form-select">
-                <option value="auto">Auto: light or dark, matching each visitor</option><option value="kali">Kali style (dark blue)</option>
-                <option value="parrot">Parrot style (dark teal)</option><option value="light">Light (brand)</option>
-              </select></div>
-            <div class="form-group"><label for="wgCoins">3. Coins (comma-separated tickers)</label>
-              <input type="text" id="wgCoins" class="form-input" value="${DEFAULT_WIDGET_COINS}" />
-              <div class="preset-chips">
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="BTC,ETH,SOL,XRP,BNB,DOGE,ADA,HYPE">Majors</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="RENDER,TAO,HNT,FIL,AKT,AR,THETA,IOTX">DePIN</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="TAO,FET,NEAR,RENDER,ICP,VIRTUAL,WLD,ARKM">AI</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="XMR,ZEC,DASH,ROSE,ZEN">Privacy</button>
-                <button type="button" class="preset-chip" data-action="wg-preset" data-preset="WATCHLIST">My watchlist</button>
-              </div></div>
-            <div class="form-group"><label for="wgCurr">4. Currency &amp; credit link</label>
-              <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:6px">
-                <select id="wgCurr" class="form-select"><option value="USD">USD ($)</option><option value="BTC">BTC (₿)</option><option value="ETH">ETH (Ξ)</option><option value="SOL">SOL (◎)</option>${DISPLAY_FIATS.map(f => `<option value="${f}">${f} (${FIAT_SIGN[f]})</option>`).join("")}</select>
-                <select id="wgAnchor" class="form-select" aria-label="Credit link text">
-                  <option value="Live prices by CryptoPriceTicker.com">Live prices by CryptoPriceTicker.com</option>
-                  <option value="Powered by CryptoPriceTicker.com">Powered by CryptoPriceTicker.com</option>
-                  <option value="CryptoPriceTicker.com">CryptoPriceTicker.com</option>
-                </select>
-              </div></div>
-          </div>
-          <div class="form-group" style="margin-bottom:6px"><span class="metric-label">Live preview</span></div>
-          <div class="widget-preview-stage" id="wgPreviewStage"></div>
-          <div class="form-group"><label for="wgEmbedCode">HTML snippet (responsive iframe + credit link)</label><textarea id="wgEmbedCode" class="code-textarea" readonly></textarea></div>
-          <div class="form-group"><label for="wgEmbedUrl">Widget link only (Notion <code>/embed</code>, Google Sites, other "embed a URL" blocks)</label><input type="text" id="wgEmbedUrl" class="form-input" readonly /></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <span style="font-size:.6875rem;color:var(--text-muted);font-family:var(--font-mono)"><img src="/brand/mark.svg" width="14" height="14" alt="" style="vertical-align:-3px;margin-right:4px;border-radius:3px" />No scripts on your page • lazy-loaded iframe • free</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <a class="action-btn" id="wgOpenStandalone" href="/embed/" target="_blank" rel="noopener">↗ Open widget</a>
-              <button type="button" class="action-btn btn-accent" data-action="copy" data-target="wgEmbedCode" data-msg="Widget snippet copied.">${ico("copy")}Copy HTML</button>
-              <button type="button" class="action-btn" data-action="copy" data-target="wgEmbedUrl" data-msg="Widget link copied.">${ico("link")}Copy link</button>
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>`;
     document.body.append(...wrap.children);
-    ["wgLayout", "wgTheme", "wgCurr", "wgAnchor", "wgCoins"].forEach(id => $(id).addEventListener("input", updateWidgetBuilder));
   }
 
   // While a dialog is open the rest of the page is inert, so Tab and screen readers stay inside it
@@ -1291,7 +1286,7 @@
       <div class="qv-head">
         <span class="qv-price" id="md-price">${fmtPrice(c.price)}</span>
         <span id="md-chg">${chgPill(c)}</span>
-        <span class="muted">#${c.rank}</span>
+        <span class="muted">${c.mcap ? "#" + c.rank : ""}</span>
       </div>
       <div class="qv-actions" id="md-actions">${quickActions(sym)}</div>${alertBoxHtml(sym)}
       <div class="qv-hold">
@@ -1318,8 +1313,8 @@
 
   function quickActions(sym) {
     const fav = state.watchlist.has(sym), pin = state.pinnedSym === sym;
-    return `<button type="button" class="action-btn${fav ? " btn-accent" : ""}" data-action="toggle-fav" data-sym="${esc(sym)}" aria-pressed="${fav}">${ico("star")}${fav ? "In watchlist" : "Add to watchlist"}</button>
-        ${MODE === "home" ? `<button type="button" class="action-btn${pin ? " btn-accent" : ""}" data-action="toggle-pin" data-sym="${esc(sym)}" aria-pressed="${pin}">${ico("pin")}${pin ? "Pinned to tab" : "Show price in tab title"}</button>` : ""}`;
+    return `<button type="button" class="action-btn" data-action="toggle-fav" data-sym="${esc(sym)}" aria-pressed="${fav}">${ico("star")}${fav ? "In watchlist" : "Add to watchlist"}</button>
+        ${MODE === "home" ? `<button type="button" class="action-btn" data-action="toggle-pin" data-sym="${esc(sym)}" aria-pressed="${pin}">${ico("pin")}${pin ? "Pinned to tab" : "Show price in tab title"}</button>` : ""}`;
   }
   const refreshQuickActions = () => { if (state.activeModalSym && $("md-actions")) $("md-actions").innerHTML = quickActions(state.activeModalSym); };
 
@@ -1329,7 +1324,11 @@
   function saveAlert(sym, inputId) {
     const val = parseFloat($(inputId).value);
     if (!(val > 0)) return showToast("Enter a target price above 0.");
-    if (saveEdit(() => { state.alerts[sym] = val; }, "cpt_alerts")) showToast(`🔔 Alert set: ${sym} at $${val}`);
+    if (saveEdit(() => { state.alerts[sym] = val; }, "cpt_alerts")) {
+      showToast(`🔔 Alert set: ${sym} at $${val}`);
+      // The bell in the alert button, the section's heading and the menu bar swings once.
+      if (ROLL) document.querySelectorAll('.alert-box > summary .ico, .alerts h2 .ico, .mainnav > a:nth-child(3) .ico').forEach(i => i.animate({ rotate: ["0deg", "14deg", "-9deg", "0deg"] }, 480));
+    }
     refreshAlertUi(sym);
   }
   // No price (or 0) clears the alert. Also used by assets/agent.js and assets/push.js (window.CPT).
@@ -1351,7 +1350,10 @@
       const input = $(`${p}-alert`);
       if (input && document.activeElement !== input) input.value = t || "";
     });
-    if (MODE === "home") renderTable();
+    if (MODE === "home") {
+      if (isStill()) document.querySelectorAll("#tableBody .more-btn").forEach(b => b.classList.toggle("has-alert", b.dataset.sym in state.alerts));
+      else renderTable();
+    }
     window.CPT?.renderAlerts?.();
     pushAlerts(1);
   }
@@ -1384,7 +1386,7 @@
     syncFavButton();
     refreshQuickActions();
   }
-  if (!IS_EMBED) addEventListener("storage", e => { if (!e.key || SAVED[e.key]) showSaved(); });
+  if (!IS_EMBED) addEventListener("storage", e => { readStill(); if (!e.key || SAVED[e.key]) showSaved(); });
 
   // System notification for alerts (only if the visitor allowed it when saving an alert).
   // A tap opens the coin page's buyers/sellers box (sw.js notificationclick), or the home page.
@@ -1449,48 +1451,19 @@
   /* ------------------------------------------------------------------
    * Widget builder
    * ------------------------------------------------------------------ */
+  // The dialog lives in assets/widget.js, fetched the first time someone opens it (address in <meta name="cpt-widget">).
+  let builder = null;
   function openWidgetModal(sym) {
     ensureModals();
-    if (sym) { $("wgLayout").value = "single"; $("wgCoins").value = sym; }
-    $("wgCurr").value = state.currency;
-    $("wgTheme").value = state.theme;
-    state.widgetModalOpen = true;
-    state.activeModalSym = null;
-    hideModals();
-    updateWidgetBuilder();
-    openModal("widgetModal");
-  }
-
-  let wgRates = false; // exchange rates asked for once, when a national currency is picked
-  function updateWidgetBuilder() {
-    const layout = $("wgLayout").value;
-    const theme = $("wgTheme").value;
-    const curr = $("wgCurr").value;
-    const anchor = $("wgAnchor").value;
-    let coins = $("wgCoins").value.split(",").map(s => renamed(s.trim().toUpperCase())).filter(s => state.coins.get(s)?.hasPage);
-    if (!coins.length) coins = ["BTC", "ETH", "SOL", "TAO"];
-
-    const stage = $("wgPreviewStage");
-    stage.setAttribute("data-theme", theme === "auto" ? (prefersLight() ? "light" : "kali") : theme);
-    stage.innerHTML = buildWidgetMarkup({ layout, coins, curr });
-
-    // Cards wrap four to a row at about 700 px; narrower frames scroll (see #embedShell in app.css).
-    const height = { marquee: 54, grid: coins.length > 4 ? 270 : 160, single: 220 }[layout];
-    if (FIAT_SIGN[curr] && !fx[curr] && !wgRates) { wgRates = true; loadFx().then(() => { if (fx[curr]) updateWidgetBuilder(); else wgRates = false; }); }
-    const embedUrl = `${SITE}/embed/?layout=${layout}&coins=${encodeURIComponent(coins.join(","))}&theme=${theme}&curr=${curr}`;
-    // Brand-only credit text and rel=nofollow, here and in buildWidgetMarkup: Google lists links in distributed widgets as link spam.
-    const href = layout === "single" ? SITE + coinUrl(coins[0]) : SITE + "/";
-    const title = layout === "single" ? `Live ${coins[0]} price` : "Live crypto prices";
-    $("wgEmbedCode").value = `<!-- CryptoPriceTicker.com live price widget -->
-<div class="cpt-widget-embed" style="width:100%;max-width:100%;overflow:hidden;border-radius:8px;font-family:sans-serif;">
-  <iframe src="${embedUrl}" width="100%" height="${height}" style="border:0;display:block;width:100%;height:${height}px;" loading="lazy" title="${title} — CryptoPriceTicker.com"></iframe>
-  <div style="text-align:right;font-size:11px;padding:3px 4px;opacity:0.85;">
-    <a ${hrefAttr(href)} target="_blank" rel="noopener nofollow" style="color:#7c3aed;text-decoration:none;font-weight:600;">${anchor}</a>
-  </div>
-</div>
-<!-- End CryptoPriceTicker.com widget -->`;
-    $("wgOpenStandalone").href = embedUrl;
-    $("wgEmbedUrl").value = embedUrl;
+    if (builder) return builder.open(sym);
+    if (openWidgetModal.busy) return;
+    openWidgetModal.busy = true;
+    const el = addScript(meta("widget") || "/assets/widget.min.js");
+    el.onload = () => {
+      builder = window.CPT_WIDGET({ SITE, DEFAULT_WIDGET_COINS, DISPLAY_FIATS, FIAT_SIGN, state, fx, loadFx, renamed, coinUrl, hrefAttr, ico, prefersLight, buildWidgetMarkup, loadWidgetSparks, hideModals, openModal });
+      builder.open(sym);
+    };
+    el.onerror = () => { openWidgetModal.busy = false; showToast("Couldn't load the widget builder. Check your connection and try again."); };
   }
 
   /* ------------------------------------------------------------------
@@ -1513,11 +1486,11 @@
         const price = +t.lastPrice;
         const vol = +t.quoteVolume;
         state.coins.set(sym, {
-          sym, name: `${sym} (Binance pair)`, supply: (vol * 14.5) / price, price,
+          sym, name: `${sym} (Binance pair)`, supply: 0, price, // supply unknown: no market cap, so listed last
           change24h: +t.priceChangePercent, low24h: +t.lowPrice || price, high24h: +t.highPrice || price,
-          mcap: vol * 14.5, vol24h: vol, exVol: { CB: 0, BN: vol, KR: 0 },
+          mcap: 0, vol24h: vol, exVol: { CB: 0, BN: vol, KR: 0 },
           sectors: [], feeds: ["BN"], tickers: {}, history: [price], rank: state.coins.size + 1,
-          exPrices: { CB: null, BN: price, KR: null }, lastSource: "BN", live: true, hasPage: false, estimated: true
+          exPrices: { CB: null, BN: price, KR: null }, lastSource: "BN", live: true, hasPage: false
         });
         exToSym.BN.set(sym, sym);
         extraBinanceStreams.push(sym.toLowerCase() + "usdt@miniTicker");
@@ -1537,16 +1510,18 @@
     if (syms.size) addPairs(Array.from(syms).slice(0, 100)).catch(() => {});
   }
   async function expandPairs(btn) {
-    btn.disabled = true;
-    btn.textContent = "⏳ Fetching liquid Binance pairs…";
+    btn.disabled = btn.ariaBusy = true;
+    btn.textContent = "Loading Binance pairs…";
+    state.showAll = true; // the button says "Show": the short list would hide them
     try {
       const pairs = await addPairs();
-      btn.textContent = `✅ Tracking ${state.coins.size} assets`;
-      showToast(`Added ${pairs.length} Binance pairs (market cap for these is a rough estimate).`);
+      btn.textContent = `${state.coins.size} coins shown`;
+      showToast(`Added ${pairs.length} Binance pairs. Their market cap isn't known, so they come last.`);
     } catch (_) {
       btn.disabled = false;
-      btn.textContent = "⚠️ Couldn't load pairs — retry";
+      btn.textContent = "Couldn't load the pairs. Try again";
     }
+    btn.ariaBusy = null;
   }
 
   /* ------------------------------------------------------------------
@@ -1557,15 +1532,20 @@
     if (!c) return;
     const price = $("cpPrice");
     const pStr = fmtPrice(c.price);
-    if (price.textContent !== pStr) rollTo(price, pStr, c.live ? c.lastDir : null);
+    const dir = drift(c, getRate() || 1);
+    if (price.textContent !== pStr) {
+      rollTo(price, pStr, dir);
+      if (!ROLL) flash(price, dir); // reduced motion: a tint shows which way it went
+    }
     price.classList.toggle("is-stale", !c.live);
-    $("cpChange").innerHTML = chgPill(c);
-    $("cpSource").textContent = c.live ? `Last tick: ${{ CB: "Coinbase", BN: "Binance", KR: "Kraken" }[c.lastSource]} · ${new Date().toLocaleTimeString()}` : "Connecting to exchanges…";
+    $("cpChange").innerHTML = chgPill(c) + " in 24 hours";
+    // The time belongs to the price shown (the exchange's own time where it sends one), so a quiet coin looks quiet.
+    $("cpSource").textContent = c.live ? `Latest price: ${{ CB: "Coinbase", BN: "Binance", KR: "Kraken" }[c.lastSource]}, ${new Date(c.pxAt[c.lastSource]).toLocaleTimeString()}` : "Connecting to exchanges";
     $("cpLow").textContent = fmtPrice(c.low24h);
     $("cpHigh").textContent = fmtPrice(c.high24h);
     $("cpMcap").textContent = fmtCompact(c.mcap);
     $("cpVol").textContent = fmtCompact(c.vol24h);
-    $("cpRange").style.width = rangePct(c).toFixed(0) + "%";
+    $("cpRange").style.left = rangePct(c).toFixed(0) + "%";
     // No candles (yet): draw live ticks once there are enough.
     if (!coinChart.loaded && liveTicks(c).length) $("cpChart").innerHTML = buildSparkline(liveTicks(c), c.change24h >= 0, 600, 140, { fluid: true, label: `${c.name} live price ticks` });
     // Exchange boxes under the price: "—" until that exchange's first tick; unlisted ones keep the build's "Not listed".
@@ -1573,6 +1553,7 @@
       const el = $(`cpEx-${ex}`);
       if (el && c.feeds.includes(ex) && c.exPrices[ex]) el.textContent = fmtPrice(c.exPrices[ex]);
     });
+    document.querySelector(".ex-strip")?.classList.toggle("is-rows", pStr.length > 10); // a long price gets a row per exchange
     updateCoinDetail(c.sym, "cp");
   }
 
@@ -1615,7 +1596,9 @@
   };
   if (!isCode(conv.from)) conv.from = pageCoin || "BTC";
   if (!isCode(conv.to) || conv.to === conv.from) conv.to = conv.from === "USD" ? "BTC" : "USD";
-  if (!(conv.amount > 0)) conv.amount = 1;
+  // One unit of a very small coin is worth too little to read, so those start at a million.
+  const startAmount = code => (state.coins.get(code)?.price < 1e-4 ? 1e6 : 1);
+  if (!(conv.amount > 0)) conv.amount = startAmount(conv.from);
 
   async function loadFx() {
     try {
@@ -1653,8 +1636,8 @@
     const digits = v >= 100000 ? 0 : v >= 1000 ? 2 : Math.min(20, 5 - Math.floor(Math.log10(v || 1)));
     return v.toLocaleString("en-US", { maximumFractionDigits: digits }) + " " + code;
   }
-  // Plain number for an <input type="number"> (no grouping separators).
-  const inputValue = v => (v === null || !isFinite(v) ? "" : String(+v.toPrecision(v >= 1 ? 12 : 8)));
+  // Plain number for an <input type="number"> (no grouping separators, and never "5e-8").
+  const inputValue = v => (v === null || !isFinite(v) ? "" : v > 0 && v < 1e-6 ? v.toFixed(Math.min(20, 7 - Math.floor(Math.log10(v)))).replace(/0+$/, "") : String(+v.toPrecision(v >= 1 ? 12 : 8)));
 
   function updateConverter() {
     const box = $("converter");
@@ -1664,12 +1647,15 @@
       const out = convert(conv.amount, conv.from, conv.to);
       if (document.activeElement !== b) b.value = inputValue(out);
     } else {
-      const back = convert(parseFloat(b.value), conv.to, conv.from);
+      const back = convert(Math.max(0, parseFloat(b.value) || 0), conv.to, conv.from);
       if (back !== null) conv.amount = back;
       if (document.activeElement !== a) a.value = inputValue(back);
     }
     const rate = convert(1, conv.from, conv.to);
     $("cvRate").textContent = rate === null ? "Loading live rate…" : `1 ${conv.from} = ${fmtAmount(rate, conv.to)}`;
+    if (!$("cvTotal")) return; // a page saved for offline use before this release
+    $("cvRate").hidden = conv.amount === 1 && rate !== null; // the total says the same
+    $("cvTotal").textContent = cvTotal();
     $("cvInverse").textContent = rate ? `1 ${conv.to} = ${fmtAmount(1 / rate, conv.from)}` : "";
     const live = [conv.from, conv.to].every(code => FIATS.includes(code) || state.coins.get(code)?.live);
     box.classList.toggle("is-stale", !live);
@@ -1685,10 +1671,19 @@
     }
   }
 
+  // "2.5 BTC = $120,934.95": the answer in words, for the big line, the clipboard and screen readers.
+  function cvTotal() {
+    const n = conv.amount;
+    const left = FIATS.includes(conv.from) ? fmtAmount(n, conv.from) : `${n.toLocaleString("en-US", { maximumSignificantDigits: 12 })} ${conv.from}`;
+    return `${left} = ${fmtAmount(convert(n, conv.from, conv.to), conv.to)}`;
+  }
+  // The price moves many times a second, so screen readers hear the total only after the visitor changes something.
+  const sayTotal = () => { $("cvSay").textContent = cvTotal(); };
+
   function syncConverterUrl() {
     if (MODE !== "convert") return;
     const q = new URLSearchParams({ from: conv.from.toLowerCase(), to: conv.to.toLowerCase() });
-    if (conv.amount !== 1 && conv.edited === "A") q.set("amount", String(+conv.amount.toPrecision(10)));
+    if (conv.amount !== startAmount(conv.from) && conv.edited === "A") q.set("amount", String(+conv.amount.toPrecision(10)));
     history.replaceState(null, "", `${location.pathname}?${q}`);
     document.title = `${conv.from} to ${conv.to} converter | CryptoPriceTicker`;
   }
@@ -1696,6 +1691,7 @@
   function setConverterPair(from, to) {
     if (!isCode(from) || !isCode(to)) return;
     if (from === to) to = from === "USD" ? "BTC" : "USD";
+    if (conv.amount === startAmount(conv.from)) conv.amount = startAmount(from); // not typed by the visitor: 1,000,000 PEPE, but 1 BTC
     conv.from = from;
     conv.to = to;
     conv.edited = "A";
@@ -1705,6 +1701,16 @@
     if (MODE === "convert") watchCoins([from, to]);
     syncConverterUrl();
     updateConverter();
+    sayTotal();
+    syncCvAlert();
+  }
+  // The converter page's "Set BTC alert" follows the coin that was picked.
+  function syncCvAlert() {
+    const link = $("cvAlert"), c = [conv.from, conv.to].map(s => state.coins.get(s)).find(x => x && x.hasPage);
+    if (link) link.hidden = !c;
+    if (!link || !c) return;
+    link.href = `${coinUrl(c.sym)}#price-alert`;
+    link.lastElementChild.textContent = `Set ${c.sym} alert`;
   }
 
   function initConverter() {
@@ -1714,13 +1720,15 @@
     $("cvFrom").value = conv.from;
     $("cvTo").value = conv.to;
     a.value = inputValue(conv.amount);
-    a.addEventListener("input", () => { conv.edited = "A"; conv.amount = parseFloat(a.value) || 0; updateConverter(); });
+    a.addEventListener("input", () => { conv.edited = "A"; conv.amount = Math.max(0, parseFloat(a.value) || 0); updateConverter(); });
     b.addEventListener("input", () => { conv.edited = "B"; updateConverter(); });
     a.addEventListener("change", syncConverterUrl);
+    [a, b].forEach(el => el.addEventListener("change", sayTotal));
     $("cvFrom").addEventListener("change", e => setConverterPair(e.target.value, conv.to === e.target.value ? conv.from : conv.to));
     $("cvTo").addEventListener("change", e => setConverterPair(conv.from === e.target.value ? conv.to : conv.from, e.target.value));
     if (MODE === "convert" && params.has("from")) syncConverterUrl();
     updateConverter();
+    syncCvAlert();
     loadFx().then(updateConverter);
   }
 
@@ -1738,7 +1746,7 @@
       if (name.includes(q)) return 3;
       return 9;
     };
-    return Array.from(state.coins.values()).filter(c => c.hasPage)
+    return allCoins().filter(c => c.hasPage)
       .map(c => ({ c, s: score(c) })).filter(x => x.s < 9)
       .sort((a, b) => a.s - b.s || a.c.rank - b.c.rank).slice(0, limit).map(x => x.c);
   }
@@ -1839,7 +1847,7 @@
   function loadOpen7() {
     if (Date.now() - open7At < 10 * 60e3) return;
     open7At = Date.now();
-    const pairs = Array.from(state.coins.values()).filter(c => c.feeds.includes("BN")).map(c => [tickerOf(c, "BN") + "USDT", c]);
+    const pairs = allCoins().filter(c => c.feeds.includes("BN")).map(c => [tickerOf(c, "BN") + "USDT", c]);
     for (let i = 0; i < pairs.length; i += 100) {
       const chunk = pairs.slice(i, i + 100), bySym = new Map(chunk);
       fetch(`${BINANCE_REST}/ticker?windowSize=7d&type=MINI&symbols=${encodeURIComponent(JSON.stringify(chunk.map(p => p[0])))}`)
@@ -1848,7 +1856,7 @@
         .catch(() => { open7At = 0; });
     }
   }
-  setInterval(() => { if (MODE === "home" && state.moverTf === "7d" && !document.hidden) loadOpen7(); }, 10.5 * 60e3);
+  setInterval(() => { if (MODE === "home" && state.moverTf === "7d" && !document.hidden && !isStill()) loadOpen7(); }, 10.5 * 60e3);
   function syncMoversTf() {
     document.querySelectorAll("[data-action=movers-tf]").forEach(b => { const on = b.dataset.tf === state.moverTf; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); });
     const lbl = $("moversTf");
@@ -1880,7 +1888,7 @@
   function pipCoins(sym) {
     if (sym && state.coins.has(sym)) return [sym];
     const watch = Array.from(state.watchlist).filter(s => state.coins.has(s));
-    const list = watch.length ? watch : Array.from(state.coins.values()).filter(c => !c.estimated).sort((a, b) => a.rank - b.rank).map(c => c.sym);
+    const list = watch.length ? watch : allCoins().filter(c => c.hasPage).sort((a, b) => a.rank - b.rank).map(c => c.sym);
     return list.slice(0, 8);
   }
   function updatePip(syms) {
@@ -1907,7 +1915,7 @@
       const c = state.coins.get(s);
       return `<li class="pip-row">${avatar(s, "sm")}<a class="pip-sym" ${hrefAttr(coinUrl(s))} target="_blank" rel="noopener">${esc(s)}</a>` +
         `<span class="pip-price" data-pip-price="${esc(s)}">${fmtPrice(c.price)}</span><span class="chg-pill ${chgClass(c)}" data-pip-chg="${esc(s)}">${fmtChange(c)}</span></li>`;
-    }).join("")}</ul><p class="pip-foot"><img src="/brand/mark.svg" width="14" height="14" alt="" /> CryptoPriceTicker.com · live</p>`;
+    }).join("")}</ul><p class="pip-foot"><img src="/brand/mark.svg" width="14" height="14" alt="" /> CryptoPriceTicker.com · <span data-live>${still ? "paused" : "live"}</span></p>`;
     // Images in the PiP document resolve against about:blank; point them at this site.
     d.querySelectorAll("img").forEach(img => { img.src = new URL(img.getAttribute("src"), location.href).href; img.loading = "eager"; });
     pip.rows.clear();
@@ -1939,6 +1947,10 @@
       if (out > 0) conv.amount = out;
       setConverterPair(conv.to, conv.from);
     },
+    "cv-copy"() {
+      const text = cvTotal();
+      navigator.clipboard.writeText(text).then(() => showToast("Copied: " + text), () => showToast("Your browser blocked the copy. Select the result and copy it."));
+    },
     "cv-pair"(el) {
       conv.amount = parseFloat(el.dataset.amount) || 1;
       setConverterPair(el.dataset.from, el.dataset.to);
@@ -1948,8 +1960,15 @@
       const sym = el.dataset.sym;
       const on = !state.watchlist.has(sym); // what the button showed
       saveEdit(() => { state.watchlist[on ? "add" : "delete"](sym); }, "cpt_watch");
-      if (MODE === "home") deferRender(glideTable); else syncFavButton();
+      if (MODE === "home") deferRender(state.sector === "WATCH" ? glideTable : renderTable); else syncFavButton();
       refreshQuickActions();
+    },
+    still() {
+      still = !still;
+      store.set("cpt_still", still ? "1" : "");
+      hold(still);
+      flush();
+      showToast(still ? "Live prices paused. Alerts still work." : "Live prices are running again.");
     },
     "toggle-pin"(el) {
       const pin = state.pinnedSym === el.dataset.sym ? "" : el.dataset.sym;
@@ -1971,6 +1990,7 @@
       const watch = state.sector === "WATCH";
       document.querySelectorAll('[data-action^="nav-"]').forEach((a, i) => a.setAttribute("aria-current", watch === !!i ? "page" : "false")); // Prices, Watchlist
       if (!watch && location.hash === "#watchlist") history.replaceState(null, "", location.pathname + location.search);
+      $("phoneSort").options[0].text = watch ? "My order" : "Market cap";
       document.querySelectorAll("[data-action=sector]").forEach(p => {
         p.classList.toggle("active", p === el);
         p.setAttribute("aria-pressed", p === el);
@@ -2007,13 +2027,13 @@
         b.classList.toggle("active", b === el);
         b.setAttribute("aria-pressed", b === el);
       });
-      updateSummary();
+      updateSummary(true);
     },
     "reset-bag"() {
       if (!confirm("Clear every amount and buy price saved in this browser? This can't be undone.")) return;
       saveEdit(() => { state.bag = {}; state.cost = {}; }, "cpt_bag", "cpt_cost");
       deferRender(renderTable);
-      showToast("💼 Bag quantities cleared.");
+      showToast("Holdings cleared.");
     },
     density() {
       state.compact = !state.compact;
@@ -2024,7 +2044,7 @@
     csv() {
       const q = v => `"${String(v).replace(/"/g, '""')}"`;
       const rows = [["Rank", "Symbol", "Name", "Price_USD", "Change_24h_Pct", "Market_Cap_USD", "Volume_24h_USD", "Bag_Qty", "Avg_Buy_USD"]];
-      filteredSorted().forEach(c => rows.push([c.rank, q(c.sym), q(c.name), c.price, c.live ? c.change24h.toFixed(2) : "", Math.round(c.mcap), Math.round(c.vol24h), state.bag[c.sym] || 0, state.cost[c.sym] || ""]));
+      filteredSorted().forEach(c => rows.push([c.mcap ? c.rank : "", q(c.sym), q(c.name), c.price, c.live ? c.change24h.toFixed(2) : "", Math.round(c.mcap) || "", Math.round(c.vol24h), state.bag[c.sym] || 0, state.cost[c.sym] || ""]));
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" }));
       a.download = `cryptopriceticker-${new Date().toISOString().slice(0, 10)}.csv`;
@@ -2033,18 +2053,14 @@
       showToast("📥 Exported the current table to CSV.");
     },
     copy: el => copyFrom(el.dataset.target, el.dataset.msg),
-    "wg-preset"(el) {
-      const preset = el.dataset.preset;
-      $("wgCoins").value = preset === "WATCHLIST" ? (state.watchlist.size ? Array.from(state.watchlist) : ["BTC", "ETH", "SOL"]).join(",") : preset;
-      updateWidgetBuilder();
-    },
+    "wg-preset": el => builder.preset(el.dataset.preset),
     expand: expandPairs
   };
 
   // Header popovers (<details>): close when clicking outside or after choosing a menu item.
   document.addEventListener("click", e => {
     document.querySelectorAll("details.pop[open]").forEach(d => {
-      if (!d.contains(e.target) || e.target.closest(".menu-item, .theme-btn")) d.removeAttribute("open");
+      if (!d.contains(e.target) || e.target.closest(".menu-item, .theme-btn")) { d.removeAttribute("open"); e.closedPop = true; }
     });
   });
 
@@ -2052,7 +2068,10 @@
     const backdrop = e.target.classList?.contains("modal-backdrop");
     if (backdrop || e.target.closest("[data-close]")) return closeModals();
     const el = e.target.closest("[data-action]");
-    if (el && actions[el.dataset.action]) actions[el.dataset.action](el);
+    if (el && actions[el.dataset.action]) return actions[el.dataset.action](el);
+    // Home table: a tap anywhere else on a row opens its coin.
+    const row = e.target.closest("#tableBody tr[data-sym]"), picked = getSelection();
+    if (row && !e.closedPop && !(e.ctrlKey || e.metaKey || e.shiftKey) && !e.target.closest(".col-star, .col-more, .col-bag, a, button") && !(picked.type === "Range" && picked.containsNode(row, true))) row.querySelector(".coin-cell").click();
   });
 
   document.addEventListener("change", e => {
@@ -2064,6 +2083,12 @@
       const c = state.coins.get(sym), pe = $("md-pnl");
       if (pe && state.activeModalSym === sym) { pe.textContent = pnlText(pnlOf(c)); pe.className = pnlClass(pnlOf(c)); }
       return;
+    }
+    if (e.target.id === "phoneSort") { // phones have no column headings to sort by
+      const v = e.target.value;
+      state.sortBy = v.slice(0, -1);
+      state.sortAsc = v.endsWith("+");
+      return deferRender(glideTable);
     }
     const input = e.target.closest(".bag-input[data-sym]");
     if (!input) return;
@@ -2098,7 +2123,8 @@
    * ------------------------------------------------------------------ */
   applyTheme(state.theme, false);
   applyCurrency(state.currency);
-  if ($("registryDate") && window.CPT_COINS_UPDATED) $("registryDate").textContent = "on " + window.CPT_COINS_UPDATED;
+  if (still) showStill();
+  if ($("registryDate") && window.CPT_COINS_UPDATED) $("registryDate").textContent = "on " + new Date(window.CPT_COINS_UPDATED).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
 
   if (MODE === "embed") {
     recomputeRanks();
@@ -2138,6 +2164,7 @@
     const pre = location.hash === "#watchlist" ? "WATCH" : params.get("sector");
     const chip = pre && document.querySelector(`[data-action=sector][data-sector="${CSS.escape(pre)}"]`);
     if (chip) actions.sector(chip); else renderTable();
+    if (params.get("q")) { $("searchInput").value = params.get("q"); $("searchInput").dispatchEvent(new Event("input", { bubbles: true })); } // from the search box on the not-found page
   } else if (MODE === "coin") {
     recomputeRanks();
     initCoinPage();
@@ -2160,7 +2187,7 @@
    * Installable app: service worker (offline fallback only — always network-first) + install prompt
    * ------------------------------------------------------------------ */
   // Read-only hooks for the modules loaded after this file (flash.js, race.js, heatmap.js, chart.js, home-plus.js, timemachine.js).
-  if (MODE === "home" || MODE === "coin" || MODE === "race" || MODE === "heatmap") window.CPT = { state, MODE, renamed, openModal, fmtPrice, esc, coinUrl, hrefAttr, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, recomputeRanks, fmtChange, fmtCompact, logoImg, HAS_LOGO, deferRender, render: () => deferRender(glideTable), setAlert, pushAlerts };
+  if (MODE === "home" || MODE === "coin" || MODE === "race" || MODE === "heatmap") window.CPT = { state, MODE, still: isStill, renamed, openModal, fmtPrice, esc, coinUrl, hrefAttr, store, notify, showToast, beep, bumpAppBadge, avatar, buildSparkline, tickerOf, coinChart, getRate, currSymbol, change7d, loadOpen7, recomputeRanks, fmtChange, byDir, rounded, fmtCompact, logoImg, HAS_LOGO, deferRender, render: () => deferRender(glideTable), setAlert, pushAlerts };
   // WebMCP agent tools: only browsers with document.modelContext fetch assets/agent.js (hashed URL in
   // <meta name="cpt-agent">). setWatch below and setAlert are its only write access.
   const meta = n => document.querySelector(`meta[name="cpt-${n}"]`)?.content;

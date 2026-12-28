@@ -1,0 +1,47 @@
+/* Comparison pages (/compare/ only; built by scripts/lib/compare-pages.mjs). Loaded after app.css, whose tokens it uses. */
+.cmp-group th{padding-top:14px;font: 600 .8125rem var(--font-sans);color:var(--text-muted)}
+.cmp-lead{background:var(--accent-glow);font-weight:600}
+.cmp-lead .chg-up{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--bg-secondary)}
+.cmp-lead .chg-down{background:linear-gradient(var(--down-bg),var(--down-bg)),var(--bg-secondary)}
+/* Compare table, phones: label over the two values (no sideways scroll). Only on /compare/, never in /embed/. */
+@media (max-width:560px){.compare-table,.compare-table thead,.compare-table tbody{display:block}.compare-table tr{display:grid;grid-template-columns:1fr 1fr}.compare-table thead th:first-child{display:none}.compare-table th,.compare-table td{white-space:normal;overflow-wrap:anywhere;position:static}.compare-table tbody th{grid-column:1/-1}.compare-table [scope=row]{background:none;border:0;padding:10px 12px 2px;font: 600 .8125rem var(--font-sans);text-transform:none;color:var(--text-secondary)}.compare-table td{padding:4px 12px 10px}.compare-table th:nth-child(2),.compare-table td:nth-of-type(1){text-align:left}}
+/* Compare index, phones: the pair name over its two 1-year changes, so the second coin isn't off-screen. */
+@media (max-width: 560px) { body:not(.is-embed) .pairs-table, body:not(.is-embed) .pairs-table thead, body:not(.is-embed) .pairs-table tbody { display: block; }
+  .pairs-table tr { display: grid; grid-template-columns: 1fr 1fr; } .pairs-table thead th:first-child { display: none; } .pairs-table thead th { grid-column: 1 / -1; text-align: left; }
+  .pairs-table td.col-left { grid-column: 1 / -1; white-space: normal; padding-bottom: 2px; } .pairs-table td { text-align: left; } }
+/* Compare pages, monthly closes: five columns were 563px wide on a 375px phone. Each month becomes a card:
+   the month and the winner, the two closes, then the rate. Labels come from data-label; the header stays for
+   screen readers. */
+@media (max-width: 560px) {
+  body:not(.is-embed) .month-table, body:not(.is-embed) .month-table tbody { display: block; }
+  .month-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .month-table tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .month-table td { display: block; border: 0; padding: 2px 8px; text-align: left; white-space: normal; }
+  .month-table td.col-left { font-weight: 600; color: var(--text-primary); }
+  .month-table td:nth-child(5) { grid-row: 1; grid-column: 2; text-align: right; }
+  .month-table td:nth-child(4) { grid-column: 1 / -1; }
+  .month-table td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); font-size: .75rem; }
+  .month-table td:nth-child(2)::before, .month-table td:nth-child(3)::before { display: block; }
+}
+.page-section > .cmp-key { margin: 0 0 10px; font-size: .875rem; color: var(--text-secondary); }
+.cmp-lead::before { content: "✓ "; color: var(--accent); }
+@media (max-width: 560px) {
+  body:not(.is-embed) .table-wrap:has(> .compare-table) { overflow: visible; }
+  .compare-table thead { position: sticky; top: 0; z-index: 2; }
+}
+.cmp-chart { margin: 0; --a: #1d64d8; --b: #c2560c; }
+[data-theme="kali"] .cmp-chart, [data-theme="parrot"] .cmp-chart { --a: #4a90e8; --b: #dd6b20; }
+.cmp-keys { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 10px; }
+.cmp-keys > span::before { content: ""; display: inline-block; width: 18px; height: 4px; margin-right: 8px; border-radius: 2px; vertical-align: middle; background: var(--a); }
+.cmp-keys > .key-b::before { background: var(--b); }
+.cmp-plot { position: relative; height: 220px; margin: 10px 0 6px 48px; }
+.cmp-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cmp-plot path { fill: none; stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cmp-plot .zero { stroke: var(--line); }
+.cmp-plot .line-a, .cmp-plot .line-b { stroke: var(--a); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cmp-plot .line-b { stroke: var(--b); }
+.cmp-plot span { position: absolute; right: 100%; margin-right: 8px; transform: translateY(-50%); font-size: .75rem; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.cmp-dates { display: flex; justify-content: space-between; margin: 0 0 8px 48px; font-size: .75rem; color: var(--text-secondary); }
+.cmp-form { display: grid; grid-template-columns: repeat(2, minmax(0, 260px)) auto 1fr; }
+@media (min-width: 641px) { .cmp-plot { height: 300px; } }
+@media (max-width: 640px) { .cmp-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cmp-form > button { grid-column: 1 / -1; } }

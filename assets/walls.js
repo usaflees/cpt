@@ -43,7 +43,13 @@
       return (now[p.side].get(p.k) || { usd: 0 }).usd < p.usd / 3 && gap * 100 > 0.25;
     });
   }
-  self.cptWalls = { width, bands, top, pulledOf };
+  // Books whose middle price is within `pct` of the reference price; the closest one when none is.
+  function nearOf(mids, ref, pct) {
+    const off = ex => Math.abs(mids[ex] / ref - 1) * 100, all = Object.keys(mids).sort((a, b) => off(a) - off(b));
+    const near = ref > 0 ? all.filter(ex => off(ex) <= pct) : all;
+    return near.length ? near : all.slice(0, 1);
+  }
+  self.cptWalls = { width, bands, top, pulledOf, nearOf };
 
   const api = window.CPT;
   const box = document.getElementById("wallsOut");
@@ -63,7 +69,7 @@
   const feeds = c.feeds.filter(ex => SRC[ex]);
   if (!feeds.length) return;
   const PCT = 2, MAXAGE = 300e3, MINREACH = 0.3;
-  let books = {}, read = {}, w = 0, seenSince, prev, events, hist, sampler, gen = 0, running = false, seen = false;
+  let began = Date.now(), books = {}, read = {}, w = 0, seenSince, prev, events, hist, sampler, gen = 0, running = false, seen = false;
   const ctrls = new Set();
 
   async function get(ex) {
@@ -96,13 +102,19 @@
       ? (read[ex] = now, get(ex).then(b => { if (g === gen) books[ex] = { ...b, t: Date.now() }; }, () => {})) : null));
     if (g !== gen) return;
     for (const ex in books) if (Date.now() - books[ex].t > MAXAGE) delete books[ex];
-    draw();
+    if (!api.still() || !box.querySelector("table")) draw();
+    else { prev = []; seenSince = {}; hist = []; } // what happened during the pause wasn't watched
     setTimeout(() => { if (g === gen) tick(g); }, 20e3);
   }
 
   function draw() {
-    const live = Object.keys(books);
-    if (!live.length) { box.innerHTML = `<p class="tm-msg">Couldn't read ${esc(c.sym)}'s order books just now. It tries again every 20 seconds.</p>`; return; }
+    const all = Object.keys(books);
+    if (!all.length) { box.innerHTML = `<p class="tm-msg">Couldn't read ${esc(c.sym)}'s order books just now. It tries again every 20 seconds.</p>`; return; }
+    // Measured from the busiest exchange's price. A book further away than the bands reach would mix two prices.
+    // Each exchange counts at its live price when that is newer than its book: Coinbase's is read every 2 minutes.
+    const priceOf = ex => (c.exAt && c.exAt[ex] > books[ex].t ? c.exPrices[ex] : books[ex].mid);
+    const ref = c.exPrices[c.lead] || c.price, live = nearOf(Object.fromEntries(all.map(ex => [ex, priceOf(ex)])), c.live ? ref : 0, PCT);
+    const out = all.filter(ex => !live.includes(ex)).map(ex => `${SRC[ex].name} is left out: its price is ${Math.abs((priceOf(ex) / ref - 1) * 100).toFixed(0)}% away.`).join(" ");
     const mids = live.map(ex => books[ex].mid).sort((a, b) => a - b), mid = mids[Math.floor(mids.length / 2)];
     if (!w) w = width(mid);
     // Each side adds up the books that reach at least MINREACH, as far as the shortest of them reaches.
@@ -131,23 +143,23 @@
       return `<tr><th scope="row" class="col-left">${side === "bids" ? "Buy" : "Sell"}</th><td>${px(a)} to ${px(z)}</td><td>${a <= mid && z >= mid ? "at the price" : `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(2)}%`}</td>
         <td>${usd(x.usd)}${x.x ? ` <span class="muted">(${x.x.toFixed(x.x < 10 ? 1 : 0)}×)</span>` : ""}</td><td>${esc(names(x.ex))}</td><td>${mmss(now - seenSince[side + x.k])}</td></tr>`;
     };
-    const none = side => `<tr><th scope="row" class="col-left">${side}</th><td colspan="5" class="muted">No resting orders within reach.</td></tr>`;
+    const none = side => `<tr><th scope="row" class="col-left">${side}</th><td colspan="5" class="muted col-left">No resting orders within reach.</td></tr>`;
     const pulled = events.map(e => `${usd(e.usd)} ${e.side === "bids" ? "buy" : "sell"} wall at ${px(e.k * w)} to ${px((e.k + 1) * w)} (${esc(names(e.ex))}), noticed at ${esc(clock(e.t))}`).join("; ");
     const ts = live.map(ex => books[ex].t), t0 = Math.min(...ts), t1 = Math.max(...ts);
     const left = live.length > Math.min(useB.length, useA.length) ? ` (a book that reaches less than ${MINREACH}% from the price on one side is left out of that side)` : "";
-    box.innerHTML = `<div class="depth-scroll"><table class="history-table walls-table">
-        <caption>Biggest ${esc(c.sym)} orders from ${rb.toFixed(1)}% below to ${ra.toFixed(1)}% above ${px(mid)}, in bands ${px(w)} wide; books read ${t1 - t0 > 5e3 ? `between ${esc(clock(t0))} and ` : "at "}${esc(clock(t1))}</caption>
-        <thead><tr><th scope="col" class="col-left">Side</th><th scope="col">Price band</th><th scope="col">From price</th><th scope="col">Waiting</th><th scope="col">Exchanges</th><th scope="col">Seen for</th></tr></thead>
+    box.innerHTML = `<p class="tm-line" id="wallsCap">Biggest ${esc(c.sym)} orders from ${rb.toFixed(1)}% below to ${ra.toFixed(1)}% above ${px(mid)}, in bands ${px(w)} wide; books read ${t1 - t0 > 5e3 ? `between ${esc(clock(t0))} and ` : "at "}${esc(clock(t1))}.${out ? ` ${esc(out)}` : ""}</p>
+      <div class="depth-scroll"><table class="history-table walls-table" aria-labelledby="wallsCap">
+        <thead><tr><th scope="col" class="col-left">Side</th><th scope="col">Price band</th><th scope="col">Distance</th><th scope="col">Order size</th><th scope="col">Exchanges</th><th scope="col">Seen for</th></tr></thead>
         <tbody>${walls.asks.length ? walls.asks.slice().reverse().map(x => row(x, "asks")).join("") : none("Sell")}${walls.bids.length ? walls.bids.map(x => row(x, "bids")).join("") : none("Buy")}</tbody></table></div>
-      <p class="tm-line">${pulled ? `Pulled before the price got within 0.25%, while you've been watching: ${pulled}.` : "No wall has been pulled while you've been watching."}</p>
-      <p class="tm-line">"Waiting" adds up resting orders on ${esc(list(live))}${left}; the number in brackets is how many times the side's typical band it is. "Seen for" counts from when this tab first saw the wall and restarts when you come back to it. Binance is in USDT, counted as dollars. Orders can be cancelled at any time, so a wall is not a promise; this is not a forecast.</p>`;
+      <p class="tm-line">${pulled ? `Withdrawn before the price got within 0.25% of it, since ${esc(clock(began))}: ${pulled}.` : `No big order has been withdrawn since ${esc(clock(began))}.`}</p>
+      <p class="tm-line">"Order size" adds up resting orders on ${esc(list(live))}${left}; the number in brackets is how many times the side's typical band it is. <span class="walls-wide">"Seen for" counts from when this tab first saw the wall and restarts when you come back to it. </span>Binance is in USDT, counted as dollars. Orders can be cancelled at any time, so a wall is not a promise; this is not a forecast.</p>`;
   }
 
   function start() {
     if (running) return;
     running = true;
     const g = ++gen;
-    seenSince = {}; prev = []; events = []; hist = [];
+    seenSince = {}; prev = []; events = []; hist = []; began = Date.now();
     // The price every second from the page's live feed (last 5 minutes), so a wall the price traded through between
     // reads isn't called pulled.
     sampler = setInterval(() => { if (c.price > 0) hist.push([Date.now(), c.price]); while (hist.length && hist[0][0] < Date.now() - MAXAGE) hist.shift(); }, 1000);
@@ -155,7 +167,12 @@
     tick(g);
   }
   function stop() { running = false; gen++; clearInterval(sampler); ctrls.forEach(x => x.abort()); }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (seen) start(); });
+  // Paused prices: a box that has its figures keeps them, and starts again on "Resume".
+  const back = () => { if (seen && !document.hidden && (!fold || fold.open) && !(api.still() && box.querySelector("td"))) start(); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else back(); });
+  document.addEventListener("cpt-still", back);
+  const fold = box.closest("details"); // closed again: no streams for a box nobody sees
+  if (fold) fold.addEventListener("toggle", () => (fold.open ? back() : stop()));
   const go = () => { seen = true; if (!document.hidden) start(); };
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "300px" });

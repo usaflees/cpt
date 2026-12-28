@@ -12,7 +12,7 @@
   const log = $("alertLog"), btn = $("alertTest"), out = $("alertTestOut");
   if (!api || !log) return;
   const FEED = { BN: "Binance", CB: "Coinbase", KR: "Kraken" };
-  const clock = t => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit", fractionalSecondDigits: 1 });
+  const clock = t => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit", fractionalSecondDigits: 1 });
   const secs = ms => (ms < 10e3 ? (ms / 1000).toFixed(1) : Math.round(ms / 1000)) + " s";
   const lag = d => (d > -1000 && d < 6 * 3600e3 ? (d < 0 ? "under a second later (the two clocks differ slightly)" : secs(d) + " later") : "");
 
@@ -40,7 +40,7 @@
     log.innerHTML = list.length
       ? list.slice(0, 8).map(e => {
         const r = receipt(e);
-        return `<li><time datetime="${new Date(e.t).toISOString()}">${new Date(e.t).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time> ${api.esc(e.msg)}${r ? ` <span class="muted">${api.esc(r)}</span>` : ""}</li>`;
+        return `<li><time datetime="${new Date(e.t).toISOString()}">${new Date(e.t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", second: "2-digit" })}</time> ${api.esc(e.msg)}${r ? ` <span class="muted">${api.esc(r)}</span>` : ""}</li>`;
       }).join("")
       : `<li class="muted">No alerts yet. Alerts that fire are listed here, each with a receipt.</li>`;
   };
@@ -63,7 +63,7 @@
       showNow();
     });
     pick.dispatchEvent(new Event("change"));
-    setInterval(() => { if (!document.hidden) showNow(); }, 3000);
+    setInterval(() => { if (!document.hidden && !api.still()) showNow(); }, 3000);
     // assets/app.js calls this after any alert is saved, cleared or sent.
     api.renderAlerts = () => {
       const all = Object.entries(state.alerts);
@@ -82,7 +82,7 @@
   /* ---------------- Self-test: sound, notification permission, then the server's push (if turned on here) ---------------- */
   const BLOCKED = "⚠️ Notifications: blocked for this site, so alerts can only beep and show inside the page. To fix it, tap the icon at the left of the address bar (a lock or ⓘ), open Permissions or Site settings, set Notifications to Allow, then reload this page. In Safari on a Mac: Safari, Settings, Websites, Notifications.";
   const line = text => { const li = document.createElement("li"); li.textContent = text; out.append(li); return li; };
-  const done = () => { btn.disabled = false; };
+  const done = () => { btn.disabled = false; btn.ariaBusy = null; };
   let waiting = null; // the phone test waiting for the server's alert: { li, t0, timer }
 
   // sw.js tells open pages when a pushed alert arrives; a test one ends the wait.
@@ -138,7 +138,7 @@
 
   btn.addEventListener("click", async () => {
     const t0 = Date.now();
-    btn.disabled = true;
+    btn.disabled = btn.ariaBusy = true;
     out.hidden = false;
     out.textContent = "";
     api.beep();

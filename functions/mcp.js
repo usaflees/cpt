@@ -716,8 +716,57 @@ function overLimit(ip, kind, now = Date.now()) {
 }
 const tooMany = (id, wait) => json(rpcError(id ?? null, -32000, `Too many requests: try again in ${wait} s.`), 429, { "retry-after": String(wait) });
 
+// The page behind GET /mcp in a browser. It stands alone (no script, own styles), stays out of search, and says only what
+// the server above does. CSP: `_headers` doesn't apply to Functions.
+const HELP = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<meta name="color-scheme" content="light dark" />
+<title>Connect your AI app | CryptoPriceTicker</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+:root { --bg: #f5f7fa; --card: #fff; --ink: #0f172a; --soft: #475569; --line: #818c9e; --go: #0b5f59; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b0f17; --card: #121826; --ink: #e8edf6; --soft: #aab6ca; --line: #606d84; --go: #7fb0ff; } }
+body { margin: 0; padding: 24px 16px 48px; background: var(--bg); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; }
+h1 { margin: 20px 0 8px; font-size: 1.75rem; line-height: 1.2; text-wrap: balance; }
+p { margin: 0 0 12px; }
+.soft { color: var(--soft); }
+ol { margin: 20px 0; padding: 0 20px 0 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+li { margin: 16px 0; padding-left: 4px; }
+code { display: block; margin-top: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font: 1rem ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; }
+a { color: var(--go); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #0f766e; color: #fff; font-weight: 600; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="/"><img src="/brand/mark.svg" width="34" height="34" alt="" />CryptoPriceTicker</a>
+<h1>Connect your AI app to live crypto prices</h1>
+<p class="soft">This address is for AI apps, not for a browser. It's free, with no account and no key.</p>
+<ol>
+<li>In your AI app, open the settings for connectors. Some apps call them MCP servers.</li>
+<li>Add a custom connector and paste this address: <code>https://cryptopriceticker.com<wbr />/mcp</code></li>
+<li>Ask something like “What is Bitcoin's price right now?” or “Compare Bitcoin and Ethereum over a year.”</li>
+</ol>
+<p class="soft">Your app needs support for remote MCP connectors. Answers use this site's daily figures, live Coinbase and Kraken prices or US government futures reports, and each names its source.</p>
+<p><a class="go" href="/">See live prices</a></p>
+</main>
+</body>
+</html>
+`;
+const HELP_HEADERS = { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", vary: "accept", "x-robots-tag": "noindex", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "strict-transport-security": "max-age=31536000",
+  "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
+
 export async function onRequest({ request, env }) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  // A person who opened the address in a browser gets the steps. MCP clients ask for JSON or an event stream, not HTML.
+  if (request.method === "GET" && /text\/html/.test(request.headers.get("accept") || "")) return new Response(HELP, { headers: HELP_HEADERS });
   if (request.method !== "POST") return json(rpcError(null, -32000, "This MCP endpoint takes JSON-RPC over POST (Streamable HTTP, no sessions). Add https://cryptopriceticker.com/mcp to your AI app as a remote MCP connector."), 405, { allow: "POST, OPTIONS" });
   const origin = new URL(request.url).origin;
   const ip = request.headers.get("cf-connecting-ip") || "unknown";

@@ -16,8 +16,11 @@ const SIZES = [{ name: 'desktop', width: 1280, height: 720 }, { name: '375 px', 
     const ctx = await b.newContext({ bypassCSP: true, viewport: { width: size.width, height: size.height } });
     try {
       const p = await ctx.newPage();
+      await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {}); // Kraken limits connections per address; the page crawl needs them
       await p.addInitScript(t => { try { localStorage.setItem('cpt_theme', t); } catch (_) {} }, theme);
-      await p.goto(BASE + path); await p.waitForTimeout(3500);
+      await p.goto(BASE + path);
+      if (size.width === 375) await p.evaluate(() => document.querySelectorAll('details.fold').forEach(d => { d.open = true; })); // phones: what is inside the closed boxes too
+      await p.waitForTimeout(3500);
       await p.addScriptTag({ content: axe });
       const v = await p.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations.map(x => `${x.impact} ${x.id} (${x.nodes.length}): ${x.nodes[0].target}`));
       if (v.length) { bad += v.length; console.log(`${theme} ${size.name} ${path}:\n  ` + v.join('\n  ')); }

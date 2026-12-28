@@ -12,14 +12,15 @@
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="cpt-agent" content="/assets/agent.min.js?v=528d1a7801" />
-  <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3cf78e391f" />
-  <meta name="cpt-push" content="/assets/push.min.js?v=39b4cef58e" />
+  <meta name="cpt-agent" content="/assets/agent.min.js?v=8a62169d8c" />
+  <meta name="cpt-ondevice" content="/assets/ondevice.min.js?v=3f4fb35140" />
+  <meta name="cpt-push" content="/assets/push.min.js?v=e26874157b" />
+  <meta name="cpt-widget" content="/assets/widget.min.js?v=238f1bca97" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=94a12561ad" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3ffccbbd55" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -51,13 +52,13 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=94a12561ad" />
-  <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
-  <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=cf1821af03" defer></script>
-  <script src="/assets/chart.min.js?v=4230111a27" defer></script>
-  <script src="/assets/flash.min.js?v=483472fdfe" defer></script>
-  <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
+  <link rel="stylesheet" href="/assets/app.min.css?v=3ffccbbd55" />
+  <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
+  <script src="/assets/coins.min.js?v=67624e244b" defer></script>
+  <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
+  <script src="/assets/chart.min.js?v=20b881edec" defer></script>
+  <script src="/assets/flash.min.js?v=80f3d56f50" defer></script>
+  <script src="/assets/lazy.min.js?v=abbc39ddba" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
 <body data-page="coin" data-sym="DAI">
@@ -65,31 +66,33 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
   <header class="topbar">
     <a class="topbar-brand" href="/" aria-label="CryptoPriceTicker home"><img class="brand-logo" src="/brand/mark.svg" width="34" height="34" alt="" /><span class="brand-word">CryptoPriceTicker</span></a>
     <nav class="mainnav" aria-label="Main">
-      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#prices"/></svg><span>Prices</span></a>
-      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Watchlist</span></a>
-      <a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Alerts</span></a>
-      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>Tools</span></a>
+      <a href="/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><span>Prices</span></a>
+      <a href="/#watchlist"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg><span>Watchlist</span></a>
+      <a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Alerts</span></a>
+      <a href="#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>Tools</span></a>
       <details class="pop menu-pop">
-        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#menu"/></svg><span>Menu</span></summary>
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#menu"/></svg><span>Menu</span></summary>
         <div class="pop-panel menu-list">
           <p class="menu-title">Go to</p>
           <div class="menu-grid">
-            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#heatmap"/></svg>Market heatmap</a>
-            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#report"/></svg>Weekly report</a>
-            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#compare"/></svg>Compare coins</a>
-            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#race"/></svg>Coin Race</a>
-            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg>Converter</a>
-            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg>Website widget</a>
-            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#info"/></svg>About and data</a>
-            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#help"/></svg>Help and questions</a>
+            <a class="menu-item" href="/heatmap/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#heatmap"/></svg>Market heatmap</a>
+            <a class="menu-item" href="/market/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg>Weekly report</a>
+            <a class="menu-item" href="/compare/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg>Compare coins</a>
+            <a class="menu-item" href="/race/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#race"/></svg>Coin Race</a>
+            <a class="menu-item" href="/convert/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Converter</a>
+            <a class="menu-item" href="/widgets/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg>Free website widget</a>
+            <a class="menu-item" href="/about/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg>About and data</a>
+            <a class="menu-item" href="/#faq"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#help"/></svg>Help and questions</a>
           </div>
+          <p class="menu-title">Live prices</p>
+          <button type="button" class="menu-item" data-action="still"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#pause"/></svg>Pause live prices</button>
           <p class="menu-title">Theme</p>
           <div class="theme-switcher" role="group" aria-label="Colour theme"><button type="button" class="theme-btn" data-action="theme" data-theme-val="light" aria-pressed="false"><span class="swatch sw-light" aria-hidden="true"></span>Light</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="kali" aria-pressed="false"><span class="swatch sw-kali" aria-hidden="true"></span>Kali style</button><button type="button" class="theme-btn" data-action="theme" data-theme-val="parrot" aria-pressed="false"><span class="swatch sw-parrot" aria-hidden="true"></span>Parrot style</button></div>
         </div>
       </details>
     </nav>
     <div class="search-box quick-search">
-      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#search"/></svg></span>
+      <span class="search-icon" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#search"/></svg></span>
       <input type="search" id="quickSearch" placeholder="Search coins" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
@@ -102,6 +105,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <p><span class="feed-badge" id="badgeCB">CB: INIT</span> Coinbase</p>
           <p><span class="feed-badge" id="badgeBN">BN: INIT</span> Binance</p>
           <p><span class="feed-badge" id="badgeKR">KR: INIT</span> Kraken</p>
+          <button type="button" class="action-btn" data-action="still"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#pause"/></svg>Pause live prices</button>
+          <p class="pop-note" id="stillNote" hidden></p>
         </div>
       </details>
       <select class="cur-select" aria-label="Show prices in"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option><option value="BTC">₿ BTC</option><option value="ETH">Ξ ETH</option><option value="SOL">◎ SOL</option></select>
@@ -117,19 +122,19 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <p class="hero-price is-stale" id="cpPrice">$0.9997</p>
         <div class="hero-meta">
           <span id="cpChange"><span class="chg-pill">—</span></span>
-          <span class="tag-badge">#15</span>
-          <span class="tag-badge">Stable</span> <span class="tag-badge">DeFi</span>
-          <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
+          <span class="tag-badge">#15 by market cap</span>
+          <span class="tag-badge">Stablecoin</span> <span class="tag-badge">DeFi</span>
+          <span id="cpSource">Saved price from December 27, 2026, connecting</span>
         </div>
         <dl class="ex-strip"><div><dt>Coinbase</dt><dd id="cpEx-CB" class="is-unlisted">Not listed</dd></div><div><dt>Binance</dt><dd id="cpEx-BN" class="is-unlisted">Not listed</dd></div><div><dt>Kraken</dt><dd id="cpEx-KR">—</dd></div></dl>
-        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=74604eb979">
-          <summary class="action-btn btn-accent"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span id="cpAlertBtn">Set a DAI price alert</span></summary>
+        <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=312b164476">
+          <summary class="action-btn btn-accent"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span id="cpAlertBtn">Set a DAI price alert</span></summary>
           <div class="alert-panel">
             <label for="cp-alert">Alert me when DAI reaches this price in USD</label>
             <div class="alert-row">
               <input type="number" step="any" min="0" inputmode="decimal" id="cp-alert" class="bag-input" />
               <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="DAI" data-input="cp-alert">Save alert</button>
-              <button type="button" class="action-btn" data-action="clear-alert" data-sym="DAI" id="cp-clear" hidden>Clear</button>
+              <button type="button" class="action-btn" data-action="clear-alert" data-sym="DAI" id="cp-clear" hidden>Remove alert</button>
             </div>
             <p class="push-line" id="cp-push" data-sym="DAI">Kept in this browser. Works while the home page or the coin's page is open.</p>
             <p class="alert-h">How it works</p>
@@ -147,221 +152,44 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </div>
         </details>
         <div class="hero-actions">
-          <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="DAI" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#star"/></svg><span>Add to watchlist</span></button>
-          <button type="button" class="action-btn" data-action="open-widget" data-sym="DAI"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#widget"/></svg><span>DAI widget</span></button>
-          <button type="button" class="action-btn" data-action="pip" data-sym="DAI"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#popout"/></svg><span>Pop-out ticker</span></button>
+          <button type="button" class="action-btn" id="cpFav" data-action="toggle-fav" data-sym="DAI" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg><span>Add to watchlist</span></button>
+          <button type="button" class="action-btn" data-action="open-widget" data-sym="DAI"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#widget"/></svg><span>DAI widget</span></button>
+          <button type="button" class="action-btn" data-action="pip" data-sym="DAI"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#popout"/></svg><span>Pop-out ticker</span></button>
         </div>
       </div>
       <div class="hero-chart">
-        <div class="seg chart-ranges" role="group" aria-label="Chart range">
+        <div class="chart-top"><div class="seg chart-ranges" role="group" aria-label="Chart range">
           <button type="button" class="seg-btn" data-range="1d" aria-pressed="true">24h</button>
           <button type="button" class="seg-btn" data-range="7d" aria-pressed="false">7d</button>
           <button type="button" class="seg-btn" data-range="30d" aria-pressed="false">30d</button>
           <button type="button" class="seg-btn" data-range="1y" aria-pressed="false">1y</button>
-        </div>
+        </div><strong id="cpChartChg"></strong></div>
         <div class="chart-box" id="cpChart"></div>
         <div class="chart-caption"><span id="cpChartNote">Loading chart…</span><span id="cpChartPair">DAI/USD</span></div>
       </div>
       <p class="hero-facts">Dai closed at $0.9997 on <time datetime="2026-12-26">December 26, 2026</time> (Kraken daily close). Over the past year its farthest daily close from $1.00 was 0.61% away. It ranks #15 by market cap of the 114 coins tracked here. <strong>DAI in short:</strong> A dollar token created by smart contracts instead of a company.</p>
     </section>
 
-    <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$4.28B</div></div>
-      <div class="metric-box"><div class="metric-label">24h volume (KR)</div><div class="metric-val" id="cpVol">—</div></div>
-      <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">4.28B DAI</div></div>
-      <div class="metric-box">
-        <div class="metric-label">24h low / high</div>
-        <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
-        <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+    <div class="coin-side">
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$4.28B</div></div>
+        <div class="metric-box"><div class="metric-label">24h volume, Kraken</div><div class="metric-val" id="cpVol">—</div></div>
+        <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">4.28B DAI</div></div>
+        <div class="metric-box range-box">
+          <div class="metric-label">24h range: low, now, high</div>
+          <div class="range-line"><span id="cpLow">—</span><span class="range-now" aria-hidden="true"><i id="cpRange" style="left:50%"></i></span><span id="cpHigh">—</span></div>
+        </div>
       </div>
-    </div>
+      <p class="flash-market" id="flashMarket"></p>
 
-    <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
+      <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
       <h2 id="tools-h">DAI tools <span class="muted">· tap one to go to it</span></h2>
-      <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#tools"/></svg><span>All site tools</span></a></div>
+      <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>All site tools</span></a></div>
     </nav>
 
-    <section class="flash-box" aria-labelledby="flash-h">
-      <h2 id="flash-h">DAI newsflash <span class="muted">· live, from exchange prices</span></h2>
-      <p class="flash-market" id="flashMarket"></p>
-      <ol class="flash-list" id="flashList" aria-live="polite"><li class="flash-empty">Watching DAI for sharp moves and new 24-hour highs or lows while this page is open.</li></ol>
-      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
-    </section>
-
-    
-    <section class="page-section" aria-labelledby="perf-h">
-      <h2 id="perf-h">DAI peg and 52-week price range</h2>
-      <p class="prose">Over the past year, Dai closed between $0.9947 and $1.006 per day, a range of 1.15% around its US-dollar peg.</p>
-      <div class="stat-grid">
-        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+0.01%</span></div></div>
-        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">-0.01%</span></div></div>
-        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">-0.01%</span></div></div>
-        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-up">+0.02%</span></div></div>
-        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$1.006</div><div class="metric-label">June 26, 2026</div></div>
-        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.9947</div><div class="metric-label">June 1, 2026</div></div>
-        
-      </div>
-      <h3>DAI monthly returns and closing prices</h3>
-      <div class="table-wrap">
-        <table class="history-table">
-          <caption class="sr-only">Dai month-end closing price in USD and monthly change</caption>
-          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
-          <tbody>
-          <tr><td class="col-left">Nov 2026</td><td>$0.9996</td><td><span class="chg-pill chg-down">-0.01%</span></td></tr>
-          <tr><td class="col-left">Oct 2026</td><td>$0.9997</td><td><span class="chg-pill chg-down">-0.05%</span></td></tr>
-          <tr><td class="col-left">Sep 2026</td><td>$1.000</td><td><span class="chg-pill chg-up">+0.02%</span></td></tr>
-          <tr><td class="col-left">Aug 2026</td><td>$0.9999</td><td><span class="chg-pill chg-up">+0.12%</span></td></tr>
-          <tr><td class="col-left">Jul 2026</td><td>$0.9987</td><td><span class="chg-pill chg-down">-0.04%</span></td></tr>
-          <tr><td class="col-left">Jun 2026</td><td>$0.9990</td><td><span class="chg-pill chg-down">-0.02%</span></td></tr>
-          <tr><td class="col-left">May 2026</td><td>$0.9992</td><td><span class="chg-pill chg-up">+0.01%</span></td></tr>
-          <tr><td class="col-left">Apr 2026</td><td>$0.9992</td><td><span class="chg-pill chg-down">-0.01%</span></td></tr>
-          <tr><td class="col-left">Mar 2026</td><td>$0.9993</td><td><span class="chg-pill chg-down">-0.06%</span></td></tr>
-          <tr><td class="col-left">Feb 2026</td><td>$0.9999</td><td><span class="chg-pill chg-up">+0.02%</span></td></tr>
-          <tr><td class="col-left">Jan 2026</td><td>$0.9997</td><td><span class="chg-pill chg-up">+0.00%</span></td></tr>
-          <tr><td class="col-left">Dec 2025</td><td>$0.9997</td><td><span class="chg-pill chg-up">+0.01%</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Kraken, as of December 26, 2026. Updated weekly. Every stablecoin's 52-week range is compared in the <a href="/market/#stablecoin-pegs">stablecoin peg check</a>.</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Dai (DAI) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/dai/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#copy"/></svg>Copy citation</button></p>
-    </section>
-
-    <section class="page-section" aria-labelledby="ex-h">
-      <h2 id="ex-h">Dai price on Kraken</h2>
-      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
-    </section>
-
-    <section class="page-section prose" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">What is Dai (DAI)?</h2>
-      <p>Dai (DAI) is a dollar-pegged token on Ethereum that is created by smart contracts instead of a company. It came from MakerDAO, renamed Sky in 2024, and swaps one for one with Sky's newer token USDS.</p>
-      <h3>How Dai works</h3>
-      <p>DAI is made in two main ways. A borrower can lock crypto worth more than the loan in a vault and draw new DAI; if the crypto falls too far, the contracts auction it off. Or anyone can hand USDC to the Peg Stability Module and receive the same amount of DAI, and do the reverse, which pulls the market price back toward $1. DAI shares one pool of backing with USDS. A large part of that pool is now credit that Sky extends to separate units such as Spark and Grove, which lend and invest it. USDC can be frozen by its issuer. DAI's contract gives nobody that power.</p>
-      <ul class="brand-rules">
-        <li><strong>Launched:</strong> December 2017, backed by ether alone; more collateral types from November 2019</li>
-        <li><strong>Built by:</strong> MakerDAO, the token-holder organization that became Sky in 2024</li>
-        <li><strong>Network:</strong> Ethereum (ERC-20); the DAI contract itself cannot be upgraded</li>
-        <li><strong>Supply rule:</strong> No cap; created against collateral or USDC, destroyed when repaid or swapped back</li>
-      </ul>
-      <h3>DAI supply and issuance</h3>
-      <p>At the end of September 2026 crypto vaults were under 5% of the backing shared by DAI and USDS. Stablecoins in the swap module made up 42%, and credit to Sky's own lending units 52%. The November 2026 withdrawals briefly cut the module's share below 20%, S&amp;P said. Holders leave by swapping DAI for USDC in the module, which works only while it has USDC, or by selling. Interest on DAI, the Dai Savings Rate, is set by votes of SKY token holders and is separate from the USDS rate.</p>
-      <h3>Dai history: key dates</h3>
-      <ul class="brand-rules">
-        <li><strong>November 2019:</strong> Multi-Collateral Dai replaced the version backed only by ether and introduced the Dai Savings Rate.</li>
-        <li><strong>March 2020:</strong> Ether crashed and Ethereum clogged, so some vaults were auctioned for bids of almost nothing. Borrowers lost about $8.3 million in ether, and Maker faced a shortfall of about 5.4 million DAI.</li>
-        <li><strong>March 2023:</strong> DAI fell below 90 cents along with USDC, which backed over half of it, when Silicon Valley Bank failed. Both recovered after regulators protected the bank's depositors.</li>
-        <li><strong>August 2024:</strong> MakerDAO renamed itself Sky and announced USDS, which launched in September. DAI kept running, with free conversion between the two at one for one.</li>
-        <li><strong>November 2026:</strong> Holders swapped about $2 billion of USDS for USDC in one day through the reserve DAI also depends on. Its USDC fell from about $2.5 billion to $1 billion, and the peg held.</li>
-      </ul>
-      <h3>Sources</h3>
-      <ul class="brand-rules">
-        <li><a href="https://insights.skyeco.com/sky-documentation" rel="noopener">Sky: protocol documentation</a></li>
-        <li><a href="https://developers.skyeco.com/guides/psm/litepsm/" rel="noopener">Sky: Peg Stability Module guide</a></li>
-        <li><a href="https://cdn.prod.website-files.com/695f9feb261706edf90af3b3/6aea421e67eae50f105dee1b_Sky%20Ecosystem%20Q3%202026%20Quarterly%20Report.pdf" rel="noopener">Sky: Q3 2026 quarterly report</a></li>
-        <li><a href="https://web.archive.org/web/20201205172925/https://blog.makerdao.com/the-market-collapse-of-march-12-2020-how-it-impacted-makerdao/" rel="noopener">Maker: how the March 2020 crash affected the protocol</a></li>
-        <li><a href="https://www.spglobal.com/content/dam/spglobal/corporate/en/images/general/special-editorial/stablecoinsadeepdiveintovaluationanddepegging.pdf" rel="noopener">S&amp;P Global: stablecoin depegs of March 2023</a></li>
-        <li><a href="https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3671151" rel="noopener">S&amp;P Global: Sky after the November 2026 withdrawals</a></li>
-      </ul>
-      <p class="disclaimer">Checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
-      <h3>Where this DAI price comes from</h3>
-      <p>The price updates live in your browser from Kraken (DAI/USD). Market cap is that price × about 4.28B DAI in circulation, from <a href="https://etherscan.io/token/0x6b175474e89094c44da98b954eedeac495271d0f" rel="noopener">etherscan.io</a>, as of December 28, 2026.</p>
-      
-      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
-    </section>
-
-    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
-      <h2 id="spikes-h">Did that DAI spike happen on every exchange?</h2>
-      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">DAI trades on one exchange this site reads, so there is no second exchange to compare a spike with.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=2a086d77b1" data-lazy-hash="#from-alert">
-      <h2 id="flow-h">DAI buy and sell pressure: who's buying right now?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
-      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live DAI trades load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=d014dbecd9">
-      <h2 id="depth-h">DAI slippage: what would a big order cost?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
-      <form class="tm-form" id="depthForm">
-        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
-        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
-        <button type="submit" class="action-btn btn-accent">Check order books</button>
-      </form>
-      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Kraken order books. Exchange fees are not included.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=83ec1161fe">
-      <h2 id="walls-h">DAI order book: where are the big orders waiting?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
-      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live DAI order books load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
-      <h2 id="moves-h">DAI price by hour: when does it usually move?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when DAI has moved more in recent weeks. The hours are in your time zone.</p>
-      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">DAI's hourly moves load here.</p></div>
-    </section>
-
-    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
-      <h2 id="moment-h">What did DAI trade at in a given minute?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer. Kraken keeps minute prices for 12 hours only, so pick a recent one.</p>
-      <form class="tm-form" id="momentForm">
-        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
-        <button type="submit" class="action-btn btn-accent">Show</button>
-      </form>
-      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows DAI's open, high, low, close and volume on each exchange in that minute.</p></div>
-      <div class="tm-form" id="momentShare" hidden>
-        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
-        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#link"/></svg><span>Copy link</span></button>
-      </div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
-      <h2 id="tm-h">What would past DAI purchases be worth now?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
-      <p class="tm-year">$1,000 of Dai bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $1,000.20 at the <time datetime="2026-12-26">December 26, 2026</time> close (+0.02%, Kraken daily closes).</p>
-      <form class="tm-form" id="tmForm">
-        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
-        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
-        <button type="submit" class="action-btn btn-accent">Calculate</button>
-      </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
-      <details class="plist" id="plist">
-        <summary>Prices for a list of dates and times (CSV for your records)</summary>
-        <form class="tm-form" id="plistForm" data-lazy-skip>
-          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional DAI amount
-            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
-          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
-          <label for="plistEx">Exchange<select id="plistEx"><option value="KR">Kraken</option></select></label>
-          <button type="submit" class="action-btn btn-accent">Look up</button>
-        </form>
-        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute DAI price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
-        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=a76e3426d5#download"/></svg>Download CSV</button></p>
-      </details>
-    </section>
-    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=58666638a6" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="DAI">
-      <h2 id="claim-h">Fact-check a claim about the DAI price</h2>
-      <form class="tm-form claim-form" id="claimForm">
-        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="DAI is down 1% this year" required /></label>
-        <button type="submit" class="action-btn btn-accent">Check</button>
-      </form>
-      <div class="claim-out" id="claimOut" aria-live="polite">
-        <p class="claim-verdict" id="claimVerdict">—</p>
-        <p class="tm-line claim-read" id="claimRead">Try “DAI is down 1% this year” or “DAI never fell 2% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
-        <table class="history-table claim-table"><caption class="sr-only">Closes the answer uses</caption><tbody>
-          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
-          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
-          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
-          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
-        </tbody></table>
-        <p class="tm-line claim-range" id="claimRange">Cherry-pick check: the same claim from every start date up to 15 days either side.</p>
-      </div>
-      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
-    </section>
-
-    <section class="page-section" id="convert" aria-labelledby="conv-h">
-      <h2 id="conv-h">Convert DAI to USD</h2>
-      <template id="cvOpts"><optgroup label="Cryptocurrencies"><option value="DAI">DAI · Dai</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></template>
+      <section class="page-section" id="convert" aria-labelledby="conv-h">
+        <h2 id="conv-h">Convert DAI to USD</h2>
+        <template id="cvOpts"><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup><optgroup label="Cryptocurrencies"><option value="DAI">DAI · Dai</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup></template>
         <div class="converter is-stale" id="converter">
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
@@ -374,9 +202,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <div class="conv-field"><input id="cvB" type="number" inputmode="decimal" step="any" min="0" value="0.99973" />
           <select id="cvTo" class="cv-fixed" aria-label="Convert to"><option value="USD" selected>USD · US dollar</option></select></div>
         </div>
-        <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 DAI = $0.9997</strong> <span id="cvInverse"></span></p>
+        <p class="conv-total"><strong id="cvTotal">1 DAI = $0.9997</strong> <button type="button" class="action-btn" data-action="cv-copy"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy result</button></p>
+        <p class="conv-rate"><span id="cvRate" hidden>1 DAI = $0.9997</span> <span id="cvInverse"></span> <span class="conv-wait">Saved price, connecting to the exchanges</span></p>
+        <p class="sr-only" id="cvSay" role="status"></p>
       </div>
-      <div class="conv-tables">
+        <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="table-h">DAI to USD table</h3></summary>
+        <div class="fold-in">
+        <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>DAI to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">DAI</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
@@ -406,7 +239,231 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </tbody>
         </table>
       </div>
-      <p class="disclaimer">Uses the live DAI price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=dai">Convert DAI to any other coin →</a></p>
+        </div>
+      </details>
+        <p class="disclaimer">Currencies other than USD use Coinbase's reference rates. <a href="/convert/?from=dai">Convert DAI to any other coin&nbsp;→</a></p>
+      </section>
+    </div>
+
+    <section class="flash-box" id="flashBox" aria-labelledby="flash-h" hidden>
+      <h2 id="flash-h">Unusual DAI moves <span class="muted">· live</span></h2>
+      <ol class="flash-list" id="flashList" aria-live="polite"></ol>
+      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
+    </section>
+
+    
+    <section class="page-section" aria-labelledby="perf-h">
+      <h2 id="perf-h">DAI peg and 52-week price range</h2>
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+0.01%</span></div></div>
+        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">−0.01%</span></div></div>
+        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">−0.01%</span></div></div>
+        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-up">+0.02%</span></div></div>
+        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$1.006</div><div class="metric-label">June 26, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.9947</div><div class="metric-label">June 1, 2026</div></div>
+        
+      </div>
+      <p class="disclaimer">Daily closes (UTC) from Kraken, as of December 26, 2026. Updated weekly. Every stablecoin's 52-week range is compared in the <a href="/market/#stablecoin-pegs">stablecoin peg check</a>.</p>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg><h3 id="said-h">These figures in words</h3></summary>
+        <div class="fold-in">
+      <p class="prose">Over the past year, Dai closed between $0.9947 and $1.006 per day, a range of 1.15% around its US-dollar peg.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="months-h">DAI monthly returns and closing prices</h3></summary>
+        <div class="fold-in">
+      <div class="table-wrap">
+        <table class="history-table">
+          <caption class="sr-only">Dai month-end closing price in USD and monthly change</caption>
+          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+          <tr><td class="col-left">Nov 2026</td><td>$0.9996</td><td><span class="chg-pill chg-down">−0.01%</span></td></tr>
+          <tr><td class="col-left">Oct 2026</td><td>$0.9997</td><td><span class="chg-pill chg-down">−0.05%</span></td></tr>
+          <tr><td class="col-left">Sep 2026</td><td>$1.000</td><td><span class="chg-pill chg-up">+0.02%</span></td></tr>
+          <tr><td class="col-left">Aug 2026</td><td>$0.9999</td><td><span class="chg-pill chg-up">+0.12%</span></td></tr>
+          <tr><td class="col-left">Jul 2026</td><td>$0.9987</td><td><span class="chg-pill chg-down">−0.04%</span></td></tr>
+          <tr><td class="col-left">Jun 2026</td><td>$0.9990</td><td><span class="chg-pill chg-down">−0.02%</span></td></tr>
+          <tr><td class="col-left">May 2026</td><td>$0.9992</td><td><span class="chg-pill chg-up">+0.01%</span></td></tr>
+          <tr><td class="col-left">Apr 2026</td><td>$0.9992</td><td><span class="chg-pill chg-down">−0.01%</span></td></tr>
+          <tr><td class="col-left">Mar 2026</td><td>$0.9993</td><td><span class="chg-pill chg-down">−0.06%</span></td></tr>
+          <tr><td class="col-left">Feb 2026</td><td>$0.9999</td><td><span class="chg-pill chg-up">+0.02%</span></td></tr>
+          <tr><td class="col-left">Jan 2026</td><td>$0.9997</td><td><span class="chg-pill ">0.00%</span></td></tr>
+          <tr><td class="col-left">Dec 2025</td><td>$0.9997</td><td><span class="chg-pill chg-up">+0.01%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg><h3 id="cite-h">Quote these figures</h3></summary>
+        <div class="fold-in">
+      <p class="disclaimer">Please link this page and give the date.</p>
+      <div class="cite"><textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Dai (DAI) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/dai/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy citation</button></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="page-section prose" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">What is Dai (DAI)?</h2>
+      <p>Dai (DAI) is a dollar-pegged token on Ethereum that is created by smart contracts instead of a company. It came from MakerDAO, renamed Sky in 2024, and swaps one for one with Sky's newer token USDS.</p>
+      <ul class="brand-rules">
+        <li><strong>Launched:</strong> December 2017, backed by ether alone; more collateral types from November 2019</li>
+        <li><strong>Built by:</strong> MakerDAO, the token-holder organization that became Sky in 2024</li>
+        <li><strong>Network:</strong> Ethereum (ERC-20); the DAI contract itself cannot be upgraded</li>
+        <li><strong>Supply rule:</strong> No cap; created against collateral or USDC, destroyed when repaid or swapped back</li>
+      </ul>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg><h3 id="works-h">How Dai works</h3></summary>
+        <div class="fold-in">
+      <p>DAI is made in two main ways. A borrower can lock crypto worth more than the loan in a vault and draw new DAI; if the crypto falls too far, the contracts auction it off. Or anyone can hand USDC to the Peg Stability Module and receive the same amount of DAI, and do the reverse, which pulls the market price back toward $1. DAI shares one pool of backing with USDS. A large part of that pool is now credit that Sky extends to separate units such as Spark and Grove, which lend and invest it. USDC can be frozen by its issuer. DAI's contract gives nobody that power.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="supply-h">DAI supply and issuance</h3></summary>
+        <div class="fold-in">
+      <p>At the end of September 2026 crypto vaults were under 5% of the backing shared by DAI and USDS. Stablecoins in the swap module made up 42%, and credit to Sky's own lending units 52%. The November 2026 withdrawals briefly cut the module's share below 20%, S&amp;P said. Holders leave by swapping DAI for USDC in the module, which works only while it has USDC, or by selling. Interest on DAI, the Dai Savings Rate, is set by votes of SKY token holders and is separate from the USDS rate.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="dates-h">Dai history: key dates</h3></summary>
+        <div class="fold-in">
+      <ul class="brand-rules">
+        <li><strong>November 2019:</strong> Multi-Collateral Dai replaced the version backed only by ether and introduced the Dai Savings Rate.</li>
+        <li><strong>March 2020:</strong> Ether crashed and Ethereum clogged, so some vaults were auctioned for bids of almost nothing. Borrowers lost about $8.3 million in ether, and Maker faced a shortfall of about 5.4 million DAI.</li>
+        <li><strong>March 2023:</strong> DAI fell below 90 cents along with USDC, which backed over half of it, when Silicon Valley Bank failed. Both recovered after regulators protected the bank's depositors.</li>
+        <li><strong>August 2024:</strong> MakerDAO renamed itself Sky and announced USDS, which launched in September. DAI kept running, with free conversion between the two at one for one.</li>
+        <li><strong>November 2026:</strong> Holders swapped about $2 billion of USDS for USDC in one day through the reserve DAI also depends on. Its USDC fell from about $2.5 billion to $1 billion, and the peg held.</li>
+      </ul>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><h3 id="source-h">Sources and where this price comes from</h3></summary>
+        <div class="fold-in">
+      <p>The price updates live in your browser from Kraken (DAI/USD). Market cap is that price × about 4.28B DAI in circulation, from <a href="https://etherscan.io/token/0x6b175474e89094c44da98b954eedeac495271d0f" rel="noopener">etherscan.io</a>, as of December 28, 2026.</p>
+      <ul class="brand-rules">
+        <li><a href="https://insights.skyeco.com/sky-documentation" rel="noopener">Sky: protocol documentation</a></li>
+        <li><a href="https://developers.skyeco.com/guides/psm/litepsm/" rel="noopener">Sky: Peg Stability Module guide</a></li>
+        <li><a href="https://cdn.prod.website-files.com/695f9feb261706edf90af3b3/6aea421e67eae50f105dee1b_Sky%20Ecosystem%20Q3%202026%20Quarterly%20Report.pdf" rel="noopener">Sky: Q3 2026 quarterly report</a></li>
+        <li><a href="https://web.archive.org/web/20201205172925/https://blog.makerdao.com/the-market-collapse-of-march-12-2020-how-it-impacted-makerdao/" rel="noopener">Maker: how the March 2020 crash affected the protocol</a></li>
+        <li><a href="https://www.spglobal.com/content/dam/spglobal/corporate/en/images/general/special-editorial/stablecoinsadeepdiveintovaluationanddepegging.pdf" rel="noopener">S&amp;P Global: stablecoin depegs of March 2023</a></li>
+        <li><a href="https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3671151" rel="noopener">S&amp;P Global: Sky after the November 2026 withdrawals</a></li>
+      </ul>
+      <p class="disclaimer">Background checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
+        </div>
+      </details>
+    </section>
+
+
+    <section class="page-section" aria-labelledby="ex-h">
+      <h2 id="ex-h">Dai price on Kraken</h2>
+      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+      <details class="fold" data-lazy-script="/assets/walls.min.js?v=9a878c2752">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><h3 id="walls-h">DAI order book: where big orders wait</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
+      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live DAI order books load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/depth.min.js?v=34a963799b">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><h3 id="depth-h">DAI slippage: what would a big order cost?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
+      <form class="tm-form" id="depthForm">
+        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
+        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+        <button type="submit" class="action-btn">Check order books</button>
+      </form>
+      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Kraken order books. Exchange fees are not included.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/flow.min.js?v=5bb8e1fca0" data-lazy-hash="#from-alert">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><h3 id="flow-h">DAI buy and sell pressure right now</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
+      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live DAI trades load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="spikes" data-lazy-script="/assets/spikes.min.js?v=93d6c6ac35">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><h3 id="spikes-h">Spike check: was it on every exchange?</h3></summary>
+        <div class="fold-in">
+      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">DAI trades on one exchange this site reads, so there is no second exchange to compare a spike with.</p></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="page-section" id="past" aria-labelledby="past-h">
+      <h2 id="past-h">Past DAI prices</h2>
+      <p class="tm-year">$1,000 of Dai bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $1,000.20 at the <time datetime="2026-12-26">December 26, 2026</time> close (+0.02%, Kraken daily closes).</p>
+      <details class="fold" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><h3 id="tm-h">What past DAI purchases are worth now</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
+      <form class="tm-form" id="tmForm">
+        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="1000" inputmode="decimal" /></label>
+        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
+        <button type="submit" class="action-btn">Calculate</button>
+      </form>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="moment" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><h3 id="moment-h">DAI price at any minute</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show the price</strong>. You also get a link to the answer. Kraken keeps minute prices for 12 hours only, so pick a recent one.</p>
+      <form class="tm-form" id="momentForm">
+        <label for="momentAt">Date and time (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
+        <button type="submit" class="action-btn">Show the price</button>
+      </form>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows DAI's open, high, low, close and volume on each exchange in that minute.</p></div>
+      <div class="tm-form" id="momentShare" hidden>
+        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><span>Copy link</span></button>
+      </div>
+        </div>
+      </details>
+      <details class="fold plist" id="plist">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="plist-h">DAI prices for a list of dates (CSV for your records)</h3></summary>
+        <div class="fold-in">
+        <form class="tm-form" id="plistForm" data-lazy-skip>
+          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional DAI amount
+            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
+          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
+          <label for="plistEx">Exchange<select id="plistEx"><option value="KR">Kraken</option></select></label>
+          <button type="submit" class="action-btn">Look up prices</button>
+        </form>
+        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute DAI price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Download CSV</button></p>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="moves-h">DAI price by hour: when it moves most</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when DAI has moved more in recent weeks. The hours are in your time zone.</p>
+      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">DAI's hourly moves load here.</p></div>
+        </div>
+      </details>
+      <details class="fold claim" id="claim" data-lazy-script="/assets/claim-box.min.js?v=22faa59066" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="DAI">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><h3 id="claim-h">Fact-check a price claim</h3></summary>
+        <div class="fold-in">
+      <form class="tm-form claim-form" id="claimForm">
+        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="For example: DAI is down 1% this year" required /></label>
+        <button type="submit" class="action-btn">Check this claim</button>
+      </form>
+      <div class="claim-out" id="claimOut" aria-live="polite">
+        <p class="claim-verdict" id="claimVerdict" hidden></p>
+        <p class="tm-line claim-read" id="claimRead">You can also try “DAI never fell 2% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
+        <table class="history-table claim-table" id="claimTable" hidden><caption class="sr-only">Closes the answer uses</caption><tbody>
+          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
+          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
+          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
+          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
+        </tbody></table>
+        <p class="tm-line claim-range" id="claimRange" hidden></p>
+      </div>
+      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
+        </div>
+      </details>
     </section>
 
     <nav class="page-section" aria-labelledby="rel-h">
@@ -416,7 +473,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/usdc/">USDC <span>USD Coin</span></a>
           <a href="/coin/fdusd/">FDUSD <span>First Digital USD</span></a>
       </div>
-      <h3>Similar projects</h3>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg><h3 id="similar-h">Similar projects</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/sky/">SKY <span>Sky (formerly Maker)</span></a>
           <a href="/coin/dydx/">DYDX <span>dYdX</span></a>
@@ -426,7 +485,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/ondo/">ONDO <span>Ondo Finance</span></a>
       </div>
       <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>
-      <h3>Similar market cap</h3>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="near-h">Similar market cap</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/xmr/">XMR <span>Monero</span></a>
           <a href="/coin/link/">LINK <span>Chainlink</span></a>
@@ -435,7 +498,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/bch/">BCH <span>Bitcoin Cash</span></a>
           <a href="/coin/ltc/">LTC <span>Litecoin</span></a>
       </div>
-      <h3>More top coins</h3>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><h3 id="top-h">More top coins</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/btc/">BTC <span>Bitcoin</span></a>
           <a href="/coin/eth/">ETH <span>Ethereum</span></a>
@@ -447,11 +514,19 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/zec/">ZEC <span>Zcash</span></a>
           <a href="/coin/doge/">DOGE <span>Dogecoin</span></a>
       </div>
+        </div>
+      </details>
     </nav>
   </main>
 
-  <footer class="container site-footer" style="padding-top:0">
-    <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a> — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
+  <footer class="container site-footer">
+    <p><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a>: live crypto prices from Coinbase, Binance and Kraken. No login, no ads.</p>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="menu-title">Tools</p><ul><li><a href="/heatmap/">Market heatmap</a></li><li><a href="/market/">Weekly report</a></li><li><a href="/compare/">Compare coins</a></li><li><a href="/race/">Coin Race</a></li><li><a href="/convert/">Converter</a></li><li><a href="/widgets/">Free website widget</a></li></ul></div>
+      <div><p class="menu-title">Coin lists</p><ul><li><a href="/sector/layer-1/">Layer 1</a></li><li><a href="/sector/layer-2/">Layer 2</a></li><li><a href="/sector/ai/">AI</a></li><li><a href="/sector/depin/">DePIN</a></li><li><a href="/sector/defi/">DeFi &amp; real-world assets</a></li><li><a href="/sector/privacy/">Privacy</a></li><li><a href="/sector/gaming/">Gaming</a></li><li><a href="/sector/memecoins/">Memecoins</a></li><li><a href="/sector/stablecoins/">Stablecoins</a></li></ul></div>
+      <div><p class="menu-title">Site</p><ul><li><a href="/about/">About and data</a></li><li><a href="/trust/">Trust and safety</a></li><li><a href="/accessibility/">Accessibility</a></li><li><a href="/brand/">Brand kit</a></li><li><a href="https://github.com/usaflees/cpt">Public source code</a></li><li><button type="button" class="link-btn" data-consent-open>Cookie settings</button></li></ul></div>
+    </nav>
+    <p class="disclaimer">Not financial advice. Prices come from the exchanges' public feeds and may be delayed or wrong.</p>
   </footer>
 </body>
 </html>

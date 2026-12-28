@@ -25,7 +25,7 @@ const check = (ok, msg) => { if (!ok) issues.push(msg); };
       const { ctx, f, tab } = await open({ cpt_bag: { BTC: 1 } }), p = await tab();
       f.BN('BTC', 40000, -20, { vol: 9e10 });
       const text = await p.waitForFunction(() => /10,000/.test(document.getElementById('bagPnlVal').textContent) && document.getElementById('bagPnlVal').textContent, null, { timeout: 8000 }).then(h => h.jsonValue()).catch(() => p.textContent('#bagPnlVal'));
-      check(text === '-$10,000.00 (-20.00%)', `My bag's 24 h change: ${text}`);
+      check(text === '−$10,000.00 (−20.00%)', `My bag's 24 h change: ${text}`);
       f.BN('BTC', 75000, 50, { vol: 9e10 });
       await p.waitForFunction(() => /\+/.test(document.getElementById('bagPnlVal').textContent), null, { timeout: 8000 }).catch(() => {});
       check(await p.textContent('#bagPnlVal') === '+$25,000.00 (+50.00%)', `My bag's 24 h gain: ${await p.textContent('#bagPnlVal')}`);

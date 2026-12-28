@@ -3,6 +3,7 @@
 // Every figure is computed from the stored closes; nothing is estimated or written as prose filler. A section is
 // left out when there isn't enough data for it (fewer than 3 coins or 3 complete months).
 import { median } from "./median.mjs";
+import { fold } from "./fold.mjs";
 
 export function historySections(h) {
   const { byCap, stats, sectors, sectorOf, esc, usd, pctText, pctClass, longDate, shortName, nameSym, slug } = h;
@@ -11,6 +12,8 @@ export function historySections(h) {
   const isNum = v => typeof v === "number" && Number.isFinite(v);
   const membersOf = x => byCap.filter(c => c.sectors.some(k => x.keys.includes(k)));
   const pill = v => `<span class="chg-pill ${pctClass(v)}">${pctText(v)}</span>`;
+  // Months side by side: three strengths of colour, under 5%, 5 to 15%, and over 15%.
+  const stepPill = v => `<span class="chg-pill ${pctClass(v)}${Math.abs(v) > 15 ? " s3" : Math.abs(v) >= 5 ? " s2" : ""}">${pctText(v)}</span>`;
   const coinLink = c => `<a href="/coin/${slug(c.sym)}/">${esc(c.sym)}</a>`;
   const changeOf = (c, month) => { const m = stats[c.sym]?.monthly?.find(x => x.month === month); return m && isNum(m.change) ? m.change : null; };
   // Complete calendar months with a monthly change for at least 3 coins, oldest first (at most the last 12).
@@ -51,9 +54,9 @@ export function historySections(h) {
       metric("30 days", "change30d", pill),
       metric("90 days", "change90d", pill),
       st.historyDays >= 365 ? metric("1 year", "change1y", pill) : "",
-      metric("30-day volatility (scaled to a year)", "volatility30d", vol),
-      st.historyDays >= 365 ? metric("Largest fall within the year", "maxDrawdown1y", fall) : "",
-      mine && mine.n >= 6 ? `<tr><th scope="row" class="col-left">Months that closed higher</th><td>${mine.up} of ${mine.n} (${share(mine)}%)</td><td>${(v => (isNum(v) ? `${v}%` : "—"))(medUp(peers))}</td><td>${(v => (isNum(v) ? `${v}%` : "—"))(medUp(risky))}</td></tr>` : ""
+      metric("Volatility, 30 days", "volatility30d", vol),
+      st.historyDays >= 365 ? metric("Largest fall, 1 year", "maxDrawdown1y", fall) : "",
+      mine && mine.n >= 6 ? `<tr><th scope="row" class="col-left">Months up</th><td>${share(mine)}%</td><td>${(v => (isNum(v) ? `${v}%` : "—"))(medUp(peers))}</td><td>${(v => (isNum(v) ? `${v}%` : "—"))(medUp(risky))}</td></tr>` : ""
     ].join("\n          ");
     // One plain sentence on the year, with the dollar figure people ask for ("$1,000 a year ago").
     const lines = [];
@@ -67,18 +70,18 @@ export function historySections(h) {
     }
     return `
     <section class="page-section" aria-labelledby="peers-h">
-      <h2 id="peers-h">How ${s} compares with other ${esc(hub.noun)}</h2>
-      ${lines.length ? `<p class="prose">${lines.join(" ")}</p>` : ""}
+      <h2 id="peers-h">${s} vs other ${esc(hub.noun)}</h2>
       <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">
           <caption class="sr-only">${n} next to the median ${one} and the median of all coins except stablecoins</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">${s}</th><th scope="col">${hn} median</th><th scope="col">All-coin median</th></tr></thead>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">${s}</th><th scope="col">${hn}</th><th scope="col">All coins</th></tr></thead>
           <tbody>
           ${rows}
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">Medians of the ${peers.length} coins on the <a href="/sector/${hub.slug}/">${hn} page</a> and of all ${risky.length} coins here except stablecoins; daily closes (UTC) to ${longDate(st.asOf)}.</p>
+      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) to ${longDate(st.asOf)}.</p>
+      ${fold({ id: "peers-said-h", icon: "report", title: "What this comparison says", body: `${lines.length ? `      <p class="prose">${lines.join(" ")}</p>\n` : ""}      <p class="disclaimer">${hn} and All coins show the middle value (the median) of the ${peers.length} coins on the <a href="/sector/${hub.slug}/">${hn} page</a> and of all ${risky.length} coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher${mine && mine.n >= 6 ? ` (${s}: ${mine.up} of ${mine.n})` : ""}.</p>` })}
     </section>`;
   }
 
@@ -92,7 +95,7 @@ export function historySections(h) {
     const name = esc(x.name);
     const upMonths = rows.filter(r => r.med > 0).length;
     const best = rows.slice().sort((a, b) => b.med - a.med)[0], worst = rows.slice().sort((a, b) => a.med - b.med)[0];
-    const tr = r => `<tr><td class="col-left">${monthName(r.month)}</td><td>${pill(r.med)}</td><td class="hide-mobile">${r.up} of ${r.n}</td><td>${coinLink(r.best.c)} ${pill(r.best.v)}</td><td>${coinLink(r.worst.c)} ${pill(r.worst.v)}</td></tr>`;
+    const tr = r => `<tr><td class="col-left">${monthName(r.month)}</td><td>${stepPill(r.med)}</td><td class="hide-mobile">${r.up} of ${r.n}</td><td>${coinLink(r.best.c)} ${pill(r.best.v)}</td><td>${coinLink(r.worst.c)} ${pill(r.worst.v)}</td></tr>`;
     return `
     <section class="page-section" aria-labelledby="months-h">
       <h2 id="months-h">${name} month by month</h2>
@@ -144,7 +147,7 @@ export function historySections(h) {
     if (hubs.length < 3 || months.length < 3) return "";
     // Months as rows (newest first) keep the table narrow enough for a phone; sectors as columns.
     const head = hubs.map(s => `<th scope="col"><a href="/sector/${s.x.slug}/">${esc(s.x.name)}</a></th>`).join("");
-    const rows = months.slice().reverse().map(m => `<tr><th scope="row" class="col-left">${monthName(m)}</th>${hubs.map(s => { const r = s.rows.get(m); return `<td>${r ? pill(r.med) : "—"}</td>`; }).join("")}</tr>`).join("\n          ");
+    const rows = months.slice().reverse().map(m => `<tr><th scope="row" class="col-left">${monthName(m)}</th>${hubs.map(s => { const r = s.rows.get(m); return `<td>${r ? stepPill(r.med) : "—"}</td>`; }).join("")}</tr>`).join("\n          ");
     // Which sector led most often.
     const lead = new Map();
     for (const m of months) {

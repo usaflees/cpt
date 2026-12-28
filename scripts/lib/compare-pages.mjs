@@ -4,8 +4,10 @@
 // Every figure comes from assets/coins.js and content/coin-stats.json (weekly data refresh),
 // so the pages are rebuilt with the rest of the site. The "What is the difference" section is hand-written
 // (content/compare-notes.json, checked against content/coin-profiles.json); a pair without notes just skips it.
+import { fold, jumpNav } from "./fold.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
-import { ico } from "./nav.mjs";
+import { ico, siteFooter } from "./nav.mjs";
+import { corrText } from "./format.mjs";
 import { ROOT } from "./registry.mjs";
 
 const MAX_PAIRS = 20; // docs/STRATEGY.md B6: curated, high-demand pairs only
@@ -40,7 +42,7 @@ function loadCompareNotes(pairs) {
 
 // h: helpers and data from build-coin-pages.mjs (one source for formatting and the page chrome).
 export function comparePages(pairs, h) {
-  const { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrPhrase, firstFit, sectorNames, profiles, later } = h;
+  const { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrPhrase, firstFit, sectorNames, profiles, later, closes, byCap, alertLinks } = h;
   const notes = loadCompareNotes(pairs);
   const date = later(updated, notes.checked); // when any comparison page last changed, for dateModified and the sitemap
   const pageUrl = p => `${SITE}/compare/${p.slug}/`;
@@ -92,7 +94,7 @@ export function comparePages(pairs, h) {
     out.push(size);
     const risk = [];
     const [hi, lo] = sa.volatility30d >= sb.volatility30d ? [[na, sa], [nb, sb]] : [[nb, sb], [na, sa]];
-    risk.push(`${hi[0]}'s price swung more over the last 30 days: its volatility, scaled to a full year, was ${hi[1].volatility30d}% against ${lo[1].volatility30d}% for ${lo[0]}.`);
+    risk.push(`${hi[0]}'s price swung more over the last 30 days: its volatility, scaled to a full year, was ${hi[1].volatility30d.toFixed(1)}% against ${lo[1].volatility30d.toFixed(1)}% for ${lo[0]}.`);
     if (typeof sa.maxDrawdown1y === "number" && typeof sb.maxDrawdown1y === "number")
       risk.push(`The largest fall within the year was ${pts(sa.maxDrawdown1y)}% for ${na} and ${pts(sb.maxDrawdown1y)}% for ${nb}.`);
     const fromHigh = s => ((s.close - s.high52w) / s.high52w) * 100;
@@ -106,10 +108,10 @@ export function comparePages(pairs, h) {
     if (a.sym === "BTC" || b.sym === "BTC") {
       const [o, so] = a.sym === "BTC" ? [b, sb] : [a, sa];
       const r = corr(o, so);
-      if (r !== null) risk.push(`Over the last 90 days ${esc(shortName(o))}'s daily moves ${corrPhrase(r)} (correlation ${r.toFixed(2)}, where 1 means moving in step).`);
+      if (r !== null) risk.push(`Over the last 90 days ${esc(shortName(o))}'s daily moves ${corrPhrase(r)} (correlation ${corrText(r)}, where 1 means moving in step).`);
     } else {
       const ra = corr(a, sa), rb = corr(b, sb);
-      if (ra !== null && rb !== null) risk.push(`Measured against Bitcoin's daily moves over 90 days, ${na} had a correlation of ${ra.toFixed(2)} and ${nb} ${rb.toFixed(2)}, where 1 means moving in step.`);
+      if (ra !== null && rb !== null) risk.push(`Measured against Bitcoin's daily moves over 90 days, ${na} had a correlation of ${corrText(ra)} and ${nb} ${corrText(rb)}, where 1 means moving in step.`);
     }
     return `${out.join(" ")}</p>\n      <p class="prose">${risk.join(" ")}`;
   }
@@ -147,8 +149,10 @@ export function comparePages(pairs, h) {
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script src="/assets/theme-init.js"></script>
   <link rel="stylesheet" href="/assets/app.css" />
+  <link rel="stylesheet" href="/assets/compare.css" />
   <script src="/assets/coins.js" defer></script>
   <script src="/assets/app.js" defer></script>
+  <script src="/assets/lazy.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body data-page="compare">
@@ -159,10 +163,7 @@ export function comparePages(pairs, h) {
 ${body}
   </main>
 
-  <footer class="container site-footer" style="padding-top:0">
-    <span><img class="footer-mark" src="/brand/mark.svg" width="18" height="18" alt="" /><a href="/">CryptoPriceTicker.com</a> — live multi-exchange crypto prices. No login, no ads. <a href="https://github.com/usaflees/cpt">Public source code</a>, hosted on Cloudflare Pages. <a href="/heatmap/">Heatmap</a> · <a href="/market/">Weekly report</a> · <a href="/compare/">Compare coins</a> · <a href="/convert/">Converter</a> · <a href="/widgets/">Free widgets</a> · <a href="/about/">About &amp; methodology</a> · <a href="/brand/">Brand kit</a> · <a href="/accessibility/">Accessibility</a> · <a href="/trust/">Trust &amp; safety</a> · <button type="button" class="link-btn" data-consent-open>Cookie settings</button></span>
-    <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
-  </footer>
+  ${siteFooter()}
 </body>
 </html>
 `;
@@ -189,13 +190,53 @@ ${body}
 `;
   }
 
+  // Both coins on one chart, each from 0% at the start: one point a week from content/daily-closes.json, drawn here as
+  // plain SVG, so it needs no script. The monthly table further down has the prices behind it.
+  function yearChart(a, b, { A, B, when, alerts }) {
+    const day = 86400e3, at = s => Date.parse(s + "T00:00:00Z"), iso = t => new Date(t).toISOString().slice(0, 10);
+    const ca = closes[a.sym], cb = closes[b.sym];
+    if (!ca || !cb) return "";
+    const close = (c, t) => { for (let i = Math.round((t - at(c.first)) / day); i >= 0; i--) if (c.closes[i] > 0) return c.closes[i]; return null; };
+    const end = Math.min(...[ca, cb].map(c => at(c.first) + (c.closes.length - 1) * day));
+    const start = Math.max(end - 365 * day, at(ca.first), at(cb.first)), days = Math.round((end - start) / day);
+    if (days < 60) return "";
+    const ts = [start];
+    for (let t = end - Math.floor((days - 1) / 7) * 7 * day; t <= end; t += 7 * day) if (t > start) ts.push(t);
+    const line = c => ts.map(t => (close(c, t) / close(c, start) - 1) * 100);
+    const la = line(ca), lb = line(cb), all = [...la, ...lb, 0];
+    if (all.some(v => !Number.isFinite(v))) return "";
+    const lo = Math.min(...all), hi = Math.max(...all);
+    const step = [5, 10, 20, 25, 50, 100, 200, 500, 1000].find(s => (hi - lo) / s <= 4) || 5000;
+    const min = Math.floor(lo / step) * step, max = Math.ceil(hi / step) * step;
+    const y = v => +(((max - v) / (max - min)) * 100).toFixed(1), x = t => +(((t - start) / (end - start)) * 100).toFixed(1);
+    const path = l => "M" + l.map((v, i) => `${x(ts[i])} ${y(v)}`).join("L");
+    const ticks = Array.from({ length: Math.round((max - min) / step) + 1 }, (_, i) => max - i * step);
+    const last = l => pctText(l[l.length - 1]), span = days >= 364 ? "1 year" : `${days} days`;
+    const mon = t => monthName(iso(t).slice(0, 7));
+    return `
+    <section class="page-section" aria-labelledby="chart-h">
+      <h2 id="chart-h">${A} vs ${B} chart, ${span}</h2>
+      <figure class="cmp-chart">
+        <p class="cmp-keys"><span class="key-a">${A} <strong>${last(la)}</strong></span><span class="key-b">${B} <strong>${last(lb)}</strong></span></p>
+        <div class="cmp-plot" role="img" aria-label="Line chart of the change in price from ${longDate(iso(start))} to ${longDate(iso(end))}: ${A} ${last(la)}, ${B} ${last(lb)}.">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ticks.map(v => `<path class="${v === 0 ? "zero" : "grid"}" d="M0 ${y(v)}H100"/>`).join("")}<path class="line-b" d="${path(lb)}"/><path class="line-a" d="${path(la)}"/></svg>
+          ${ticks.map(v => `<span style="top:${y(v)}%">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}%</span>`).join("")}
+        </div>
+        <p class="cmp-dates"><span>${mon(start)}</span><span>${mon((start + end) / 2)}</span><span>${mon(end)}</span></p>
+        <figcaption class="disclaimer">Change in price since ${longDate(iso(start))}, when both lines start at 0%. One point a week, daily closes (UTC) to ${when}.</figcaption>
+      </figure>
+      ${alerts}
+    </section>
+`;
+  }
+
   function pairPage(p) {
     const { a, b } = p;
     const sa = stats[a.sym], sb = stats[b.sym];
     const na = shortName(a), nb = shortName(b);
     const A = esc(a.sym), B = esc(b.sym);
-    // People type the pair, then "difference", "which is better", "chart" (autocomplete, 1 and 28 Dec 2026). "Chart"
-    // waits for an overlay chart on these pages. A stablecoin pair is searched by ticker and is about the peg.
+    // People type the pair, then "difference", "which is better", "chart" (autocomplete, 1 and 28 Dec 2026). The chart
+    // has its own heading. A stablecoin pair is searched by ticker and is about the peg.
     const stablePair = isStable(a) && isStable(b);
     const named = `${na} vs ${nb} (${a.sym} vs ${b.sym})`;
     const title = stablePair ? firstFit([`${a.sym} vs ${b.sym} (${na} vs ${nb}): Differences & Peg`, `${a.sym} vs ${b.sym}: Differences & Peg`], 60)
@@ -218,7 +259,7 @@ ${body}
     const pill = v => `<span class="chg-pill ${pctClass(v)}">${pctText(v)}</span>`;
     const num = (s, k, f) => (s && typeof s[k] === "number" ? f(s[k]) : "—");
     const supplyText = c => (c.supply >= 1000 ? compact(c.supply * 1e6, "") : (c.supply * 1e6).toLocaleString("en-US", { maximumFractionDigits: 0 })) + " " + esc(c.sym);
-    const corrCell = (c, s) => (c.sym === "BTC" ? "1.00 (itself)" : num(s, "corrBtc90d", v => v.toFixed(2)));
+    const corrCell = (c, s) => (c.sym === "BTC" ? "1.00 (itself)" : num(s, "corrBtc90d", corrText));
     const fromHigh = s => (s ? `${pts(((s.close - s.high52w) / s.high52w) * 100)}%` : "—");
     const sectorText = c => c.sectors.map(k => esc(sectorNames[k] || k)).join(", ");
     const rows = [
@@ -237,7 +278,7 @@ ${body}
       row("52-week low", sa ? `${usd(sa.low52w)}<br><span class="muted">${longDate(sa.low52wDate)}</span>` : "—", sb ? `${usd(sb.low52w)}<br><span class="muted">${longDate(sb.low52wDate)}</span>` : "—"),
       row("Below 52-week high", fromHigh(sa), fromHigh(sb), lead(offHigh(sa), offHigh(sb))),
       group("Risk"),
-      row("30-day volatility (scaled to a year)", num(sa, "volatility30d", v => v + "%"), num(sb, "volatility30d", v => v + "%"), lead(sa?.volatility30d, sb?.volatility30d, false)),
+      row("30-day volatility (scaled to a year)", num(sa, "volatility30d", v => v.toFixed(1) + "%"), num(sb, "volatility30d", v => v.toFixed(1) + "%"), lead(sa?.volatility30d, sb?.volatility30d, false)),
       row("Largest fall within the year", num(sa, "maxDrawdown1y", v => pts(v) + "%"), num(sb, "maxDrawdown1y", v => pts(v) + "%"), lead(sa?.maxDrawdown1y, sb?.maxDrawdown1y)),
       row("Correlation with BTC (90 days)", corrCell(a, sa), corrCell(b, sb)),
       row("Sector", sectorText(a), sectorText(b))
@@ -248,6 +289,7 @@ ${body}
     const better = m => (stablePair ? (off(m.a) === off(m.b) ? "Tie" : off(m.a) < off(m.b) ? A : B) : m.ca == null || m.cb == null ? "—" : m.ca > m.cb ? A : m.cb > m.ca ? B : "Tie");
     // data-label: on phones each month becomes a small card (month and winner, the two closes, the rate) with these labels.
     const monthRows = months.map(m => `<tr><td class="col-left">${monthName(m.month)}</td><td data-label="${A} close">${usd(m.a)}</td><td data-label="${B} close">${usd(m.b)}</td><td data-label="Rate">${ratio(a, m.a, b, m.b)}</td><td data-label="${stablePair ? "Closer to $1" : "Better"}">${better(m)}</td></tr>`).join("\n          ");
+    const chart = stablePair ? "" : yearChart(a, b, { A, B, when, alerts: alertLinks([a, b], `<a class="action-btn btn-accent" href="/race/?c=${a.sym.toLowerCase()},${b.sym.toLowerCase()}">${ico("race")}Race them live</a> `) });
     const others = pairs.filter(o => o !== p && (o.a === a || o.b === a || o.a === b || o.b === b));
     const jsonLd = {
       "@context": "https://schema.org",
@@ -265,17 +307,13 @@ ${body}
     <section class="hero" aria-labelledby="cmp-h">
       <div class="coin-title">${avatarHtml(a, true)}${avatarHtml(b, true)}<h1 id="cmp-h" class="hero-title">${stablePair ? `${A} vs ${B} (${esc(na)} vs ${esc(nb)})` : `${esc(na)} vs ${esc(nb)} (${A} vs ${B})`}</h1></div>
       <p class="hero-facts">As of ${when} (${esc(source)} daily close): ${esc(na)} closed at ${usd(pa)} and ${esc(nb)} at ${usd(pb)}, so ${ratio(a, pa, b, pb)}.</p>
-      <p class="hero-actions"><a class="action-btn btn-accent" href="/coin/${a.sym.toLowerCase()}/">${ico("prices")}Live ${A} price</a> <a class="action-btn btn-accent" href="/coin/${b.sym.toLowerCase()}/">${ico("prices")}Live ${B} price</a> <a class="action-btn" href="/convert/?from=${a.sym.toLowerCase()}&amp;to=${b.sym.toLowerCase()}">${ico("convert")}Convert ${A} to ${B}</a></p>
+      <p class="hero-actions"><a class="action-btn" href="/coin/${a.sym.toLowerCase()}/">${ico("prices")}Live ${A} price</a> <a class="action-btn" href="/coin/${b.sym.toLowerCase()}/">${ico("prices")}Live ${B} price</a> <a class="action-btn" href="/convert/?from=${a.sym.toLowerCase()}&amp;to=${b.sym.toLowerCase()}">${ico("convert")}Convert ${A} to ${B}</a></p>
+      ${jumpNav([...(chart ? [["chart-h", "Chart"]] : []), ["tbl-h", "Table"], ["sum-h", stablePair ? "Which held its peg" : "Which did better"], ...(notes.pairs[p.slug] ? [["diff-h", "Differences"]] : []), ...(months.length ? [["mon-h", "Month by month"]] : [])])}
     </section>
-
-${differenceSection(p)}
-    <section class="page-section" aria-labelledby="sum-h">
-      <h2 id="sum-h">${!sa || !sb || (!stablePair && (sa.change1y == null || sb.change1y == null)) ? `${A} vs ${B}: what the numbers show` : stablePair ? `${A} vs ${B}: which held its peg more closely?` : `Which performed better over 1 year: ${esc(na)} or ${esc(nb)}?`}</h2>
-      <p class="prose">${summary(a, b, sa, sb)}</p>
-    </section>
-
+${chart}
     <section class="page-section" aria-labelledby="tbl-h">
       <h2 id="tbl-h">${A} vs ${B} market cap, volatility and 52-week range</h2>
+      ${stablePair ? "" : `<p class="cmp-key">✓ marks the better figure: the bigger market cap, the better return, the coin nearer its high, the steadier price, the smaller fall.</p>`}
       <div class="table-wrap">
         <table class="history-table compare-table">
           <caption class="sr-only">${esc(na)} and ${esc(nb)} compared: price, market cap, performance, range, volatility and correlation</caption>
@@ -285,13 +323,17 @@ ${differenceSection(p)}
           </tbody>
         </table>
       </div>
-      ${isStable(a) && isStable(b) ? "" : `<p class="cmp-key muted"><span class="cmp-swatch" aria-hidden="true"></span> Shaded: the bigger market cap, the better return, the coin nearer its high, the steadier price and the smaller fall.</p>`}
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from ${esc(source)}, as of ${longDate(asOf)}. Market cap uses the snapshot price × circulating supply. Updated weekly.</p>
     </section>
-${months.length ? `
+
+    <section class="page-section" aria-labelledby="sum-h">
+      <h2 id="sum-h">${!sa || !sb || (!stablePair && (sa.change1y == null || sb.change1y == null)) ? `${A} vs ${B}: what the numbers show` : stablePair ? `${A} vs ${B}: which held its peg more closely?` : `Which performed better over 1 year: ${esc(na)} or ${esc(nb)}?`}</h2>
+      <p class="prose">${summary(a, b, sa, sb)}</p>
+    </section>
+${differenceSection(p)}${months.length ? `
     <section class="page-section" aria-labelledby="mon-h">
       <h2 id="mon-h">${A} and ${B} monthly closing prices</h2>
-      <div class="table-wrap">
+      ${fold({ id: "mon-t", icon: "table", plain: true, title: `Show the last ${months.length} months, prices and rate`, body: `      <div class="table-wrap">
         <table class="history-table month-table">
           <caption class="sr-only">Month-end closing prices of ${esc(na)} and ${esc(nb)} in USD, the exchange rate between them, and which ${stablePair ? "closed nearer $1.00" : "did better that month"}</caption>
           <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">${A} close</th><th scope="col">${B} close</th><th scope="col">Rate</th><th scope="col">${stablePair ? "Closer to $1.00" : "Better month"}</th></tr></thead>
@@ -300,7 +342,7 @@ ${months.length ? `
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">${stablePair ? "“Closer to $1.00” compares the two month-end closes before rounding; the latest month may still be running." : `“Better month” compares each coin's change over that calendar month; the latest month may still be running.`}</p>
+      <p class="disclaimer" style="margin-top:8px">${stablePair ? "“Closer to $1.00” compares the two month-end closes before rounding; the latest month may still be running." : `“Better month” compares each coin's change over that calendar month; the latest month may still be running.`}</p>` })}
     </section>
 ` : ""}
     <nav class="page-section" aria-labelledby="more-h">
@@ -356,6 +398,15 @@ ${months.length ? `
     <section class="hero" aria-labelledby="hub-h">
       <h1 id="hub-h" class="hero-title">Crypto comparisons: coin vs coin, side by side</h1>
       <p class="hero-sub">Each page explains how two coins differ, then compares their market cap, returns from 7 days to 1 year, volatility and monthly closes. All prices are daily exchange closes.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="pick-h">
+      <h2 id="pick-h">Compare any two coins</h2>
+      <form class="tm-form cmp-form" action="/race/">
+        ${["BTC", "ETH"].map((s, i) => `<label>${i ? "Second" : "First"} coin<select class="form-select" name="c">${byCap.map(c => `<option value="${esc(c.sym.toLowerCase())}"${c.sym === s ? " selected" : ""}>${esc(c.sym)} · ${esc(shortName(c))}</option>`).join("")}</select></label>`).join("\n        ")}
+        <button type="submit" class="action-btn btn-accent">${ico("race")}Compare live</button>
+      </form>
+      <p class="disclaimer">Opens the Coin Race: both coins from the same starting point, live.</p>
     </section>
 
     <section class="page-section" aria-labelledby="list-h">

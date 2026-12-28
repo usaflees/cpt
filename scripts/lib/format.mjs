@@ -15,5 +15,9 @@ export function usd(v) {
   return "$" + v.toFixed(Math.min(20, Math.max(8, 2 - Math.floor(Math.log10(v)))));
 }
 
-export const pctText = v => (v === null || v === undefined ? "—" : `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`);
-export const pctClass = v => (v === null || v === undefined ? "" : v >= 0 ? "chg-up" : "chg-down");
+// "+1.23%", "−1.23%" with a real minus sign, and "0.00%" without a sign or a colour (pct in assets/app.js).
+const flat = v => Math.abs(v) < 0.005;
+export const pctText = v => (v === null || v === undefined ? "—" : `${flat(v) ? "" : v > 0 ? "+" : "−"}${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`);
+export const pctClass = v => (v === null || v === undefined || flat(v) ? "" : v > 0 ? "chg-up" : "chg-down");
+// Correlation, −1.00 to 1.00.
+export const corrText = v => v.toFixed(2).replace("-", "−");

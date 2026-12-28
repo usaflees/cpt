@@ -57,13 +57,12 @@
     } finally { clearTimeout(timer); }
   }
 
-  let busy = false;
+  let runs = 0; // the newest check wins
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const usd = +amtIn.value, buy = sideIn.value !== "sell";
     if (!(usd >= 1 && usd <= 1e9)) { out.innerHTML = `<p class="tm-msg">Enter an order size between $1 and $1,000,000,000.</p>`; return; }
-    if (busy) return;
-    busy = true;
+    const run = ++runs;
     out.innerHTML = `<p class="tm-msg">Reading ${esc(feeds.map(ex => BOOKS[ex].name).join(", "))} order books…</p>`;
     const res = await Promise.all(feeds.map(ex => book(ex).then(b => {
       const bid = +b.bids[0][0], ask = +b.asks[0][0], mid = (bid + ask) / 2;
@@ -71,7 +70,7 @@
       const slip = f.full ? (buy ? f.avg / mid - 1 : 1 - f.avg / mid) * 100 : null;
       return { ex, f, slip, spread: (ask - bid) / mid * 100, near: within(side, mid, 2) };
     }, () => ({ ex, err: true }))));
-    busy = false;
+    if (run !== runs) return;
     const ok = res.filter(r => !r.err && r.slip !== null).sort((a, b) => a.slip - b.slip);
     const rows = ok.concat(res.filter(r => r.err || r.slip === null)).map(r => {
       const B = BOOKS[r.ex];
@@ -80,11 +79,12 @@
       if (r.slip === null) return `<tr><th scope="row" class="col-left">${B.name}</th><td colspan="3" class="muted">Only ${money(r.f.cost, B.quote)} on the ${r.f.n} price levels the exchange returned: the book can't fill this order.</td><td>${money(r.near, B.quote)}</td></tr>`;
       return `<tr><th scope="row" class="col-left">${B.name}${best}</th><td>${price(r.f.avg, B.quote)}</td><td>${pct(r.slip)}</td><td>${r.f.n}</td><td>${money(r.near, B.quote)}</td></tr>`;
     }).join("");
-    const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    out.innerHTML = `<div class="depth-scroll"><table class="history-table depth-table">
+    const t = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+    out.innerHTML = `<div class="depth-scroll" tabindex="0" role="group" aria-label="Cost on each exchange"><table class="history-table depth-table">
         <caption>A market ${buy ? "buy" : "sell"} of ${money(usd, "USD")} of ${esc(c.sym)}, order books read at ${esc(t)}</caption>
         <thead><tr><th scope="col" class="col-left">Exchange</th><th scope="col">Average fill</th><th scope="col">Cost vs mid price</th><th scope="col">Price levels</th><th scope="col">${buy ? "Asks" : "Bids"} within 2%</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
       <p class="tm-line">Cost vs mid price is how much worse the average fill is than the middle of the best bid and ask (slippage plus half the spread). Exchange fees come on top. Binance trades against USDT, which is close to but not exactly $1. Books change every second; press again to re-read.</p>`;
   });
+  setTimeout(() => form.requestSubmit()); // after lazy.js has noted that this script ran. The box was just opened: start with the answer for the amount in it
 })();

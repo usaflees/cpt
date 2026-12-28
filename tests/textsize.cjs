@@ -13,9 +13,11 @@ const issues = []; const seen = [];
     const ctx = await br.newContext({ viewport: { width: 375, height: 812 } });
     await ctx.addInitScript(t => { try { localStorage.setItem('cpt_theme', t); } catch {} }, theme);
     const p = await ctx.newPage();
+    await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {}); // Kraken limits connections per address; the page crawl needs them
     p.on('pageerror', e => issues.push(`pageerror: ${e.message}`));
     for (const u of PAGES) {
       await p.goto(B + u); await p.waitForTimeout(500);
+      await p.evaluate(() => document.querySelectorAll('main details:not(.fold .fold)').forEach(d => { d.open = true; })); // closed folds are measured open
       const tag = await p.$('meta[name="text-scale"][content="scale"]');
       if (!tag) issues.push(`${u}: no text-scale tag`);
       for (const pct of [130, 200]) {
