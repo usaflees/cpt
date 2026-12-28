@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.usaflees/cryptopriceticker",
   "title": "CryptoPriceTicker",
-  "description": "Market-adjusted moves, any-date returns, rankings and correlation from dated closes; live prices.",
-  "version": "0.3.0",
+  "description": "Market-adjusted moves, any-date returns, rankings, correlation, futures positioning and live prices.",
+  "version": "0.4.0",
   "websiteUrl": "https://cryptopriceticker.com/",
   "remotes": [
     { "type": "streamable-http", "url": "https://cryptopriceticker.com/mcp" }

@@ -71,7 +71,9 @@ Cloudflare redeploys automatically.
 **Add, remove or rename a coin.**
 1. Edit `assets/coins.js`. To add a coin, append a line with `sym`, `name` and `sectors`, and set
    `supply: 0, price: 0, feeds: []`.
-2. Add a one- or two-sentence description to `content/coin-about.json`.
+2. Add a one- or two-sentence description to `content/coin-about.json` and a sourced background to
+   `content/coin-profiles.json` (its `_note` says how). For a renamed coin, also add the old name to `OLD_NAMES` in
+   `scripts/build-coin-pages.mjs`, so old addresses keep redirecting.
 3. Run:
    ```sh
    node scripts/refresh-coins.mjs      # fills circulating supply, seed price, and which exchanges list it
