@@ -17,6 +17,7 @@ const issues = []; const seen = [];
     p.on('pageerror', e => issues.push(`pageerror: ${e.message}`));
     for (const u of PAGES) {
       await p.goto(B + u); await p.waitForTimeout(500);
+      await p.evaluate(() => document.querySelectorAll('main details:not(.fold .fold)').forEach(d => { d.open = true; })); // closed folds are measured open
       const tag = await p.$('meta[name="text-scale"][content="scale"]');
       if (!tag) issues.push(`${u}: no text-scale tag`);
       for (const pct of [130, 200]) {

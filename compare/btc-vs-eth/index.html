@@ -9,7 +9,7 @@
   <meta name="description" content="Bitcoin vs Ethereum: one records payments, the other runs programs. How BTC and ETH differ in supply and security, and which did better over 1 year." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/compare/btc-vs-eth/" />
-  <link rel="preload" href="/assets/app.min.css?v=1a7b6248aa" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=5ca70a0541" as="style" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -44,10 +44,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=1a7b6248aa" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=5ca70a0541" />
   <script src="/assets/consent.min.js?v=c0d34efffc" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=ca36dbf8a7" defer></script>
+  <script src="/assets/app.min.js?v=38289ca7fa" defer></script>
 </head>
 <body data-page="compare">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -91,29 +91,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/btc.svg" alt="" width="20" height="20" decoding="async" /></span><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/eth.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="cmp-h" class="hero-title">Bitcoin vs Ethereum (BTC vs ETH)</h1></div>
       <p class="hero-facts">As of <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close): Bitcoin closed at $49,345.75 and Ethereum at $1,579.52, so 1 BTC = 31.24 ETH.</p>
       <p class="hero-actions"><a class="action-btn" href="/coin/btc/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg>Live BTC price</a> <a class="action-btn" href="/coin/eth/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg>Live ETH price</a> <a class="action-btn" href="/convert/?from=btc&amp;to=eth"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Convert BTC to ETH</a></p>
-    </section>
-
-
-    <section class="page-section prose" aria-labelledby="diff-h">
-      <h2 id="diff-h">What is the difference between Bitcoin and Ethereum?</h2>
-      <p>Bitcoin does one job. Its chain records payments, and its rules change rarely. Ethereum was built to run programs, so stablecoins, exchanges and lending apps live on it, and its coin, ether, pays for each step they take.</p>
-      <p>They are secured in opposite ways. Bitcoin miners spend computing power. Ethereum switched mining off in September 2022 and now relies on validators, who lock up ETH and can lose some of it for breaking the rules.</p>
-      <p>Bitcoin's reward to miners halves about every four years toward a limit of 21 million coins. Ethereum has no limit: validators receive new ETH, and part of every fee is destroyed. Burning can outweigh new coins when the chain is busy, but from January to early October 2026 it offset only about 2% of them.</p>
-      <ul class="brand-rules">
-        <li><strong>Bitcoin.</strong> Launch: January 2009 (genesis block January 3, 2009). Network: Bitcoin's own chain, secured by proof of work (SHA-256). Supply: Hard cap of 21 million BTC; new coins halve every 210,000 blocks.</li>
-        <li><strong>Ethereum.</strong> Launch: July 30, 2015 (the Frontier release). Network: Its own chain, secured by proof of stake since September 2022 (proof of work before that). Supply: No fixed cap: new ETH goes to validators and the base part of each fee is burned.</li>
-      </ul>
-      <p class="disclaimer">Checked on December 28, 2026. The sources are on the <a href="/coin/btc/#about">Bitcoin</a> and <a href="/coin/eth/#about">Ethereum</a> pages.</p>
-    </section>
-
-    <section class="page-section" aria-labelledby="sum-h">
-      <h2 id="sum-h">Which performed better over 1 year: Bitcoin or Ethereum?</h2>
-      <p class="prose">Bitcoin did better over the past year. It fell 43.5%, while Ethereum fell 46.0%. Bitcoin also did better in 7 of the last 12 complete months. In the 30 days to December 26, 2026, Bitcoin fell 18.5% and Ethereum fell 6.5%. Bitcoin's market cap of about $991.11B is 5.1 times Ethereum's ($193.12B). Bitcoin ranks #1 and Ethereum #2 of the 114 coins tracked here.</p>
-      <p class="prose">Bitcoin's price swung more over the last 30 days: its volatility, scaled to a full year, was 89.8% against 77.1% for Ethereum. The largest fall within the year was 55.6% for Bitcoin and 60.4% for Ethereum. On December 26, 2026, Bitcoin was 49.1% below its 52-week high and Ethereum 52.9% below its own. Of the last 12 complete months, Bitcoin's worst was Nov 2026 (−23.16%) and Ethereum's was Nov 2026 (−26.16%). Over the last 90 days Ethereum's daily moves were very closely tied to Bitcoin's (correlation 0.88, where 1 means moving in step).</p>
+      <nav class="jump" aria-label="On this page"><a href="#tbl-h">Table</a><a href="#sum-h">Which did better</a><a href="#diff-h">Differences</a><a href="#mon-h">Month by month</a></nav>
     </section>
 
     <section class="page-section" aria-labelledby="tbl-h">
       <h2 id="tbl-h">BTC vs ETH market cap, volatility and 52-week range</h2>
+      <p class="cmp-key">✓ marks the better figure: the bigger market cap, the better return, the coin nearer its high, the steadier price, the smaller fall.</p>
       <div class="table-wrap">
         <table class="history-table compare-table">
           <caption class="sr-only">Bitcoin and Ethereum compared: price, market cap, performance, range, volatility and correlation</caption>
@@ -141,8 +124,25 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </tbody>
         </table>
       </div>
-      <p class="cmp-key muted"><span class="cmp-swatch" aria-hidden="true"></span> Shaded: the bigger market cap, the better return, the coin nearer its high, the steadier price and the smaller fall.</p>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Binance, as of December 26, 2026. Market cap uses the snapshot price × circulating supply. Updated weekly.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="sum-h">
+      <h2 id="sum-h">Which performed better over 1 year: Bitcoin or Ethereum?</h2>
+      <p class="prose">Bitcoin did better over the past year. It fell 43.5%, while Ethereum fell 46.0%. Bitcoin also did better in 7 of the last 12 complete months. In the 30 days to December 26, 2026, Bitcoin fell 18.5% and Ethereum fell 6.5%. Bitcoin's market cap of about $991.11B is 5.1 times Ethereum's ($193.12B). Bitcoin ranks #1 and Ethereum #2 of the 114 coins tracked here.</p>
+      <p class="prose">Bitcoin's price swung more over the last 30 days: its volatility, scaled to a full year, was 89.8% against 77.1% for Ethereum. The largest fall within the year was 55.6% for Bitcoin and 60.4% for Ethereum. On December 26, 2026, Bitcoin was 49.1% below its 52-week high and Ethereum 52.9% below its own. Of the last 12 complete months, Bitcoin's worst was Nov 2026 (−23.16%) and Ethereum's was Nov 2026 (−26.16%). Over the last 90 days Ethereum's daily moves were very closely tied to Bitcoin's (correlation 0.88, where 1 means moving in step).</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="diff-h">
+      <h2 id="diff-h">What is the difference between Bitcoin and Ethereum?</h2>
+      <p>Bitcoin does one job. Its chain records payments, and its rules change rarely. Ethereum was built to run programs, so stablecoins, exchanges and lending apps live on it, and its coin, ether, pays for each step they take.</p>
+      <p>They are secured in opposite ways. Bitcoin miners spend computing power. Ethereum switched mining off in September 2022 and now relies on validators, who lock up ETH and can lose some of it for breaking the rules.</p>
+      <p>Bitcoin's reward to miners halves about every four years toward a limit of 21 million coins. Ethereum has no limit: validators receive new ETH, and part of every fee is destroyed. Burning can outweigh new coins when the chain is busy, but from January to early October 2026 it offset only about 2% of them.</p>
+      <ul class="brand-rules">
+        <li><strong>Bitcoin.</strong> Launch: January 2009 (genesis block January 3, 2009). Network: Bitcoin's own chain, secured by proof of work (SHA-256). Supply: Hard cap of 21 million BTC; new coins halve every 210,000 blocks.</li>
+        <li><strong>Ethereum.</strong> Launch: July 30, 2015 (the Frontier release). Network: Its own chain, secured by proof of stake since September 2022 (proof of work before that). Supply: No fixed cap: new ETH goes to validators and the base part of each fee is burned.</li>
+      </ul>
+      <p class="disclaimer">Checked on December 28, 2026. The sources are on the <a href="/coin/btc/#about">Bitcoin</a> and <a href="/coin/eth/#about">Ethereum</a> pages.</p>
     </section>
 
     <section class="page-section" aria-labelledby="mon-h">

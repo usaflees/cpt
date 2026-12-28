@@ -80,6 +80,7 @@ async function fill(p, r, extra = 0) {
   p.on('console', m => { if (m.type() === 'error') issues.push(`console: ${m.text()}`); });
   await p.goto(B + '/'); await p.waitForTimeout(2500);
   check(!r.opened.length, `opened before the box came into view: ${r.opened.join(',')}`);
+  await p.evaluate(() => { document.getElementById('liqTape').closest('details').open = true; });
   const h0 = await p.evaluate(() => document.getElementById('liqBox').offsetHeight);
   await p.locator('#liqBox').scrollIntoViewIfNeeded();
   await fill(p, r);
@@ -121,6 +122,7 @@ async function fill(p, r, extra = 0) {
     const mr = await rig(mc); const m = await mc.newPage();
     m.on('pageerror', e => issues.push(`${w} pageerror: ${e.message}`));
     await m.goto(B + '/'); await m.waitForTimeout(1500);
+    await m.evaluate(() => { document.getElementById('liqTape').closest('details').open = true; });
     const m0 = await m.evaluate(() => document.getElementById('liqBox').offsetHeight);
     await m.locator('#liqBox').scrollIntoViewIfNeeded();
     await fill(m, mr, 3);

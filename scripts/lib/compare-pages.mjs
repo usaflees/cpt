@@ -4,6 +4,7 @@
 // Every figure comes from assets/coins.js and content/coin-stats.json (weekly data refresh),
 // so the pages are rebuilt with the rest of the site. The "What is the difference" section is hand-written
 // (content/compare-notes.json, checked against content/coin-profiles.json); a pair without notes just skips it.
+import { jumpNav } from "./fold.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { ico } from "./nav.mjs";
 import { corrText } from "./format.mjs";
@@ -267,16 +268,12 @@ ${body}
       <div class="coin-title">${avatarHtml(a, true)}${avatarHtml(b, true)}<h1 id="cmp-h" class="hero-title">${stablePair ? `${A} vs ${B} (${esc(na)} vs ${esc(nb)})` : `${esc(na)} vs ${esc(nb)} (${A} vs ${B})`}</h1></div>
       <p class="hero-facts">As of ${when} (${esc(source)} daily close): ${esc(na)} closed at ${usd(pa)} and ${esc(nb)} at ${usd(pb)}, so ${ratio(a, pa, b, pb)}.</p>
       <p class="hero-actions"><a class="action-btn" href="/coin/${a.sym.toLowerCase()}/">${ico("prices")}Live ${A} price</a> <a class="action-btn" href="/coin/${b.sym.toLowerCase()}/">${ico("prices")}Live ${B} price</a> <a class="action-btn" href="/convert/?from=${a.sym.toLowerCase()}&amp;to=${b.sym.toLowerCase()}">${ico("convert")}Convert ${A} to ${B}</a></p>
-    </section>
-
-${differenceSection(p)}
-    <section class="page-section" aria-labelledby="sum-h">
-      <h2 id="sum-h">${!sa || !sb || (!stablePair && (sa.change1y == null || sb.change1y == null)) ? `${A} vs ${B}: what the numbers show` : stablePair ? `${A} vs ${B}: which held its peg more closely?` : `Which performed better over 1 year: ${esc(na)} or ${esc(nb)}?`}</h2>
-      <p class="prose">${summary(a, b, sa, sb)}</p>
+      ${jumpNav([["tbl-h", "Table"], ["sum-h", stablePair ? "Which held its peg" : "Which did better"], ...(notes.pairs[p.slug] ? [["diff-h", "Differences"]] : []), ...(months.length ? [["mon-h", "Month by month"]] : [])])}
     </section>
 
     <section class="page-section" aria-labelledby="tbl-h">
       <h2 id="tbl-h">${A} vs ${B} market cap, volatility and 52-week range</h2>
+      ${stablePair ? "" : `<p class="cmp-key">✓ marks the better figure: the bigger market cap, the better return, the coin nearer its high, the steadier price, the smaller fall.</p>`}
       <div class="table-wrap">
         <table class="history-table compare-table">
           <caption class="sr-only">${esc(na)} and ${esc(nb)} compared: price, market cap, performance, range, volatility and correlation</caption>
@@ -286,10 +283,14 @@ ${differenceSection(p)}
           </tbody>
         </table>
       </div>
-      ${isStable(a) && isStable(b) ? "" : `<p class="cmp-key muted"><span class="cmp-swatch" aria-hidden="true"></span> Shaded: the bigger market cap, the better return, the coin nearer its high, the steadier price and the smaller fall.</p>`}
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from ${esc(source)}, as of ${longDate(asOf)}. Market cap uses the snapshot price × circulating supply. Updated weekly.</p>
     </section>
-${months.length ? `
+
+    <section class="page-section" aria-labelledby="sum-h">
+      <h2 id="sum-h">${!sa || !sb || (!stablePair && (sa.change1y == null || sb.change1y == null)) ? `${A} vs ${B}: what the numbers show` : stablePair ? `${A} vs ${B}: which held its peg more closely?` : `Which performed better over 1 year: ${esc(na)} or ${esc(nb)}?`}</h2>
+      <p class="prose">${summary(a, b, sa, sb)}</p>
+    </section>
+${differenceSection(p)}${months.length ? `
     <section class="page-section" aria-labelledby="mon-h">
       <h2 id="mon-h">${A} and ${B} monthly closing prices</h2>
       <div class="table-wrap">

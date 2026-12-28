@@ -6,7 +6,8 @@
  * the closes, dates and exchange; nothing is computed from live prices. lazy.js loads this file when the box comes
  * near the screen (section data-lazy-script); this file loads assets/claim.js (data-core, hashed by the build) when the
  * claim field gets focus or a claim is sent.
- * Every row of the answer is in the page from the start with "—", so an answer fills it without moving the page.
+ * The answer's rows are hidden until the first Check, which shows them with "—" at once: the page moves under the
+ * visitor's own tap, and the answer then fills the rows without moving anything.
  */
 (function () {
   "use strict";
@@ -43,6 +44,7 @@
     if (u.period && u.period.label) parts.push(`${u.period.label} (${C.nice(u.period.start)} to ${C.nice(u.period.end)} close)`);
     return "Read as: " + parts.join(" · ");
   }
+  const reveal = () => ["claimVerdict", "claimTable", "claimRange"].forEach(id => { $(id).hidden = false; });
   function show(C, r) {
     const v = $("claimVerdict");
     v.className = "claim-verdict " + (VERDICT_CLASS[r.verdict] || "");
@@ -72,6 +74,7 @@
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    reveal();
     let C;
     try { C = await getCore(); } catch (err) { set("claimRead", "The checker didn't load; reload the page and try again."); return; }
     const text = input.value.trim();

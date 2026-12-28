@@ -83,7 +83,7 @@ function routes(page, R, hits) {
   await routes(p, R, hits);
   await p.goto(B + '/coin/btc/'); await p.waitForTimeout(2500);
   check(hits.length === 0, `minute candles read before the box came into view: ${hits.join(', ')}`);
-  await p.locator('#spikesOut').scrollIntoViewIfNeeded();
+  await p.click('summary:has(#spikes-h)');
   await p.waitForFunction(() => /Checked [\d,]+ minutes/.test(document.getElementById('spikesOut').textContent), null, { timeout: 20000 })
     .catch(() => issues.push('spike check never finished in 20 s'));
   const text = () => p.evaluate(() => document.getElementById('spikesOut').textContent.replace(/\s+/g, ' '));
@@ -109,7 +109,7 @@ function routes(page, R, hits) {
     m.on('pageerror', e => issues.push(`pageerror (${theme}, 375): ${e.message}`));
     await m.addInitScript(t => { try { localStorage.setItem('cpt_theme', t); } catch (_) {} }, theme);
     await routes(m, R, []);
-    await m.goto(B + '/coin/btc/'); await m.locator('#spikesOut').scrollIntoViewIfNeeded();
+    await m.goto(B + '/coin/btc/'); await m.click('summary:has(#spikes-h)');
     await m.waitForFunction(() => document.querySelectorAll('#spikesOut tbody tr').length === 1, null, { timeout: 20000 }).catch(() => issues.push(`spike row never showed at 375 px (${theme})`));
     check(await m.getAttribute('html', 'data-theme') === theme, `theme ${theme} not applied`);
     check(await m.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, `sideways scroll at 375 px (${theme})`);

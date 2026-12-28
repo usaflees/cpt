@@ -50,7 +50,7 @@
     if (!document.querySelector(".flow-alert")) box.insertAdjacentHTML("beforebegin", `<p class="tm-line flow-alert" role="status">You opened this page from a ${esc(c.sym)} alert. Below: who has been buying and who has been selling over the last few minutes.</p>`);
     // Boxes above can still change height after the first scroll, so land again until the visitor scrolls.
     let held = false;
-    const go = () => held || box.parentElement.scrollIntoView({ block: "start" });
+    const go = () => held || box.closest("details, section").scrollIntoView({ block: "start" });
     ["wheel", "touchstart", "keydown", "pointerdown"].forEach(e => addEventListener(e, () => { held = true; }, { once: true, passive: true }));
     [0, 500, 1500, 3000].forEach(t => setTimeout(go, t));
   };
@@ -199,9 +199,11 @@
     Object.values(socks || {}).forEach(ws => { try { ws.close(); } catch (_) {} });
   }
   // Paused prices: a box that has its figures keeps them, and starts again on "Resume".
-  const back = () => { if (seen && !document.hidden && !(api.still() && box.querySelector("td"))) start(); };
+  const back = () => { if (seen && !document.hidden && (!fold || fold.open) && !(api.still() && box.querySelector("td"))) start(); };
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else back(); });
   document.addEventListener("cpt-still", back);
+  const fold = box.closest("details"); // closed again: no streams for a box nobody sees
+  if (fold) fold.addEventListener("toggle", () => (fold.open ? back() : stop()));
   let seen = false;
   const go = () => { seen = true; if (!document.hidden) start(); };
   if ("IntersectionObserver" in window) {

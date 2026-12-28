@@ -28,6 +28,7 @@ import { minifyCss } from "./lib/minify-css.mjs";
 import { minifyJs } from "./lib/minify-js.mjs";
 import { bellSection } from "./lib/bell-html.mjs";
 import { ico, siteHeader, coinToolBar, toolsSection } from "./lib/nav.mjs";
+import { fold, jumpNav } from "./lib/fold.mjs";
 import { historySections } from "./lib/history-sections.mjs";
 if (process.argv.length > 2) { console.error("Unknown argument(s): " + process.argv.slice(2).join(" ") + "\nUsage: node scripts/build-coin-pages.mjs   (no options; regenerates pages, sitemap, _redirects, hashes)"); process.exit(1); }
 
@@ -72,30 +73,28 @@ function issuerTable(x, members) {
       <p class="disclaimer">Each coin page explains how its reserves or collateral work. Background checked ${longDate(profiles.checked)}.</p>
     </section>`;
 }
-// The coin's own part of its page: what it is, how it works, where new coins come from, dated events and the sources.
-function profileHtml(c, name) {
+// The coin's own part of its page: four facts in view, then how it works, where new coins come from, dated events and
+// the sources, each closed under its heading. All of it is in the HTML.
+function profileHtml(c, name, priceSource) {
   const p = profiles.coins[c.sym];
-  if (!p) return "";
   const s = esc(c.sym);
+  const source = `      <p>${priceSource}</p>`;
+  if (!p) return `
+      ${fold({ id: "source-h", icon: "info", title: `Where this ${s} price comes from`, body: source })}`;
   const facts = [["Launched", p.launched], ["Built by", p.by], ["Network", p.network], ["Supply rule", p.supply]].filter(f => f[1]);
   const li = items => items.join("\n        ");
+  const ul = items => `      <ul class="brand-rules">
+        ${li(items)}
+      </ul>`;
   return `
-      <h3>How ${name} works</h3>
-      <p>${esc(p.text)}</p>
-      <ul class="brand-rules">
-        ${li(facts.map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`))}
-      </ul>${p.supplyText ? `
-      <h3>${s} supply and issuance</h3>
-      <p>${esc(p.supplyText)}</p>` : ""}${p.events?.length ? `
-      <h3>${name} history: key dates</h3>
-      <ul class="brand-rules">
-        ${li(p.events.map(e => `<li><strong>${esc(e.when)}:</strong> ${esc(e.what)}</li>`))}
-      </ul>` : ""}${p.sources?.length ? `
-      <h3>Sources</h3>
-      <ul class="brand-rules">
-        ${li(p.sources.map(x => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a></li>`))}
-      </ul>` : ""}
-      <p class="disclaimer">Checked against these sources on ${longDate(checkedOn(c))}. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>`;
+${ul(facts.map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`))}
+      ${[
+    fold({ id: "works-h", icon: "info", title: `How ${name} works`, body: `      <p>${esc(p.text)}</p>` }),
+    p.supplyText && fold({ id: "supply-h", icon: "rows", title: `${s} supply and issuance`, body: `      <p>${esc(p.supplyText)}</p>` }),
+    p.events?.length && fold({ id: "dates-h", icon: "calendar", title: `${name} history: key dates`, body: ul(p.events.map(e => `<li><strong>${esc(e.when)}:</strong> ${esc(e.what)}</li>`)) }),
+    fold({ id: "source-h", icon: "link", title: `Sources and where this ${s} price comes from`, body: `${source}
+${p.sources?.length ? `${ul(p.sources.map(x => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a></li>`))}\n` : ""}      <p class="disclaimer">Background checked against these sources on ${longDate(checkedOn(c))}. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>` })
+  ].filter(Boolean).join("\n      ")}`;
 }
 // Where a coin's circulating supply comes from: the project's own page (content/supply-overrides.json) or CoinLore.
 const supplyChecks = JSON.parse(readFileSync(ROOT + "content/supply-overrides.json", "utf8")).coins;
@@ -298,27 +297,32 @@ function sectorRank(c) {
 
 const corrPhrase = r => (r >= 0.8 ? "were very closely tied to Bitcoin's" : r >= 0.6 ? "were closely tied to Bitcoin's" : r >= 0.3 ? "were loosely tied to Bitcoin's" : r > -0.3 ? "were largely independent of Bitcoin's" : "tended to go the opposite way to Bitcoin's");
 // Claim Check box (assets/claim-box.js, assets/claim.js; answers come from /mcp check_price_claim and the stored
-// daily closes). The same markup is hand-copied into index.html (home, no data-sym): keep the two alike.
-// Every answer row is in the HTML with "—" from the start, so an answer never moves the page.
-const claimBox = (ex1, ex2, sym) => `    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.js" data-core="/assets/claim.js"${sym ? ` data-sym="${sym}"` : ""}>
-      <h2 id="claim-h">${sym ? `Fact-check a claim about the ${esc(sym)} price` : "Fact-check a crypto price claim"}</h2>
-      <form class="tm-form claim-form" id="claimForm">
-        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="${esc(ex1)}" required /></label>
+// daily closes): a fold on coin pages, a section on the home page (no sym). The answer rows are in the HTML but hidden;
+// the first Check shows them at once, so the page moves under the visitor's own tap and not when the answer lands.
+const claimBox = (ex1, ex2, sym) => {
+  const body = `      <form class="tm-form claim-form" id="claimForm">
+        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="For example: ${esc(ex1)}" required /></label>
         <button type="submit" class="action-btn">Check</button>
       </form>
       <div class="claim-out" id="claimOut" aria-live="polite">
-        <p class="claim-verdict" id="claimVerdict">—</p>
-        <p class="tm-line claim-read" id="claimRead">Try “${esc(ex1)}” or “${esc(ex2)}”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
-        <table class="history-table claim-table"><caption class="sr-only">Closes the answer uses</caption><tbody>
+        <p class="claim-verdict" id="claimVerdict" hidden></p>
+        <p class="tm-line claim-read" id="claimRead">You can also try “${esc(ex2)}”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
+        <table class="history-table claim-table" id="claimTable" hidden><caption class="sr-only">Closes the answer uses</caption><tbody>
           <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
           <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
           <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
           <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
         </tbody></table>
-        <p class="tm-line claim-range" id="claimRange">Cherry-pick check: the same claim from every start date up to 15 days either side.</p>
+        <p class="tm-line claim-range" id="claimRange" hidden></p>
       </div>
-      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
+      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>`;
+  return sym
+    ? fold({ id: "claim-h", box: "claim", icon: "check", cls: "claim", lazy: "claim-box", attrs: ` data-core="/assets/claim.js" data-sym="${sym}"`, title: `Fact-check a claim about the ${esc(sym)} price`, body })
+    : `    <section class="page-section claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.js" data-core="/assets/claim.js">
+      <h2 id="claim-h">Fact-check a crypto price claim</h2>
+${body}
     </section>`;
+};
 
 const history = historySections({ byCap, stats, sectors, sectorOf, esc, usd, pctText, pctClass, longDate, shortName, nameSym, slug });
 
@@ -361,7 +365,6 @@ function statsSection(c, st) {
   return `
     <section class="page-section" aria-labelledby="perf-h">
       <h2 id="perf-h">${c.sectors.includes("Stable") ? `${s} peg and 52-week price range` : `${s} price performance and 52-week range`}</h2>
-      <p class="prose">${performanceSummary(c, st)}</p>
       <div class="stat-grid">
         ${cell("7 days", st.change7d)}
         ${cell("30 days", st.change30d)}
@@ -371,8 +374,9 @@ function statsSection(c, st) {
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">${usd(st.low52w)}</div><div class="metric-label">${longDate(st.low52wDate)}</div></div>
         ${typeof st.corrBtc90d === "number" && !c.sectors.includes("Stable") ? `<div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">${corrText(st.corrBtc90d)}</div><div class="metric-label">90 days, daily moves</div></div>` : ""}
       </div>
-      <h3>${s} monthly returns and closing prices</h3>
-      <div class="table-wrap">
+      <p class="prose">${performanceSummary(c, st)}</p>
+      <p class="disclaimer">Daily closes (UTC) from ${st.source}, as of ${longDate(st.asOf)}. Updated weekly.${c.sectors.includes("Stable") ? ` Every stablecoin's 52-week range is compared in the <a href="/market/#stablecoin-pegs">stablecoin peg check</a>.` : st.historyDays >= 365 ? ` See how ${s} ranks against every other coin in the <a href="/market/#year">year rankings</a>.` : ""}</p>
+      ${fold({ id: "months-h", icon: "table", title: `${s} monthly returns and closing prices`, body: `      <div class="table-wrap">
         <table class="history-table">
           <caption class="sr-only">${esc(shortName(c))} month-end closing price in USD and monthly change</caption>
           <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
@@ -380,9 +384,9 @@ function statsSection(c, st) {
           ${rows}
           </tbody>
         </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from ${st.source}, as of ${longDate(st.asOf)}. Updated weekly.${c.sectors.includes("Stable") ? ` Every stablecoin's 52-week range is compared in the <a href="/market/#stablecoin-pegs">stablecoin peg check</a>.` : st.historyDays >= 365 ? ` See how ${s} ranks against every other coin in the <a href="/market/#year">year rankings</a>.` : ""}</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">${esc(`CryptoPriceTicker.com, "${nameSym(shortName(c), c.sym)} price statistics", daily closes to ${longDate(st.asOf)}, ${SITE}/coin/${slug(c.sym)}/`)}</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied.">${ico("copy")}Copy citation</button></p>
+      </div>` })}
+      ${fold({ id: "cite-h", icon: "copy", title: "Quote these figures", body: `      <p class="disclaimer">Please link this page and give the date.</p>
+      <div class="cite"><textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">${esc(`CryptoPriceTicker.com, "${nameSym(shortName(c), c.sym)} price statistics", daily closes to ${longDate(st.asOf)}, ${SITE}/coin/${slug(c.sym)}/`)}</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied.">${ico("copy")}Copy citation</button></div>` })}
     </section>`;
 }
 
@@ -453,11 +457,11 @@ function onchainSection(c, oc) {
   return `
     <section class="page-section" aria-labelledby="chain-h">
       <h2 id="chain-h">${s} on-chain activity</h2>
-      <p class="prose">${said.join(" ")}</p>
       <div class="stat-grid">
         ${cells.join("\n        ")}
       </div>
-      <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of ${longDate(oc.asOf)}. Updated weekly.${note ? ` ${note}` : ""}</p>
+      <p class="prose">${said.join(" ")}</p>
+      <p class="disclaimer">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of ${longDate(oc.asOf)}. Updated weekly.${note ? ` ${note}` : ""}</p>
     </section>`;
 }
 
@@ -478,16 +482,14 @@ function relatedCoins(c) {
   return { primary, same, similar, nearby, top };
 }
 
-// Price at any moment, list mode (assets/pricelist.js): inside the Time Machine box, closed until opened. Only for
+// Price at any moment, list mode (assets/pricelist.js): a fold under past prices. Only for
 // coins with a Coinbase, Binance or Kraken feed; Coinbase first, as it prices in US dollars.
 function priceList(c) {
   const ex = ["CB", "BN", "KR"].filter(f => c.feeds.includes(f));
   if (!ex.length) return "";
   const s = c.sym;
   return `
-      <details class="plist" id="plist">
-        <summary>Prices for a list of dates and times (CSV for your records)</summary>
-        <form class="tm-form" id="plistForm" data-lazy-skip>
+      ${fold({ id: "plist-h", box: "plist", icon: "rows", cls: "plist", title: `${esc(s)} prices for a list of dates (CSV for your records)`, body: `        <form class="tm-form" id="plistForm" data-lazy-skip>
           <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional ${s} amount
             <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
           <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
@@ -495,8 +497,7 @@ function priceList(c) {
           <button type="submit" class="action-btn">Look up</button>
         </form>
         <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute ${s} price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
-        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">${ico("download")}Download CSV</button></p>
-      </details>`;
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv">${ico("download")}Download CSV</button></p>` })}`;
 }
 
 function coinPage(c) {
@@ -667,85 +668,79 @@ function coinPage(c) {
       ${keyFacts(c, st, rankOf.get(c.sym), coins.length)}
     </section>
 
-    <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">${compact(mcap)}</div></div>
-      <div class="metric-box"><div class="metric-label">24h volume (${c.feeds.join("+")})</div><div class="metric-val" id="cpVol">—</div></div>
-      <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">${supplyText} ${s}</div></div>
-      <div class="metric-box">
-        <div class="metric-label">24h low / high</div>
-        <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
-        <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+    <div class="coin-side">
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">${compact(mcap)}</div></div>
+        <div class="metric-box"><div class="metric-label">24h volume (${c.feeds.join("+")})</div><div class="metric-val" id="cpVol">—</div></div>
+        <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">${supplyText} ${s}</div></div>
+        <div class="metric-box">
+          <div class="metric-label">24h low / high</div>
+          <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
+          <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+        </div>
       </div>
+      <p class="flash-market" id="flashMarket"></p>
+
+      ${coinToolBar(s)}
+
+      <section class="page-section" id="convert" aria-labelledby="conv-h">
+        <h2 id="conv-h">Convert ${s} to USD</h2>
+        ${converterHtml([c, ...RATE_COINS.filter(x => x !== c.sym).map(x => coins.find(o => o.sym === x))], c.sym, "USD", num(c.price), true)}
+        ${fold({ id: "table-h", icon: "table", title: `${s} to USD table`, body: `        ${conversionTables(c)}` })}
+        <p class="disclaimer">Uses the live ${s} price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=${slug(c.sym)}">Convert ${s} to any other coin →</a></p>
+      </section>
     </div>
 
-    ${coinToolBar(s)}
-
-    <section class="flash-box" aria-labelledby="flash-h">
+    <section class="flash-box" id="flashBox" aria-labelledby="flash-h" hidden>
       <h2 id="flash-h">${s} newsflash <span class="muted">· live, from exchange prices</span></h2>
-      <p class="flash-market" id="flashMarket"></p>
-      <ol class="flash-list" id="flashList" aria-live="polite"><li class="flash-empty">Watching ${s} for sharp moves and new 24-hour highs or lows while this page is open.</li></ol>
+      <ol class="flash-list" id="flashList" aria-live="polite"></ol>
       <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
     </section>
 
-    ${statsSection(c, st)}${history.coinVsPeers(c)}${onchainSection(c, onchainFile.coins[c.sym])}
+    ${statsSection(c, st)}${history.coinVsPeers(c)}
+
+    <section class="page-section prose" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">What is ${esc(nameSym(n, c.sym))}?</h2>
+      <p>${esc(about[c.sym] || "")}</p>${c.formerly ? `
+      <p>${name} previously traded under the ticker <strong>${esc(c.formerly)}</strong>; old ${esc(c.formerly)} links on this site redirect here.</p>` : ""}${profileHtml(c, esc(n), `The price updates live in your browser from ${list(pairs)}. Market cap is that price × about ${supplyText} ${s} in circulation, ${supplySource(c)}.`)}
+      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
+    </section>
+${onchainSection(c, onchainFile.coins[c.sym])}
 
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">${esc(n)} price on ${list(exNames)}</h2>
 ${c.feeds.length > 1 ? `      ${how("read", "the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.")}
 ` : ""}      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
-    </section>
-
-    <section class="page-section prose" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">What is ${esc(nameSym(n, c.sym))}?</h2>
-      <p>${esc(about[c.sym] || "")}</p>${profileHtml(c, esc(n))}
-      <h3>Where this ${s} price comes from</h3>
-      <p>The price updates live in your browser from ${list(pairs)}. Market cap is that price × about ${supplyText} ${s} in circulation, ${supplySource(c)}.</p>
-      ${c.formerly ? `<p>${name} previously traded under the ticker <strong>${esc(c.formerly)}</strong>; old ${esc(c.formerly)} links on this site redirect here.</p>` : ""}
-      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
-    </section>
-
-    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.js">
-      <h2 id="spikes-h">Did that ${s} spike happen on every exchange?</h2>
-${c.feeds.length > 1 ? `      ${how("use", "pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.")}
-      <form class="tm-form" id="spikesForm">
-        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
-        <button type="submit" class="action-btn">Check again</button>
-      </form>
-` : ""}      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">${c.feeds.length > 1 ? `Compares ${s}'s price on ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")}, minute by minute, over the last 12 hours.` : `${s} trades on one exchange this site reads, so there is no second exchange to compare a spike with.`}</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.js" data-lazy-hash="#from-alert">
-      <h2 id="flow-h">${s} buy and sell pressure: who's buying right now?</h2>
-      ${how("read", "above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.")}
-      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live ${s} trades load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.js">
-      <h2 id="depth-h">${s} slippage: what would a big order cost?</h2>
-      ${how("use", "type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.")}
+      ${fold({ id: "walls-h", icon: "walls", lazy: "walls", title: `${s} order book: where are the big orders waiting?`, body: `      ${how("read", "these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.")}
+      <div class="tm-out walls-out${c.price < 0.01 ? " is-long" : ""}" id="wallsOut"><p class="tm-msg">Live ${s} order books load here.</p></div>` })}
+      ${fold({ id: "depth-h", icon: "cost", lazy: "depth", title: `${s} slippage: what would a big order cost?`, body: `      ${how("use", "type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.")}
       <form class="tm-form" id="depthForm">
         <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
         <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
         <button type="submit" class="action-btn">Check order books</button>
       </form>
-      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} order books. Exchange fees are not included.</p></div>
+      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")} order books. Exchange fees are not included.</p></div>` })}
+      ${fold({ id: "flow-h", icon: "flow", lazy: "flow", hash: "#from-alert", title: `${s} buy and sell pressure: who's buying right now?`, body: `      ${how("read", "above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.")}
+      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live ${s} trades load here.</p></div>` })}
+      ${fold({ id: "spikes-h", box: "spikes", icon: "spike", lazy: "spikes", title: `Did that ${s} spike happen on every exchange?`, body: `${c.feeds.length > 1 ? `      ${how("use", "pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.")}
+      <form class="tm-form" id="spikesForm">
+        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
+        <button type="submit" class="action-btn">Check again</button>
+      </form>
+` : ""}      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">${c.feeds.length > 1 ? `Compares ${s}'s price on ${c.feeds.map(f => EXCHANGES[f]).join(", ").replace(/, ([^,]*)$/, " and $1")}, minute by minute, over the last 12 hours.` : `${s} trades on one exchange this site reads, so there is no second exchange to compare a spike with.`}</p></div>` })}
     </section>
 
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.js">
-      <h2 id="walls-h">${s} order book: where are the big orders waiting?</h2>
-      ${how("read", "these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.")}
-      <div class="tm-out walls-out${c.price < 0.01 ? " is-long" : ""}" id="wallsOut"><p class="tm-msg">Live ${s} order books load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.js">
-      <h2 id="moves-h">${s} price by hour: when does it usually move?</h2>
-      ${how("read", `taller bars are hours when ${s} has moved more in recent weeks. The hours are in your time zone.`)}
-      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">${s}'s hourly moves load here.</p></div>
-    </section>
-
-    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.js" data-lazy-hash="#at=">
-      <h2 id="moment-h">What did ${s} trade at in a given minute?</h2>
-      ${how("use", `pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.${c.feeds.join() === "KR" ? " Kraken keeps minute prices for 12 hours only, so pick a recent one." : ""}`)}
+    <section class="page-section" id="past" aria-labelledby="past-h">
+      <h2 id="past-h">Past ${s} prices</h2>
+      ${yearAgoLine(st, n)}
+      ${fold({ id: "tm-h", icon: "back", lazy: "timemachine", title: stable ? `What would past ${s} purchases be worth now?` : `If you had invested in ${esc(n)}: what would it be worth now?`, body: `      ${how("use", "type an amount, pick a past date and tap <strong>Calculate</strong>.")}
+      <form class="tm-form" id="tmForm">
+        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="1000" inputmode="decimal" /></label>
+        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
+        <button type="submit" class="action-btn">Calculate</button>
+      </form>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>` })}
+      ${fold({ id: "moment-h", box: "moment", icon: "clock", lazy: "moment", hash: "#at=", title: `What did ${s} trade at in a given minute?`, body: `      ${how("use", `pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.${c.feeds.join() === "KR" ? " Kraken keeps minute prices for 12 hours only, so pick a recent one." : ""}`)}
       <form class="tm-form" id="momentForm">
         <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="${new Date(Date.parse(updated) - 86400e3).toISOString().slice(0, 10)}T12:00" required /></label>
         <button type="submit" class="action-btn">Show</button>
@@ -754,27 +749,10 @@ ${c.feeds.length > 1 ? `      ${how("use", "pick a jump size and tap <strong>Che
       <div class="tm-form" id="momentShare" hidden>
         <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
         <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied.">${ico("link")}<span>Copy link</span></button>
-      </div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.js">
-      <h2 id="tm-h">${stable ? `What would past ${s} purchases be worth now?` : `If you had invested in ${esc(n)}: what would it be worth now?`}</h2>
-      ${how("use", "type an amount, pick a past date and tap <strong>Calculate</strong>.")}
-      ${yearAgoLine(st, n)}
-      <form class="tm-form" id="tmForm">
-        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
-        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="${updated}" value="${new Date(Date.parse(updated) - 365 * 86400e3).toISOString().slice(0, 10)}" /></label>
-        <button type="submit" class="action-btn">Calculate</button>
-      </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>${priceList(c)}
-    </section>
-${stable ? claimBox(`${s} is down 1% this year`, `${s} never fell 2% in the last 90 days`, c.sym) : claimBox(`${s} is up 50% this year`, `${s} never fell 30% in the last 90 days`, c.sym)}
-
-    <section class="page-section" id="convert" aria-labelledby="conv-h">
-      <h2 id="conv-h">Convert ${s} to USD</h2>
-      ${converterHtml([c, ...RATE_COINS.filter(x => x !== c.sym).map(x => coins.find(o => o.sym === x))], c.sym, "USD", num(c.price), true)}
-      ${conversionTables(c)}
-      <p class="disclaimer">Uses the live ${s} price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=${slug(c.sym)}">Convert ${s} to any other coin →</a></p>
+      </div>` })}${priceList(c)}
+      ${fold({ id: "moves-h", icon: "calendar", lazy: "moves", title: `${s} price by hour: when does it usually move?`, body: `      ${how("read", `taller bars are hours when ${s} has moved more in recent weeks. The hours are in your time zone.`)}
+      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">${s}'s hourly moves load here.</p></div>` })}
+      ${stable ? claimBox(`${s} is down 1% this year`, `${s} never fell 2% in the last 90 days`, c.sym) : claimBox(`${s} is up 50% this year`, `${s} never fell 30% in the last 90 days`, c.sym)}
     </section>
 
     <nav class="page-section" aria-labelledby="rel-h">
@@ -786,15 +764,13 @@ ${stable ? claimBox(`${s} is down 1% this year`, `${s} never fell 2% in the last
       <div class="related-list">
           ${relatedLinks(similar)}
       </div>
-      <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>` : ""}
-      <h3>Similar market cap</h3>
-      <div class="related-list">
+      <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>` : ""}${compareLinksHtml(comparePairs, c.sym, esc, shortName)}
+      ${fold({ id: "near-h", icon: "rows", title: "Similar market cap", body: `      <div class="related-list">
           ${relatedLinks(nearby)}
-      </div>
-      <h3>More top coins</h3>
-      <div class="related-list">
+      </div>` })}
+      ${fold({ id: "top-h", icon: "prices", title: "More top coins", body: `      <div class="related-list">
           ${relatedLinks(top)}
-      </div>${compareLinksHtml(comparePairs, c.sym, esc, shortName)}
+      </div>` })}
     </nav>
   </main>
 
@@ -890,7 +866,7 @@ function sectorPage(x) {
             <td${wide("7d")}><span class="chg-pill ${pctClass(st.change7d)}">${pctText(st.change7d)}</span></td>
             <td${wide("30d")}><span class="chg-pill ${pctClass(st.change30d)}">${pctText(st.change30d)}</span></td>
             <td${wide("1y")}><span class="chg-pill ${pctClass(st.change1y)}">${pctText(st.change1y)}</span></td>
-            <td${wide("cap")}>${compact(c.price * c.supply * 1e6)}</td>
+            <td${wide("cap")}>${compact(c.price * c.supply * 1e6)}${allStable ? "" : `<small class="only-phone">${st.close ? usd(st.close) : usd(c.price)}</small>`}</td>
           </tr>`;
   }).join("\n          ");
   const others = sectors.filter(o => o !== x).map(o => `<a href="/sector/${o.slug}/">${esc(o.name)}</a>`).join("\n        ");
@@ -961,17 +937,17 @@ function sectorPage(x) {
 
     <section class="page-section" aria-labelledby="perf-h">
       <h2 id="perf-h">Top ${esc(x.listNoun || x.noun)} by market cap</h2>
-      <p class="prose">${summary}</p>
-      <div class="table-wrap" style="margin-top:12px">
+      <div class="table-wrap">
         <table class="history-table sector-table">
           <caption class="sr-only">${esc(x.noun[0].toUpperCase() + x.noun.slice(1))} by market cap with daily-close performance</caption>
-          <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col"${wide("price")}>Price</th><th scope="col"${wide("7d")}>7d</th><th scope="col"${wide("30d")}>30d</th><th scope="col"${wide("1y")}>1 year</th><th scope="col"${wide("cap")}>Market cap</th></tr></thead>
+          <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col"${wide("price")}>Price</th><th scope="col"${wide("7d")}>7d</th><th scope="col"${wide("30d")}>30d</th><th scope="col"${wide("1y")}>1 year</th><th scope="col"${wide("cap")}>Market cap${allStable ? "" : `<small class="only-phone">Price</small>`}</th></tr></thead>
           <tbody>
           ${rows}
           </tbody>
         </table>
       </div>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) as of ${asOf ? longDate(asOf) : longDate(updated)}; updated weekly. Tap any coin for its live price.</p>
+      <p class="prose">${summary}</p>
     </section>
 
     <section class="page-section prose" aria-labelledby="guide-h">

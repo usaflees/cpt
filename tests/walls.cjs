@@ -42,7 +42,7 @@ const seen = [];
   await p.goto(B + '/coin/btc/'); await p.waitForTimeout(2500);
   // The stats panel reads Binance's book (limit=1000) on load; the walls box asks for limit=5000.
   check(!urls.some(u => /\/depth\?.*limit=5000|\/book\?|public\/Depth/.test(u)), 'an order book was read before the box came into view');
-  await p.locator('#wallsOut').scrollIntoViewIfNeeded();
+  await p.click('summary:has(#walls-h)');
   await p.waitForFunction(() => document.querySelectorAll('#wallsOut tbody tr').length >= 2, null, { timeout: 25000 })
     .catch(() => issues.push('walls table never filled in 25 s'));
   const read = () => p.evaluate(() => {
@@ -72,7 +72,7 @@ const seen = [];
   check(r2.rows.length >= 2 && /No wall has been pulled|Pulled before/.test(r2.text), `second read: ${r2.rows.length} rows`);
 
   const m = await (await br.newContext({ viewport: { width: 375, height: 812 } })).newPage();
-  await m.goto(B + '/coin/btc/'); await m.locator('#wallsOut').scrollIntoViewIfNeeded();
+  await m.goto(B + '/coin/btc/'); await m.click('summary:has(#walls-h)');
   await m.waitForFunction(() => document.querySelectorAll('#wallsOut tbody tr').length >= 2, null, { timeout: 25000 }).catch(() => issues.push('walls never filled at 375 px'));
   check(await m.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'sideways scroll at 375 px');
   // The reserved height (app.css) should hold the filled box, so nothing below it moves.

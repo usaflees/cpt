@@ -41,7 +41,7 @@ const seen = [];
   check(!urls.some(u => /aggTrades|\/trades\?|public\/Trades|interval=1h|interval=60|granularity=3600/.test(u)), 'trades or hourly candles loaded before the boxes came into view');
   check(!sockets.some(u => /aggTrade/.test(u)), 'trade stream opened before the box came into view');
 
-  await p.locator('#flowOut').scrollIntoViewIfNeeded();
+  await p.click('summary:has(#flow-h)');
   // The 1-minute row fills once any exchange's trades cover a minute; 5 minutes needs one whose last 1,000 trades span that long.
   await p.waitForFunction(() => /1 min[^]*\$[\d.]+/.test(document.querySelector('#flowOut tbody tr')?.textContent || ''), null, { timeout: 25000 })
     .catch(() => issues.push('buyers/sellers 1-minute row never filled in 25 s'));
@@ -60,7 +60,7 @@ const seen = [];
   check(!/over 5 minutes/.test(flow.line) || exs.length >= 1, `5-minute line names no exchange: ${flow.line}`);
   seen.push(`flow: ${flow.rows[0]} | ${exs.join(', ')}`);
 
-  await p.locator('#movesOut').scrollIntoViewIfNeeded();
+  await p.click('summary:has(#moves-h)');
   await p.waitForFunction(() => document.querySelectorAll('#movesOut .moves-bar').length === 24, null, { timeout: 20000 })
     .catch(() => issues.push('hour chart never drew 24 bars'));
   const moves = await p.evaluate(() => ({ text: document.getElementById('movesOut').textContent.replace(/\s+/g, ' '), now: document.querySelectorAll('#movesOut .moves-bar.is-now').length }));
@@ -93,8 +93,8 @@ const seen = [];
 
   // Phone width: no sideways scroll with both boxes filled.
   const m = await (await b.newContext({ viewport: { width: 375, height: 812 } })).newPage();
-  await m.goto(B + '/coin/btc/'); await m.locator('#flowOut').scrollIntoViewIfNeeded();
-  await m.locator('#movesOut').scrollIntoViewIfNeeded(); await m.waitForTimeout(6000);
+  await m.goto(B + '/coin/btc/'); await m.click('summary:has(#flow-h)');
+  await m.click('summary:has(#moves-h)'); await m.waitForTimeout(6000);
   check(await m.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'sideways scroll at 375 px');
   // Reserved height against what the boxes need once filled (min-height in app.css), reported so it can be tuned.
   const hgt = async q => q.evaluate(() => ['flowOut', 'movesOut'].map(id => { const e = document.getElementById(id), r = e.cloneNode(true);

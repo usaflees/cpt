@@ -48,6 +48,7 @@ step "one exchange decides the 24 h change (made-up feeds)"; run node tests/one-
 step "prices, times, ranks and gaps read right (made-up feeds)"; run node tests/numbers.cjs "$BASE"
 step "buttons and fields look like it, tap areas"; run node tests/controls.cjs "$BASE"
 step "pause live prices, strip on phones, movers stay put (made-up feeds)"; run node tests/motion.cjs "$BASE"
+step "short pages, closed boxes, old links open them"; run node tests/folds.cjs "$BASE"
 step "menu bar, alerts section, icons"; run node tests/nav.cjs "$BASE"
 step "saved holdings, two tabs, clear (home)"; run node tests/saved.cjs "$BASE"
 step "widgets on other sites";        run node tests/widgets.cjs "$BASE"

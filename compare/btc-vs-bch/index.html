@@ -9,7 +9,7 @@
   <meta name="description" content="Bitcoin vs Bitcoin Cash: one history until August 2017, then a split over block size. How BTC and BCH differ, and which did better over 1 year." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cryptopriceticker.com/compare/btc-vs-bch/" />
-  <link rel="preload" href="/assets/app.min.css?v=1a7b6248aa" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=5ca70a0541" as="style" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="color-scheme" content="dark light" />
@@ -44,10 +44,10 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=1a7b6248aa" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=5ca70a0541" />
   <script src="/assets/consent.min.js?v=c0d34efffc" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=ca36dbf8a7" defer></script>
+  <script src="/assets/app.min.js?v=38289ca7fa" defer></script>
 </head>
 <body data-page="compare">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -91,29 +91,12 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="coin-title"><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/btc.svg" alt="" width="20" height="20" decoding="async" /></span><span class="coin-avatar has-logo" aria-hidden="true"><img src="/coin-icons/bch.svg" alt="" width="20" height="20" decoding="async" /></span><h1 id="cmp-h" class="hero-title">Bitcoin vs Bitcoin Cash (BTC vs BCH)</h1></div>
       <p class="hero-facts">As of <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close): Bitcoin closed at $49,345.75 and Bitcoin Cash at $185.60, so 1 BTC = 265.9 BCH.</p>
       <p class="hero-actions"><a class="action-btn" href="/coin/btc/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg>Live BTC price</a> <a class="action-btn" href="/coin/bch/"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg>Live BCH price</a> <a class="action-btn" href="/convert/?from=btc&amp;to=bch"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg>Convert BTC to BCH</a></p>
-    </section>
-
-
-    <section class="page-section prose" aria-labelledby="diff-h">
-      <h2 id="diff-h">What is the difference between Bitcoin and Bitcoin Cash?</h2>
-      <p>These coins share one history up to August 1, 2017, when Bitcoin Cash split off in a dispute over how large blocks should be. Anyone holding bitcoin at that moment had the same amount of BCH.</p>
-      <p>Bitcoin kept its blocks small, changed how signatures are stored (SegWit) and handles small, frequent payments on a layer above the chain, the Lightning Network. Bitcoin Cash made room in the chain itself. Its limit was 8 MB at the start and 32 MB from 2018, and since May 2024 it has adjusted after every block, with 32 MB as the floor.</p>
-      <p>Bitcoin Cash also changes more often, with new rules each May. In 2023 that brought tokens and NFTs on the chain, and in 2026 a larger contract language. The mining algorithm, the 21 million cap and the current reward of 3.125 coins a block are the same on both.</p>
-      <ul class="brand-rules">
-        <li><strong>Bitcoin.</strong> Launch: January 2009 (genesis block January 3, 2009). Network: Bitcoin's own chain, secured by proof of work (SHA-256). Supply: Hard cap of 21 million BTC; new coins halve every 210,000 blocks.</li>
-        <li><strong>Bitcoin Cash.</strong> Launch: Split from Bitcoin on August 1, 2017 at block 478,559. Network: Bitcoin Cash's own chain, secured by proof of work (SHA-256). Supply: Hard cap of 21 million BCH, on Bitcoin's halving schedule.</li>
-      </ul>
-      <p class="disclaimer">Checked on December 28, 2026. The sources are on the <a href="/coin/btc/#about">Bitcoin</a> and <a href="/coin/bch/#about">Bitcoin Cash</a> pages.</p>
-    </section>
-
-    <section class="page-section" aria-labelledby="sum-h">
-      <h2 id="sum-h">Which performed better over 1 year: Bitcoin or Bitcoin Cash?</h2>
-      <p class="prose">Bitcoin did better over the past year. It fell 43.5%, while Bitcoin Cash fell 68.8%. Bitcoin also did better in 8 of the last 12 complete months. In the 30 days to December 26, 2026, Bitcoin fell 18.5% and Bitcoin Cash fell 11.6%. Bitcoin's market cap of about $991.11B is 267 times Bitcoin Cash's ($3.71B). Bitcoin ranks #1 and Bitcoin Cash #17 of the 114 coins tracked here.</p>
-      <p class="prose">Bitcoin Cash's price swung more over the last 30 days: its volatility, scaled to a full year, was 94.0% against 89.8% for Bitcoin. The largest fall within the year was 55.6% for Bitcoin and 75.9% for Bitcoin Cash. On December 26, 2026, Bitcoin was 49.1% below its 52-week high and Bitcoin Cash 71.6% below its own. Of the last 12 complete months, Bitcoin's worst was Nov 2026 (−23.16%) and Bitcoin Cash's was Jun 2026 (−33.97%). Over the last 90 days Bitcoin Cash's daily moves were closely tied to Bitcoin's (correlation 0.73, where 1 means moving in step).</p>
+      <nav class="jump" aria-label="On this page"><a href="#tbl-h">Table</a><a href="#sum-h">Which did better</a><a href="#diff-h">Differences</a><a href="#mon-h">Month by month</a></nav>
     </section>
 
     <section class="page-section" aria-labelledby="tbl-h">
       <h2 id="tbl-h">BTC vs BCH market cap, volatility and 52-week range</h2>
+      <p class="cmp-key">✓ marks the better figure: the bigger market cap, the better return, the coin nearer its high, the steadier price, the smaller fall.</p>
       <div class="table-wrap">
         <table class="history-table compare-table">
           <caption class="sr-only">Bitcoin and Bitcoin Cash compared: price, market cap, performance, range, volatility and correlation</caption>
@@ -141,8 +124,25 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </tbody>
         </table>
       </div>
-      <p class="cmp-key muted"><span class="cmp-swatch" aria-hidden="true"></span> Shaded: the bigger market cap, the better return, the coin nearer its high, the steadier price and the smaller fall.</p>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Binance, as of December 26, 2026. Market cap uses the snapshot price × circulating supply. Updated weekly.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="sum-h">
+      <h2 id="sum-h">Which performed better over 1 year: Bitcoin or Bitcoin Cash?</h2>
+      <p class="prose">Bitcoin did better over the past year. It fell 43.5%, while Bitcoin Cash fell 68.8%. Bitcoin also did better in 8 of the last 12 complete months. In the 30 days to December 26, 2026, Bitcoin fell 18.5% and Bitcoin Cash fell 11.6%. Bitcoin's market cap of about $991.11B is 267 times Bitcoin Cash's ($3.71B). Bitcoin ranks #1 and Bitcoin Cash #17 of the 114 coins tracked here.</p>
+      <p class="prose">Bitcoin Cash's price swung more over the last 30 days: its volatility, scaled to a full year, was 94.0% against 89.8% for Bitcoin. The largest fall within the year was 55.6% for Bitcoin and 75.9% for Bitcoin Cash. On December 26, 2026, Bitcoin was 49.1% below its 52-week high and Bitcoin Cash 71.6% below its own. Of the last 12 complete months, Bitcoin's worst was Nov 2026 (−23.16%) and Bitcoin Cash's was Jun 2026 (−33.97%). Over the last 90 days Bitcoin Cash's daily moves were closely tied to Bitcoin's (correlation 0.73, where 1 means moving in step).</p>
+    </section>
+
+    <section class="page-section prose" aria-labelledby="diff-h">
+      <h2 id="diff-h">What is the difference between Bitcoin and Bitcoin Cash?</h2>
+      <p>These coins share one history up to August 1, 2017, when Bitcoin Cash split off in a dispute over how large blocks should be. Anyone holding bitcoin at that moment had the same amount of BCH.</p>
+      <p>Bitcoin kept its blocks small, changed how signatures are stored (SegWit) and handles small, frequent payments on a layer above the chain, the Lightning Network. Bitcoin Cash made room in the chain itself. Its limit was 8 MB at the start and 32 MB from 2018, and since May 2024 it has adjusted after every block, with 32 MB as the floor.</p>
+      <p>Bitcoin Cash also changes more often, with new rules each May. In 2023 that brought tokens and NFTs on the chain, and in 2026 a larger contract language. The mining algorithm, the 21 million cap and the current reward of 3.125 coins a block are the same on both.</p>
+      <ul class="brand-rules">
+        <li><strong>Bitcoin.</strong> Launch: January 2009 (genesis block January 3, 2009). Network: Bitcoin's own chain, secured by proof of work (SHA-256). Supply: Hard cap of 21 million BTC; new coins halve every 210,000 blocks.</li>
+        <li><strong>Bitcoin Cash.</strong> Launch: Split from Bitcoin on August 1, 2017 at block 478,559. Network: Bitcoin Cash's own chain, secured by proof of work (SHA-256). Supply: Hard cap of 21 million BCH, on Bitcoin's halving schedule.</li>
+      </ul>
+      <p class="disclaimer">Checked on December 28, 2026. The sources are on the <a href="/coin/btc/#about">Bitcoin</a> and <a href="/coin/bch/#about">Bitcoin Cash</a> pages.</p>
     </section>
 
     <section class="page-section" aria-labelledby="mon-h">

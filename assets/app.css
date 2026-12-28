@@ -1393,10 +1393,8 @@ body.is-overlay #embedShell { zoom: 1.35; }
 .feed-sub>summary{list-style:none;cursor:pointer;margin-top:10px}.feed-sub>summary::-webkit-details-marker{display:none}
 /* Compare table: grouped rows, the leading side shaded (preview, Nov 24) */
 .cmp-group th{padding-top:14px;font: 600 .8125rem var(--font-sans);color:var(--text-muted)}
-.cmp-lead,.cmp-swatch{background:var(--accent-glow)}
+.cmp-lead{background:var(--accent-glow)}
 .cmp-lead{font-weight:600}
-.cmp-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
-.cmp-key{margin:8px 0 0;font-size: .7813rem}
 .cmp-lead .chg-up{background:linear-gradient(var(--up-bg),var(--up-bg)),var(--bg-secondary)}
 .cmp-lead .chg-down{background:linear-gradient(var(--down-bg),var(--down-bg)),var(--bg-secondary)}
 /* Compare table, phones: label over the two values (no sideways scroll). Only on /compare/, never in /embed/. */
@@ -1828,3 +1826,65 @@ a.gap-sym::after { content: ""; position: absolute; inset: 0; } /* the whole row
 body:not(.is-embed) :is(.stat, .metric-box, .tag-badge, .ex-strip):not(.widget-preview-stage *) { border-color: transparent; background: var(--bg-tertiary); }
 /* The font shorthand switches even-width digits off again: turn them back on where a number changes while you look at it. */
 .cx-tip, .tv-clock, .tv-chg, .tm-big, .bag-pnl, .liq-num, .liq-usd, .liq-t, .bell-live { font-variant-numeric: tabular-nums; }
+
+/* ---------- Shorter pages (batch 4, Dec 28, 2026) ----------
+   Folds: a heading with its icon on one full-width row; everything else is one tap away. */
+.fold { border-top: 1px solid var(--border); }
+.fold:first-of-type { margin-top: 14px; }
+.fold:last-of-type { border-bottom: 1px solid var(--border); }
+.fold > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 2px; cursor: pointer; color: var(--text-primary); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary > .ico { width: 1.25rem; height: 1.25rem; flex: none; color: var(--accent); }
+.page-section .fold > summary h3 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; line-height: 1.35; }
+.fold > summary::after { content: "+"; flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-size: 1.0625rem; font-weight: 600; line-height: 1; }
+.fold[open] > summary::after { content: "−"; }
+.fold-in { padding: 2px 0 18px; }
+.fold-in > :first-child { margin-top: 0; }
+.fold + .disclaimer { margin-top: 12px; }
+.cite { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+@media (hover: hover) { .fold > summary:hover h3 { text-decoration: underline; text-underline-offset: 3px; } }
+
+/* Coin pages: the figures and the converter sit beside the chart on wide screens. */
+.coin-side .stat-grid { margin-top: 14px; }
+.coin-side .flash-market { margin: 10px 0 0; min-height: 2.9em; }
+.flash-box[hidden] { display: none; }
+@media (min-width: 861px) { .chart-box { height: 330px; } }
+@media (min-width: 1100px) {
+  body[data-page="coin"] main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 20px; align-items: start; }
+  body[data-page="coin"] main > * { grid-column: 1; min-width: 0; }
+  body[data-page="coin"] main > .breadcrumb { grid-column: 1 / -1; }
+  body[data-page="coin"] main > .coin-side { grid-column: 2; grid-row: 2 / span 12; }
+  .coin-side .stat-grid { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coin-side .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coin-side .converter { grid-template-columns: minmax(0, 1fr); }
+  .page-section :is(.history-table, .table-wrap) { max-width: 720px; }
+}
+
+/* Home: the first price is on the first screen. Phones get a sort list, because their table has no column headings. */
+.phone-sort { display: none; }
+@media (max-width: 768px) {
+  .phone-sort { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 6px; font-size: .8125rem; }
+  .phone-sort label { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+}
+@media (min-width: 1024px) {
+  .hero:has(> .hero-stats) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: center; }
+  .hero > .hero-title { max-width: none; }
+  .hero > .hero-stats { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
+.movers .hero-fact { margin-top: 12px; }
+.gaps .fold, .liq .fold { max-width: 860px; }
+
+/* Lists: jump links, the price under the market cap on phones, a tick on the better figure, no lines across a wide screen. */
+.fold > summary > span { flex: 1; min-width: 0; font-weight: 600; line-height: 1.35; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); font-size: .875rem; font-weight: 600; text-decoration: none; }
+@media (hover: hover) { .jump a:hover { border-color: var(--border-accent); background: var(--bg-hover); } }
+.only-phone { display: none; }
+@media (max-width: 768px) { .only-phone { display: block; margin-top: 2px; font-size: .75rem; font-weight: 500; color: var(--text-muted); } }
+.cmp-key { margin: 0 0 10px; font-size: .875rem; color: var(--text-secondary); }
+.cmp-lead::before { content: "✓ "; color: var(--accent); }
+@media (max-width: 560px) {
+  body:not(.is-embed) .table-wrap:has(> .compare-table) { overflow: visible; }
+  .compare-table thead { position: sticky; top: 0; z-index: 2; }
+}
+@media (min-width: 900px) { body:is([data-page="sector"], [data-page="compare"], [data-page="market"], [data-page="convert"]) main { max-width: 1080px; } }

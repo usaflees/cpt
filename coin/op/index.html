@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=1a7b6248aa" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=5ca70a0541" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -52,13 +52,13 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=1a7b6248aa" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=5ca70a0541" />
   <script src="/assets/consent.min.js?v=c0d34efffc" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=ca36dbf8a7" defer></script>
+  <script src="/assets/app.min.js?v=38289ca7fa" defer></script>
   <script src="/assets/chart.min.js?v=de8bd3041f" defer></script>
-  <script src="/assets/flash.min.js?v=5fa75ad435" defer></script>
-  <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
+  <script src="/assets/flash.min.js?v=497b15071e" defer></script>
+  <script src="/assets/lazy.min.js?v=0e63c32691" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
 <body data-page="coin" data-sym="OP">
@@ -170,242 +170,27 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <p class="hero-facts">Optimism closed at $0.0637 on <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close). That is 76.2% lower than a year earlier and 82.6% below its 52-week high of $0.3669. It ranks #73 by market cap of the 114 coins tracked here. <strong>OP in short:</strong> The voting token behind OP Mainnet and the open-source OP Stack.</p>
     </section>
 
-    <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$144.78M</div></div>
-      <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
-      <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">2.29B OP</div></div>
-      <div class="metric-box">
-        <div class="metric-label">24h low / high</div>
-        <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
-        <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+    <div class="coin-side">
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$144.78M</div></div>
+        <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
+        <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">2.29B OP</div></div>
+        <div class="metric-box">
+          <div class="metric-label">24h low / high</div>
+          <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
+          <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+        </div>
       </div>
-    </div>
+      <p class="flash-market" id="flashMarket"></p>
 
-    <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
+      <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
       <h2 id="tools-h">OP tools <span class="muted">· tap one to go to it</span></h2>
       <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>All site tools</span></a></div>
     </nav>
 
-    <section class="flash-box" aria-labelledby="flash-h">
-      <h2 id="flash-h">OP newsflash <span class="muted">· live, from exchange prices</span></h2>
-      <p class="flash-market" id="flashMarket"></p>
-      <ol class="flash-list" id="flashList" aria-live="polite"><li class="flash-empty">Watching OP for sharp moves and new 24-hour highs or lows while this page is open.</li></ol>
-      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
-    </section>
-
-    
-    <section class="page-section" aria-labelledby="perf-h">
-      <h2 id="perf-h">OP price performance and 52-week range</h2>
-      <p class="prose">Optimism's 52-week high is $0.3669, set on January 13, 2026, and its 52-week low is $0.0585, set on December 21, 2026 (daily closes). Its change over one year ranks 8th of the 10 <a href="/sector/layer-2/">Layer 2 tokens</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 85.2% when scaled to a full year.</p>
-      <p class="prose">In the last 12 months Optimism's best full month was Sep 2026 (+38.46%) and its worst was Feb 2026 (−47.68%). Over the last 90 days its daily moves were loosely tied to Bitcoin's (correlation 0.49, where 1 means moving in step). Its largest fall within the year (drawdown) was 84.1%, from the close on January 13, 2026 to the one on December 21, 2026.</p>
-      <div class="stat-grid">
-        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+0.16%</span></div></div>
-        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">−8.35%</span></div></div>
-        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">−57.36%</span></div></div>
-        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">−76.22%</span></div></div>
-        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$0.3669</div><div class="metric-label">January 13, 2026</div></div>
-        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.0585</div><div class="metric-label">December 21, 2026</div></div>
-        <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.49</div><div class="metric-label">90 days, daily moves</div></div>
-      </div>
-      <h3>OP monthly returns and closing prices</h3>
-      <div class="table-wrap">
-        <table class="history-table">
-          <caption class="sr-only">Optimism month-end closing price in USD and monthly change</caption>
-          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
-          <tbody>
-          <tr><td class="col-left">Nov 2026</td><td>$0.0712</td><td><span class="chg-pill chg-down">−37.10%</span></td></tr>
-          <tr><td class="col-left">Oct 2026</td><td>$0.1132</td><td><span class="chg-pill chg-down">−12.65%</span></td></tr>
-          <tr><td class="col-left">Sep 2026</td><td>$0.1296</td><td><span class="chg-pill chg-up">+38.46%</span></td></tr>
-          <tr><td class="col-left">Aug 2026</td><td>$0.0936</td><td><span class="chg-pill chg-up">+9.86%</span></td></tr>
-          <tr><td class="col-left">Jul 2026</td><td>$0.0852</td><td><span class="chg-pill chg-down">−11.71%</span></td></tr>
-          <tr><td class="col-left">Jun 2026</td><td>$0.0965</td><td><span class="chg-pill chg-down">−18.63%</span></td></tr>
-          <tr><td class="col-left">May 2026</td><td>$0.1186</td><td><span class="chg-pill chg-down">−1.50%</span></td></tr>
-          <tr><td class="col-left">Apr 2026</td><td>$0.1204</td><td><span class="chg-pill chg-up">+8.66%</span></td></tr>
-          <tr><td class="col-left">Mar 2026</td><td>$0.1108</td><td><span class="chg-pill chg-down">−9.70%</span></td></tr>
-          <tr><td class="col-left">Feb 2026</td><td>$0.1227</td><td><span class="chg-pill chg-down">−47.68%</span></td></tr>
-          <tr><td class="col-left">Jan 2026</td><td>$0.2345</td><td><span class="chg-pill chg-down">−12.43%</span></td></tr>
-          <tr><td class="col-left">Dec 2025</td><td>$0.2678</td><td><span class="chg-pill chg-down">−15.97%</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Binance, as of December 26, 2026. Updated weekly. See how OP ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Optimism (OP) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/op/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy citation</button></p>
-    </section>
-    <section class="page-section" aria-labelledby="peers-h">
-      <h2 id="peers-h">How OP compares with other Layer 2 tokens</h2>
-      <p class="prose">Over one year Optimism did worse than the typical Layer 2 token: −76.22% against a median of −64.24%. It also did worse than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of Optimism bought at the daily close one year earlier was worth about $238 at the December 26, 2026 close, before fees.</p>
-      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
-        <table class="history-table peers-table">
-          <caption class="sr-only">Optimism next to the median Layer 2 token and the median of all coins except stablecoins</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">OP</th><th scope="col">Layer 2</th><th scope="col">All coins</th></tr></thead>
-          <tbody>
-          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">−8.35%</span></td><td><span class="chg-pill chg-down">−14.15%</span></td><td><span class="chg-pill chg-down">−15.37%</span></td></tr>
-          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">−57.36%</span></td><td><span class="chg-pill chg-down">−53.92%</span></td><td><span class="chg-pill chg-down">−51.00%</span></td></tr>
-          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">−76.22%</span></td><td><span class="chg-pill chg-down">−64.24%</span></td><td><span class="chg-pill chg-down">−55.66%</span></td></tr>
-          <tr><th scope="row" class="col-left">Volatility, 30 days</th><td>85.2%</td><td>86.8%</td><td>92.7%</td></tr>
-          <tr><th scope="row" class="col-left">Largest fall, 1 year</th><td>84.1%</td><td>74.0%</td><td>69.8%</td></tr>
-          <tr><th scope="row" class="col-left">Months up</th><td>25%</td><td>33%</td><td>33%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Layer 2 and All coins show the middle value (the median) of the 11 coins on the <a href="/sector/layer-2/">Layer 2 page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (OP: 3 of 12). Daily closes (UTC) to December 26, 2026.</p>
-    </section>
-    <section class="page-section" aria-labelledby="chain-h">
-      <h2 id="chain-h">OP on-chain activity</h2>
-      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the OP Mainnet network held $395 million of users' deposits. That figure, called total value locked (TVL), is up 4.7% over 30 days and up 38.1% over a year. It is 65% below the highest DefiLlama has recorded, $1.1 billion on August 11, 2022. $582 million of dollar stablecoins are held on OP Mainnet. Its decentralized exchanges handled $516 million of trades in the last 30 days, down 12.7% on the 30 days before.</p>
-      <div class="stat-grid">
-        <div class="metric-box"><div class="metric-label">Value locked (TVL)</div><div class="metric-val">$395 million</div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-up">+4.66%</span></div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-up">+38.15%</span></div></div>
-        <div class="metric-box"><div class="metric-label">Record TVL</div><div class="metric-val">$1.1 billion</div><div class="metric-label">August 11, 2022</div></div>
-        <div class="metric-box"><div class="metric-label">Stablecoins on the network</div><div class="metric-val">$582 million</div></div>
-        <div class="metric-box"><div class="metric-label">DEX volume, 30 days</div><div class="metric-val">$516 million</div><div class="metric-label">−12.67% on the previous 30</div></div>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of December 26, 2026. Updated weekly. TVL counts tokens that users have deposited in apps on OP Mainnet; it is not OP's market cap.</p>
-    </section>
-
-    <section class="page-section" aria-labelledby="ex-h">
-      <h2 id="ex-h">Optimism price on Coinbase, Binance and Kraken</h2>
-      <p class="tool-how"><strong>How to read it:</strong> the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.</p>
-      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
-    </section>
-
-    <section class="page-section prose" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">What is Optimism (OP)?</h2>
-      <p>Optimism runs OP Mainnet, a layer-2 network that settles on Ethereum, and publishes the OP Stack, open-source software other teams use to build similar networks. OP is its voting token; it is not used to pay fees.</p>
-      <h3>How Optimism works</h3>
-      <p>OP Mainnet handles transactions itself and reports the results to Ethereum. Anyone may post such a report, and anyone may challenge one during a period of about a week. That is the fault-proof system, live since June 2024, and it is why withdrawing straight to Ethereum takes days. The same code can be reused: a company can start its own chain from the OP Stack and pay the Optimism side for support. OP holders vote, usually through delegates, on software upgrades, token budgets and inflation. A second chamber for chains, apps and users, the Citizens' House, was paused indefinitely in June 2026.</p>
-      <ul class="brand-rules">
-        <li><strong>Launched:</strong> OP Mainnet opened to all December 2021; OP token May 2022</li>
-        <li><strong>Built by:</strong> Jing Wang, Karl Floersch, Ben Jones and others, first as the research group Plasma Group; now OP Labs</li>
-        <li><strong>Network:</strong> OP Mainnet, an optimistic rollup that settles on Ethereum</li>
-        <li><strong>Supply rule:</strong> 4,294,967,296 OP at launch (2 to the power of 32); holders can vote on inflation</li>
-      </ul>
-      <h3>OP supply and issuance</h3>
-      <p>The first split gave 19% to core contributors, 17% to investors, 19% to user airdrops, 25% to a grants and partner fund and 20% to rewards for public goods. In August 2026 a contested vote moved the 546.9 million OP left for airdrops into a fund run by the Optimism Foundation. A 12-month buyback approved in January 2026 spends half of the income Optimism gets from chains in its network on OP. Bought tokens go to the treasury and do not have to be burned.</p>
-      <h3>Optimism history: key dates</h3>
-      <ul class="brand-rules">
-        <li><strong>June 2022:</strong> An attacker took 20 million OP meant for the market maker Wintermute, which had supplied an address it did not control on Optimism. The attacker returned 17 million and was allowed to keep 2 million.</li>
-        <li><strong>February 2026:</strong> Coinbase's network Base said it would replace the OP Stack with its own code. Its payments to Optimism, more than 70% of the 2025 total, came to an end.</li>
-        <li><strong>July 2026:</strong> A month after the Foundation paused the Citizens' House, holders voted to dissolve the elected Grants Council, leaving grants to the Foundation.</li>
-        <li><strong>October 2026:</strong> The Security Council secured 44.2 million OP stolen in the hack of Binance's hot wallets. A vote in December to give them back failed for lack of turnout, so the tokens stayed frozen.</li>
-        <li><strong>December 2026:</strong> A planned switch to zero-knowledge proofs was put off after the Ethereum Foundation warned that a cryptographic curve they depend on, BN254, should be treated as insecure.</li>
-      </ul>
-      <h3>Sources</h3>
-      <ul class="brand-rules">
-        <li><a href="https://docs.optimism.io/op-stack/fault-proofs/explainer" rel="noopener">Optimism docs: Fault proofs explainer</a></li>
-        <li><a href="https://gov.optimism.io/t/governance-update-12/10697" rel="noopener">Optimism governance: Update #12, June 2026</a></li>
-        <li><a href="https://gov.optimism.io/t/re-designating-the-user-airdrop-allocation-as-the-strategic-ecosystem-fund/10797" rel="noopener">Optimism governance: Turning the airdrop allocation into a Foundation fund</a></li>
-        <li><a href="https://gov.optimism.io/t/base-the-superchain-and-governance-questions-that-merit-answers/10612" rel="noopener">Optimism governance: Base and Superchain questions answered</a></li>
-        <li><a href="https://docs.optimism.io/notices/upgrade-22" rel="noopener">Optimism docs: Upgrade 22 notice</a></li>
-        <li><a href="https://www.coindesk.com/business/2022/06/10/optimism-attacker-returns-17m-stolen-op-tokens" rel="noopener">CoinDesk: Attacker returns 17 million OP, June 2022</a></li>
-      </ul>
-      <p class="disclaimer">Checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
-      <h3>Where this OP price comes from</h3>
-      <p>The price updates live in your browser from Coinbase (OP-USD), Binance (OP/USDT) and Kraken (OP/USD). Market cap is that price × about 2.29B OP in circulation, from <a href="https://static.optimism.io/tokenomics/circulatingSupply.txt" rel="noopener">static.optimism.io</a>, as of November 29, 2026.</p>
-      
-      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
-    </section>
-
-    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
-      <h2 id="spikes-h">Did that OP spike happen on every exchange?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.</p>
-      <form class="tm-form" id="spikesForm">
-        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
-        <button type="submit" class="action-btn">Check again</button>
-      </form>
-      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares OP's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=318febba92" data-lazy-hash="#from-alert">
-      <h2 id="flow-h">OP buy and sell pressure: who's buying right now?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
-      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live OP trades load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=11855f022b">
-      <h2 id="depth-h">OP slippage: what would a big order cost?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
-      <form class="tm-form" id="depthForm">
-        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
-        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
-        <button type="submit" class="action-btn">Check order books</button>
-      </form>
-      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=8ae776ba5c">
-      <h2 id="walls-h">OP order book: where are the big orders waiting?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
-      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live OP order books load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
-      <h2 id="moves-h">OP price by hour: when does it usually move?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when OP has moved more in recent weeks. The hours are in your time zone.</p>
-      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">OP's hourly moves load here.</p></div>
-    </section>
-
-    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
-      <h2 id="moment-h">What did OP trade at in a given minute?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.</p>
-      <form class="tm-form" id="momentForm">
-        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
-        <button type="submit" class="action-btn">Show</button>
-      </form>
-      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows OP's open, high, low, close and volume on each exchange in that minute.</p></div>
-      <div class="tm-form" id="momentShare" hidden>
-        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
-        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><span>Copy link</span></button>
-      </div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
-      <h2 id="tm-h">If you had invested in Optimism: what would it be worth now?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
-      <p class="tm-year">$1,000 of Optimism bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $237.80 at the <time datetime="2026-12-26">December 26, 2026</time> close (−76.22%, Binance daily closes).</p>
-      <form class="tm-form" id="tmForm">
-        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
-        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
-        <button type="submit" class="action-btn">Calculate</button>
-      </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
-      <details class="plist" id="plist">
-        <summary>Prices for a list of dates and times (CSV for your records)</summary>
-        <form class="tm-form" id="plistForm" data-lazy-skip>
-          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional OP amount
-            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
-          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
-          <label for="plistEx">Exchange<select id="plistEx"><option value="CB">Coinbase</option><option value="BN">Binance (USDT)</option><option value="KR">Kraken</option></select></label>
-          <button type="submit" class="action-btn">Look up</button>
-        </form>
-        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute OP price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
-        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Download CSV</button></p>
-      </details>
-    </section>
-    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=b4f76386e4" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="OP">
-      <h2 id="claim-h">Fact-check a claim about the OP price</h2>
-      <form class="tm-form claim-form" id="claimForm">
-        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="OP is up 50% this year" required /></label>
-        <button type="submit" class="action-btn">Check</button>
-      </form>
-      <div class="claim-out" id="claimOut" aria-live="polite">
-        <p class="claim-verdict" id="claimVerdict">—</p>
-        <p class="tm-line claim-read" id="claimRead">Try “OP is up 50% this year” or “OP never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
-        <table class="history-table claim-table"><caption class="sr-only">Closes the answer uses</caption><tbody>
-          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
-          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
-          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
-          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
-        </tbody></table>
-        <p class="tm-line claim-range" id="claimRange">Cherry-pick check: the same claim from every start date up to 15 days either side.</p>
-      </div>
-      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
-    </section>
-
-    <section class="page-section" id="convert" aria-labelledby="conv-h">
-      <h2 id="conv-h">Convert OP to USD</h2>
-      <template id="cvOpts"><optgroup label="Cryptocurrencies"><option value="OP">OP · Optimism</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></template>
+      <section class="page-section" id="convert" aria-labelledby="conv-h">
+        <h2 id="conv-h">Convert OP to USD</h2>
+        <template id="cvOpts"><optgroup label="Cryptocurrencies"><option value="OP">OP · Optimism</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></template>
         <div class="converter is-stale" id="converter">
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
@@ -420,7 +205,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 OP = $0.0632</strong> <span id="cvInverse"></span></p>
       </div>
-      <div class="conv-tables">
+        <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="table-h">OP to USD table</h3></summary>
+        <div class="fold-in">
+        <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>OP to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">OP</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
@@ -450,7 +238,266 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </tbody>
         </table>
       </div>
-      <p class="disclaimer">Uses the live OP price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=op">Convert OP to any other coin →</a></p>
+        </div>
+      </details>
+        <p class="disclaimer">Uses the live OP price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=op">Convert OP to any other coin →</a></p>
+      </section>
+    </div>
+
+    <section class="flash-box" id="flashBox" aria-labelledby="flash-h" hidden>
+      <h2 id="flash-h">OP newsflash <span class="muted">· live, from exchange prices</span></h2>
+      <ol class="flash-list" id="flashList" aria-live="polite"></ol>
+      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
+    </section>
+
+    
+    <section class="page-section" aria-labelledby="perf-h">
+      <h2 id="perf-h">OP price performance and 52-week range</h2>
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+0.16%</span></div></div>
+        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">−8.35%</span></div></div>
+        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">−57.36%</span></div></div>
+        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">−76.22%</span></div></div>
+        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$0.3669</div><div class="metric-label">January 13, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.0585</div><div class="metric-label">December 21, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.49</div><div class="metric-label">90 days, daily moves</div></div>
+      </div>
+      <p class="prose">Optimism's 52-week high is $0.3669, set on January 13, 2026, and its 52-week low is $0.0585, set on December 21, 2026 (daily closes). Its change over one year ranks 8th of the 10 <a href="/sector/layer-2/">Layer 2 tokens</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 85.2% when scaled to a full year.</p>
+      <p class="prose">In the last 12 months Optimism's best full month was Sep 2026 (+38.46%) and its worst was Feb 2026 (−47.68%). Over the last 90 days its daily moves were loosely tied to Bitcoin's (correlation 0.49, where 1 means moving in step). Its largest fall within the year (drawdown) was 84.1%, from the close on January 13, 2026 to the one on December 21, 2026.</p>
+      <p class="disclaimer">Daily closes (UTC) from Binance, as of December 26, 2026. Updated weekly. See how OP ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="months-h">OP monthly returns and closing prices</h3></summary>
+        <div class="fold-in">
+      <div class="table-wrap">
+        <table class="history-table">
+          <caption class="sr-only">Optimism month-end closing price in USD and monthly change</caption>
+          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+          <tr><td class="col-left">Nov 2026</td><td>$0.0712</td><td><span class="chg-pill chg-down">−37.10%</span></td></tr>
+          <tr><td class="col-left">Oct 2026</td><td>$0.1132</td><td><span class="chg-pill chg-down">−12.65%</span></td></tr>
+          <tr><td class="col-left">Sep 2026</td><td>$0.1296</td><td><span class="chg-pill chg-up">+38.46%</span></td></tr>
+          <tr><td class="col-left">Aug 2026</td><td>$0.0936</td><td><span class="chg-pill chg-up">+9.86%</span></td></tr>
+          <tr><td class="col-left">Jul 2026</td><td>$0.0852</td><td><span class="chg-pill chg-down">−11.71%</span></td></tr>
+          <tr><td class="col-left">Jun 2026</td><td>$0.0965</td><td><span class="chg-pill chg-down">−18.63%</span></td></tr>
+          <tr><td class="col-left">May 2026</td><td>$0.1186</td><td><span class="chg-pill chg-down">−1.50%</span></td></tr>
+          <tr><td class="col-left">Apr 2026</td><td>$0.1204</td><td><span class="chg-pill chg-up">+8.66%</span></td></tr>
+          <tr><td class="col-left">Mar 2026</td><td>$0.1108</td><td><span class="chg-pill chg-down">−9.70%</span></td></tr>
+          <tr><td class="col-left">Feb 2026</td><td>$0.1227</td><td><span class="chg-pill chg-down">−47.68%</span></td></tr>
+          <tr><td class="col-left">Jan 2026</td><td>$0.2345</td><td><span class="chg-pill chg-down">−12.43%</span></td></tr>
+          <tr><td class="col-left">Dec 2025</td><td>$0.2678</td><td><span class="chg-pill chg-down">−15.97%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg><h3 id="cite-h">Quote these figures</h3></summary>
+        <div class="fold-in">
+      <p class="disclaimer">Please link this page and give the date.</p>
+      <div class="cite"><textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Optimism (OP) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/op/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy citation</button></div>
+        </div>
+      </details>
+    </section>
+    <section class="page-section" aria-labelledby="peers-h">
+      <h2 id="peers-h">How OP compares with other Layer 2 tokens</h2>
+      <p class="prose">Over one year Optimism did worse than the typical Layer 2 token: −76.22% against a median of −64.24%. It also did worse than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of Optimism bought at the daily close one year earlier was worth about $238 at the December 26, 2026 close, before fees.</p>
+      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
+        <table class="history-table peers-table">
+          <caption class="sr-only">Optimism next to the median Layer 2 token and the median of all coins except stablecoins</caption>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">OP</th><th scope="col">Layer 2</th><th scope="col">All coins</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">−8.35%</span></td><td><span class="chg-pill chg-down">−14.15%</span></td><td><span class="chg-pill chg-down">−15.37%</span></td></tr>
+          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">−57.36%</span></td><td><span class="chg-pill chg-down">−53.92%</span></td><td><span class="chg-pill chg-down">−51.00%</span></td></tr>
+          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">−76.22%</span></td><td><span class="chg-pill chg-down">−64.24%</span></td><td><span class="chg-pill chg-down">−55.66%</span></td></tr>
+          <tr><th scope="row" class="col-left">Volatility, 30 days</th><td>85.2%</td><td>86.8%</td><td>92.7%</td></tr>
+          <tr><th scope="row" class="col-left">Largest fall, 1 year</th><td>84.1%</td><td>74.0%</td><td>69.8%</td></tr>
+          <tr><th scope="row" class="col-left">Months up</th><td>25%</td><td>33%</td><td>33%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer" style="margin-top:8px">Layer 2 and All coins show the middle value (the median) of the 11 coins on the <a href="/sector/layer-2/">Layer 2 page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (OP: 3 of 12). Daily closes (UTC) to December 26, 2026.</p>
+    </section>
+
+    <section class="page-section prose" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">What is Optimism (OP)?</h2>
+      <p>Optimism runs OP Mainnet, a layer-2 network that settles on Ethereum, and publishes the OP Stack, open-source software other teams use to build similar networks. OP is its voting token; it is not used to pay fees.</p>
+      <ul class="brand-rules">
+        <li><strong>Launched:</strong> OP Mainnet opened to all December 2021; OP token May 2022</li>
+        <li><strong>Built by:</strong> Jing Wang, Karl Floersch, Ben Jones and others, first as the research group Plasma Group; now OP Labs</li>
+        <li><strong>Network:</strong> OP Mainnet, an optimistic rollup that settles on Ethereum</li>
+        <li><strong>Supply rule:</strong> 4,294,967,296 OP at launch (2 to the power of 32); holders can vote on inflation</li>
+      </ul>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg><h3 id="works-h">How Optimism works</h3></summary>
+        <div class="fold-in">
+      <p>OP Mainnet handles transactions itself and reports the results to Ethereum. Anyone may post such a report, and anyone may challenge one during a period of about a week. That is the fault-proof system, live since June 2024, and it is why withdrawing straight to Ethereum takes days. The same code can be reused: a company can start its own chain from the OP Stack and pay the Optimism side for support. OP holders vote, usually through delegates, on software upgrades, token budgets and inflation. A second chamber for chains, apps and users, the Citizens' House, was paused indefinitely in June 2026.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="supply-h">OP supply and issuance</h3></summary>
+        <div class="fold-in">
+      <p>The first split gave 19% to core contributors, 17% to investors, 19% to user airdrops, 25% to a grants and partner fund and 20% to rewards for public goods. In August 2026 a contested vote moved the 546.9 million OP left for airdrops into a fund run by the Optimism Foundation. A 12-month buyback approved in January 2026 spends half of the income Optimism gets from chains in its network on OP. Bought tokens go to the treasury and do not have to be burned.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="dates-h">Optimism history: key dates</h3></summary>
+        <div class="fold-in">
+      <ul class="brand-rules">
+        <li><strong>June 2022:</strong> An attacker took 20 million OP meant for the market maker Wintermute, which had supplied an address it did not control on Optimism. The attacker returned 17 million and was allowed to keep 2 million.</li>
+        <li><strong>February 2026:</strong> Coinbase's network Base said it would replace the OP Stack with its own code. Its payments to Optimism, more than 70% of the 2025 total, came to an end.</li>
+        <li><strong>July 2026:</strong> A month after the Foundation paused the Citizens' House, holders voted to dissolve the elected Grants Council, leaving grants to the Foundation.</li>
+        <li><strong>October 2026:</strong> The Security Council secured 44.2 million OP stolen in the hack of Binance's hot wallets. A vote in December to give them back failed for lack of turnout, so the tokens stayed frozen.</li>
+        <li><strong>December 2026:</strong> A planned switch to zero-knowledge proofs was put off after the Ethereum Foundation warned that a cryptographic curve they depend on, BN254, should be treated as insecure.</li>
+      </ul>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><h3 id="source-h">Sources and where this OP price comes from</h3></summary>
+        <div class="fold-in">
+      <p>The price updates live in your browser from Coinbase (OP-USD), Binance (OP/USDT) and Kraken (OP/USD). Market cap is that price × about 2.29B OP in circulation, from <a href="https://static.optimism.io/tokenomics/circulatingSupply.txt" rel="noopener">static.optimism.io</a>, as of November 29, 2026.</p>
+      <ul class="brand-rules">
+        <li><a href="https://docs.optimism.io/op-stack/fault-proofs/explainer" rel="noopener">Optimism docs: Fault proofs explainer</a></li>
+        <li><a href="https://gov.optimism.io/t/governance-update-12/10697" rel="noopener">Optimism governance: Update #12, June 2026</a></li>
+        <li><a href="https://gov.optimism.io/t/re-designating-the-user-airdrop-allocation-as-the-strategic-ecosystem-fund/10797" rel="noopener">Optimism governance: Turning the airdrop allocation into a Foundation fund</a></li>
+        <li><a href="https://gov.optimism.io/t/base-the-superchain-and-governance-questions-that-merit-answers/10612" rel="noopener">Optimism governance: Base and Superchain questions answered</a></li>
+        <li><a href="https://docs.optimism.io/notices/upgrade-22" rel="noopener">Optimism docs: Upgrade 22 notice</a></li>
+        <li><a href="https://www.coindesk.com/business/2022/06/10/optimism-attacker-returns-17m-stolen-op-tokens" rel="noopener">CoinDesk: Attacker returns 17 million OP, June 2022</a></li>
+      </ul>
+      <p class="disclaimer">Background checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
+        </div>
+      </details>
+      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="chain-h">
+      <h2 id="chain-h">OP on-chain activity</h2>
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">Value locked (TVL)</div><div class="metric-val">$395 million</div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-up">+4.66%</span></div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-up">+38.15%</span></div></div>
+        <div class="metric-box"><div class="metric-label">Record TVL</div><div class="metric-val">$1.1 billion</div><div class="metric-label">August 11, 2022</div></div>
+        <div class="metric-box"><div class="metric-label">Stablecoins on the network</div><div class="metric-val">$582 million</div></div>
+        <div class="metric-box"><div class="metric-label">DEX volume, 30 days</div><div class="metric-val">$516 million</div><div class="metric-label">−12.67% on the previous 30</div></div>
+      </div>
+      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the OP Mainnet network held $395 million of users' deposits. That figure, called total value locked (TVL), is up 4.7% over 30 days and up 38.1% over a year. It is 65% below the highest DefiLlama has recorded, $1.1 billion on August 11, 2022. $582 million of dollar stablecoins are held on OP Mainnet. Its decentralized exchanges handled $516 million of trades in the last 30 days, down 12.7% on the 30 days before.</p>
+      <p class="disclaimer">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of December 26, 2026. Updated weekly. TVL counts tokens that users have deposited in apps on OP Mainnet; it is not OP's market cap.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="ex-h">
+      <h2 id="ex-h">Optimism price on Coinbase, Binance and Kraken</h2>
+      <p class="tool-how"><strong>How to read it:</strong> the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.</p>
+      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+      <details class="fold" data-lazy-script="/assets/walls.min.js?v=36bb4e47e2">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><h3 id="walls-h">OP order book: where are the big orders waiting?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
+      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live OP order books load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/depth.min.js?v=8557c8a9cf">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><h3 id="depth-h">OP slippage: what would a big order cost?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
+      <form class="tm-form" id="depthForm">
+        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
+        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+        <button type="submit" class="action-btn">Check order books</button>
+      </form>
+      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/flow.min.js?v=b6697063fb" data-lazy-hash="#from-alert">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><h3 id="flow-h">OP buy and sell pressure: who's buying right now?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
+      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live OP trades load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="spikes" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><h3 id="spikes-h">Did that OP spike happen on every exchange?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.</p>
+      <form class="tm-form" id="spikesForm">
+        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
+        <button type="submit" class="action-btn">Check again</button>
+      </form>
+      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares OP's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours.</p></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="page-section" id="past" aria-labelledby="past-h">
+      <h2 id="past-h">Past OP prices</h2>
+      <p class="tm-year">$1,000 of Optimism bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $237.80 at the <time datetime="2026-12-26">December 26, 2026</time> close (−76.22%, Binance daily closes).</p>
+      <details class="fold" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><h3 id="tm-h">If you had invested in Optimism: what would it be worth now?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
+      <form class="tm-form" id="tmForm">
+        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="1000" inputmode="decimal" /></label>
+        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
+        <button type="submit" class="action-btn">Calculate</button>
+      </form>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="moment" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><h3 id="moment-h">What did OP trade at in a given minute?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.</p>
+      <form class="tm-form" id="momentForm">
+        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
+        <button type="submit" class="action-btn">Show</button>
+      </form>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows OP's open, high, low, close and volume on each exchange in that minute.</p></div>
+      <div class="tm-form" id="momentShare" hidden>
+        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><span>Copy link</span></button>
+      </div>
+        </div>
+      </details>
+      <details class="fold plist" id="plist">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="plist-h">OP prices for a list of dates (CSV for your records)</h3></summary>
+        <div class="fold-in">
+        <form class="tm-form" id="plistForm" data-lazy-skip>
+          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional OP amount
+            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
+          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
+          <label for="plistEx">Exchange<select id="plistEx"><option value="CB">Coinbase</option><option value="BN">Binance (USDT)</option><option value="KR">Kraken</option></select></label>
+          <button type="submit" class="action-btn">Look up</button>
+        </form>
+        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute OP price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Download CSV</button></p>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="moves-h">OP price by hour: when does it usually move?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when OP has moved more in recent weeks. The hours are in your time zone.</p>
+      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">OP's hourly moves load here.</p></div>
+        </div>
+      </details>
+      <details class="fold claim" id="claim" data-lazy-script="/assets/claim-box.min.js?v=22faa59066" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="OP">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><h3 id="claim-h">Fact-check a claim about the OP price</h3></summary>
+        <div class="fold-in">
+      <form class="tm-form claim-form" id="claimForm">
+        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="For example: OP is up 50% this year" required /></label>
+        <button type="submit" class="action-btn">Check</button>
+      </form>
+      <div class="claim-out" id="claimOut" aria-live="polite">
+        <p class="claim-verdict" id="claimVerdict" hidden></p>
+        <p class="tm-line claim-read" id="claimRead">You can also try “OP never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
+        <table class="history-table claim-table" id="claimTable" hidden><caption class="sr-only">Closes the answer uses</caption><tbody>
+          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
+          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
+          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
+          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
+        </tbody></table>
+        <p class="tm-line claim-range" id="claimRange" hidden></p>
+      </div>
+      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
+        </div>
+      </details>
     </section>
 
     <nav class="page-section" aria-labelledby="rel-h">
@@ -475,7 +522,13 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/hype/">HYPE <span>Hyperliquid</span></a>
       </div>
       <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>
-      <h3>Similar market cap</h3>
+      <h3>Compare OP</h3>
+      <div class="related-list">
+          <a href="/compare/arb-vs-op/">vs ARB <span>Arbitrum</span></a>
+      </div>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="near-h">Similar market cap</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/wlfi/">WLFI <span>World Liberty Financial</span></a>
           <a href="/coin/rune/">RUNE <span>THORChain</span></a>
@@ -484,17 +537,19 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/imx/">IMX <span>Immutable</span></a>
           <a href="/coin/ar/">AR <span>Arweave</span></a>
       </div>
-      <h3>More top coins</h3>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><h3 id="top-h">More top coins</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/btc/">BTC <span>Bitcoin</span></a>
           <a href="/coin/usdt/">USDT <span>Tether</span></a>
           <a href="/coin/usdc/">USDC <span>USD Coin</span></a>
           <a href="/coin/bnb/">BNB <span>BNB</span></a>
       </div>
-      <h3>Compare OP</h3>
-      <div class="related-list">
-          <a href="/compare/arb-vs-op/">vs ARB <span>Arbitrum</span></a>
-      </div>
+        </div>
+      </details>
     </nav>
   </main>
 

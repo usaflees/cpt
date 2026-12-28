@@ -17,7 +17,7 @@ export function bellSection(bell) {
             <span class="bell-rank" aria-hidden="true">${i + 1}</span>
             <span class="bell-body"><a class="bell-title" href="${esc(it.link)}" rel="noopener">${esc(it.title)}</a>
               <span class="bell-meta">${esc(it.source)}${it.topic ? ` · ${esc(it.topic)}` : ""} · <time datetime="${it.published}">${etTime(it.published)}</time></span></span>
-            ${it.btcChange === null ? `<span class="bell-move muted">BTC —</span>` : `<span class="chg-pill ${pctClass(it.btcChange)} bell-move" title="Bitcoin's change on Coinbase (BTC-USD) from this release to the bell">BTC ${pctText(it.btcChange)}</span>`}
+            ${it.btcChange === null ? "" : `<span class="chg-pill ${pctClass(it.btcChange)} bell-move" title="Bitcoin's change on Coinbase (BTC-USD) from this release to the bell">BTC ${pctText(it.btcChange)}</span>`}
           </li>`).join("") : "";
   const words = ["no", "only one", "only two"];
   const quiet = ed && ed.items.length < 3 ? `<li class="bell-quiet">A quiet session: ${words[ed.items.length]} federal release${ed.items.length === 1 ? "" : "s"} met the bar in the last four days.</li>` : "";

@@ -58,8 +58,9 @@
   function render() {
     if (api.still() && list.querySelector(".flash-item")) return; // paused: new lines wait for "Resume"
     const shown = PAGE_SYM ? items.filter(i => i.sym === PAGE_SYM || i.kind === "market") : items;
+    if (PAGE_SYM) { $("flashBox").hidden = !shown.length; if (!shown.length) return; } // a coin page shows the box only with news in it
     if (!shown.length) {
-      list.innerHTML = `<li class="flash-empty">${PAGE_SYM ? `Watching ${esc(PAGE_SYM)} for sharp moves and new 24-hour highs or lows while this page is open.` : "Watching every coin for sharp moves against the market and new 24-hour highs or lows. Nothing unusual yet."}</li>`;
+      list.innerHTML = `<li class="flash-empty">Watching every coin for sharp moves against the market and new 24-hour highs or lows. Nothing unusual yet.</li>`;
       return;
     }
     list.innerHTML = shown.slice(0, PAGE_SYM ? 5 : 8).map(i =>
@@ -273,8 +274,9 @@
       const mkt = median(others);
       if (mkt === null || !isFinite(mine) || isStable(c)) { el.textContent = ""; return; }
       const gap = mine - mkt;
-      const verdict = Math.abs(gap) < Math.max(1, Math.abs(mkt) * 0.5) ? "moving with the market" : gap > 0 ? "outperforming the market" : "underperforming the market";
-      el.innerHTML = `<strong>${esc(c.sym)} vs the market, 24h:</strong> ${esc(c.sym)} ${pct(mine)}; the median of the ${others.length} largest coins ${pct(mkt)}. ${esc(c.name)} is ${verdict}. <span class="muted">Binance USDT markets, as of ${clock(Date.now())}.</span>`;
+      const verdict = Math.abs(gap) < Math.max(1, Math.abs(mkt) * 0.5) ? "Moving with the market" : gap > 0 ? "Doing better than the market" : "Doing worse than the market";
+      const src = c.feeds.includes("BN") ? "" : `${{ CB: "Coinbase", KR: "Kraken" }[c.lastSource] || "Exchange"} and `;
+      el.innerHTML = `<strong>${verdict}.</strong> ${esc(c.sym)} ${pct(mine)} in 24 hours, the typical large coin ${pct(mkt)}. <span class="muted">${src}Binance prices, ${clock(Date.now())}</span>`;
     } catch (_) {
       el.textContent = "";
     }

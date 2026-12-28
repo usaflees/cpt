@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=1a7b6248aa" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=5ca70a0541" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -52,13 +52,13 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=1a7b6248aa" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=5ca70a0541" />
   <script src="/assets/consent.min.js?v=c0d34efffc" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=ca36dbf8a7" defer></script>
+  <script src="/assets/app.min.js?v=38289ca7fa" defer></script>
   <script src="/assets/chart.min.js?v=de8bd3041f" defer></script>
-  <script src="/assets/flash.min.js?v=5fa75ad435" defer></script>
-  <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
+  <script src="/assets/flash.min.js?v=497b15071e" defer></script>
+  <script src="/assets/lazy.min.js?v=0e63c32691" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
 <body data-page="coin" data-sym="DASH">
@@ -170,229 +170,27 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <p class="hero-facts">Dash closed at $29.92 on <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close). That is 23.8% lower than a year earlier and 65.1% below its 52-week high of $85.69. It ranks #53 by market cap of the 114 coins tracked here. <strong>DASH in short:</strong> A payment coin from 2014 that locks payments within seconds.</p>
     </section>
 
-    <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$381.94M</div></div>
-      <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
-      <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">12,864,400 DASH</div></div>
-      <div class="metric-box">
-        <div class="metric-label">24h low / high</div>
-        <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
-        <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+    <div class="coin-side">
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$381.94M</div></div>
+        <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
+        <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">12,864,400 DASH</div></div>
+        <div class="metric-box">
+          <div class="metric-label">24h low / high</div>
+          <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
+          <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+        </div>
       </div>
-    </div>
+      <p class="flash-market" id="flashMarket"></p>
 
-    <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
+      <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
       <h2 id="tools-h">DASH tools <span class="muted">· tap one to go to it</span></h2>
       <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>All site tools</span></a></div>
     </nav>
 
-    <section class="flash-box" aria-labelledby="flash-h">
-      <h2 id="flash-h">DASH newsflash <span class="muted">· live, from exchange prices</span></h2>
-      <p class="flash-market" id="flashMarket"></p>
-      <ol class="flash-list" id="flashList" aria-live="polite"><li class="flash-empty">Watching DASH for sharp moves and new 24-hour highs or lows while this page is open.</li></ol>
-      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
-    </section>
-
-    
-    <section class="page-section" aria-labelledby="perf-h">
-      <h2 id="perf-h">DASH price performance and 52-week range</h2>
-      <p class="prose">Dash's 52-week high is $85.69, set on January 16, 2026, and its 52-week low is $26.43, set on December 16, 2026 (daily closes). Its change over one year ranks 3rd of the 5 <a href="/sector/privacy/">privacy coins</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 80.2% when scaled to a full year.</p>
-      <p class="prose">In the last 12 months Dash's best full month was Aug 2026 (+45.46%) and its worst was Feb 2026 (−25.92%). Over the last 90 days its daily moves were closely tied to Bitcoin's (correlation 0.75, where 1 means moving in step). Its largest fall within the year (drawdown) was 69.2%, from the close on January 16, 2026 to the one on December 16, 2026.</p>
-      <div class="stat-grid">
-        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+1.53%</span></div></div>
-        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">−16.66%</span></div></div>
-        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">−56.37%</span></div></div>
-        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">−23.79%</span></div></div>
-        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$85.69</div><div class="metric-label">January 16, 2026</div></div>
-        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$26.43</div><div class="metric-label">December 16, 2026</div></div>
-        <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.75</div><div class="metric-label">90 days, daily moves</div></div>
-      </div>
-      <h3>DASH monthly returns and closing prices</h3>
-      <div class="table-wrap">
-        <table class="history-table">
-          <caption class="sr-only">Dash month-end closing price in USD and monthly change</caption>
-          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
-          <tbody>
-          <tr><td class="col-left">Nov 2026</td><td>$36.32</td><td><span class="chg-pill chg-down">−24.49%</span></td></tr>
-          <tr><td class="col-left">Oct 2026</td><td>$48.10</td><td><span class="chg-pill chg-down">−20.60%</span></td></tr>
-          <tr><td class="col-left">Sep 2026</td><td>$60.58</td><td><span class="chg-pill chg-up">+34.95%</span></td></tr>
-          <tr><td class="col-left">Aug 2026</td><td>$44.89</td><td><span class="chg-pill chg-up">+45.46%</span></td></tr>
-          <tr><td class="col-left">Jul 2026</td><td>$30.86</td><td><span class="chg-pill chg-down">−5.16%</span></td></tr>
-          <tr><td class="col-left">Jun 2026</td><td>$32.54</td><td><span class="chg-pill chg-down">−19.05%</span></td></tr>
-          <tr><td class="col-left">May 2026</td><td>$40.20</td><td><span class="chg-pill chg-up">+13.62%</span></td></tr>
-          <tr><td class="col-left">Apr 2026</td><td>$35.38</td><td><span class="chg-pill chg-up">+8.16%</span></td></tr>
-          <tr><td class="col-left">Mar 2026</td><td>$32.71</td><td><span class="chg-pill chg-down">−0.40%</span></td></tr>
-          <tr><td class="col-left">Feb 2026</td><td>$32.84</td><td><span class="chg-pill chg-down">−25.92%</span></td></tr>
-          <tr><td class="col-left">Jan 2026</td><td>$44.33</td><td><span class="chg-pill chg-up">+6.41%</span></td></tr>
-          <tr><td class="col-left">Dec 2025</td><td>$41.66</td><td><span class="chg-pill chg-down">−21.99%</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Binance, as of December 26, 2026. Updated weekly. See how DASH ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Dash (DASH) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/dash/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy citation</button></p>
-    </section>
-    <section class="page-section" aria-labelledby="peers-h">
-      <h2 id="peers-h">How DASH compares with other privacy coins</h2>
-      <p class="prose">Over one year Dash matched the typical privacy coin: −23.79% against a median of −23.79%. It did better than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of Dash bought at the daily close one year earlier was worth about $762 at the December 26, 2026 close, before fees.</p>
-      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
-        <table class="history-table peers-table">
-          <caption class="sr-only">Dash next to the median privacy coin and the median of all coins except stablecoins</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">DASH</th><th scope="col">Privacy</th><th scope="col">All coins</th></tr></thead>
-          <tbody>
-          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">−16.66%</span></td><td><span class="chg-pill chg-down">−14.96%</span></td><td><span class="chg-pill chg-down">−15.37%</span></td></tr>
-          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">−56.37%</span></td><td><span class="chg-pill chg-down">−56.37%</span></td><td><span class="chg-pill chg-down">−51.00%</span></td></tr>
-          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">−23.79%</span></td><td><span class="chg-pill chg-down">−23.79%</span></td><td><span class="chg-pill chg-down">−55.66%</span></td></tr>
-          <tr><th scope="row" class="col-left">Volatility, 30 days</th><td>80.2%</td><td>97.1%</td><td>92.7%</td></tr>
-          <tr><th scope="row" class="col-left">Largest fall, 1 year</th><td>69.2%</td><td>69.2%</td><td>69.8%</td></tr>
-          <tr><th scope="row" class="col-left">Months up</th><td>42%</td><td>42%</td><td>33%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Privacy and All coins show the middle value (the median) of the 5 coins on the <a href="/sector/privacy/">Privacy page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (DASH: 5 of 12). Daily closes (UTC) to December 26, 2026.</p>
-    </section>
-
-    <section class="page-section" aria-labelledby="ex-h">
-      <h2 id="ex-h">Dash price on Coinbase, Binance and Kraken</h2>
-      <p class="tool-how"><strong>How to read it:</strong> the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.</p>
-      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
-    </section>
-
-    <section class="page-section prose" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">What is Dash (DASH)?</h2>
-      <p>Dash is a payment coin that Evan Duffield launched in January 2014 from Litecoin's code. A second layer of servers called masternodes locks payments within seconds and votes on how the treasury is spent. DASH pays for transfers and is the deposit masternodes must hold.</p>
-      <h3>How Dash works</h3>
-      <p>Dash runs on two layers. Miners add blocks, and masternodes, servers backed by a 1,000 DASH deposit that up to eight people have been able to share since December 2026, handle the services on top. Groups of masternodes lock a payment within about two seconds (InstantSend) and sign each new block so miners cannot rewrite it later (ChainLocks). Owners also vote on proposals paid from a treasury that takes 20% of new coins. Privacy is optional: CoinJoin mixes coins with other users' on the main chain. A second chain, Dash Platform, went live in 2024 for usernames, apps and tokens, and since mid-2026 has offered shielded transfers that hide sender, receiver and amount. DASH is used to pay and to fund masternodes.</p>
-      <ul class="brand-rules">
-        <li><strong>Launched:</strong> January 18, 2014 as XCoin; Darkcoin until March 2015</li>
-        <li><strong>Built by:</strong> Evan Duffield; developed mainly by Dash Core Group, funded by the Dash treasury</li>
-        <li><strong>Network:</strong> Dash's own chain, secured by proof of work (X11) and masternode ChainLocks</li>
-        <li><strong>Supply rule:</strong> Between 17.7 and 18.9 million DASH, depending on treasury spending; issuance falls 7.14% a year</li>
-      </ul>
-      <h3>DASH supply and issuance</h3>
-      <p>The launch was uneven. About 1.99 million coins, over a tenth of all that will ever exist, were mined in the first 34 hours because of a low starting difficulty and a reward bug. New coins now shrink by 7.14% roughly once a year. Of each block's new coins, 60% goes to masternodes, 20% to miners and 20% to the treasury. Treasury money that proposals do not claim is never created, which is why the final total is a range.</p>
-      <h3>Dash history: key dates</h3>
-      <ul class="brand-rules">
-        <li><strong>January 2014:</strong> Launch as XCoin. Roughly 1.99 million coins were mined in about 34 hours; Dash Core Group blames difficulty settings inherited from Litecoin and a block reward error, and denies a premine.</li>
-        <li><strong>May 2023:</strong> The chain stopped for about 16 hours when the version 19 upgrade went wrong. Blocks resumed from the last one masternodes had signed.</li>
-        <li><strong>December 2023:</strong> After a masternode vote, the treasury's share of new coins doubled to 20% and the miners' share dropped from about 37% to 20%.</li>
-        <li><strong>August 2026:</strong> Dash announced shielded transactions on its Platform chain, built on a version of Zcash's Orchard design.</li>
-        <li><strong>November 2026:</strong> The exchange MEXC ended DASH spot trading and closed deposits, on the same notice that removed Monero, leaving withdrawals open for at least 30 days.</li>
-      </ul>
-      <h3>Sources</h3>
-      <ul class="brand-rules">
-        <li><a href="https://docs.dash.org/en/stable/docs/user/introduction/features.html" rel="noopener">Dash docs: Features, emission and masternodes</a></li>
-        <li><a href="https://dashpay.atlassian.net/wiki/spaces/OC/pages/19759164/Dash+Instamine+Issue+Clarification" rel="noopener">Dash Core Group: Instamine issue clarification</a></li>
-        <li><a href="https://www.dash.org/blog/dash-network-update" rel="noopener">Dash blog: Network update after the May 2023 halt</a></li>
-        <li><a href="https://docs.dash.org/projects/core/en/stable/docs/reference/block-chain-serialized-blocks.html" rel="noopener">Dash docs: Block subsidy and treasury expansion</a></li>
-        <li><a href="https://www.dash.org/news/shielded-transactions-are-live-on-the-dash-evolution-mainnet" rel="noopener">Dash: Shielded transactions are live on the Evolution mainnet</a></li>
-        <li><a href="https://docs.dash.org/en/stable/docs/user/masternodes/setup.html" rel="noopener">Dash docs: Masternode setup and shared masternodes</a></li>
-      </ul>
-      <p class="disclaimer">Checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
-      <h3>Where this DASH price comes from</h3>
-      <p>The price updates live in your browser from Coinbase (DASH-USD), Binance (DASH/USDT) and Kraken (DASH/USD). Market cap is that price × about 12,864,400 DASH in circulation, from <a href="https://www.coinlore.com/" rel="noopener">CoinLore</a>, which can lag the project's own count.</p>
-      
-      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
-    </section>
-
-    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
-      <h2 id="spikes-h">Did that DASH spike happen on every exchange?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.</p>
-      <form class="tm-form" id="spikesForm">
-        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
-        <button type="submit" class="action-btn">Check again</button>
-      </form>
-      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares DASH's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=318febba92" data-lazy-hash="#from-alert">
-      <h2 id="flow-h">DASH buy and sell pressure: who's buying right now?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
-      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live DASH trades load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=11855f022b">
-      <h2 id="depth-h">DASH slippage: what would a big order cost?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
-      <form class="tm-form" id="depthForm">
-        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
-        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
-        <button type="submit" class="action-btn">Check order books</button>
-      </form>
-      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=8ae776ba5c">
-      <h2 id="walls-h">DASH order book: where are the big orders waiting?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
-      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live DASH order books load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
-      <h2 id="moves-h">DASH price by hour: when does it usually move?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when DASH has moved more in recent weeks. The hours are in your time zone.</p>
-      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">DASH's hourly moves load here.</p></div>
-    </section>
-
-    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
-      <h2 id="moment-h">What did DASH trade at in a given minute?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.</p>
-      <form class="tm-form" id="momentForm">
-        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
-        <button type="submit" class="action-btn">Show</button>
-      </form>
-      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows DASH's open, high, low, close and volume on each exchange in that minute.</p></div>
-      <div class="tm-form" id="momentShare" hidden>
-        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
-        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><span>Copy link</span></button>
-      </div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
-      <h2 id="tm-h">If you had invested in Dash: what would it be worth now?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
-      <p class="tm-year">$1,000 of Dash bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $762.10 at the <time datetime="2026-12-26">December 26, 2026</time> close (−23.79%, Binance daily closes).</p>
-      <form class="tm-form" id="tmForm">
-        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
-        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
-        <button type="submit" class="action-btn">Calculate</button>
-      </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
-      <details class="plist" id="plist">
-        <summary>Prices for a list of dates and times (CSV for your records)</summary>
-        <form class="tm-form" id="plistForm" data-lazy-skip>
-          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional DASH amount
-            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
-          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
-          <label for="plistEx">Exchange<select id="plistEx"><option value="CB">Coinbase</option><option value="BN">Binance (USDT)</option><option value="KR">Kraken</option></select></label>
-          <button type="submit" class="action-btn">Look up</button>
-        </form>
-        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute DASH price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
-        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Download CSV</button></p>
-      </details>
-    </section>
-    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=b4f76386e4" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="DASH">
-      <h2 id="claim-h">Fact-check a claim about the DASH price</h2>
-      <form class="tm-form claim-form" id="claimForm">
-        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="DASH is up 50% this year" required /></label>
-        <button type="submit" class="action-btn">Check</button>
-      </form>
-      <div class="claim-out" id="claimOut" aria-live="polite">
-        <p class="claim-verdict" id="claimVerdict">—</p>
-        <p class="tm-line claim-read" id="claimRead">Try “DASH is up 50% this year” or “DASH never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
-        <table class="history-table claim-table"><caption class="sr-only">Closes the answer uses</caption><tbody>
-          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
-          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
-          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
-          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
-        </tbody></table>
-        <p class="tm-line claim-range" id="claimRange">Cherry-pick check: the same claim from every start date up to 15 days either side.</p>
-      </div>
-      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
-    </section>
-
-    <section class="page-section" id="convert" aria-labelledby="conv-h">
-      <h2 id="conv-h">Convert DASH to USD</h2>
-      <template id="cvOpts"><optgroup label="Cryptocurrencies"><option value="DASH">DASH · Dash</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></template>
+      <section class="page-section" id="convert" aria-labelledby="conv-h">
+        <h2 id="conv-h">Convert DASH to USD</h2>
+        <template id="cvOpts"><optgroup label="Cryptocurrencies"><option value="DASH">DASH · Dash</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></template>
         <div class="converter is-stale" id="converter">
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
@@ -407,7 +205,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 DASH = $29.69</strong> <span id="cvInverse"></span></p>
       </div>
-      <div class="conv-tables">
+        <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="table-h">DASH to USD table</h3></summary>
+        <div class="fold-in">
+        <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>DASH to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">DASH</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
@@ -437,7 +238,253 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </tbody>
         </table>
       </div>
-      <p class="disclaimer">Uses the live DASH price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=dash">Convert DASH to any other coin →</a></p>
+        </div>
+      </details>
+        <p class="disclaimer">Uses the live DASH price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=dash">Convert DASH to any other coin →</a></p>
+      </section>
+    </div>
+
+    <section class="flash-box" id="flashBox" aria-labelledby="flash-h" hidden>
+      <h2 id="flash-h">DASH newsflash <span class="muted">· live, from exchange prices</span></h2>
+      <ol class="flash-list" id="flashList" aria-live="polite"></ol>
+      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
+    </section>
+
+    
+    <section class="page-section" aria-labelledby="perf-h">
+      <h2 id="perf-h">DASH price performance and 52-week range</h2>
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+1.53%</span></div></div>
+        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">−16.66%</span></div></div>
+        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">−56.37%</span></div></div>
+        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">−23.79%</span></div></div>
+        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$85.69</div><div class="metric-label">January 16, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$26.43</div><div class="metric-label">December 16, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.75</div><div class="metric-label">90 days, daily moves</div></div>
+      </div>
+      <p class="prose">Dash's 52-week high is $85.69, set on January 16, 2026, and its 52-week low is $26.43, set on December 16, 2026 (daily closes). Its change over one year ranks 3rd of the 5 <a href="/sector/privacy/">privacy coins</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 80.2% when scaled to a full year.</p>
+      <p class="prose">In the last 12 months Dash's best full month was Aug 2026 (+45.46%) and its worst was Feb 2026 (−25.92%). Over the last 90 days its daily moves were closely tied to Bitcoin's (correlation 0.75, where 1 means moving in step). Its largest fall within the year (drawdown) was 69.2%, from the close on January 16, 2026 to the one on December 16, 2026.</p>
+      <p class="disclaimer">Daily closes (UTC) from Binance, as of December 26, 2026. Updated weekly. See how DASH ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="months-h">DASH monthly returns and closing prices</h3></summary>
+        <div class="fold-in">
+      <div class="table-wrap">
+        <table class="history-table">
+          <caption class="sr-only">Dash month-end closing price in USD and monthly change</caption>
+          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+          <tr><td class="col-left">Nov 2026</td><td>$36.32</td><td><span class="chg-pill chg-down">−24.49%</span></td></tr>
+          <tr><td class="col-left">Oct 2026</td><td>$48.10</td><td><span class="chg-pill chg-down">−20.60%</span></td></tr>
+          <tr><td class="col-left">Sep 2026</td><td>$60.58</td><td><span class="chg-pill chg-up">+34.95%</span></td></tr>
+          <tr><td class="col-left">Aug 2026</td><td>$44.89</td><td><span class="chg-pill chg-up">+45.46%</span></td></tr>
+          <tr><td class="col-left">Jul 2026</td><td>$30.86</td><td><span class="chg-pill chg-down">−5.16%</span></td></tr>
+          <tr><td class="col-left">Jun 2026</td><td>$32.54</td><td><span class="chg-pill chg-down">−19.05%</span></td></tr>
+          <tr><td class="col-left">May 2026</td><td>$40.20</td><td><span class="chg-pill chg-up">+13.62%</span></td></tr>
+          <tr><td class="col-left">Apr 2026</td><td>$35.38</td><td><span class="chg-pill chg-up">+8.16%</span></td></tr>
+          <tr><td class="col-left">Mar 2026</td><td>$32.71</td><td><span class="chg-pill chg-down">−0.40%</span></td></tr>
+          <tr><td class="col-left">Feb 2026</td><td>$32.84</td><td><span class="chg-pill chg-down">−25.92%</span></td></tr>
+          <tr><td class="col-left">Jan 2026</td><td>$44.33</td><td><span class="chg-pill chg-up">+6.41%</span></td></tr>
+          <tr><td class="col-left">Dec 2025</td><td>$41.66</td><td><span class="chg-pill chg-down">−21.99%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg><h3 id="cite-h">Quote these figures</h3></summary>
+        <div class="fold-in">
+      <p class="disclaimer">Please link this page and give the date.</p>
+      <div class="cite"><textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;Dash (DASH) price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/dash/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy citation</button></div>
+        </div>
+      </details>
+    </section>
+    <section class="page-section" aria-labelledby="peers-h">
+      <h2 id="peers-h">How DASH compares with other privacy coins</h2>
+      <p class="prose">Over one year Dash matched the typical privacy coin: −23.79% against a median of −23.79%. It did better than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of Dash bought at the daily close one year earlier was worth about $762 at the December 26, 2026 close, before fees.</p>
+      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
+        <table class="history-table peers-table">
+          <caption class="sr-only">Dash next to the median privacy coin and the median of all coins except stablecoins</caption>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">DASH</th><th scope="col">Privacy</th><th scope="col">All coins</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">−16.66%</span></td><td><span class="chg-pill chg-down">−14.96%</span></td><td><span class="chg-pill chg-down">−15.37%</span></td></tr>
+          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">−56.37%</span></td><td><span class="chg-pill chg-down">−56.37%</span></td><td><span class="chg-pill chg-down">−51.00%</span></td></tr>
+          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">−23.79%</span></td><td><span class="chg-pill chg-down">−23.79%</span></td><td><span class="chg-pill chg-down">−55.66%</span></td></tr>
+          <tr><th scope="row" class="col-left">Volatility, 30 days</th><td>80.2%</td><td>97.1%</td><td>92.7%</td></tr>
+          <tr><th scope="row" class="col-left">Largest fall, 1 year</th><td>69.2%</td><td>69.2%</td><td>69.8%</td></tr>
+          <tr><th scope="row" class="col-left">Months up</th><td>42%</td><td>42%</td><td>33%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer" style="margin-top:8px">Privacy and All coins show the middle value (the median) of the 5 coins on the <a href="/sector/privacy/">Privacy page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (DASH: 5 of 12). Daily closes (UTC) to December 26, 2026.</p>
+    </section>
+
+    <section class="page-section prose" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">What is Dash (DASH)?</h2>
+      <p>Dash is a payment coin that Evan Duffield launched in January 2014 from Litecoin's code. A second layer of servers called masternodes locks payments within seconds and votes on how the treasury is spent. DASH pays for transfers and is the deposit masternodes must hold.</p>
+      <ul class="brand-rules">
+        <li><strong>Launched:</strong> January 18, 2014 as XCoin; Darkcoin until March 2015</li>
+        <li><strong>Built by:</strong> Evan Duffield; developed mainly by Dash Core Group, funded by the Dash treasury</li>
+        <li><strong>Network:</strong> Dash's own chain, secured by proof of work (X11) and masternode ChainLocks</li>
+        <li><strong>Supply rule:</strong> Between 17.7 and 18.9 million DASH, depending on treasury spending; issuance falls 7.14% a year</li>
+      </ul>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg><h3 id="works-h">How Dash works</h3></summary>
+        <div class="fold-in">
+      <p>Dash runs on two layers. Miners add blocks, and masternodes, servers backed by a 1,000 DASH deposit that up to eight people have been able to share since December 2026, handle the services on top. Groups of masternodes lock a payment within about two seconds (InstantSend) and sign each new block so miners cannot rewrite it later (ChainLocks). Owners also vote on proposals paid from a treasury that takes 20% of new coins. Privacy is optional: CoinJoin mixes coins with other users' on the main chain. A second chain, Dash Platform, went live in 2024 for usernames, apps and tokens, and since mid-2026 has offered shielded transfers that hide sender, receiver and amount. DASH is used to pay and to fund masternodes.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="supply-h">DASH supply and issuance</h3></summary>
+        <div class="fold-in">
+      <p>The launch was uneven. About 1.99 million coins, over a tenth of all that will ever exist, were mined in the first 34 hours because of a low starting difficulty and a reward bug. New coins now shrink by 7.14% roughly once a year. Of each block's new coins, 60% goes to masternodes, 20% to miners and 20% to the treasury. Treasury money that proposals do not claim is never created, which is why the final total is a range.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="dates-h">Dash history: key dates</h3></summary>
+        <div class="fold-in">
+      <ul class="brand-rules">
+        <li><strong>January 2014:</strong> Launch as XCoin. Roughly 1.99 million coins were mined in about 34 hours; Dash Core Group blames difficulty settings inherited from Litecoin and a block reward error, and denies a premine.</li>
+        <li><strong>May 2023:</strong> The chain stopped for about 16 hours when the version 19 upgrade went wrong. Blocks resumed from the last one masternodes had signed.</li>
+        <li><strong>December 2023:</strong> After a masternode vote, the treasury's share of new coins doubled to 20% and the miners' share dropped from about 37% to 20%.</li>
+        <li><strong>August 2026:</strong> Dash announced shielded transactions on its Platform chain, built on a version of Zcash's Orchard design.</li>
+        <li><strong>November 2026:</strong> The exchange MEXC ended DASH spot trading and closed deposits, on the same notice that removed Monero, leaving withdrawals open for at least 30 days.</li>
+      </ul>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><h3 id="source-h">Sources and where this DASH price comes from</h3></summary>
+        <div class="fold-in">
+      <p>The price updates live in your browser from Coinbase (DASH-USD), Binance (DASH/USDT) and Kraken (DASH/USD). Market cap is that price × about 12,864,400 DASH in circulation, from <a href="https://www.coinlore.com/" rel="noopener">CoinLore</a>, which can lag the project's own count.</p>
+      <ul class="brand-rules">
+        <li><a href="https://docs.dash.org/en/stable/docs/user/introduction/features.html" rel="noopener">Dash docs: Features, emission and masternodes</a></li>
+        <li><a href="https://dashpay.atlassian.net/wiki/spaces/OC/pages/19759164/Dash+Instamine+Issue+Clarification" rel="noopener">Dash Core Group: Instamine issue clarification</a></li>
+        <li><a href="https://www.dash.org/blog/dash-network-update" rel="noopener">Dash blog: Network update after the May 2023 halt</a></li>
+        <li><a href="https://docs.dash.org/projects/core/en/stable/docs/reference/block-chain-serialized-blocks.html" rel="noopener">Dash docs: Block subsidy and treasury expansion</a></li>
+        <li><a href="https://www.dash.org/news/shielded-transactions-are-live-on-the-dash-evolution-mainnet" rel="noopener">Dash: Shielded transactions are live on the Evolution mainnet</a></li>
+        <li><a href="https://docs.dash.org/en/stable/docs/user/masternodes/setup.html" rel="noopener">Dash docs: Masternode setup and shared masternodes</a></li>
+      </ul>
+      <p class="disclaimer">Background checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
+        </div>
+      </details>
+      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
+    </section>
+
+
+    <section class="page-section" aria-labelledby="ex-h">
+      <h2 id="ex-h">Dash price on Coinbase, Binance and Kraken</h2>
+      <p class="tool-how"><strong>How to read it:</strong> the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.</p>
+      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+      <details class="fold" data-lazy-script="/assets/walls.min.js?v=36bb4e47e2">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><h3 id="walls-h">DASH order book: where are the big orders waiting?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
+      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live DASH order books load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/depth.min.js?v=8557c8a9cf">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><h3 id="depth-h">DASH slippage: what would a big order cost?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
+      <form class="tm-form" id="depthForm">
+        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
+        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+        <button type="submit" class="action-btn">Check order books</button>
+      </form>
+      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/flow.min.js?v=b6697063fb" data-lazy-hash="#from-alert">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><h3 id="flow-h">DASH buy and sell pressure: who's buying right now?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
+      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live DASH trades load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="spikes" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><h3 id="spikes-h">Did that DASH spike happen on every exchange?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.</p>
+      <form class="tm-form" id="spikesForm">
+        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
+        <button type="submit" class="action-btn">Check again</button>
+      </form>
+      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares DASH's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours.</p></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="page-section" id="past" aria-labelledby="past-h">
+      <h2 id="past-h">Past DASH prices</h2>
+      <p class="tm-year">$1,000 of Dash bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $762.10 at the <time datetime="2026-12-26">December 26, 2026</time> close (−23.79%, Binance daily closes).</p>
+      <details class="fold" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><h3 id="tm-h">If you had invested in Dash: what would it be worth now?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
+      <form class="tm-form" id="tmForm">
+        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="1000" inputmode="decimal" /></label>
+        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
+        <button type="submit" class="action-btn">Calculate</button>
+      </form>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="moment" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><h3 id="moment-h">What did DASH trade at in a given minute?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.</p>
+      <form class="tm-form" id="momentForm">
+        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
+        <button type="submit" class="action-btn">Show</button>
+      </form>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows DASH's open, high, low, close and volume on each exchange in that minute.</p></div>
+      <div class="tm-form" id="momentShare" hidden>
+        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><span>Copy link</span></button>
+      </div>
+        </div>
+      </details>
+      <details class="fold plist" id="plist">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="plist-h">DASH prices for a list of dates (CSV for your records)</h3></summary>
+        <div class="fold-in">
+        <form class="tm-form" id="plistForm" data-lazy-skip>
+          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional DASH amount
+            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
+          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
+          <label for="plistEx">Exchange<select id="plistEx"><option value="CB">Coinbase</option><option value="BN">Binance (USDT)</option><option value="KR">Kraken</option></select></label>
+          <button type="submit" class="action-btn">Look up</button>
+        </form>
+        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute DASH price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Download CSV</button></p>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="moves-h">DASH price by hour: when does it usually move?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when DASH has moved more in recent weeks. The hours are in your time zone.</p>
+      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">DASH's hourly moves load here.</p></div>
+        </div>
+      </details>
+      <details class="fold claim" id="claim" data-lazy-script="/assets/claim-box.min.js?v=22faa59066" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="DASH">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><h3 id="claim-h">Fact-check a claim about the DASH price</h3></summary>
+        <div class="fold-in">
+      <form class="tm-form claim-form" id="claimForm">
+        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="For example: DASH is up 50% this year" required /></label>
+        <button type="submit" class="action-btn">Check</button>
+      </form>
+      <div class="claim-out" id="claimOut" aria-live="polite">
+        <p class="claim-verdict" id="claimVerdict" hidden></p>
+        <p class="tm-line claim-read" id="claimRead">You can also try “DASH never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
+        <table class="history-table claim-table" id="claimTable" hidden><caption class="sr-only">Closes the answer uses</caption><tbody>
+          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
+          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
+          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
+          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
+        </tbody></table>
+        <p class="tm-line claim-range" id="claimRange" hidden></p>
+      </div>
+      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
+        </div>
+      </details>
     </section>
 
     <nav class="page-section" aria-labelledby="rel-h">
@@ -458,7 +505,9 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/morpho/">MORPHO <span>Morpho</span></a>
       </div>
       <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>
-      <h3>Similar market cap</h3>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="near-h">Similar market cap</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/cake/">CAKE <span>Pancake (formerly PancakeSwap)</span></a>
           <a href="/coin/strk/">STRK <span>Starknet</span></a>
@@ -467,7 +516,11 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/aero/">AERO <span>Aero (formerly Aerodrome)</span></a>
           <a href="/coin/ray/">RAY <span>Raydium</span></a>
       </div>
-      <h3>More top coins</h3>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><h3 id="top-h">More top coins</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/btc/">BTC <span>Bitcoin</span></a>
           <a href="/coin/eth/">ETH <span>Ethereum</span></a>
@@ -478,6 +531,8 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/sol/">SOL <span>Solana</span></a>
           <a href="/coin/trx/">TRX <span>TRON</span></a>
       </div>
+        </div>
+      </details>
     </nav>
   </main>
 

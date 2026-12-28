@@ -553,6 +553,7 @@
       const col = th.getAttribute("data-sort");
       th.setAttribute("aria-sort", col === state.sortBy ? (state.sortAsc ? "ascending" : "descending") : "none");
     });
+    if ($("phoneSort")) $("phoneSort").value = state.sortBy + (state.sortAsc ? "+" : "-");
     observeSparks();
     updateSummary(true);
     renderTape();
@@ -2051,6 +2052,12 @@
       const c = state.coins.get(sym), pe = $("md-pnl");
       if (pe && state.activeModalSym === sym) { pe.textContent = pnlText(pnlOf(c)); pe.className = pnlClass(pnlOf(c)); }
       return;
+    }
+    if (e.target.id === "phoneSort") { // phones have no column headings to sort by
+      const v = e.target.value;
+      state.sortBy = v.slice(0, -1);
+      state.sortAsc = v.endsWith("+");
+      return deferRender(glideTable);
     }
     const input = e.target.closest(".bag-input[data-sym]");
     if (!input) return;

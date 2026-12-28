@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=1a7b6248aa" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=5ca70a0541" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -52,13 +52,13 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=1a7b6248aa" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=5ca70a0541" />
   <script src="/assets/consent.min.js?v=c0d34efffc" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=ca36dbf8a7" defer></script>
+  <script src="/assets/app.min.js?v=38289ca7fa" defer></script>
   <script src="/assets/chart.min.js?v=de8bd3041f" defer></script>
-  <script src="/assets/flash.min.js?v=5fa75ad435" defer></script>
-  <script src="/assets/lazy.min.js?v=67d588da4f" defer></script>
+  <script src="/assets/flash.min.js?v=497b15071e" defer></script>
+  <script src="/assets/lazy.min.js?v=0e63c32691" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
 <body data-page="coin" data-sym="XRP">
@@ -170,242 +170,27 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <p class="hero-facts">XRP closed at $0.8047 on <time datetime="2026-12-26">December 26, 2026</time> (Binance daily close). That is 56.4% lower than a year earlier and 65.7% below its 52-week high of $2.348. It ranks #6 by market cap of the 114 coins tracked here. <strong>XRP in short:</strong> The XRP Ledger's own currency: 100 billion created, none mined.</p>
     </section>
 
-    <div class="stat-grid">
-      <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$47.81B</div></div>
-      <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
-      <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">59.78B XRP</div></div>
-      <div class="metric-box">
-        <div class="metric-label">24h low / high</div>
-        <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
-        <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+    <div class="coin-side">
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">Market cap</div><div class="metric-val" id="cpMcap">$47.81B</div></div>
+        <div class="metric-box"><div class="metric-label">24h volume (CB+BN+KR)</div><div class="metric-val" id="cpVol">—</div></div>
+        <div class="metric-box"><div class="metric-label">Circulating supply</div><div class="metric-val">59.78B XRP</div></div>
+        <div class="metric-box">
+          <div class="metric-label">24h low / high</div>
+          <div class="metric-val" style="font-size:.7188rem"><span id="cpLow">—</span> – <span id="cpHigh">—</span></div>
+          <div class="range-track" style="margin-top:5px"><div class="range-fill" id="cpRange" style="width:50%"></div></div>
+        </div>
       </div>
-    </div>
+      <p class="flash-market" id="flashMarket"></p>
 
-    <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
+      <nav class="tool-nav" id="tools" aria-labelledby="tools-h">
       <h2 id="tools-h">XRP tools <span class="muted">· tap one to go to it</span></h2>
       <div class="tool-grid"><a href="#price-alert" data-action="show-alert"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#bell"/></svg><span>Price alert</span></a><a href="#ex-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#exchange"/></svg><span>Exchange prices</span></a><a href="#spikes-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><span>Spike check</span></a><a href="#flow-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><span>Buyers vs sellers</span></a><a href="#depth-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><span>Big-order cost</span></a><a href="#walls-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><span>Order book</span></a><a href="#moves-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><span>Busy hours</span></a><a href="#moment-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><span>Price at a minute</span></a><a href="#tm-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><span>What if I’d bought</span></a><a href="#claim-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><span>Fact-check</span></a><a href="#conv-h"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#convert"/></svg><span>Converter</span></a><a href="/#tools"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#tools"/></svg><span>All site tools</span></a></div>
     </nav>
 
-    <section class="flash-box" aria-labelledby="flash-h">
-      <h2 id="flash-h">XRP newsflash <span class="muted">· live, from exchange prices</span></h2>
-      <p class="flash-market" id="flashMarket"></p>
-      <ol class="flash-list" id="flashList" aria-live="polite"><li class="flash-empty">Watching XRP for sharp moves and new 24-hour highs or lows while this page is open.</li></ol>
-      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
-    </section>
-
-    
-    <section class="page-section" aria-labelledby="perf-h">
-      <h2 id="perf-h">XRP price performance and 52-week range</h2>
-      <p class="prose">XRP's 52-week high is $2.348, set on January 5, 2026, and its 52-week low is $0.7336, set on December 16, 2026 (daily closes). Its change over one year ranks 17th of the 29 <a href="/sector/layer-1/">Layer 1 coins</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 74.4% when scaled to a full year.</p>
-      <p class="prose">In the last 12 months XRP's best full month was Aug 2026 (+29.94%) and its worst was Nov 2026 (−24.67%). Over the last 90 days its daily moves were very closely tied to Bitcoin's (correlation 0.86, where 1 means moving in step). Its largest fall within the year (drawdown) was 68.8%, from the close on January 5, 2026 to the one on December 16, 2026.</p>
-      <div class="stat-grid">
-        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+1.40%</span></div></div>
-        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">−14.74%</span></div></div>
-        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">−46.94%</span></div></div>
-        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">−56.35%</span></div></div>
-        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$2.348</div><div class="metric-label">January 5, 2026</div></div>
-        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.7336</div><div class="metric-label">December 16, 2026</div></div>
-        <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.86</div><div class="metric-label">90 days, daily moves</div></div>
-      </div>
-      <h3>XRP monthly returns and closing prices</h3>
-      <div class="table-wrap">
-        <table class="history-table">
-          <caption class="sr-only">XRP month-end closing price in USD and monthly change</caption>
-          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
-          <tbody>
-          <tr><td class="col-left">Nov 2026</td><td>$0.9430</td><td><span class="chg-pill chg-down">−24.67%</span></td></tr>
-          <tr><td class="col-left">Oct 2026</td><td>$1.252</td><td><span class="chg-pill chg-down">−15.98%</span></td></tr>
-          <tr><td class="col-left">Sep 2026</td><td>$1.490</td><td><span class="chg-pill chg-up">+7.99%</span></td></tr>
-          <tr><td class="col-left">Aug 2026</td><td>$1.380</td><td><span class="chg-pill chg-up">+29.94%</span></td></tr>
-          <tr><td class="col-left">Jul 2026</td><td>$1.062</td><td><span class="chg-pill chg-up">+2.10%</span></td></tr>
-          <tr><td class="col-left">Jun 2026</td><td>$1.040</td><td><span class="chg-pill chg-down">−21.97%</span></td></tr>
-          <tr><td class="col-left">May 2026</td><td>$1.333</td><td><span class="chg-pill chg-down">−2.55%</span></td></tr>
-          <tr><td class="col-left">Apr 2026</td><td>$1.368</td><td><span class="chg-pill chg-up">+2.00%</span></td></tr>
-          <tr><td class="col-left">Mar 2026</td><td>$1.341</td><td><span class="chg-pill chg-down">−2.55%</span></td></tr>
-          <tr><td class="col-left">Feb 2026</td><td>$1.376</td><td><span class="chg-pill chg-down">−16.45%</span></td></tr>
-          <tr><td class="col-left">Jan 2026</td><td>$1.647</td><td><span class="chg-pill chg-down">−10.59%</span></td></tr>
-          <tr><td class="col-left">Dec 2025</td><td>$1.842</td><td><span class="chg-pill chg-down">−14.51%</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) from Binance, as of December 26, 2026. Updated weekly. See how XRP ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
-      <p class="disclaimer" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Quoting these figures? Please link this page and give the date. <textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;XRP price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/xrp/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy citation</button></p>
-    </section>
-    <section class="page-section" aria-labelledby="peers-h">
-      <h2 id="peers-h">How XRP compares with other Layer 1 coins</h2>
-      <p class="prose">Over one year XRP did worse than the typical Layer 1 coin: −56.35% against a median of −53.28%. It also did worse than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of XRP bought at the daily close one year earlier was worth about $437 at the December 26, 2026 close, before fees.</p>
-      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
-        <table class="history-table peers-table">
-          <caption class="sr-only">XRP next to the median Layer 1 coin and the median of all coins except stablecoins</caption>
-          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">XRP</th><th scope="col">Layer 1</th><th scope="col">All coins</th></tr></thead>
-          <tbody>
-          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">−14.74%</span></td><td><span class="chg-pill chg-down">−14.47%</span></td><td><span class="chg-pill chg-down">−15.37%</span></td></tr>
-          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">−46.94%</span></td><td><span class="chg-pill chg-down">−47.93%</span></td><td><span class="chg-pill chg-down">−51.00%</span></td></tr>
-          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">−56.35%</span></td><td><span class="chg-pill chg-down">−53.28%</span></td><td><span class="chg-pill chg-down">−55.66%</span></td></tr>
-          <tr><th scope="row" class="col-left">Volatility, 30 days</th><td>74.4%</td><td>91.7%</td><td>92.7%</td></tr>
-          <tr><th scope="row" class="col-left">Largest fall, 1 year</th><td>68.8%</td><td>66.6%</td><td>69.8%</td></tr>
-          <tr><th scope="row" class="col-left">Months up</th><td>33%</td><td>33%</td><td>33%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Layer 1 and All coins show the middle value (the median) of the 33 coins on the <a href="/sector/layer-1/">Layer 1 page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (XRP: 4 of 12). Daily closes (UTC) to December 26, 2026.</p>
-    </section>
-    <section class="page-section" aria-labelledby="chain-h">
-      <h2 id="chain-h">XRP on-chain activity</h2>
-      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the XRP network held $26.3 million of users' deposits. That figure, called total value locked (TVL), is down 12.8% over 30 days and down 57.2% over a year. It is 78% below the highest DefiLlama has recorded, $120 million on July 18, 2025. $768 million of dollar stablecoins are held on XRP. Its decentralized exchanges handled $154 million of trades in the last 30 days, down 22.2% on the 30 days before.</p>
-      <div class="stat-grid">
-        <div class="metric-box"><div class="metric-label">Value locked (TVL)</div><div class="metric-val">$26.3 million</div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-down">−12.85%</span></div></div>
-        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-down">−57.21%</span></div></div>
-        <div class="metric-box"><div class="metric-label">Record TVL</div><div class="metric-val">$120 million</div><div class="metric-label">July 18, 2025</div></div>
-        <div class="metric-box"><div class="metric-label">Stablecoins on the network</div><div class="metric-val">$768 million</div></div>
-        <div class="metric-box"><div class="metric-label">DEX volume, 30 days</div><div class="metric-val">$154 million</div><div class="metric-label">−22.18% on the previous 30</div></div>
-      </div>
-      <p class="disclaimer" style="margin-top:8px">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of December 26, 2026. Updated weekly. TVL counts tokens that users have deposited in apps on XRP; it is not XRP's market cap.</p>
-    </section>
-
-    <section class="page-section" aria-labelledby="ex-h">
-      <h2 id="ex-h">XRP price on Coinbase, Binance and Kraken</h2>
-      <p class="tool-how"><strong>How to read it:</strong> the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.</p>
-      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
-    </section>
-
-    <section class="page-section prose" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">What is XRP?</h2>
-      <p>XRP is the currency built into the XRP Ledger, an open-source payments network that has run since 2012. It covers the ledger's fees, and Ripple, a company that was given most of the supply, holds and sells it.</p>
-      <h3>How XRP works</h3>
-      <p>Each server on the XRP Ledger keeps a list of validators it trusts not to collude, and it accepts a new page of transactions only when at least 80% of that list agrees. By default the list comes from two publishers, Ripple and the XRP Ledger Foundation. If too many trusted validators disagree or go quiet, the ledger stops rather than splitting in two. XRP has two built-in jobs. Every transaction destroys a small amount of it, which makes spam costly, and every account must keep a minimum balance. Companies can also issue other assets on the ledger; Ripple does so with its dollar stablecoin, RLUSD, which it issues on Ethereum as well.</p>
-      <ul class="brand-rules">
-        <li><strong>Launched:</strong> June 2012 (XRP Ledger)</li>
-        <li><strong>Built by:</strong> David Schwartz, Jed McCaleb and Arthur Britto; Ripple, founded that September, received 80% of the coins</li>
-        <li><strong>Network:</strong> XRP Ledger: servers accept a ledger once at least 80% of the validators they trust agree; no mining</li>
-        <li><strong>Supply rule:</strong> 100 billion created at launch and no more allowed; fees destroy a little of it</li>
-      </ul>
-      <h3>XRP supply and issuance</h3>
-      <p>The founders created 100 billion XRP and gave 80 billion to the company now called Ripple. In December 2017 Ripple locked 55 billion in escrow contracts that free 1 billion a month, and it puts what it doesn't use into new escrows. About 30.8 billion were still in escrow in December 2026. Fees are not paid to anyone; that XRP is gone for good.</p>
-      <h3>XRP history: key dates</h3>
-      <ul class="brand-rules">
-        <li><strong>September 2012:</strong> The ledger's creators, joined by Chris Larsen, set up the company later named Ripple and gave it 80 billion of the 100 billion XRP.</li>
-        <li><strong>February 2025:</strong> The ledger stopped for about 64 minutes when validators failed to agree on the next page. Ripple's technology chief said no funds were lost and that the cause was not known.</li>
-        <li><strong>April 2025:</strong> Attackers phished a Ripple employee and slipped key-stealing code into xrpl.js, a library that wallets use. Clean versions replaced it within a day; the ledger itself was not affected.</li>
-        <li><strong>August 2025:</strong> The SEC's lawsuit over Ripple's XRP sales, filed in December 2020, ended when both sides dropped their appeals. A $125 million penalty and a court order against Ripple stayed in place.</li>
-        <li><strong>September 2026:</strong> A bug bounty report revealed a flaw, present since 2015, that could have created XRP from nothing. Validators installed a fix within three days, and no sign of use was found.</li>
-      </ul>
-      <h3>Sources</h3>
-      <ul class="brand-rules">
-        <li><a href="https://xrpl.org/docs/introduction/what-is-xrp" rel="noopener">XRP Ledger docs: What is XRP?</a></li>
-        <li><a href="https://xrpl.org/docs/concepts/consensus-protocol/unl" rel="noopener">XRP Ledger docs: Unique Node List</a></li>
-        <li><a href="https://ripple.com/insights/ripple-escrows-55-billion-xrp-for-supply-predictability" rel="noopener">Ripple: 55 billion XRP placed in escrow</a></li>
-        <li><a href="https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26369" rel="noopener">SEC: end of the Ripple case</a></li>
-        <li><a href="https://xrpl.org/blog/2026/vulnerabilitydisclosurereport-bug-20261009" rel="noopener">XRP Ledger: vulnerability report for version 3.4.1</a></li>
-        <li><a href="https://www.theblock.co/post/338980/xrp-ledger-halt" rel="noopener">The Block: XRP Ledger's hour-long halt</a></li>
-      </ul>
-      <p class="disclaimer">Checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
-      <h3>Where this XRP price comes from</h3>
-      <p>The price updates live in your browser from Coinbase (XRP-USD), Binance (XRP/USDT) and Kraken (XRP/USD). Market cap is that price × about 59.78B XRP in circulation, from <a href="https://www.coinlore.com/" rel="noopener">CoinLore</a>, which can lag the project's own count.</p>
-      
-      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
-    </section>
-
-    <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
-      <h2 id="spikes-h">Did that XRP spike happen on every exchange?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.</p>
-      <form class="tm-form" id="spikesForm">
-        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
-        <button type="submit" class="action-btn">Check again</button>
-      </form>
-      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares XRP's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="flow-h" data-lazy-script="/assets/flow.min.js?v=318febba92" data-lazy-hash="#from-alert">
-      <h2 id="flow-h">XRP buy and sell pressure: who's buying right now?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
-      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live XRP trades load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="depth-h" data-lazy-script="/assets/depth.min.js?v=11855f022b">
-      <h2 id="depth-h">XRP slippage: what would a big order cost?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
-      <form class="tm-form" id="depthForm">
-        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
-        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
-        <button type="submit" class="action-btn">Check order books</button>
-      </form>
-      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="walls-h" data-lazy-script="/assets/walls.min.js?v=8ae776ba5c">
-      <h2 id="walls-h">XRP order book: where are the big orders waiting?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
-      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live XRP order books load here.</p></div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="moves-h" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
-      <h2 id="moves-h">XRP price by hour: when does it usually move?</h2>
-      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when XRP has moved more in recent weeks. The hours are in your time zone.</p>
-      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">XRP's hourly moves load here.</p></div>
-    </section>
-
-    <section class="page-section tm" id="moment" aria-labelledby="moment-h" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
-      <h2 id="moment-h">What did XRP trade at in a given minute?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.</p>
-      <form class="tm-form" id="momentForm">
-        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
-        <button type="submit" class="action-btn">Show</button>
-      </form>
-      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows XRP's open, high, low, close and volume on each exchange in that minute.</p></div>
-      <div class="tm-form" id="momentShare" hidden>
-        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
-        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><span>Copy link</span></button>
-      </div>
-    </section>
-
-    <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
-      <h2 id="tm-h">If you had invested in XRP: what would it be worth now?</h2>
-      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
-      <p class="tm-year">$1,000 of XRP bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $436.50 at the <time datetime="2026-12-26">December 26, 2026</time> close (−56.35%, Binance daily closes).</p>
-      <form class="tm-form" id="tmForm">
-        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
-        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
-        <button type="submit" class="action-btn">Calculate</button>
-      </form>
-      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
-      <details class="plist" id="plist">
-        <summary>Prices for a list of dates and times (CSV for your records)</summary>
-        <form class="tm-form" id="plistForm" data-lazy-skip>
-          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional XRP amount
-            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
-          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
-          <label for="plistEx">Exchange<select id="plistEx"><option value="CB">Coinbase</option><option value="BN">Binance (USDT)</option><option value="KR">Kraken</option></select></label>
-          <button type="submit" class="action-btn">Look up</button>
-        </form>
-        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute XRP price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
-        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Download CSV</button></p>
-      </details>
-    </section>
-    <section class="page-section tm claim" id="claim" aria-labelledby="claim-h" data-lazy-script="/assets/claim-box.min.js?v=b4f76386e4" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="XRP">
-      <h2 id="claim-h">Fact-check a claim about the XRP price</h2>
-      <form class="tm-form claim-form" id="claimForm">
-        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="XRP is up 50% this year" required /></label>
-        <button type="submit" class="action-btn">Check</button>
-      </form>
-      <div class="claim-out" id="claimOut" aria-live="polite">
-        <p class="claim-verdict" id="claimVerdict">—</p>
-        <p class="tm-line claim-read" id="claimRead">Try “XRP is up 50% this year” or “XRP never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
-        <table class="history-table claim-table"><caption class="sr-only">Closes the answer uses</caption><tbody>
-          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
-          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
-          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
-          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
-        </tbody></table>
-        <p class="tm-line claim-range" id="claimRange">Cherry-pick check: the same claim from every start date up to 15 days either side.</p>
-      </div>
-      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
-    </section>
-
-    <section class="page-section" id="convert" aria-labelledby="conv-h">
-      <h2 id="conv-h">Convert XRP to USD</h2>
-      <template id="cvOpts"><optgroup label="Cryptocurrencies"><option value="XRP">XRP · XRP</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></template>
+      <section class="page-section" id="convert" aria-labelledby="conv-h">
+        <h2 id="conv-h">Convert XRP to USD</h2>
+        <template id="cvOpts"><optgroup label="Cryptocurrencies"><option value="XRP">XRP · XRP</option><option value="BTC">BTC · Bitcoin</option><option value="ETH">ETH · Ethereum</option><option value="SOL">SOL · Solana</option></optgroup><optgroup label="Currencies"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option><option value="JPY">JPY · Japanese yen</option><option value="INR">INR · Indian rupee</option><option value="CHF">CHF · Swiss franc</option><option value="CNY">CNY · Chinese yuan</option><option value="KRW">KRW · South Korean won</option><option value="BRL">BRL · Brazilian real</option><option value="MXN">MXN · Mexican peso</option><option value="TRY">TRY · Turkish lira</option><option value="ZAR">ZAR · South African rand</option><option value="NGN">NGN · Nigerian naira</option><option value="PHP">PHP · Philippine peso</option><option value="SGD">SGD · Singapore dollar</option><option value="HKD">HKD · Hong Kong dollar</option><option value="AED">AED · UAE dirham</option><option value="PLN">PLN · Polish złoty</option></optgroup></template>
         <div class="converter is-stale" id="converter">
         <div class="conv-side">
           <label class="metric-label" for="cvA">Amount</label>
@@ -420,7 +205,10 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </div>
         <p class="conv-rate"><strong id="cvRate" aria-live="polite">1 XRP = $0.7998</strong> <span id="cvInverse"></span></p>
       </div>
-      <div class="conv-tables">
+        <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="table-h">XRP to USD table</h3></summary>
+        <div class="fold-in">
+        <div class="conv-tables">
         <table class="history-table conv-table">
           <caption>XRP to <span data-cv-other>USD</span></caption>
           <thead><tr><th scope="col" class="col-left">XRP</th><th scope="col"><span data-cv-other>USD</span></th></tr></thead>
@@ -450,7 +238,266 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </tbody>
         </table>
       </div>
-      <p class="disclaimer">Uses the live XRP price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=xrp">Convert XRP to any other coin →</a></p>
+        </div>
+      </details>
+        <p class="disclaimer">Uses the live XRP price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=xrp">Convert XRP to any other coin →</a></p>
+      </section>
+    </div>
+
+    <section class="flash-box" id="flashBox" aria-labelledby="flash-h" hidden>
+      <h2 id="flash-h">XRP newsflash <span class="muted">· live, from exchange prices</span></h2>
+      <ol class="flash-list" id="flashList" aria-live="polite"></ol>
+      <p class="disclaimer">Computed automatically from live exchange prices: measured moves, not news reports or advice.</p>
+    </section>
+
+    
+    <section class="page-section" aria-labelledby="perf-h">
+      <h2 id="perf-h">XRP price performance and 52-week range</h2>
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">7 days</div><div class="metric-val"><span class="chg-pill chg-up">+1.40%</span></div></div>
+        <div class="metric-box"><div class="metric-label">30 days</div><div class="metric-val"><span class="chg-pill chg-down">−14.74%</span></div></div>
+        <div class="metric-box"><div class="metric-label">90 days</div><div class="metric-val"><span class="chg-pill chg-down">−46.94%</span></div></div>
+        <div class="metric-box"><div class="metric-label">1 year</div><div class="metric-val"><span class="chg-pill chg-down">−56.35%</span></div></div>
+        <div class="metric-box"><div class="metric-label">52-week high</div><div class="metric-val">$2.348</div><div class="metric-label">January 5, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.7336</div><div class="metric-label">December 16, 2026</div></div>
+        <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.86</div><div class="metric-label">90 days, daily moves</div></div>
+      </div>
+      <p class="prose">XRP's 52-week high is $2.348, set on January 5, 2026, and its 52-week low is $0.7336, set on December 16, 2026 (daily closes). Its change over one year ranks 17th of the 29 <a href="/sector/layer-1/">Layer 1 coins</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 74.4% when scaled to a full year.</p>
+      <p class="prose">In the last 12 months XRP's best full month was Aug 2026 (+29.94%) and its worst was Nov 2026 (−24.67%). Over the last 90 days its daily moves were very closely tied to Bitcoin's (correlation 0.86, where 1 means moving in step). Its largest fall within the year (drawdown) was 68.8%, from the close on January 5, 2026 to the one on December 16, 2026.</p>
+      <p class="disclaimer">Daily closes (UTC) from Binance, as of December 26, 2026. Updated weekly. See how XRP ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="months-h">XRP monthly returns and closing prices</h3></summary>
+        <div class="fold-in">
+      <div class="table-wrap">
+        <table class="history-table">
+          <caption class="sr-only">XRP month-end closing price in USD and monthly change</caption>
+          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">Close (USD)</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+          <tr><td class="col-left">Nov 2026</td><td>$0.9430</td><td><span class="chg-pill chg-down">−24.67%</span></td></tr>
+          <tr><td class="col-left">Oct 2026</td><td>$1.252</td><td><span class="chg-pill chg-down">−15.98%</span></td></tr>
+          <tr><td class="col-left">Sep 2026</td><td>$1.490</td><td><span class="chg-pill chg-up">+7.99%</span></td></tr>
+          <tr><td class="col-left">Aug 2026</td><td>$1.380</td><td><span class="chg-pill chg-up">+29.94%</span></td></tr>
+          <tr><td class="col-left">Jul 2026</td><td>$1.062</td><td><span class="chg-pill chg-up">+2.10%</span></td></tr>
+          <tr><td class="col-left">Jun 2026</td><td>$1.040</td><td><span class="chg-pill chg-down">−21.97%</span></td></tr>
+          <tr><td class="col-left">May 2026</td><td>$1.333</td><td><span class="chg-pill chg-down">−2.55%</span></td></tr>
+          <tr><td class="col-left">Apr 2026</td><td>$1.368</td><td><span class="chg-pill chg-up">+2.00%</span></td></tr>
+          <tr><td class="col-left">Mar 2026</td><td>$1.341</td><td><span class="chg-pill chg-down">−2.55%</span></td></tr>
+          <tr><td class="col-left">Feb 2026</td><td>$1.376</td><td><span class="chg-pill chg-down">−16.45%</span></td></tr>
+          <tr><td class="col-left">Jan 2026</td><td>$1.647</td><td><span class="chg-pill chg-down">−10.59%</span></td></tr>
+          <tr><td class="col-left">Dec 2025</td><td>$1.842</td><td><span class="chg-pill chg-down">−14.51%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg><h3 id="cite-h">Quote these figures</h3></summary>
+        <div class="fold-in">
+      <p class="disclaimer">Please link this page and give the date.</p>
+      <div class="cite"><textarea class="sync-input cite-text" rows="4" id="citeText" readonly aria-label="Citation for these figures">CryptoPriceTicker.com, &quot;XRP price statistics&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/coin/xrp/</textarea><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="Citation copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#copy"/></svg>Copy citation</button></div>
+        </div>
+      </details>
+    </section>
+    <section class="page-section" aria-labelledby="peers-h">
+      <h2 id="peers-h">How XRP compares with other Layer 1 coins</h2>
+      <p class="prose">Over one year XRP did worse than the typical Layer 1 coin: −56.35% against a median of −53.28%. It also did worse than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of XRP bought at the daily close one year earlier was worth about $437 at the December 26, 2026 close, before fees.</p>
+      <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
+        <table class="history-table peers-table">
+          <caption class="sr-only">XRP next to the median Layer 1 coin and the median of all coins except stablecoins</caption>
+          <thead><tr><th scope="col" class="col-left">Measure</th><th scope="col">XRP</th><th scope="col">Layer 1</th><th scope="col">All coins</th></tr></thead>
+          <tbody>
+          <tr><th scope="row" class="col-left">30 days</th><td><span class="chg-pill chg-down">−14.74%</span></td><td><span class="chg-pill chg-down">−14.47%</span></td><td><span class="chg-pill chg-down">−15.37%</span></td></tr>
+          <tr><th scope="row" class="col-left">90 days</th><td><span class="chg-pill chg-down">−46.94%</span></td><td><span class="chg-pill chg-down">−47.93%</span></td><td><span class="chg-pill chg-down">−51.00%</span></td></tr>
+          <tr><th scope="row" class="col-left">1 year</th><td><span class="chg-pill chg-down">−56.35%</span></td><td><span class="chg-pill chg-down">−53.28%</span></td><td><span class="chg-pill chg-down">−55.66%</span></td></tr>
+          <tr><th scope="row" class="col-left">Volatility, 30 days</th><td>74.4%</td><td>91.7%</td><td>92.7%</td></tr>
+          <tr><th scope="row" class="col-left">Largest fall, 1 year</th><td>68.8%</td><td>66.6%</td><td>69.8%</td></tr>
+          <tr><th scope="row" class="col-left">Months up</th><td>33%</td><td>33%</td><td>33%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer" style="margin-top:8px">Layer 1 and All coins show the middle value (the median) of the 33 coins on the <a href="/sector/layer-1/">Layer 1 page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (XRP: 4 of 12). Daily closes (UTC) to December 26, 2026.</p>
+    </section>
+
+    <section class="page-section prose" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">What is XRP?</h2>
+      <p>XRP is the currency built into the XRP Ledger, an open-source payments network that has run since 2012. It covers the ledger's fees, and Ripple, a company that was given most of the supply, holds and sells it.</p>
+      <ul class="brand-rules">
+        <li><strong>Launched:</strong> June 2012 (XRP Ledger)</li>
+        <li><strong>Built by:</strong> David Schwartz, Jed McCaleb and Arthur Britto; Ripple, founded that September, received 80% of the coins</li>
+        <li><strong>Network:</strong> XRP Ledger: servers accept a ledger once at least 80% of the validators they trust agree; no mining</li>
+        <li><strong>Supply rule:</strong> 100 billion created at launch and no more allowed; fees destroy a little of it</li>
+      </ul>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#info"/></svg><h3 id="works-h">How XRP works</h3></summary>
+        <div class="fold-in">
+      <p>Each server on the XRP Ledger keeps a list of validators it trusts not to collude, and it accepts a new page of transactions only when at least 80% of that list agrees. By default the list comes from two publishers, Ripple and the XRP Ledger Foundation. If too many trusted validators disagree or go quiet, the ledger stops rather than splitting in two. XRP has two built-in jobs. Every transaction destroys a small amount of it, which makes spam costly, and every account must keep a minimum balance. Companies can also issue other assets on the ledger; Ripple does so with its dollar stablecoin, RLUSD, which it issues on Ethereum as well.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="supply-h">XRP supply and issuance</h3></summary>
+        <div class="fold-in">
+      <p>The founders created 100 billion XRP and gave 80 billion to the company now called Ripple. In December 2017 Ripple locked 55 billion in escrow contracts that free 1 billion a month, and it puts what it doesn't use into new escrows. About 30.8 billion were still in escrow in December 2026. Fees are not paid to anyone; that XRP is gone for good.</p>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="dates-h">XRP history: key dates</h3></summary>
+        <div class="fold-in">
+      <ul class="brand-rules">
+        <li><strong>September 2012:</strong> The ledger's creators, joined by Chris Larsen, set up the company later named Ripple and gave it 80 billion of the 100 billion XRP.</li>
+        <li><strong>February 2025:</strong> The ledger stopped for about 64 minutes when validators failed to agree on the next page. Ripple's technology chief said no funds were lost and that the cause was not known.</li>
+        <li><strong>April 2025:</strong> Attackers phished a Ripple employee and slipped key-stealing code into xrpl.js, a library that wallets use. Clean versions replaced it within a day; the ledger itself was not affected.</li>
+        <li><strong>August 2025:</strong> The SEC's lawsuit over Ripple's XRP sales, filed in December 2020, ended when both sides dropped their appeals. A $125 million penalty and a court order against Ripple stayed in place.</li>
+        <li><strong>September 2026:</strong> A bug bounty report revealed a flaw, present since 2015, that could have created XRP from nothing. Validators installed a fix within three days, and no sign of use was found.</li>
+      </ul>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><h3 id="source-h">Sources and where this XRP price comes from</h3></summary>
+        <div class="fold-in">
+      <p>The price updates live in your browser from Coinbase (XRP-USD), Binance (XRP/USDT) and Kraken (XRP/USD). Market cap is that price × about 59.78B XRP in circulation, from <a href="https://www.coinlore.com/" rel="noopener">CoinLore</a>, which can lag the project's own count.</p>
+      <ul class="brand-rules">
+        <li><a href="https://xrpl.org/docs/introduction/what-is-xrp" rel="noopener">XRP Ledger docs: What is XRP?</a></li>
+        <li><a href="https://xrpl.org/docs/concepts/consensus-protocol/unl" rel="noopener">XRP Ledger docs: Unique Node List</a></li>
+        <li><a href="https://ripple.com/insights/ripple-escrows-55-billion-xrp-for-supply-predictability" rel="noopener">Ripple: 55 billion XRP placed in escrow</a></li>
+        <li><a href="https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26369" rel="noopener">SEC: end of the Ripple case</a></li>
+        <li><a href="https://xrpl.org/blog/2026/vulnerabilitydisclosurereport-bug-20261009" rel="noopener">XRP Ledger: vulnerability report for version 3.4.1</a></li>
+        <li><a href="https://www.theblock.co/post/338980/xrp-ledger-halt" rel="noopener">The Block: XRP Ledger's hour-long halt</a></li>
+      </ul>
+      <p class="disclaimer">Background checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
+        </div>
+      </details>
+      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="chain-h">
+      <h2 id="chain-h">XRP on-chain activity</h2>
+      <div class="stat-grid">
+        <div class="metric-box"><div class="metric-label">Value locked (TVL)</div><div class="metric-val">$26.3 million</div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 30 days</div><div class="metric-val"><span class="chg-pill chg-down">−12.85%</span></div></div>
+        <div class="metric-box"><div class="metric-label">TVL, 1 year</div><div class="metric-val"><span class="chg-pill chg-down">−57.21%</span></div></div>
+        <div class="metric-box"><div class="metric-label">Record TVL</div><div class="metric-val">$120 million</div><div class="metric-label">July 18, 2025</div></div>
+        <div class="metric-box"><div class="metric-label">Stablecoins on the network</div><div class="metric-val">$768 million</div></div>
+        <div class="metric-box"><div class="metric-label">DEX volume, 30 days</div><div class="metric-val">$154 million</div><div class="metric-label">−22.18% on the previous 30</div></div>
+      </div>
+      <p class="prose">As of <time datetime="2026-12-26">December 26, 2026</time>, apps on the XRP network held $26.3 million of users' deposits. That figure, called total value locked (TVL), is down 12.8% over 30 days and down 57.2% over a year. It is 78% below the highest DefiLlama has recorded, $120 million on July 18, 2025. $768 million of dollar stablecoins are held on XRP. Its decentralized exchanges handled $154 million of trades in the last 30 days, down 22.2% on the 30 days before.</p>
+      <p class="disclaimer">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of December 26, 2026. Updated weekly. TVL counts tokens that users have deposited in apps on XRP; it is not XRP's market cap.</p>
+    </section>
+
+    <section class="page-section" aria-labelledby="ex-h">
+      <h2 id="ex-h">XRP price on Coinbase, Binance and Kraken</h2>
+      <p class="tool-how"><strong>How to read it:</strong> the same coin can cost a little more on one exchange than another. The spread is how far apart the prices are now.</p>
+      <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
+      <details class="fold" data-lazy-script="/assets/walls.min.js?v=36bb4e47e2">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><h3 id="walls-h">XRP order book: where are the big orders waiting?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
+      <div class="tm-out walls-out" id="wallsOut"><p class="tm-msg">Live XRP order books load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/depth.min.js?v=8557c8a9cf">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><h3 id="depth-h">XRP slippage: what would a big order cost?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
+      <form class="tm-form" id="depthForm">
+        <label for="depthAmt">Order size (USD)<input id="depthAmt" type="number" min="1" max="1000000000" step="any" value="10000" inputmode="decimal" /></label>
+        <label for="depthSide">Side<select id="depthSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+        <button type="submit" class="action-btn">Check order books</button>
+      </form>
+      <div class="tm-out" id="depthOut" aria-live="polite"><p class="tm-msg">Reads Coinbase, Binance and Kraken order books. Exchange fees are not included.</p></div>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/flow.min.js?v=b6697063fb" data-lazy-hash="#from-alert">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#flow"/></svg><h3 id="flow-h">XRP buy and sell pressure: who's buying right now?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> above 50% means buyers took more than sellers. It counts live trades, so a window can take a few minutes to fill.</p>
+      <div class="tm-out flow-out" id="flowOut"><p class="tm-msg">Live XRP trades load here.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="spikes" data-lazy-script="/assets/spikes.min.js?v=d6e0854aa0">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#spike"/></svg><h3 id="spikes-h">Did that XRP spike happen on every exchange?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> pick a jump size and tap <strong>Check again</strong>. A jump on one exchange only is likely a glitch, not a real move.</p>
+      <form class="tm-form" id="spikesForm">
+        <label for="spikesMin">Flag jumps of<select id="spikesMin"><option value="1">1% or more</option><option value="2">2% or more</option><option value="3" selected>3% or more</option><option value="5">5% or more</option></select></label>
+        <button type="submit" class="action-btn">Check again</button>
+      </form>
+      <div class="tm-out spikes-out" id="spikesOut" aria-live="polite"><p class="tm-msg">Compares XRP's price on Coinbase, Binance and Kraken, minute by minute, over the last 12 hours.</p></div>
+        </div>
+      </details>
+    </section>
+
+    <section class="page-section" id="past" aria-labelledby="past-h">
+      <h2 id="past-h">Past XRP prices</h2>
+      <p class="tm-year">$1,000 of XRP bought at the <time datetime="2025-12-26">December 26, 2025</time> close was worth $436.50 at the <time datetime="2026-12-26">December 26, 2026</time> close (−56.35%, Binance daily closes).</p>
+      <details class="fold" data-lazy-script="/assets/timemachine.min.js?v=648dffe5a5">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#back"/></svg><h3 id="tm-h">If you had invested in XRP: what would it be worth now?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> type an amount, pick a past date and tap <strong>Calculate</strong>.</p>
+      <form class="tm-form" id="tmForm">
+        <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="1000" inputmode="decimal" /></label>
+        <label for="tmDate">Bought on<input id="tmDate" type="date" min="2015-01-01" max="2026-12-27" value="2025-12-27" /></label>
+        <button type="submit" class="action-btn">Calculate</button>
+      </form>
+      <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Shows what it would be worth at today's live price, and its lowest and highest points along the way.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="moment" data-lazy-script="/assets/moment.min.js?v=e11370383f" data-lazy-hash="#at=">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#clock"/></svg><h3 id="moment-h">What did XRP trade at in a given minute?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to use it:</strong> pick a date and a minute in UTC, then tap <strong>Show</strong>. You also get a link to the answer.</p>
+      <form class="tm-form" id="momentForm">
+        <label for="momentAt">Minute (UTC)<input id="momentAt" type="datetime-local" min="2015-01-01T00:00" step="60" value="2026-12-26T12:00" required /></label>
+        <button type="submit" class="action-btn">Show</button>
+      </form>
+      <div class="tm-out" id="momentOut" aria-live="polite"><p class="tm-msg">Shows XRP's open, high, low, close and volume on each exchange in that minute.</p></div>
+      <div class="tm-form" id="momentShare" hidden>
+        <label for="momentUrl">Link to this moment<input id="momentUrl" type="text" readonly /></label>
+        <button type="button" class="action-btn" data-action="copy" data-target="momentUrl" data-msg="Link to this moment copied."><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#link"/></svg><span>Copy link</span></button>
+      </div>
+        </div>
+      </details>
+      <details class="fold plist" id="plist">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="plist-h">XRP prices for a list of dates (CSV for your records)</h3></summary>
+        <div class="fold-in">
+        <form class="tm-form" id="plistForm" data-lazy-skip>
+          <label for="plistLines" class="plist-lines">One per line, up to 50: a date, or a date and time, then an optional XRP amount
+            <textarea id="plistLines" rows="6" spellcheck="false" autocomplete="off" placeholder="2025-11-27&#10;2025-11-27 14:32, 0.25&#10;2026-03-14T09:05:00Z"></textarea></label>
+          <label for="plistZone">Times are in<select id="plistZone"><option value="local">Your time zone</option><option value="utc">UTC</option></select></label>
+          <label for="plistEx">Exchange<select id="plistEx"><option value="CB">Coinbase</option><option value="BN">Binance (USDT)</option><option value="KR">Kraken</option></select></label>
+          <button type="submit" class="action-btn">Look up</button>
+        </form>
+        <div class="tm-out plist-out" id="plistOut" aria-live="polite"><p class="tm-msg">A time gets its one-minute XRP price, a date alone the UTC day's close, from the exchange you pick. A time with Z or an offset (+01:00) is read as written. Nothing is sent anywhere but the exchange's public price API.</p></div>
+        <p class="plist-save" id="plistSave" hidden><button type="button" class="action-btn" id="plistCsv"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#download"/></svg>Download CSV</button></p>
+        </div>
+      </details>
+      <details class="fold" data-lazy-script="/assets/moves.min.js?v=8662d865bc">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#calendar"/></svg><h3 id="moves-h">XRP price by hour: when does it usually move?</h3></summary>
+        <div class="fold-in">
+      <p class="tool-how"><strong>How to read it:</strong> taller bars are hours when XRP has moved more in recent weeks. The hours are in your time zone.</p>
+      <div class="tm-out moves-out" id="movesOut"><p class="tm-msg">XRP's hourly moves load here.</p></div>
+        </div>
+      </details>
+      <details class="fold claim" id="claim" data-lazy-script="/assets/claim-box.min.js?v=22faa59066" data-core="/assets/claim.min.js?v=06d09e65cf" data-sym="XRP">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#check"/></svg><h3 id="claim-h">Fact-check a claim about the XRP price</h3></summary>
+        <div class="fold-in">
+      <form class="tm-form claim-form" id="claimForm">
+        <label for="claimText">Claim about a past price move<input id="claimText" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="For example: XRP is up 50% this year" required /></label>
+        <button type="submit" class="action-btn">Check</button>
+      </form>
+      <div class="claim-out" id="claimOut" aria-live="polite">
+        <p class="claim-verdict" id="claimVerdict" hidden></p>
+        <p class="tm-line claim-read" id="claimRead">You can also try “XRP never fell 30% in the last 90 days”. The answer is True, False or Depends on the start date, from stored daily closes (UTC).</p>
+        <table class="history-table claim-table" id="claimTable" hidden><caption class="sr-only">Closes the answer uses</caption><tbody>
+          <tr><th scope="row">Start close</th><td id="claimStart">—</td></tr>
+          <tr><th scope="row">End close</th><td id="claimEnd">—</td></tr>
+          <tr><th scope="row" id="claimMetricName">Change</th><td id="claimMetric">—</td></tr>
+          <tr><th scope="row">Source</th><td id="claimSource">—</td></tr>
+        </tbody></table>
+        <p class="tm-line claim-range" id="claimRange" hidden></p>
+      </div>
+      <p class="disclaimer">Past daily closes only, read by fixed rules, not AI. Not checked: events such as halvings, price levels, comparisons between coins, other currencies.</p>
+        </div>
+      </details>
     </section>
 
     <nav class="page-section" aria-labelledby="rel-h">
@@ -475,22 +522,6 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/avax/">AVAX <span>Avalanche</span></a>
       </div>
       <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>
-      <h3>Similar market cap</h3>
-      <div class="related-list">
-          <a href="/coin/usdt/">USDT <span>Tether</span></a>
-          <a href="/coin/usdc/">USDC <span>USD Coin</span></a>
-          <a href="/coin/bnb/">BNB <span>BNB</span></a>
-          <a href="/coin/sol/">SOL <span>Solana</span></a>
-          <a href="/coin/trx/">TRX <span>TRON</span></a>
-          <a href="/coin/hype/">HYPE <span>Hyperliquid</span></a>
-      </div>
-      <h3>More top coins</h3>
-      <div class="related-list">
-          <a href="/coin/zec/">ZEC <span>Zcash</span></a>
-          <a href="/coin/link/">LINK <span>Chainlink</span></a>
-          <a href="/coin/ada/">ADA <span>Cardano</span></a>
-          <a href="/coin/dai/">DAI <span>Dai</span></a>
-      </div>
       <h3>Compare XRP</h3>
       <div class="related-list">
           <a href="/compare/btc-vs-xrp/">vs BTC <span>Bitcoin</span></a>
@@ -499,6 +530,30 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/compare/xrp-vs-xlm/">vs XLM <span>Stellar</span></a>
           <a href="/compare/xrp-vs-ada/">vs ADA <span>Cardano</span></a>
       </div>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="near-h">Similar market cap</h3></summary>
+        <div class="fold-in">
+      <div class="related-list">
+          <a href="/coin/usdt/">USDT <span>Tether</span></a>
+          <a href="/coin/usdc/">USDC <span>USD Coin</span></a>
+          <a href="/coin/bnb/">BNB <span>BNB</span></a>
+          <a href="/coin/sol/">SOL <span>Solana</span></a>
+          <a href="/coin/trx/">TRX <span>TRON</span></a>
+          <a href="/coin/hype/">HYPE <span>Hyperliquid</span></a>
+      </div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#prices"/></svg><h3 id="top-h">More top coins</h3></summary>
+        <div class="fold-in">
+      <div class="related-list">
+          <a href="/coin/zec/">ZEC <span>Zcash</span></a>
+          <a href="/coin/link/">LINK <span>Chainlink</span></a>
+          <a href="/coin/ada/">ADA <span>Cardano</span></a>
+          <a href="/coin/dai/">DAI <span>Dai</span></a>
+      </div>
+        </div>
+      </details>
     </nav>
   </main>
 

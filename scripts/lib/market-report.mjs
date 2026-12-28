@@ -6,6 +6,7 @@
 // there are no headlines and no AI text. Past weeks' summaries are kept in content/market-reports.json
 // (newest first, at most KEEP weeks) so the feed and the page's archive can list them. Re-running the build
 // on the same stats rewrites the same entry, so the output stays deterministic.
+import { fold, jumpNav } from "./fold.mjs";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { ROOT } from "./registry.mjs";
 import { median } from "./median.mjs";
@@ -172,6 +173,7 @@ export function buildMarketReport(h) {
   const moved = v => `${v >= 0 ? "rose" : "fell"} ${Math.abs(v).toFixed(1)}%`;
   const pageUrl = `${SITE}/market/`, feedUrl = `${SITE}/market/feed.xml`;
 
+  const pct1 = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
   // The summary sentences, shared by the page and the feed. `link` decides whether coin names are links.
   function summary(x, link) {
     const nm = sym => link ? coinLink(sym) : esc(name(sym));
@@ -220,11 +222,11 @@ export function buildMarketReport(h) {
           ${syms.map(sym => `<a href="/coin/${slug(sym)}/">${esc(sym)} <span>${esc(name(sym))}</span></a>`).join("\n          ")}
       </div>`
     : `<p><strong>${label}:</strong> none this week.</p>`;
-  const archive = weeks.slice(1).map(x => `<li id="week-${x.week}"><strong>Week to ${longDate(x.week)}.</strong> ${summary(x, false)}</li>`).join("\n        ");
+  const archive = weeks.slice(1).map(x => fold({ box: `week-${x.week}`, icon: "calendar", plain: true,
+    title: `Week to ${longDate(x.week)}: ${x.btc !== null ? `Bitcoin ${pct1(x.btc)}, ` : ""}${x.up} coins up, ${x.down} down`, body: `          <p>${summary(x, false)}</p>` })).join("\n      ");
 
   // Year rankings (see computeBoards). Each table has its own id so people can link straight to it.
   const b = computeBoards({ coins, stats, week: w.week });
-  const pct1 = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
   // Plain links, no logos: seven tables of logo cells would push the page past its HTML budget.
   const coinCell = c => `<td class="col-left"><a href="/coin/${slug(c.sym)}/">${esc(name(c.sym))}</a> <span class="muted">${esc(c.sym)}</span></td>`;
   const board = (id, caption, heads, arr, cells) => `<div class="table-wrap">
@@ -258,17 +260,17 @@ ${boardSection("nearest-high", "Closest to their 52-week high", "The coins whose
   board("nearest-high", "Coins closest to their 52-week high", [["Below high"], ["52-week high", true], ["1 year"]], b.nearest,
     r => [[pill(r.below)], [`${usd(r.st.high52w)}<br><span class="muted">${longDate(r.st.high52wDate)}</span>`, true], [pill(r.st.change1y)]]))}
 ${b.fall.length ? boardSection("largest-fall", "Largest fall within the year", "The biggest drop from one daily close to a later, lower daily close within the past 52 weeks, and when it happened.",
-  board("largest-fall", "Coins with the largest fall between daily closes within the year", [["Largest fall"], ["From", true], ["To", true]], b.fall,
-    r => [[pill(r.st.maxDrawdown1y)], [longDate(r.st.maxDrawdownFrom), true], [longDate(r.st.maxDrawdownTo), true]])) : ""}
+  fold({ icon: "table", plain: true, title: `Show the ${b.fall.length} coins`, body: board("largest-fall", "Coins with the largest fall between daily closes within the year", [["Largest fall"], ["From", true], ["To", true]], b.fall,
+    r => [[pill(r.st.maxDrawdown1y)], [longDate(r.st.maxDrawdownFrom), true], [longDate(r.st.maxDrawdownTo), true]]) })) : ""}
 ${b.independent.length ? boardSection("least-tied-to-bitcoin", "Least tied to Bitcoin", `Correlation of each coin's daily moves with Bitcoin's over the last 90 days: 1 means moving in step, 0 means no link. The median of the ${b.corrCount} coins is ${corrText(b.medCorr)}. These are the lowest.`,
-  board("least-tied-to-bitcoin", "Coins whose daily moves had the lowest 90-day correlation with Bitcoin", [["Correlation"], ["30d", true]], b.independent,
-    r => [[corrText(r.st.corrBtc90d)], [pill(r.st.change30d), true]])) : ""}
+  fold({ icon: "table", plain: true, title: `Show the ${b.independent.length} coins`, body: board("least-tied-to-bitcoin", "Coins whose daily moves had the lowest 90-day correlation with Bitcoin", [["Correlation"], ["30d", true]], b.independent,
+    r => [[corrText(r.st.corrBtc90d)], [pill(r.st.change30d), true]]) })) : ""}
 ${b.calm.length ? boardSection("calmest", "Calmest and wildest over 30 days", `Volatility shows how widely a price swings: lower means steadier. These are the daily moves of ${b.volCount} coins over the last 30 days, scaled to a full year. The calmest ten come first, then the wildest ten.`,
-  board("calmest", "The ten coins with the lowest 30-day volatility", [["Volatility"], ["30d", true]], b.calm, r => [[`${r.st.volatility30d.toFixed(1)}%`], [pill(r.st.change30d), true]]) + "\n      " +
-  board("wildest", "The ten coins with the highest 30-day volatility", [["Volatility"], ["30d", true]], b.wild, r => [[`${r.st.volatility30d.toFixed(1)}%`], [pill(r.st.change30d), true]])) : ""}
+  fold({ icon: "table", plain: true, title: `Show the ${b.calm.length} calmest and ${b.wild.length} wildest`, body: board("calmest", "The ten coins with the lowest 30-day volatility", [["Volatility"], ["30d", true]], b.calm, r => [[`${r.st.volatility30d.toFixed(1)}%`], [pill(r.st.change30d), true]]) + "\n      " +
+  board("wildest", "The ten coins with the highest 30-day volatility", [["Volatility"], ["30d", true]], b.wild, r => [[`${r.st.volatility30d.toFixed(1)}%`], [pill(r.st.change30d), true]]) })) : ""}
 ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How far each US-dollar stablecoin's daily close strayed from $1.00 over the past 52 weeks, widest first.",
-  board("stablecoin-pegs", "Lowest and highest daily close of each stablecoin over 52 weeks and the widest move away from one dollar", [["Lowest close"], ["Highest close"], ["Widest from $1"]], b.stable,
-    r => [[`${usd(r.st.low52w)}<br><span class="muted">${shortDate(r.st.low52wDate)}</span>`], [`${usd(r.st.high52w)}<br><span class="muted">${shortDate(r.st.high52wDate)}</span>`], [`${r.dev.toFixed(2)}%`]])) : ""}`;
+  fold({ icon: "table", plain: true, title: `Show the ${b.stable.length} stablecoins`, body: board("stablecoin-pegs", "Lowest and highest daily close of each stablecoin over 52 weeks and the widest move away from one dollar", [["Lowest close"], ["Highest close"], ["Widest from $1"]], b.stable,
+    r => [[`${usd(r.st.low52w)}<br><span class="muted">${shortDate(r.st.low52wDate)}</span>`], [`${usd(r.st.high52w)}<br><span class="muted">${shortDate(r.st.high52wDate)}</span>`], [`${r.dev.toFixed(2)}%`]]) })) : ""}`;
 
   // Calendar year so far (see computeYear): the dated sentences writers quote in year-end round-ups.
   const y = computeYear({ coins, sectors, week: w.week });
@@ -330,6 +332,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
   <link rel="stylesheet" href="/assets/app.css" />
   <script src="/assets/coins.js" defer></script>
   <script src="/assets/app.js" defer></script>
+  <script src="/assets/lazy.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body data-page="market">
@@ -341,7 +344,10 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
     <section class="hero" aria-labelledby="market-h" id="week-${w.week}">
       <h1 id="market-h" class="hero-title">Weekly crypto market report: gainers and losers this week</h1>
       <p class="disclaimer">Week to <time datetime="${w.week}">${longDate(w.week)}</time> · Compiled by CryptoPriceTicker.com from exchange daily closes · <a href="/about/">How the data is collected</a></p>
-      <p class="hero-sub">${summary(w, true)}</p>
+      <div class="stat-grid">
+        ${[["Bitcoin, 7 days", w.btc], ["Ethereum, 7 days", w.eth], ["Typical coin (median)", w.median]].filter(t => t[1] !== null).map(([label, v]) => `<div class="metric-box"><div class="metric-label">${label}</div><div class="metric-val"><span class="chg-pill ${pctClass(v)}">${pctText(v)}</span></div></div>`).join("\n        ")}
+        <div class="metric-box"><div class="metric-label">Coins up / down</div><div class="metric-val">${w.up} / ${w.down}</div></div>
+      </div>
       <p class="hero-actions"><a class="action-btn btn-accent" href="/">${ico("prices")}Live prices</a> <a class="action-btn" href="#year">${ico("report")}Year rankings</a></p>
       <details class="feed-sub">
         <summary class="action-btn">${ico("report")}Get this report every week</summary>
@@ -353,6 +359,8 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
       </details>
     </section>
 
+    ${jumpNav([["up-h", "Gainers"], ["down-h", "Losers"], ["sectors-h", "Sectors"], ["ext-h", "52-week highs and lows"], ...(y ? [["year-to-date", y.full ? `The year ${y.yr}` : `${y.yr} so far`]] : []), ...(b.yearCount ? [["year", "Year rankings"]] : []), ...(archive ? [["past-h", "Past weeks"]] : [])])}
+
     <section class="page-section" aria-labelledby="up-h">
       <h2 id="up-h">${w.gainers.every(g => g[1] > 0) ? "Top crypto gainers this week" : "Best crypto performers this week (7-day change)"}</h2>
       ${moverTable("risers", "The ten coins with the largest 7-day change, excluding stablecoins", w.gainers)}
@@ -361,6 +369,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
     <section class="page-section" aria-labelledby="down-h">
       <h2 id="down-h">${w.losers.every(l => l[1] < 0) ? "Biggest crypto losers this week" : "Worst crypto performers this week (7-day change)"}</h2>
       ${moverTable("fallers", "The ten coins with the biggest 7-day falls (or smallest gains), excluding stablecoins", w.losers)}
+      <p class="prose">${summary(w, true)}</p>
     </section>
 
     <section class="page-section" aria-labelledby="sectors-h">
@@ -380,9 +389,7 @@ ${boards}
 ${archive ? `
     <section class="page-section prose" aria-labelledby="past-h">
       <h2 id="past-h">Earlier weekly crypto reports</h2>
-      <ul>
-        ${archive}
-      </ul>
+      ${archive}
     </section>
 ` : ""}
     <section class="page-section prose" aria-labelledby="how-h">

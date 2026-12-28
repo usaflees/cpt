@@ -168,9 +168,11 @@
   }
   function stop() { running = false; gen++; clearInterval(sampler); ctrls.forEach(x => x.abort()); }
   // Paused prices: a box that has its figures keeps them, and starts again on "Resume".
-  const back = () => { if (seen && !document.hidden && !(api.still() && box.querySelector("td"))) start(); };
+  const back = () => { if (seen && !document.hidden && (!fold || fold.open) && !(api.still() && box.querySelector("td"))) start(); };
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else back(); });
   document.addEventListener("cpt-still", back);
+  const fold = box.closest("details"); // closed again: no streams for a box nobody sees
+  if (fold) fold.addEventListener("toggle", () => (fold.open ? back() : stop()));
   const go = () => { seen = true; if (!document.hidden) start(); };
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "300px" });
