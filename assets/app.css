@@ -951,7 +951,7 @@ img.brand-logo.pulse-down.alt { animation-name: logoDown2; }
 .col-spark svg { display: block; margin: 0 auto; }
 .col-bag { display: none; }
 .show-bag .col-bag { display: table-cell; }
-.empty-row { padding: 28px !important; color: var(--text-muted); font-family: var(--font-sans) !important; white-space: normal !important; }
+#cryptoTable .empty-row { grid-column: 1 / -1; padding: 28px !important; color: var(--text-muted); font-family: var(--font-sans); text-align: center; white-space: normal; }
 .table-footer { border: 0; background: none; padding: 12px 2px; }
 @media (max-width: 1100px) { .hide-tablet { display: none; } }
 
@@ -1827,9 +1827,7 @@ html { scroll-padding-top: 76px; }
   }
   .action-btn:active, .chip:active, .seg-btn:active, .theme-btn:active { transform: scale(.96); transition-duration: .06s; }
 
-  /* Feature tiles rise in one after another on load, lift on hover and give on press. */
-  .feat-grid > li { animation: feat-in .6s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms + 60ms); }
-  @keyframes feat-in { from { transform: translateY(14px) scale(.97); } }
+  /* Feature tiles lift on hover and give on press. */
   @media (hover: hover) {
     .feat:hover { transform: translateY(-3px); }
     .feat:hover .feat-ico { transform: rotate(-8deg) scale(1.1); }
@@ -1937,6 +1935,9 @@ body:has(.menu-pop[open]) .consent-bar { visibility: hidden; } /* it would cover
 .alert-row > .action-btn { min-height: 44px; align-self: end; }
 .alert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .alert-list li:not(.muted) { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 6px 6px 12px; border: 1px solid var(--border); border-radius: 10px; }
+.alert-fold { margin-top: 6px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; }
+.alert-fold[open] { padding-bottom: 12px; }
+.alert-fold > summary { padding: 11px 0; font-weight: 600; cursor: pointer; }
 .feats h2 { margin: 0; font-size: 1.125rem; }
 .feats h3 { margin: 16px 0 8px; font-size: .9375rem; }
 button.feat { width: 100%; font: inherit; text-align: left; cursor: pointer; }
@@ -1945,6 +1946,13 @@ button.feat { width: 100%; font: inherit; text-align: left; cursor: pointer; }
   .alert-grid { grid-template-columns: minmax(0, 1fr); }
   .alert-row > .action-btn { flex: 1 1 auto; justify-content: center; }
   html [data-action="pip"], [data-action="toggle-pin"] { display: none; } /* both need a computer */
-  .feat-grid { gap: 6px; }
-  .feat { padding: 10px 12px; gap: 0 12px; }
+  .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .feat { align-items: center; padding: 10px; gap: 4px 7px; }
+  .feat-ico { grid-row: auto; width: 20px; height: 20px; background: none; font-size: 1.125rem; }
+  .feat strong { font-size: .8125rem; }
+  .feat-txt { grid-column: 1 / -1; font-size: .75rem; line-height: 1.35; }
+  .topbar .search-box input, .topbar .search-box input:focus { padding: 7px 6px 7px 34px; font-size: 1rem; } /* under 16px an iPhone zooms the page in */
+  .topbar .search-box input::placeholder { font-size: .875rem; }
+  .search-box input:placeholder-shown::-webkit-search-cancel-button { display: none; } /* it keeps its room even when empty */
+  .live-pop > summary { padding: 0 7px; }
 }

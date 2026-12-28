@@ -8,33 +8,33 @@ export const ico = name => `<svg class="ico" aria-hidden="true"><use href="/asse
 
 // Pages of the site, in menu order: [path, icon, menu label, tools-section line].
 const PAGES = [
-  ["/heatmap/", "heatmap", "Market heatmap", "The whole market at a glance. Bigger box, bigger coin; green is up. Tap a box to open the coin."],
-  ["/market/", "report", "Weekly report", "What rose, what fell and which sectors led, every Monday. Follow it by feed."],
-  ["/compare/", "compare", "Compare coins", "Two coins side by side: returns, size and how widely each one swings."],
-  ["/race/", "race", "Coin Race", "Pick up to six coins and a start time, then watch who gains most. Share the link."],
-  ["/convert/", "convert", "Converter", "Any coin to any coin or 20 currencies. Type on either side."],
-  ["/widgets/", "widget", "Website widget", "Put live prices on your own site: pick coins, copy the HTML."]
+  ["/heatmap/", "heatmap", "Market heatmap", "See the whole market. Tap a box to open it."],
+  ["/market/", "report", "Weekly report", "Every Monday: what rose, fell and led."],
+  ["/compare/", "compare", "Compare coins", "Pick two coins to see which did better."],
+  ["/race/", "race", "Coin Race", "Pick up to six coins and watch who gains."],
+  ["/convert/", "convert", "Converter", "Type an amount in any coin or currency."],
+  ["/widgets/", "widget", "Website widget", "Pick coins, copy the HTML to your site."]
 ];
 // On the home page itself.
 const HERE = [
-  ["#gaps-h", "gap", "Exchange price gaps", "Where the same coin costs more on one exchange than another, live."],
-  ["#liqBox", "bolt", "Live liquidations", "Futures bets closed by force, as exchanges publish them. A higher Rekt score is a bigger minute."],
-  ["#bell-brief", "landmark", "Bell Brief", "The official US releases most likely to move crypto, before the NYSE opens and after it closes."],
-  ["#flash-h", "flash", "Newsflash", "Sharp moves and new 24-hour highs or lows, listed as they happen."],
-  ["#claim", "check", "Fact-check a claim", "Type “SOL is up 300% this year” and get True, False or Depends."],
-  ["#prices", "search", "Search in plain words", "Type “AI coins up 5% today” in the search box and the table shows only those."]
+  ["#gaps-h", "gap", "Exchange price gaps", "Where one coin costs more than elsewhere."],
+  ["#liqBox", "bolt", "Live liquidations", "Futures bets closed by force, live."],
+  ["#bell-brief", "landmark", "Bell Brief", "US releases that can move crypto."],
+  ["#flash-h", "flash", "Newsflash", "Sharp moves and new 24-hour highs or lows."],
+  ["#claim", "check", "Fact-check a claim", "Type a claim: True, False or Depends."],
+  ["#prices", "search", "Search in plain words", "Type “AI coins up 5% today” in the box."]
 ];
 // On every coin page: [anchor, icon, tool-bar label, tools-section name, tools-section line].
 const COIN = [
-  ["price-alert", "bell", "Price alert", "Price alert", "Under the coin's price: type a price, save, and get told when it is reached."],
-  ["ex-h", "exchange", "Exchange prices", "Exchange prices", "The coin's price on Coinbase, Binance and Kraken, and the gap between them."],
-  ["spikes-h", "spike", "Spike check", "Spike check", "Did a sudden jump happen on every exchange, or on just one?"],
-  ["flow-h", "flow", "Buyers vs sellers", "Buyers vs sellers", "Live trades, split into bought and sold. Above 50% means buyers took more."],
-  ["depth-h", "cost", "Big-order cost", "Big-order cost", "Type an order size to see how far it would push the price (slippage)."],
-  ["walls-h", "walls", "Order book", "Order book walls", "Where the biggest buy and sell orders are waiting right now."],
-  ["moves-h", "calendar", "Busy hours", "Busy hours", "The hours of the day when the coin usually moves most, in your time zone."],
-  ["moment-h", "clock", "Price at a minute", "Price at any minute", "Pick a past date and minute to see what each exchange traded at."],
-  ["tm-h", "back", "What if I’d bought", "What if I’d bought", "Pick an amount and a past date to see what it would be worth now."],
+  ["price-alert", "bell", "Price alert", "Price alert", "Type a price and get told when it's hit."],
+  ["ex-h", "exchange", "Exchange prices", "Exchange prices", "One coin on Coinbase, Binance and Kraken."],
+  ["spikes-h", "spike", "Spike check", "Spike check", "Did a jump happen on every exchange?"],
+  ["flow-h", "flow", "Buyers vs sellers", "Buyers vs sellers", "Above 50% means buyers took more."],
+  ["depth-h", "cost", "Big-order cost", "Big-order cost", "Type an order size to see its real price."],
+  ["walls-h", "walls", "Order book", "Order book walls", "Where the biggest orders are waiting."],
+  ["moves-h", "calendar", "Busy hours", "Busy hours", "The hours when a coin usually moves most."],
+  ["moment-h", "clock", "Price at a minute", "Price at any minute", "Pick a past minute to see each price."],
+  ["tm-h", "back", "What if I’d bought", "What if I’d bought", "Pick an amount and a past date."],
   ["claim-h", "check", "Fact-check", null],
   ["conv-h", "convert", "Converter", null]
 ];
@@ -54,17 +54,17 @@ const FEEDS = `
         </div>
       </details>`;
 const HOME_NOTE = `
-          <p class="pop-note"><strong id="tickCounter">0</strong> price updates • <strong id="assetCountTop">0</strong> coins • data stays in your browser</p>`;
+          <p class="pop-note"><strong id="tickCounter">0</strong> price updates • <strong id="assetCountTop">0</strong> coins • your watchlist stays in your browser</p>`;
 const CURRENCY = `
       <select class="cur-select" aria-label="Show prices in"><option value="USD">$ USD</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="CAD">C$ CAD</option><option value="AUD">A$ AUD</option><option value="JPY">¥ JPY</option><option value="INR">₹ INR</option><option value="BRL">R$ BRL</option><option value="KRW">₩ KRW</option><option value="BTC">₿ BTC</option><option value="ETH">Ξ ETH</option><option value="SOL">◎ SOL</option></select>`;
 const HOME_SEARCH = `<div class="search-box">
       <span class="search-icon" aria-hidden="true">${ico("search")}</span>
-      <input type="search" id="searchInput" placeholder="Search or filter coins…" aria-label="Search coins by name, ticker or sector, or filter them in plain words" autocomplete="off" />
+      <input type="search" id="searchInput" placeholder="Search coins" aria-label="Search coins by name, ticker or sector, or filter them in plain words" autocomplete="off" />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
     </div>`;
 const SEARCH = `<div class="search-box quick-search">
       <span class="search-icon" aria-hidden="true">${ico("search")}</span>
-      <input type="search" id="quickSearch" placeholder="Search coins…" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
+      <input type="search" id="quickSearch" placeholder="Search coins" aria-label="Search coins" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="quickResults" />
       <kbd class="search-kbd" aria-hidden="true">/</kbd>
       <ul class="quick-results" id="quickResults" role="listbox" aria-label="Matching coins" hidden></ul>
     </div>`;
@@ -137,10 +137,10 @@ export function toolsSection() {
         </ul>`;
   const btn = (attrs, icon, name, text) => `<li><button type="button" class="feat" ${attrs}><span class="feat-ico">${ico(icon)}</span><strong>${name}</strong><span class="feat-txt">${text}</span></button></li>`;
   return `<section class="feats" id="tools" aria-labelledby="feats-h">
-        <h2 id="feats-h">Free crypto tools, and how to use each one</h2>
+        <h2 id="feats-h">Free crypto tools and how to use them</h2>
         ${group("Market pages", "also in the menu", PAGES.map(([href, icon, label, text]) => card(href, icon, label, text)))}
         ${group("Live on this page", "scroll up, or tap one", [...HERE.map(([href, icon, label, text]) => card(href, icon, label, text)),
-    btn('data-action="pip"', "popout", "Pop-out ticker", "A small window of live prices that stays on top of your other windows (Chrome or Edge on a computer).")])}
+    btn('data-action="pip"', "popout", "Pop-out ticker", "Live prices on top of your other windows.")])}
         ${group("On every coin's page", "tap one to see it on Bitcoin's", COIN.filter(x => x[3]).map(([id, icon, , name, text]) => card(`/coin/btc/#${id}`, icon, name, text)))}
       </section>`;
 }

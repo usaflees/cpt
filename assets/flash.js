@@ -158,7 +158,8 @@
       rule = { pct: +form.elements.maPct.value || 0, mins: +form.elements.maMins.value || 15, scope: form.elements.maScope.value === "all" ? "all" : "watch" };
       store.set("cpt_movealert", rule);
       const st = $("moveAlertStatus");
-      if (st) st.textContent = rule.pct ? `On: ${rule.pct}% within ${rule.mins} min, ${rule.scope === "all" ? "every coin" : "your watchlist"}. Works while the home page is open in a tab or the pop-out.` : "Off. Pick a percentage to turn it on.";
+      if (st) st.textContent = rule.pct ? `On: ${rule.pct}% within ${rule.mins} min, ${rule.scope === "all" ? "every coin" : state.watchlist.size ? "your watchlist" : "your watchlist, which is empty: tap ☆ next to a coin"}. Works while the home page is open in a tab or the pop-out.` : "Off. Pick a percentage to turn it on.";
+      $("moveAlertOn").textContent = rule.pct ? "on" : "off";
       if (rule.pct && "Notification" in window && Notification.permission === "default") Notification.requestPermission().catch(() => {});
     });
     form.dispatchEvent(new Event("change"));
@@ -197,6 +198,7 @@
     if (!el) return;
     const t = bagTotal();
     const when = [bagRule.above && `above ${usd(bagRule.above)}`, bagRule.below && `below ${usd(bagRule.below)}`].filter(Boolean).join(" or ");
+    $("bagAlertOn").textContent = when ? "on" : "off";
     el.textContent = !when ? "Off. Type an amount to turn it on." : `On: ${when}. ${t !== null ? `Now ${usd(t)}.` : Object.values(state.bag || {}).some(q => q > 0) ? "Waiting for your holdings' live prices." : "First tap ⋯ next to a coin in the price table and type how much you hold."}`;
   }
   function checkBagAlert() {
