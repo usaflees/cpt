@@ -1,5 +1,5 @@
 // Part of the QA suite (see tests/README.md). What a visitor saves on the home page, with stand-in price feeds: My bag's
-// 24-hour change against yesterday's value; two open tabs that keep each other's holdings, stars and alerts; Enter in the
+// 24-hour change against yesterday's value; an alert that fires both ways; two open tabs that keep each other's holdings, stars and alerts; Enter in the
 // alert box; a question before "Clear holdings"; a plain message when the browser can't store; and coins outside the
 // site's list that come back after a reload. Usage: node tests/saved.cjs [base-url]
 const { chromium } = require('playwright');
@@ -29,6 +29,16 @@ const check = (ok, msg) => { if (!ok) issues.push(msg); };
       f.BN('BTC', 75000, 50, { vol: 9e10 });
       await p.waitForFunction(() => /\+/.test(document.getElementById('bagPnlVal').textContent), null, { timeout: 8000 }).catch(() => {});
       check(await p.textContent('#bagPnlVal') === '+$25,000.00 (+50.00%)', `My bag's 24 h gain: ${await p.textContent('#bagPnlVal')}`);
+      await ctx.close();
+    }
+    { // an alert fires when the price reaches it from below or from above, once, and not before
+      const { ctx, f, tab } = await open(), p = await tab(), left = async () => JSON.stringify(await saved(p, 'cpt_alerts')), fired = n => p.waitForFunction(k => (document.body.innerText.match(/BTC crossed/g) || []).length >= k, n, { timeout: 5000 }).then(() => true, () => false);
+      f.BN('BTC', 50000, 0); await p.waitForTimeout(300);
+      await alertAt(p, 'BTC', 50100); f.BN('BTC', 50050, 0.1); await p.waitForTimeout(400);
+      check(await left() === '{"BTC":50100}', `alert before the price reached it: ${await left()}`);
+      f.BN('BTC', 50200, 0.4); check(await fired(1) && await left() === '{}', 'no alert when the price rose through it');
+      await alertAt(p, 'BTC', 50150); f.BN('BTC', 50100, 0.2); await p.waitForTimeout(500);
+      check(await left() === '{}', 'no alert when the price fell through it');
       await ctx.close();
     }
     { // two tabs: each edit keeps the other's
