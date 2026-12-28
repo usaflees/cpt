@@ -2,7 +2,8 @@
 //   compare/index.html           hub listing every pair
 //   compare/<a>-vs-<b>/index.html one page per pair in content/compare-pairs.json
 // Every figure comes from assets/coins.js and content/coin-stats.json (weekly data refresh),
-// so the pages are rebuilt with the rest of the site and contain no hand-written prose.
+// so the pages are rebuilt with the rest of the site. The "What is the difference" section is hand-written
+// (content/compare-notes.json, checked against content/coin-profiles.json); a pair without notes just skips it.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { ROOT } from "./registry.mjs";
 
@@ -26,9 +27,20 @@ export function loadComparePairs(coins) {
   });
 }
 
+// { <slug>: [paragraphs] } plus the date they were checked. A note for a pair that no longer exists stops the build.
+function loadCompareNotes(pairs) {
+  const path = ROOT + "content/compare-notes.json";
+  if (!existsSync(path)) return { pairs: {} };
+  const notes = JSON.parse(readFileSync(path, "utf8"));
+  const stray = Object.keys(notes.pairs).filter(s => !pairs.some(p => p.slug === s));
+  if (stray.length) throw new Error(`content/compare-notes.json: no such pair: ${stray.join(", ")}`);
+  return notes;
+}
+
 // h: helpers and data from build-coin-pages.mjs (one source for formatting and the page chrome).
 export function comparePages(pairs, h) {
-  const { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, sectorNames } = h;
+  const { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, sectorNames, profiles, textUpdated } = h;
+  const notes = loadCompareNotes(pairs);
   const pageUrl = p => `${SITE}/compare/${p.slug}/`;
   const hubUrl = `${SITE}/compare/`;
   const mcap = c => c.price * c.supply * 1e6;
@@ -57,8 +69,10 @@ export function comparePages(pairs, h) {
     }
     if (sa.change1y != null && sb.change1y != null) {
       const gap = sa.change1y - sb.change1y;
-      out.push(`Over the past year ${na} ${rose(sa.change1y)} ${pts(sa.change1y)}% and ${nb} ${rose(sb.change1y)} ${pts(sb.change1y)}%, a gap of ${pts(gap)} percentage points in ${gap >= 0 ? na : nb}'s favour.`);
+      out.push(`Over the past year ${na} ${rose(sa.change1y)} ${pts(sa.change1y)}% and ${nb} ${rose(sb.change1y)} ${pts(sb.change1y)}%, a gap of ${pts(gap)} percentage points in ${gap >= 0 ? na : nb}'s favor.`);
     }
+    if (sa.change30d != null && sb.change30d != null)
+      out.push(`In the 30 days to ${longDate(asOfOf(sa, sb))} ${na} ${rose(sa.change30d)} ${pts(sa.change30d)}% and ${nb} ${rose(sb.change30d)} ${pts(sb.change30d)}%.`);
     // Two short paragraphs: size and returns first, then risk (volatility, falls, distance from the high, correlation).
     const risk = [];
     const [hi, lo] = sa.volatility30d >= sb.volatility30d ? [[na, sa], [nb, sb]] : [[nb, sb], [na, sa]];
@@ -71,6 +85,9 @@ export function comparePages(pairs, h) {
     if (months.length >= 3) {
       const wins = months.filter(m => m.ca > m.cb).length;
       out.push(`In ${wins} of the last ${months.length} complete months, ${na} did better than ${nb}.`);
+      const worst = k => months.reduce((w, m) => (m[k] < w[k] ? m : w));
+      const wa = worst("ca"), wb = worst("cb");
+      risk.push(`${na}'s worst month in that time was ${monthName(wa.month)} (${pctText(wa.ca)}) and ${nb}'s was ${monthName(wb.month)} (${pctText(wb.cb)}).`);
     }
     const corr = (c, s) => (c.sym === "BTC" ? null : typeof s.corrBtc90d === "number" ? s.corrBtc90d : null);
     if (a.sym === "BTC" || b.sym === "BTC") {
@@ -139,6 +156,26 @@ ${body}
 
   const pairLinks = list => list.map(p => `<a href="/compare/${p.slug}/">${esc(p.a.sym)} vs ${esc(p.b.sym)} <span>${esc(shortName(p.a))} vs ${esc(shortName(p.b))}</span></a>`).join("\n          ");
 
+  // What sets the two apart, in words, with each one's launch, network and supply rule from the coin profiles.
+  function differenceSection(p) {
+    const text = notes.pairs[p.slug];
+    if (!text) return "";
+    const fact = c => {
+      const x = profiles.coins[c.sym];
+      return x ? `\n        <li><strong>${esc(shortName(c))}.</strong> ${[["Launch", x.launched], ["Network", x.network], ["Supply", x.supply]].filter(f => f[1]).map(([k, v]) => `${k}: ${esc(v)}.`).join(" ")}</li>` : "";
+    };
+    const link = c => `<a href="/coin/${c.sym.toLowerCase()}/#about">${esc(shortName(c))}</a>`;
+    return `
+    <section class="page-section prose" aria-labelledby="diff-h">
+      <h2 id="diff-h">What is the difference between ${esc(shortName(p.a))} and ${esc(shortName(p.b))}?</h2>
+      ${text.map(t => `<p>${esc(t)}</p>`).join("\n      ")}
+      <ul class="key-facts">${fact(p.a)}${fact(p.b)}
+      </ul>
+      <p class="disclaimer">Checked on ${longDate(notes.checked)}. The sources are on the ${link(p.a)} and ${link(p.b)} pages.</p>
+    </section>
+`;
+  }
+
   function pairPage(p) {
     const { a, b } = p;
     const sa = stats[a.sym], sb = stats[b.sym];
@@ -193,14 +230,16 @@ ${body}
       row("Sector", sectorText(a), sectorText(b))
     ].join("\n            ");
     const months = commonMonths(sa, sb).slice().reverse();
-    const better = m => (m.ca == null || m.cb == null ? "—" : m.ca > m.cb ? A : m.cb > m.ca ? B : "Tie");
+    // A stablecoin that "did better" only drifted further from its peg, so that pair says which close was nearer $1.00.
+    const off = v => Math.abs(v - 1);
+    const better = m => (stablePair ? (off(m.a) === off(m.b) ? "Tie" : off(m.a) < off(m.b) ? A : B) : m.ca == null || m.cb == null ? "—" : m.ca > m.cb ? A : m.cb > m.ca ? B : "Tie");
     // data-label: on phones each month becomes a small card (month and winner, the two closes, the rate) with these labels.
-    const monthRows = months.map(m => `<tr><td class="col-left">${monthName(m.month)}</td><td data-label="${A} close">${usd(m.a)}</td><td data-label="${B} close">${usd(m.b)}</td><td data-label="Rate">${ratio(a, m.a, b, m.b)}</td><td data-label="Better">${better(m)}</td></tr>`).join("\n          ");
+    const monthRows = months.map(m => `<tr><td class="col-left">${monthName(m.month)}</td><td data-label="${A} close">${usd(m.a)}</td><td data-label="${B} close">${usd(m.b)}</td><td data-label="Rate">${ratio(a, m.a, b, m.b)}</td><td data-label="${stablePair ? "Closer to $1" : "Better"}">${better(m)}</td></tr>`).join("\n          ");
     const others = pairs.filter(o => o !== p && (o.a === a || o.b === a || o.a === b || o.b === b));
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "WebPage", "@id": pageUrl(p), url: pageUrl(p), name: title, description, dateModified: updated, isPartOf: { "@id": `${SITE}/#website` },
+        { "@type": "WebPage", "@id": pageUrl(p), url: pageUrl(p), name: title, description, dateModified: textUpdated, isPartOf: { "@id": `${SITE}/#website` },
           about: [{ "@type": "Thing", name: a.name, alternateName: a.sym }, { "@type": "Thing", name: b.name, alternateName: b.sym }] },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Live crypto prices", item: `${SITE}/` },
@@ -216,6 +255,7 @@ ${body}
       <p class="hero-actions"><a class="action-btn btn-accent" href="/coin/${a.sym.toLowerCase()}/">⚡ Live ${A} price</a> <a class="action-btn btn-accent" href="/coin/${b.sym.toLowerCase()}/">⚡ Live ${B} price</a> <a class="action-btn" href="/convert/?from=${a.sym.toLowerCase()}&amp;to=${b.sym.toLowerCase()}">🔁 Convert ${A} to ${B}</a></p>
     </section>
 
+${differenceSection(p)}
     <section class="page-section" aria-labelledby="sum-h">
       <h2 id="sum-h">${!sa || !sb || (!stablePair && (sa.change1y == null || sb.change1y == null)) ? `${A} vs ${B}: what the numbers show` : stablePair ? `${A} vs ${B}: which held its peg more closely?` : `Which performed better over 1 year: ${esc(na)} or ${esc(nb)}?`}</h2>
       <p class="prose">${summary(a, b, sa, sb)}</p>
@@ -240,14 +280,14 @@ ${months.length ? `
       <h2 id="mon-h">${A} and ${B} monthly closing prices</h2>
       <div class="table-wrap">
         <table class="history-table month-table">
-          <caption class="sr-only">Month-end closing prices of ${esc(na)} and ${esc(nb)} in USD, the exchange rate between them, and which did better that month</caption>
-          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">${A} close</th><th scope="col">${B} close</th><th scope="col">Rate</th><th scope="col">Better month</th></tr></thead>
+          <caption class="sr-only">Month-end closing prices of ${esc(na)} and ${esc(nb)} in USD, the exchange rate between them, and which ${stablePair ? "closed nearer $1.00" : "did better that month"}</caption>
+          <thead><tr><th scope="col" class="col-left">Month</th><th scope="col">${A} close</th><th scope="col">${B} close</th><th scope="col">Rate</th><th scope="col">${stablePair ? "Closer to $1.00" : "Better month"}</th></tr></thead>
           <tbody>
           ${monthRows}
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">“Better month” compares each coin's change over that calendar month; the latest month may still be running.</p>
+      <p class="disclaimer" style="margin-top:8px">${stablePair ? "“Closer to $1.00” compares the two month-end closes before rounding; the latest month may still be running." : `“Better month” compares each coin's change over that calendar month; the latest month may still be running.`}</p>
     </section>
 ` : ""}
     <nav class="page-section" aria-labelledby="more-h">
@@ -285,14 +325,14 @@ ${months.length ? `
     const gaps = pairs.filter(p => !isStable(p.a) && stats[p.a.sym]?.change1y != null && stats[p.b.sym]?.change1y != null)
       .map(p => { const ca = stats[p.a.sym].change1y, cb = stats[p.b.sym].change1y; return { p, gap: Math.abs(ca - cb), lead: ca >= cb ? p.a : p.b }; })
       .sort((x, y) => y.gap - x.gap);
-    const gapText = g => `${esc(shortName(g.p.a))} vs ${esc(shortName(g.p.b))} (${pts(g.gap)} points, in ${esc(shortName(g.lead))}'s favour)`;
+    const gapText = g => `${esc(shortName(g.p.a))} vs ${esc(shortName(g.p.b))} (${pts(g.gap)} points, in ${esc(shortName(g.lead))}'s favor)`;
     const withBtc = gaps.filter(g => g.p.a.sym === "BTC" || g.p.b.sym === "BTC"), btcAhead = withBtc.filter(g => g.lead.sym === "BTC").length;
     const btcText = !withBtc.length ? "" : btcAhead === withBtc.length ? `Bitcoin did better than the other coin in all ${withBtc.length} pairs that include it.` : `Bitcoin did better in ${btcAhead} of the ${withBtc.length} pairs that include it.`;
     const hubSummary = gaps.length >= 2 ? `<p class="prose">Over the past year, the widest performance gap among these pairs was ${gapText(gaps[0])} and the narrowest was ${gapText(gaps[gaps.length - 1])}. ${btcText}</p>` : "";
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "CollectionPage", "@id": hubUrl, url: hubUrl, name: title, description, dateModified: updated, isPartOf: { "@id": `${SITE}/#website` } },
+        { "@type": "CollectionPage", "@id": hubUrl, url: hubUrl, name: title, description, dateModified: textUpdated, isPartOf: { "@id": `${SITE}/#website` } },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Live crypto prices", item: `${SITE}/` },
           { "@type": "ListItem", position: 2, name: "Coin comparisons", item: hubUrl }

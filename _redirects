@@ -252,8 +252,6 @@
 /coin/raydium/ /coin/ray/ 301
 /coin/RAY /coin/ray/ 301
 /coin/RAY/ /coin/ray/ 301
-/coin/aerodrome-finance /coin/aero/ 301
-/coin/aerodrome-finance/ /coin/aero/ 301
 /coin/AERO /coin/aero/ 301
 /coin/AERO/ /coin/aero/ 301
 /coin/world /coin/wld/ 301
@@ -404,8 +402,8 @@
 /coin/WLFI/ /coin/wlfi/ 301
 /coin/MORPHO /coin/morpho/ 301
 /coin/MORPHO/ /coin/morpho/ 301
-/coin/pancakeswap /coin/cake/ 301
-/coin/pancakeswap/ /coin/cake/ 301
+/coin/pancake /coin/cake/ 301
+/coin/pancake/ /coin/cake/ 301
 /coin/CAKE /coin/cake/ 301
 /coin/CAKE/ /coin/cake/ 301
 /coin/pax-gold /coin/paxg/ 301
@@ -656,8 +654,6 @@
 /en/currencies/raydium/ /coin/ray/ 301
 /en/currencies/ray /coin/ray/ 301
 /en/currencies/ray/ /coin/ray/ 301
-/en/currencies/aerodrome-finance /coin/aero/ 301
-/en/currencies/aerodrome-finance/ /coin/aero/ 301
 /en/currencies/aero /coin/aero/ 301
 /en/currencies/aero/ /coin/aero/ 301
 /en/currencies/world /coin/wld/ 301
@@ -808,8 +804,8 @@
 /en/currencies/wlfi/ /coin/wlfi/ 301
 /en/currencies/morpho /coin/morpho/ 301
 /en/currencies/morpho/ /coin/morpho/ 301
-/en/currencies/pancakeswap /coin/cake/ 301
-/en/currencies/pancakeswap/ /coin/cake/ 301
+/en/currencies/pancake /coin/cake/ 301
+/en/currencies/pancake/ /coin/cake/ 301
 /en/currencies/cake /coin/cake/ 301
 /en/currencies/cake/ /coin/cake/ 301
 /en/currencies/pax-gold /coin/paxg/ 301

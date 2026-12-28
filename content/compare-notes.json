@@ -1,0 +1,106 @@
+{
+ "_note": "What sets the two coins of each comparison page apart (content/compare-pairs.json), one entry per page slug, each item a paragraph. Written from the checked profiles in coin-profiles.json, whose sources are listed on each coin page. Facts only: no verdict on which to buy, no prices or forecasts. When a profile changes, check the pairs that use it and update 'checked'.",
+ "checked": "2026-12-28",
+ "pairs": {
+  "btc-vs-eth": [
+   "Bitcoin does one job. Its chain records payments, and its rules change rarely because users have to choose to adopt each change. Ethereum was built to run programs, so stablecoins, exchanges and lending apps live on it, and its coin, ether, pays for each step they take.",
+   "They are secured in opposite ways. Bitcoin miners spend computing power. Ethereum switched mining off in September 2022 and now relies on validators, who lock up ETH and can lose some of it for breaking the rules.",
+   "Bitcoin's reward to miners halves about every four years toward a limit of 21 million coins. Ethereum has no limit: validators receive new ETH, and part of every fee is destroyed. Burning can outweigh new coins when the chain is busy, but from January to early October 2026 it offset only about 2% of them."
+  ],
+  "btc-vs-xrp": [
+   "Nobody mines XRP. All 100 billion were created before the ledger opened in 2012, and 80 billion went to the company now called Ripple, which still had about 30.8 billion in escrow in December 2026. New bitcoin comes only from mining, and the last of it is expected around 2140.",
+   "The two networks also agree on payments differently. Bitcoin follows the chain with the most computing work behind it. A server on the XRP Ledger accepts new transactions once at least 80% of the validators it trusts agree, and by default two publishers, one of them Ripple, supply that list. If the validators can't agree, the ledger stops, as it did for about an hour in February 2025.",
+   "The US regulator's case over Ripple's XRP sales ended in August 2025, with a $125 million penalty left in place."
+  ],
+  "btc-vs-ltc": [
+   "Charlie Lee made Litecoin from Bitcoin's code in 2011 and changed a few numbers: a block every 2.5 minutes instead of about ten, a cap of 84 million coins instead of 21 million, and a mining algorithm called Scrypt. Both cut the reward to miners in half about every four years. Litecoin's next cut is due in 2027.",
+   "Litecoin often shares its miners with Dogecoin, which uses Scrypt too. It adopted SegWit, a change to how signatures are stored, months before Bitcoin did, and since May 2022 it has had MWEB, an optional area where amounts are hidden.",
+   "That area has caused trouble. In March 2026 an attacker used a flaw in it to create 85,034 LTC, which were frozen and then returned. In April a second attempt led to about 32 minutes of blocks being undone."
+  ],
+  "btc-vs-bch": [
+   "These coins share one history up to August 1, 2017, when Bitcoin Cash split off in a dispute over how large blocks should be. Anyone holding bitcoin at that moment had the same amount of BCH.",
+   "Bitcoin kept its blocks small, changed how signatures are stored (SegWit) and handles small, frequent payments on a layer above the chain, the Lightning Network. Bitcoin Cash made room in the chain itself. Its limit was 8 MB at the start and 32 MB from 2018, and since May 2024 it has adjusted after every block, with 32 MB as the floor.",
+   "Bitcoin Cash also changes more often, with new rules each May. In 2023 that brought tokens and NFTs on the chain, and in 2026 a larger contract language. The mining algorithm, the 21 million cap and the current reward of 3.125 coins a block are the same on both."
+  ],
+  "btc-vs-sol": [
+   "Bitcoin adds a block about every ten minutes. Solana has opened a new slot for one every 200 milliseconds since October 2026. The gap follows from what each is for: Bitcoin is a payment ledger, and Solana runs apps such as exchanges and token markets.",
+   "Solana's speed has come with stoppages, among them 17 hours in September 2021 and about five hours in February 2024. Both times validators had to agree on a restart. Bitcoin had its own early failure in August 2010, when a bug let one transaction create about 184 billion coins and the chain holding them was abandoned.",
+   "No more than 21 million BTC can exist, and new coins go to miners. SOL has no cap. New coins go to people who stake, at a yearly rate that began at 8% and falls toward 1.5%."
+  ],
+  "eth-vs-sol": [
+   "Solana keeps every app on one chain, with a slot for a new block every 200 milliseconds. Ethereum leaves much of the traffic to layer-2 networks such as Arbitrum and Optimism, which run transactions elsewhere and post the data back to the main chain.",
+   "They have failed in different ways. Solana has stopped completely more than once, including for 17 hours in September 2021 and about five hours in February 2024. On two days in May 2023 Ethereum went on producing blocks but could not finalize them, for nearly an hour the second time.",
+   "Neither coin has a cap. New ETH rises with the amount staked, and the whole base fee of each transaction is burned. New SOL follows a schedule that falls from 8% a year toward 1.5%, and half of the base fee is burned."
+  ],
+  "xrp-vs-eth": [
+   "XRP was made to move value, and ether to pay for programs. The XRP Ledger has run since 2012 with payments and token issuing built in by its developers. Ethereum opened in 2015 so that anyone could add programs of their own. Ripple issues its dollar token, RLUSD, on both.",
+   "All 100 billion XRP were created at the start and no more are allowed. Each transaction destroys a little, and nobody is paid for running a validator. On Ethereum, people who lock up ETH to validate blocks earn new coins, and there is no cap on the total.",
+   "Ownership began very differently. Ripple was given 80 billion of the 100 billion XRP. Of the roughly 72 million ETH that existed at launch, 60 million had been sold to the public in 2014, and 12 million went to early contributors and the Ethereum Foundation."
+  ],
+  "xrp-vs-sol": [
+   "The XRP Ledger offers payments and issued assets as built-in functions. Solana runs whatever contracts developers write, from exchanges to memecoins such as BONK and WIF.",
+   "Holding XRP earns nothing from the ledger, since no coins are added and fees are destroyed. SOL is issued every year to people who stake, so a holder who doesn't stake ends up with a slightly smaller share of the total each year.",
+   "Both networks have stopped at times. The XRP Ledger was down for about 64 minutes in February 2025, and Solana for about five hours in February 2024. In September 2026 a flaw that could have created XRP from nothing, present since 2015, was fixed within three days, and no sign of use was found."
+  ],
+  "eth-vs-bnb": [
+   "BNB Smart Chain runs contracts written for Ethereum, so many apps work on both. The difference is in who keeps the chain going. Ethereum lets anyone who locks up enough ETH run a validator. BNB Smart Chain has 45 active validators, and 21 of them are picked to take turns.",
+   "A small group is quick to coordinate. In October 2022, after an attacker forged a withdrawal of 2 million BNB from a bridge, validators were contacted one by one and stopped the chain for hours.",
+   "BNB also has a use outside its chain: Binance, the exchange that created it, takes up to 25% off spot trading fees paid in BNB. Of the 200 million BNB made in 2017, about 131.5 million were left after the October 2026 burn, and quarterly burns continue until 100 million remain. ETH has no cap and no target."
+  ],
+  "eth-vs-etc": [
+   "Until July 20, 2016 these were one blockchain. An attacker had drained more than 3.6 million ETH from The DAO, an investment contract, and most of the community agreed to rewrite the ledger to give the money back. Miners who refused kept the unedited chain going, and it became Ethereum Classic. Every address with ether at the split held the same amount of ETC.",
+   "Ethereum has since dropped mining and burns part of each fee. Ethereum Classic still uses proof of work, and many graphics-card miners moved there when Ethereum stopped. Its supply is capped near 210.7 million, with the block reward cut by 20% every 5 million blocks.",
+   "Thin mining power has cost it: attackers rewrote its chain in January 2019 and three times in August 2020. ETC Cooperative, which had funded development since 2017, said in November 2026 that it was closing."
+  ],
+  "xrp-vs-xlm": [
+   "Jed McCaleb helped start both, the XRP Ledger in 2012 and Stellar two years later, and the family likeness shows. Neither has mining or staking rewards. On both, each server chooses which validators it trusts, and every account has to keep a small minimum balance.",
+   "The organizations behind them have gone different ways. Ripple, a company, was given 80 billion of the 100 billion XRP and still had about 30.8 billion in escrow in December 2026. The Stellar Development Foundation destroyed about 55 billion lumens in November 2019, more than half of all that existed, and held about 14.7 billion of the remaining 50 billion in September 2026.",
+   "Stellar added general smart contracts, called Soroban, in February 2024. In February 2026 an attacker drained about 61 million XLM from a lending app built on them, and validators blocked the accounts holding most of it."
+  ],
+  "xrp-vs-ada": [
+   "XRP Ledger servers accept new transactions when at least 80% of the validators they trust agree, and nobody is paid for it. Cardano draws a stake pool at random about every 20 seconds, with better odds for pools that have more ADA behind them. Backing a pool earns new ADA, and the coins never leave the owner's wallet.",
+   "ADA doubles as a ballot. Holders, or representatives they appoint, vote on upgrades and on spending from Cardano's treasury. XRP carries no vote.",
+   "All 100 billion XRP existed from the start, 80 billion of them with Ripple. ADA began with about 31.1 billion coins and grows toward a cap of 45 billion in smaller and smaller steps. Both networks have had a bad day recently: the XRP Ledger stopped for about 64 minutes in February 2025, and Cardano split into two chains in November 2025 and took up to 14.5 hours to rejoin."
+  ],
+  "doge-vs-shib": [
+   "Dogecoin has its own blockchain. SHIB is a token on Ethereum, so moving it costs ether. DOGE is mined, and since September 2014 its miners have been able to work on Litecoin at the same time. Shibarium, a chain the SHIB team opened in 2023, charges its fees in a different token, BONE.",
+   "The supplies move in opposite directions. Each Dogecoin block adds 10,000 DOGE, about 5 billion a year, with no end date. All one quadrillion SHIB were made at once in 2020, and about 41% has since been destroyed, nearly all of it by Ethereum co-founder Vitalik Buterin in May 2021.",
+   "In both cases the people who started the coin have left: Dogecoin's two founders by 2015 and SHIB's anonymous founder in May 2022. A theft of about $4.1 million from Shibarium's bridge in September 2025 had not been fully repaid a year later."
+  ],
+  "doge-vs-pepe": [
+   "Both are memes, but only one is a network. Dogecoin has its own chain and miners, and DOGE pays its fees. PEPE, launched in April 2023, is a plain contract on Ethereum with no fee on trades, no staking and no votes. Its own website calls it useless.",
+   "New DOGE never stops: 10,000 coins a block, or about 5 billion a year. PEPE is fixed at 420.69 trillion, all created on day one. Its makers kept 6.9%, and in August 2023 about 16 trillion PEPE from that share was taken from the team's wallet and sold.",
+   "US regulators have looked at them differently so far. The SEC named DOGE among 16 examples of digital commodities in March 2026. A fund that would hold PEPE had been applied for but not approved as of late December 2026."
+  ],
+  "usdt-vs-usdc": [
+   "Each is one company's promise to keep a token worth a dollar. Tether issues USDT, and Circle, which is listed on the New York Stock Exchange, issues USDC. At the end of September 2026 about 73% of Tether's reserves were in Treasury bills and other short-term holdings, with the rest in gold, bitcoin, loans and other investments. About 84% of Circle's sat in a government money market fund managed by BlackRock, and the rest in bank cash and Treasury securities.",
+   "Tether's first full audit came in August 2026, and before that it published quarterly reserve reports. Circle's reserves appear in its regulatory filings and in monthly reports checked by an outside accountant. Tether redeems for verified customers from $100,000 up, for a fee. Circle redeems for customers who hold a Circle Mint account. Everyone else sells on the market.",
+   "Both can freeze tokens, and both did after the theft from Binance in October 2026. Both have slipped as well: USDT to about 95 cents in May 2022, and USDC below 90 cents in March 2023, when part of its reserve was stuck at the failed Silicon Valley Bank."
+  ],
+  "ada-vs-sol": [
+   "Cardano publishes its designs as reviewed papers before building them and picks a new block maker about every 20 seconds. Solana opens a slot every 200 milliseconds and swaps out major parts while running: in October 2026 it replaced its whole voting system.",
+   "Staking feels different to the holder. ADA behind a pool stays in the wallet, can be spent at any time and can't be taken as a penalty. SOL is handed to a validator, who votes with it and passes on a share of new coins. ADA holders also vote on upgrades and treasury spending.",
+   "ADA stops at 45 billion coins, and SOL has no cap. Solana has stopped more than once, including for 17 hours in September 2021. Cardano kept going when a malformed transaction hit it in November 2025, but as two separate chains, until pools moved to patched software within 14.5 hours."
+  ],
+  "ada-vs-eth": [
+   "Both run contracts on proof of stake, and they arrived there from opposite ends. Ethereum opened with contracts in 2015 and gave up mining for staking in 2022. Cardano opened staking first, in July 2020, and added contracts in September 2021.",
+   "An Ethereum validator locks up ETH and can lose part of it for breaking the rules or going offline. On Cardano, coins behind a stake pool stay in the owner's wallet, can be spent at any time and can't be taken as a penalty. ADA is capped at 45 billion. ETH has no cap, though part of every fee is burned.",
+   "Upgrades are decided differently too. Since January 2025 ADA holders and their representatives vote on Cardano's rule changes on the chain itself. Ethereum has no coin vote: developers agree on an upgrade and the people who run nodes choose to install it."
+  ],
+  "sol-vs-avax": [
+   "Solana puts everything on one chain. Avalanche divides the work: contracts on the C-Chain, staking on the P-Chain and asset transfers on the X-Chain. Companies and games can also open their own connected chains, whose validators pay a running fee in AVAX.",
+   "Solana aims to make a transaction final in about 150 milliseconds with the voting system it switched on in October 2026. Avalanche validators question small random groups of each other again and again, which settles a transaction in under two seconds. In February 2024 each network stopped for about five hours, a little over two weeks apart and for unrelated software faults.",
+   "At most 720 million AVAX can ever be minted, and all fees are burned. SOL has no cap, and half of the base fee is burned. An Avalanche validator who misbehaves loses its reward but keeps its stake."
+  ],
+  "sol-vs-sui": [
+   "Sui stores every coin and token as a separate object with an owner, so its validators can handle transactions side by side when they touch different objects. Contracts are written in Move, a language first made for Meta's canceled Diem project. Solana, about three years older, gets its speed from slots of 200 milliseconds.",
+   "All 10 billion SUI were set at launch in May 2023, with about 5% in circulation on the first day and the rest released on a published schedule. SOL has no cap, and new coins go to stakers at a rate that falls toward 1.5% a year.",
+   "Both have a record of stoppages. Sui halted in November 2024, in January 2026 and three times in two days in May 2026. After about $223 million was stolen from Cetus, an exchange on Sui, in May 2025, validators froze most of what was left there, and a vote by stake moved it without the thief's signature to repay users."
+  ],
+  "arb-vs-op": [
+   "Arbitrum One and OP Mainnet are the same kind of network. Each runs transactions itself, posts the results to Ethereum and treats them as correct unless someone objects, so a direct withdrawal takes 6.4 days on Arbitrum and about a week on OP Mainnet. Neither ARB nor OP pays the fees. Both are voting tokens.",
+   "Optimism's software, the OP Stack, is free for others to use, and chains built on it have paid Optimism a share of their income. The largest, Coinbase's Base, supplied more than 70% of those payments in 2025 and said in February 2026 that it would switch to its own code. A buyback approved in January 2026 spends half of that income on OP.",
+   "Votes have gone differently as well. After the October 2026 theft from Binance, both networks secured stolen tokens. Arbitrum's voters returned theirs in December. Optimism's vote failed because too few people took part. Optimism had already paused one of its two voting chambers in June."
+  ]
+ }
+}
