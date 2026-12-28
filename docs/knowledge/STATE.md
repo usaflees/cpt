@@ -3,7 +3,7 @@
 What's live now. Update it in the same pull request as the change (one line is enough). Reasons are in `DECISIONS.md`.
 
 ## Pages
-- **154 URLs in the sitemap:** home, /heatmap/, /race/, /convert/, /market/ (weekly report with an Atom feed), /compare/ and 20 comparison
+- **154 URLs in the sitemap:** home, /heatmap/, /race/, /convert/, /market/ (weekly report with an Atom feed and a calendar-year section), /compare/ and 20 comparison
   pages, 9 sector hubs, 114 coin pages, /widgets/, /about/, /trust/, /brand/, /accessibility/. Last releases (27 Dec): PR 96 (dated answer as the first
   line of each sector hub), PR 97 (/mcp 0.3.0) and PR 100 (old deep coin addresses redirect to the coin page).
 - **Also served, not in the sitemap:** /embed/ (widget, `noindex, indexifembedded`), 404.html, `/mcp`, `/bell`, `updates.xml` (an Atom feed of

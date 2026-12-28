@@ -93,6 +93,39 @@ function computeBoards({ coins, stats, week }) {
   };
 }
 
+// The calendar year so far, from the last daily close of the previous year to the report date. In January the
+// section covers the year just ended instead, so the full-year figures stay up while writers look back at it.
+// Computed from content/daily-closes.json (the same exchange's completed UTC closes as the coin pages); current
+// edition only, not stored in the history file. Only coins with a close on both dates count.
+function computeYear({ coins, sectors, week }) {
+  const f = JSON.parse(readFileSync(ROOT + "content/daily-closes.json", "utf8")).coins;
+  const full = week.slice(5, 7) === "01";
+  const yr = +week.slice(0, 4) - (full ? 1 : 0);
+  const start = `${yr - 1}-12-31`, end = full ? `${yr}-12-31` : week;
+  const idx = (v, iso) => Math.round((Date.parse(iso + "T00:00:00Z") - Date.parse(v.first + "T00:00:00Z")) / 864e5);
+  const at = (v, iso) => { const i = idx(v, iso); return v && i >= 0 && i < v.closes.length && v.closes[i] > 0 ? v.closes[i] : null; };
+  const rows = coins.map(c => ({ c, v: f[c.sym] })).map(r => ({ ...r, s: at(r.v, start), e: at(r.v, end) }))
+    .filter(r => r.s && r.e).map(r => ({ ...r, chg: round2((r.e / r.s - 1) * 100) }));
+  const risky = rows.filter(r => !r.c.sectors.includes("Stable"));
+  const btc = rows.find(r => r.c.sym === "BTC");
+  if (!btc || risky.length < 10) return null;
+  // Bitcoin's highest and lowest close inside the window (the day after the start through the end).
+  let hi = null, lo = null;
+  for (let i = idx(btc.v, start) + 1; i <= idx(btc.v, end); i++) {
+    const x = btc.v.closes[i], d = addDays(btc.v.first, i);
+    if (!hi || x > hi[0]) hi = [x, d];
+    if (!lo || x < lo[0]) lo = [x, d];
+  }
+  const by = [...risky].sort((a, b) => b.chg - a.chg || a.c.sym.localeCompare(b.c.sym));
+  const sec = sectors.filter(x => !x.keys.includes("Stable")).map(x => {
+    const m = risky.filter(r => r.c.sectors.some(k => x.keys.includes(k)));
+    return { slug: x.slug, name: x.name, n: m.length, med: m.length ? round2(median(m.map(r => r.chg))) : null };
+  }).filter(x => x.n >= 3).sort((a, b) => b.med - a.med || a.name.localeCompare(b.name));
+  return { yr, full, start, end, btc: btc.chg, eth: rows.find(r => r.c.sym === "ETH")?.chg ?? null, hi, lo,
+    n: risky.length, up: risky.filter(r => r.chg > 0).length, down: risky.filter(r => r.chg < 0).length,
+    median: round2(median(risky.map(r => r.chg))), best: by.slice(0, 5), worst: by.slice(-5).reverse(), sectors: sec };
+}
+
 export function buildMarketReport(h) {
   const { SITE, esc, longDate, list, pctText, pctClass, usd, avatarHtml, topbar, slug, coins, stats, sectors, week } = h;
   if (!week) return null;
@@ -202,6 +235,16 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
   board("stablecoin-pegs", "Lowest and highest daily close of each stablecoin over 52 weeks and the widest move away from one dollar", [["Lowest close"], ["Highest close"], ["Widest from $1"]], b.stable,
     r => [[`${usd(r.st.low52w)}<br><span class="muted">${shortDate(r.st.low52wDate)}</span>`], [`${usd(r.st.high52w)}<br><span class="muted">${shortDate(r.st.high52wDate)}</span>`], [`${r.dev.toFixed(2)}%`]])) : ""}`;
 
+  // Calendar year so far (see computeYear): the dated sentences writers quote in year-end round-ups.
+  const y = computeYear({ coins, sectors, week: w.week });
+  const yearHtml = !y ? "" : `
+    <section class="page-section prose" aria-labelledby="ytd-h" id="year-to-date">
+      <h2 id="ytd-h"><a href="#year-to-date">${y.full ? `Crypto in ${y.yr}: performance for the full year` : `Crypto in ${y.yr} so far: year-to-date performance`}</a></h2>
+      <p>From the ${longDate(y.start)} close to the ${longDate(y.end)} close, ${list([`Bitcoin ${moved(y.btc)}`, y.eth !== null && `Ethereum ${moved(y.eth)}`].filter(Boolean))}. Of the ${y.n} coins tracked here with a close on both dates (stablecoins excluded), ${y.up} rose and ${y.down} fell; the median coin ${moved(y.median)}. The best performer was ${coinLink(y.best[0].c.sym)}, which ${moved(y.best[0].chg)}, and the worst was ${coinLink(y.worst[0].c.sym)}, which ${moved(y.worst[0].chg)}.${y.hi ? ` Bitcoin's highest daily close of ${y.yr} was ${usd(y.hi[0])} on ${longDate(y.hi[1])} and its lowest was ${usd(y.lo[0])} on ${longDate(y.lo[1])}.` : ""}${y.sectors.length > 1 ? ` By sector median, ${esc(y.sectors[0].name)} did best (${pctText(y.sectors[0].med)}) and ${esc(y.sectors[y.sectors.length - 1].name)} did worst (${pctText(y.sectors[y.sectors.length - 1].med)}).` : ""}</p>
+      ${board("ytd-best", `The five coins with the largest change in ${y.yr} to ${longDate(y.end)}`, [[`${y.yr}`]], y.best, r => [[pill(r.chg)]])}
+      ${board("ytd-worst", `The five coins with the largest fall in ${y.yr} to ${longDate(y.end)}`, [[`${y.yr}`]], y.worst, r => [[pill(r.chg)]])}
+    </section>`;
+
   const title = "Weekly Crypto Market Report: Gainers, Losers & Sectors";
   const description = "This week's crypto gainers and losers by 7-day change, sector medians and new 52-week highs and lows, from exchange daily closes. Updated every Monday.";
   const jsonLd = {
@@ -297,6 +340,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
       ${extremes("New highs", w.highs)}
       ${extremes("New lows", w.lows)}
     </section>
+${yearHtml}
 ${boards}
 ${archive ? `
     <section class="page-section prose" aria-labelledby="past-h">

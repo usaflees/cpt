@@ -255,7 +255,8 @@ for (const p of pages) {
   if (!existsSync(join(ROOT, p))) continue;
   const size = statSync(join(ROOT, p)).size;
   // The home page carries the top-25 table snapshot (~21 KB raw, ~3 KB Brotli) for crawlers.
-  const max = p === "index.html" ? 75_000 : 60_000;
+  // Dec 28: the market report gained the year-to-date section (two five-row tables, ~3.7 KB raw), so it gets 64 KB.
+  const max = p === "index.html" ? 75_000 : p === "market/index.html" ? 64_000 : 60_000;
   if (size > max) err(`budget: ${p} is ${size} bytes of HTML (budget ${max})`);
 }
 // Pages link the minified stylesheets the build makes from the source files; a stale copy would ship old styles.
