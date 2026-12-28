@@ -1,6 +1,28 @@
 {
- "_note": "What sets the two coins of each comparison page apart (content/compare-pairs.json), one entry per page slug, each item a paragraph. Written from the checked profiles in coin-profiles.json, whose sources are listed on each coin page. Facts only: no verdict on which to buy, no prices or forecasts. When a profile changes, check the pairs that use it and update 'checked'.",
+ "_note": "What sets the two coins of each comparison page apart (content/compare-pairs.json), one entry per page slug, each item a paragraph. Written from the checked profiles in coin-profiles.json, whose sources are listed on each coin page. Facts only: no verdict on which to buy, no prices or forecasts. When a profile changes, check the pairs that use it and update 'checked'. 'descriptions' holds the search-result text of each page (70 to 160 characters): one real difference between the two coins, then what the page answers.",
  "checked": "2026-12-28",
+ "descriptions": {
+  "btc-vs-eth": "Bitcoin vs Ethereum: one records payments, the other runs programs. How BTC and ETH differ in supply and security, and which did better over 1 year.",
+  "btc-vs-xrp": "Bitcoin vs XRP: mined coins against 100 billion created at the start. How BTC and XRP confirm payments, and which did better over 1 year.",
+  "btc-vs-ltc": "Bitcoin vs Litecoin: Litecoin began as Bitcoin's code, with faster blocks and four times the coins. How they differ, and which did better over 1 year.",
+  "btc-vs-bch": "Bitcoin vs Bitcoin Cash: one history until August 2017, then a split over block size. How BTC and BCH differ, and which did better over 1 year.",
+  "btc-vs-sol": "Bitcoin vs Solana: a payment ledger against a fast chain for apps. How BTC and SOL differ in supply and outages, and which did better over 1 year.",
+  "eth-vs-sol": "Ethereum vs Solana: layer-2 networks against one fast chain. How ETH and SOL differ in supply, fees and outages, and which did better over 1 year.",
+  "xrp-vs-eth": "XRP vs Ethereum: built to move value against built to run programs. How XRP and ETH differ in supply and first owners, and which did better over 1 year.",
+  "xrp-vs-sol": "XRP vs Solana: a fixed set of payment tools against open smart contracts. How XRP and SOL differ in supply and staking, and which did better over 1 year.",
+  "eth-vs-bnb": "Ethereum vs BNB: similar apps, but BNB Smart Chain runs on 45 validators. How ETH and BNB differ in supply and control, and which did better over 1 year.",
+  "eth-vs-etc": "Ethereum vs Ethereum Classic: one chain until the 2016 DAO hack. How ETH and ETC differ in mining, supply and security, and which did better.",
+  "xrp-vs-xlm": "XRP vs Stellar (XLM): two payment networks with a co-founder in common. How they differ in supply and smart contracts, and which did better over 1 year.",
+  "xrp-vs-ada": "XRP vs Cardano (ADA): Cardano pays stakers and lets holders vote, XRP does neither. How the two differ in supply, and which did better over 1 year.",
+  "doge-vs-shib": "Dogecoin vs Shiba Inu: DOGE adds 5 billion coins a year, while about 41% of all SHIB has been destroyed. How they differ, and which did better.",
+  "doge-vs-pepe": "Dogecoin vs Pepe: one has its own blockchain and miners, the other is a plain token on Ethereum. How DOGE and PEPE differ, and which did better.",
+  "usdt-vs-usdc": "USDT vs USDC: what backs each dollar token, who can redeem it and when each has slipped. Plus which stayed closer to $1.00 over the past year.",
+  "ada-vs-sol": "Cardano vs Solana: a careful, peer-reviewed design against raw speed. How ADA and SOL differ in staking, supply and outages, and which did better.",
+  "ada-vs-eth": "Cardano vs Ethereum: staked ADA stays in your wallet, staked ETH is locked up. How the two differ in supply and voting, and which did better.",
+  "sol-vs-avax": "Solana vs Avalanche: one chain for everything against three with separate jobs. How SOL and AVAX differ in supply and fees, and which did better.",
+  "sol-vs-sui": "Solana vs Sui: two fast chains that have both stopped more than once. How SOL and SUI differ in design and supply, and which did better over 1 year.",
+  "arb-vs-op": "Arbitrum vs Optimism: two Ethereum layer 2 networks whose tokens vote but don't pay fees. How ARB and OP differ, and which did better over 1 year."
+ },
  "pairs": {
   "btc-vs-eth": [
    "Bitcoin does one job. Its chain records payments, and its rules change rarely. Ethereum was built to run programs, so stablecoins, exchanges and lending apps live on it, and its coin, ether, pays for each step they take.",

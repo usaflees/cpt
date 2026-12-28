@@ -247,7 +247,7 @@ export function buildMarketReport(h) {
   const boards = !b.yearCount ? "" : `
     <section class="page-section prose" aria-labelledby="year-h" id="year">
       <h2 id="year-h">Where each coin stands over the year</h2>
-      <p>Rankings from daily closes to ${asOf}. The 52-week tables cover the ${b.yearCount} coins with a full year of data; the correlation and volatility tables cover every coin with those figures; stablecoins are listed separately. Each coin's own page has the full figures and dates. A fall of 50% needs a 100% rise to get back to where it started, so the last column shows the rise each coin would need to regain its 52-week high.</p>
+      <p>Rankings from daily closes to ${asOf}. The 52-week tables cover the ${b.yearCount} coins with a full year of data. The correlation and volatility tables cover every coin with those figures, and stablecoins are listed separately. A fall of 50% needs a 100% rise to get back to where it started, so the last column of the first table shows the rise each coin would need to regain its 52-week high.</p>
     </section>
 ${boardSection("farthest-from-high", "Furthest below their 52-week high", `The coins whose ${asOf} close was furthest below their highest close of the past 52 weeks.`,
   board("farthest-from-high", "Coins furthest below their 52-week high, with the date of the high and the rise needed to regain it", [["Below high"], ["52-week high", true], ["Rise to regain"]], b.farthest,
@@ -258,10 +258,10 @@ ${boardSection("nearest-high", "Closest to their 52-week high", "The coins whose
 ${b.fall.length ? boardSection("largest-fall", "Largest fall within the year", "The biggest drop from one daily close to a later, lower daily close within the past 52 weeks, and when it happened.",
   board("largest-fall", "Coins with the largest fall between daily closes within the year", [["Largest fall"], ["From", true], ["To", true]], b.fall,
     r => [[pill(r.st.maxDrawdown1y)], [longDate(r.st.maxDrawdownFrom), true], [longDate(r.st.maxDrawdownTo), true]])) : ""}
-${b.independent.length ? boardSection("least-tied-to-bitcoin", "Least tied to Bitcoin", `Correlation of each coin's daily moves with Bitcoin's over the last 90 days: 1 means moving in lockstep, 0 means no relation. The median across the ${b.corrCount} coins is ${b.medCorr.toFixed(2)}; these are the lowest.`,
+${b.independent.length ? boardSection("least-tied-to-bitcoin", "Least tied to Bitcoin", `Correlation of each coin's daily moves with Bitcoin's over the last 90 days: 1 means moving in step, 0 means no link. The median of the ${b.corrCount} coins is ${b.medCorr.toFixed(2)}. These are the lowest.`,
   board("least-tied-to-bitcoin", "Coins whose daily moves had the lowest 90-day correlation with Bitcoin", [["Correlation"], ["30d", true]], b.independent,
     r => [[r.st.corrBtc90d.toFixed(2)], [pill(r.st.change30d), true]])) : ""}
-${b.calm.length ? boardSection("calmest", "Calmest and wildest over 30 days", `Annualized volatility of daily moves over the last 30 days across ${b.volCount} coins: lower means steadier prices. The calmest ten first, then the wildest ten.`,
+${b.calm.length ? boardSection("calmest", "Calmest and wildest over 30 days", `Volatility shows how widely a price swings: lower means steadier. These are the daily moves of ${b.volCount} coins over the last 30 days, scaled to a full year. The calmest ten come first, then the wildest ten.`,
   board("calmest", "The ten coins with the lowest 30-day volatility", [["Volatility"], ["30d", true]], b.calm, r => [[`${r.st.volatility30d}%`], [pill(r.st.change30d), true]]) + "\n      " +
   board("wildest", "The ten coins with the highest 30-day volatility", [["Volatility"], ["30d", true]], b.wild, r => [[`${r.st.volatility30d}%`], [pill(r.st.change30d), true]])) : ""}
 ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How far each US-dollar stablecoin's daily close strayed from $1.00 over the past 52 weeks, widest first.",
