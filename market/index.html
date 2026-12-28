@@ -204,7 +204,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </div>
       <div class="table-wrap">
         <table class="history-table sector-table" id="ytd-worst-table">
-          <caption class="sr-only">The five coins with the largest fall in 2026 to December 26, 2026</caption>
+          <caption class="sr-only">The five coins with the lowest change in 2026 to December 26, 2026</caption>
           <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col">2026</th></tr></thead>
           <tbody>
           <tr><td class="col-center muted">1</td><td class="col-left"><a href="/coin/wlfi/">World Liberty Financial</a> <span class="muted">WLFI</span></td><td><span class="chg-pill chg-down">-95.47%</span></td></tr>
@@ -385,7 +385,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section prose" aria-labelledby="how-h">
       <h2 id="how-h">How this report is made</h2>
-      <p>Every Monday the site's data refresh downloads a year of daily closing prices (UTC) for each coin from Binance, Kraken or Coinbase and rebuilds this page from them. Changes compare the latest daily close with the close seven days earlier. Each week normally runs to Sunday's daily close, which ends at 00:00 UTC on Monday. Stablecoins are left out of the counts, the medians and the tables because they barely move. The report contains only these measured figures: no headlines, forecasts or opinions. Sources and methods are on the <a href="/about/">About page</a>; the <a href="/heatmap/">heatmap</a> shows the market live.</p>
+      <p>Every Monday the site's data refresh downloads up to two years of daily closing prices (UTC) for each coin from Binance, Kraken or Coinbase and rebuilds this page from them. Weekly changes compare the latest daily close with the close seven days earlier; the year section compares it with the last close of the previous year. Each week normally runs to Sunday's daily close, which ends at 00:00 UTC on Monday. Stablecoins are left out of the counts, the medians and the tables because they barely move. The report contains only these measured figures: no headlines, forecasts or opinions. Sources and methods are on the <a href="/about/">About page</a>; the <a href="/heatmap/">heatmap</a> shows the market live.</p>
       <p>Quoting a figure from this page? Please link to it and give the date; each table above has its own link (click its heading).</p>
       <p style="display:flex;gap:8px;max-width:640px"><input type="text" class="sync-input" style="flex:1;min-width:0;margin:0" id="citeText" readonly aria-label="Citation for this report" value="CryptoPriceTicker.com, &quot;Weekly crypto market report&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/market/" /><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="📋 Citation copied.">📋 Copy citation</button></p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>

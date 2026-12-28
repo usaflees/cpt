@@ -8,7 +8,7 @@ themselves stay out of this public repo; this file records what they mean and wh
   25 Nov and read 26–27 Dec with status Success; there is no `http://` entry. The Domain property (A1) exists. The notes
   of 24 Nov, 6 Dec and 14 Dec below that ask for the sitemap swap are out of date.
 - **Request indexing (B) started 27 Dec:** 10 pages a day from a 16-day list, most important first (sector hubs and the
-  converter on day 1). Google still reports 1 indexed and 153 "Discovered – currently not indexed".
+  converter on day 1).
 
 ## Update 21 Dec: deep pass, same answer
 - **Checked:** Cloudflare zone (Bot Fight Mode, AI-bot blocking, crawler protection, managed robots.txt all off;
