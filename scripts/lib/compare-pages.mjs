@@ -170,7 +170,7 @@ ${body}
     <section class="page-section prose" aria-labelledby="diff-h">
       <h2 id="diff-h">What is the difference between ${esc(shortName(p.a))} and ${esc(shortName(p.b))}?</h2>
       ${text.map(t => `<p>${esc(t)}</p>`).join("\n      ")}
-      <ul class="key-facts">${fact(p.a)}${fact(p.b)}
+      <ul class="brand-rules">${fact(p.a)}${fact(p.b)}
       </ul>
       <p class="disclaimer">Checked on ${longDate(notes.checked)}. The sources are on the ${link(p.a)} and ${link(p.b)} pages.</p>
     </section>

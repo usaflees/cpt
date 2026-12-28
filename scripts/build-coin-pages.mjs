@@ -80,17 +80,17 @@ function profileHtml(c, name) {
   return `
       <h3>How ${name} works</h3>
       <p>${esc(p.text)}</p>
-      <ul class="key-facts">
+      <ul class="brand-rules">
         ${li(facts.map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`))}
       </ul>${p.supplyText ? `
       <h3>${s} supply and issuance</h3>
       <p>${esc(p.supplyText)}</p>` : ""}${p.events?.length ? `
       <h3>${name} history: key dates</h3>
-      <ul class="key-facts">
+      <ul class="brand-rules">
         ${li(p.events.map(e => `<li><strong>${esc(e.when)}:</strong> ${esc(e.what)}</li>`))}
       </ul>` : ""}${p.sources?.length ? `
       <h3>Sources</h3>
-      <ul class="key-facts">
+      <ul class="brand-rules">
         ${li(p.sources.map(x => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a></li>`))}
       </ul>` : ""}
       <p class="disclaimer">Checked against these sources on ${longDate(checkedOn(c))}. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>`;
