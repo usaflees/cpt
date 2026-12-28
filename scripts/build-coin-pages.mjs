@@ -251,9 +251,9 @@ const ogImage = file => existsSync(ROOT + file)
   : `<meta property="og:image" content="${SITE}/og-image.jpg" />`;
 
 // Same header as index.html: brand, link home, live-feed status, currency and menu.
-// Coin pages: a bar of links to the page's tools (sticky on wider screens; CSS highlights the section in view where
-// the browser supports scroll-target-group). Every coin page has all ten sections.
-const TOOL_LINKS = [["ex-h", "Exchanges"], ["about-h", "About"], ["spikes-h", "Spike check"], ["flow-h", "Buy vs sell"], ["depth-h", "Slippage"], ["walls-h", "Order book"],
+// Coin pages: a bar of links to the page's tools (sticky on wider screens). Every coin page has all of them.
+// #price-alert opens the alert box (assets/app.js initCoinPage).
+const TOOL_LINKS = [["price-alert", "Price alert"], ["ex-h", "Exchanges"], ["about-h", "About"], ["spikes-h", "Spike check"], ["flow-h", "Buy vs sell"], ["depth-h", "Slippage"], ["walls-h", "Order book"],
   ["moves-h", "By hour"], ["moment-h", "Any minute"], ["tm-h", "What if"], ["claim-h", "Fact-check"], ["conv-h", "Convert"]]
   .map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
 
@@ -668,6 +668,28 @@ function coinPage(c) {
           <span id="cpSource">Snapshot from ${longDate(updated)} — connecting to live feeds…</span>
         </div>
         <dl class="ex-strip">${["CB", "BN", "KR"].map(f => `<div><dt>${EXCHANGES[f]}</dt><dd id="cpEx-${f}"${c.feeds.includes(f) ? ">—" : ` class="is-unlisted">Not listed`}</dd></div>`).join("")}</dl>
+        <details class="alert-box" id="price-alert" data-src="/assets/receipts.js">
+          <summary class="action-btn btn-accent"><span aria-hidden="true">🔔</span> <span id="cpAlertBtn">Set a ${s} price alert</span></summary>
+          <div class="alert-panel">
+            <label for="cp-alert">Alert me when ${s} reaches this price in USD</label>
+            <div class="alert-row">
+              <input type="number" step="any" min="0" inputmode="decimal" id="cp-alert" class="bag-input" />
+              <button type="button" class="action-btn btn-accent" data-action="save-alert" data-sym="${s}" data-input="cp-alert">Save alert</button>
+              <button type="button" class="action-btn" data-action="clear-alert" data-sym="${s}" id="cp-clear" hidden>Clear</button>
+            </div>
+            <p class="push-line" id="cp-push" data-sym="${s}">Kept in this browser. Works while this site is open.</p>
+            <p class="alert-h">How it works</p>
+            <ol class="alert-steps">
+              <li>Type a price above or below the one now, then tap <strong>Save alert</strong>.</li>
+              <li>If your browser asks, allow notifications. You get a beep and a notification when ${s} crosses your price.</li>
+              <li>To get it with this site closed too, tap <strong>Also alert me when this site is closed</strong> after you save. On an iPhone or iPad, add this site to your Home Screen first.</li>
+            </ol>
+            <p><button type="button" class="action-btn" id="alertTest">Send me a test alert</button></p>
+            <ol class="alert-log" id="alertTestOut" aria-live="polite" hidden></ol>
+            <p class="alert-h">Your alert history <span class="muted">· this browser only</span></p>
+            <ol class="alert-log" id="alertLog"></ol>
+          </div>
+        </details>
       </div>
       <div class="hero-chart">
         <div class="seg chart-ranges" role="group" aria-label="Chart range">

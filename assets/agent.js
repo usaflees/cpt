@@ -160,7 +160,7 @@
     {
       name: "set_price_alert",
       title: "Set or clear a price alert",
-      description: "Set a price alert saved in this browser: the page notifies the visitor when the coin crosses target_usd while the site is open. One alert per coin; omit target_usd to clear it. Reversible; nothing is sent anywhere.",
+      description: "Set a price alert saved in this browser: the page notifies the visitor when the coin crosses target_usd while the site is open, and with it closed if the visitor turned that on. One alert per coin; omit target_usd to clear it. Reversible. It stays in this browser unless the visitor turned on alerts with the site closed, which sends its coin and price to this site.",
       inputSchema: { type: "object", properties: { symbol: { type: "string" }, target_usd: { type: "number", exclusiveMinimum: 0 } }, required: ["symbol"] },
       annotations: { readOnlyHint: false },
       execute({ symbol, target_usd }) {

@@ -1859,18 +1859,30 @@ html:has(body.is-embed) { font-size: 16px; }
   .feat-grid > li { scroll-snap-align: start; }
 }
 
-/* Coin pages: "Jump to" bar of the page's ten tools. Sticky under the header on wider screens; where the browser
-   supports scroll-target-group (Chrome 140+), the link for the section in view lights up, with no script. */
+/* Coin pages: the price alert, right under the price. The button is the box's own <summary>, so it opens without a script. */
+.alert-box { margin-top: 12px; max-width: 520px; }
+.alert-box > summary { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; font-size: .9375rem; list-style: none; cursor: pointer; }
+.alert-box > summary::-webkit-details-marker { display: none; }
+.alert-panel { margin-top: 8px; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-tertiary); font-size: .875rem; line-height: 1.5; }
+.alert-panel > label, .alert-h { display: block; margin: 0; font-weight: 600; }
+.alert-panel > .alert-h { margin-top: 14px; }
+.alert-panel > p, .alert-panel > ol { margin-block: 10px 0; }
+.alert-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.alert-row .bag-input { flex: 1 1 140px; min-width: 0; min-height: 44px; padding: 8px 10px; text-align: left; font-size: 1rem; }
+.alert-steps { padding-left: 1.3em; }
+.push-line .action-btn { display: block; width: 100%; margin-bottom: 6px; min-height: 44px; }
+
+/* Coin pages: "Jump to" bar of the page's tools, sticky under the header on wider screens. No scroll-target-group here: with the
+   sections' content-visibility it crashed every coin page in Chrome 147 (150 and 153 are fine), and it lit up the wrong link. */
 .tool-nav {
   display: flex; align-items: center; gap: 4px; margin: 14px 0 2px; padding: 5px; overflow-x: auto; scrollbar-width: none;
   border: 1px solid var(--border); border-radius: 999px; background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
-  -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px); scroll-target-group: auto;
+  -webkit-backdrop-filter: saturate(160%) blur(12px); backdrop-filter: saturate(160%) blur(12px);
 }
 .tool-nav::-webkit-scrollbar { display: none; }
 .tool-nav-label { flex: none; padding: 0 6px 0 9px; font-size: .75rem; font-weight: 600; color: var(--text-muted); }
 .tool-nav a { flex: none; padding: 6px 12px; border-radius: 999px; font-size: .8125rem; font-weight: 600; color: var(--text-secondary); text-decoration: none; transition: background-color .15s ease, color .15s ease; }
 .tool-nav a:hover { color: var(--text-primary); background: var(--bg-hover); }
-.tool-nav a:target-current { color: var(--cta-text); background: var(--cta-bg); }
 /* In-page links land below the sticky header (and the jump bar on coin pages); phones tuck the header away. */
 html { scroll-padding-top: 76px; }
 .screen-note { scroll-margin-top: 8px; }
@@ -1908,10 +1920,10 @@ html { scroll-padding-top: 76px; }
 
   /* Answers, the Bell Brief method and the alert tools open smoothly instead of jumping (Chrome 131+; elsewhere they snap). */
   :root { interpolate-size: allow-keywords; }
-  .faq details::details-content, .bell-how::details-content, .flash-tools::details-content {
+  .faq details::details-content, .bell-how::details-content, .flash-tools::details-content, .alert-box::details-content {
     block-size: 0; overflow-y: clip; transition: block-size .32s var(--ease-out), content-visibility .32s allow-discrete;
   }
-  .faq details[open]::details-content, .bell-how[open]::details-content, .flash-tools[open]::details-content { block-size: auto; }
+  .faq details[open]::details-content, .bell-how[open]::details-content, .flash-tools[open]::details-content, .alert-box[open]::details-content { block-size: auto; }
   .faq summary::after { transition: transform .3s var(--spring); }
   .faq details[open] summary::after { transform: rotate(180deg); }
 

@@ -244,7 +244,7 @@
     if (api.renderLog) api.renderLog();
   }
   api.logAlert = logAlert;
-  const tools = document.querySelector(".flash-tools[data-src]");
+  const tools = document.querySelector("details[data-src]");
   if (tools) tools.addEventListener("toggle", () => {
     if (!tools.open || api.renderLog || tools.querySelector("script")) return;
     tools.append(Object.assign(document.createElement("script"), { src: tools.dataset.src }));

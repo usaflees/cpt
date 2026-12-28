@@ -50,11 +50,11 @@
   }).catch(() => false));
 
   async function turnOn() {
-    if ((await Notification.requestPermission()) !== "granted") { CPT.showToast("Notifications are blocked for this site in your browser settings."); return render(true); }
+    if ((await Notification.requestPermission()) !== "granted") { CPT.showToast("Notifications are blocked for this site in your browser settings."); return render(); }
     CPT.store.set(ON, "1");
     if (await sync()) CPT.showToast("📱 Your price alerts now reach this device even with the site closed.");
     else { CPT.store.set(ON, "0"); CPT.showToast("Couldn't turn this on right now. Your alerts still work while the site is open."); }
-    render(true);
+    render();
   }
   async function turnOff() {
     CPT.store.set(ON, "0");
@@ -63,33 +63,33 @@
       if (sub) { await send(sub, []).catch(() => {}); await sub.unsubscribe(); }
     } catch (e) { /* nothing stored, or already gone */ }
     CPT.showToast("Alerts now work only while the site is open.");
-    render(true);
+    render();
   }
 
-  // The line under each alert box (assets/app.js coinDetailHtml) starts as "Stored only in this browser…". The offer
-  // replaces it only after the visitor saves an alert or opens the quick view (never by itself as a page loads, so
-  // nothing below it moves); the one-line "on" status replaces it as soon as it is known.
-  const offered = new Set();
-  async function render(asked) {
+  // The line under each alert box (.push-line) starts as "Kept in this browser…". Once the coin has an alert it offers
+  // alerts with the site closed. It sits in the quick view or in a coin page's closed alert box, so nothing below it
+  // moves as a page loads.
+  async function render() {
     const lines = document.querySelectorAll(".push-line");
     if (!lines.length || !(await getKey())) return;
     const on = isOn();
     lines.forEach(el => {
-      if (asked || el.closest("#coinModal")) offered.add(el.id);
       const sym = el.dataset.sym, btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "link-btn";
+      btn.className = on ? "link-btn" : "action-btn btn-accent";
       if (on) {
         el.textContent = "📱 Also sent to this device when the site is closed. ";
         btn.textContent = "Turn off";
         btn.addEventListener("click", turnOff);
         el.append(btn);
-      } else if (offered.has(el.id) && CPT.state.alerts[sym] && Notification.permission !== "denied") {
+      } else if (Notification.permission === "denied") {
+        el.textContent = "Your browser blocks notifications from this site, so alerts only beep and show here while it is open. Allow them in the browser's site settings.";
+      } else if (CPT.state.alerts[sym]) {
         el.textContent = "";
         btn.textContent = "📱 Also alert me when this site is closed";
         btn.addEventListener("click", turnOn);
         el.append(btn, " Sends this browser's alerts (coin and price) to our server, which checks prices every minute. No account, no email.");
-      } else el.textContent = "Stored only in this browser; the page must stay open.";
+      } else el.textContent = "Kept in this browser. Works while this site is open.";
     });
   }
 
@@ -118,10 +118,10 @@
   };
 
   // assets/app.js calls this after an alert changes (changed: the visitor saved or cleared one) or a box is drawn.
-  CPT.pushUi = changed => { render(changed); if (changed) sync(); };
+  CPT.pushUi = changed => { render(); if (changed) sync(); };
   (async () => {
     await getKey();
     if (isOn()) await sync();
-    render(CPT.pushAsked); // an alert saved while this script was loading still gets the offer
+    render();
   })();
 })();

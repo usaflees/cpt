@@ -12,8 +12,8 @@
   <meta name="google-adsense-account" content="ca-pub-3149203932367096" />
   <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="cpt-agent" content="/assets/agent.min.js?v=76aa5f26a0" />
-  <meta name="cpt-push" content="/assets/push.min.js?v=788768d4c8" />
+  <meta name="cpt-agent" content="/assets/agent.min.js?v=b07f285db4" />
+  <meta name="cpt-push" content="/assets/push.min.js?v=2f0c77baab" />
   <meta name="cpt-screener" content="/assets/screener.min.js?v=0813ff3a6d" />
   <meta name="color-scheme" content="dark light" />
 
@@ -23,7 +23,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Cloudflare Pages turns preload/preconnect links into 103 Early Hints automatically -->
-  <link rel="preload" href="/assets/app.min.css?v=9091896f5f" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=cc47fea86f" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -96,11 +96,11 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=9091896f5f" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=cc47fea86f" />
   <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
   <script src="/assets/coins.min.js?v=034f4e3298" defer></script>
-  <script src="/assets/app.min.js?v=450f71de57" defer></script>
-  <script src="/assets/flash.min.js?v=3ae53dacef" defer></script>
+  <script src="/assets/app.min.js?v=0864a586b1" defer></script>
+  <script src="/assets/flash.min.js?v=086ba2ff45" defer></script>
   <script src="/assets/home-plus.min.js?v=252df57e50" defer></script>
   <script src="/assets/liq.min.js?v=b404b18f31" defer></script>
   <script src="/assets/bell.min.js?v=89b68a69b7" defer></script>
@@ -359,7 +359,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <h2 id="flash-h">Newsflash <span class="muted">· live, from exchange prices</span></h2>
         </div>
         <ol class="flash-list" id="flashList" aria-live="polite"><li class="flash-empty">Watching every coin for sharp moves against the market and new 24-hour highs or lows.</li></ol>
-        <details class="flash-tools" data-src="/assets/receipts.min.js?v=3b6884368d">
+        <details class="flash-tools" data-src="/assets/receipts.min.js?v=bee5d9e332">
           <summary>Move alerts &amp; alert history</summary>
           <form id="moveAlertForm" class="move-alert-form">
             <label>Alert me when a coin moves
@@ -440,7 +440,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </details>
         <details>
           <summary>How do price alerts work?</summary>
-          <p>Tap <span aria-hidden="true">⋯</span> next to a coin (or open its page) and set a USD target. When the live price crosses it, you hear a beep and see a notification. Alerts are stored in your browser and only fire while this page is open.</p>
+          <p>Open a coin's page, tap <strong>Set a price alert</strong> under its price, type a price in USD and save. You hear a beep and get a notification when the live price crosses it while this site is open. To get it with the site closed too, tap <strong>Also alert me when this site is closed</strong> after you save: our server then checks prices about once a minute. On an iPhone or iPad, add this site to your Home Screen first.</p>
         </details>
         <details>
           <summary>Can I add a live crypto ticker to my own website?</summary>

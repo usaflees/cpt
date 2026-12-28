@@ -19,7 +19,8 @@ What's live now. Update it in the same pull request as the change (one line is e
 - **Bell Brief (home):** up to three official U.S. releases before the New York open and after the close, with Bitcoin's move since each.
   Published by a Cloudflare cron Worker (`scripts/bell-worker/` → Workers KV → `/bell`) since 24 Nov; the last 60 editions are at
   `/bell?history=1`. The GitHub workflow `bell-brief.yml` runs by hand only. The weekly refresh updates the copy in the static page.
-- **Coin pages:** Coinbase, Binance and Kraken price boxes, a "Jump to" bar, 24 h chart, dated key facts, performance table and monthly
+- **Coin pages:** Coinbase, Binance and Kraken price boxes, a "Set a price alert" button under the price (opens the alert box with how-to steps, the
+  site-closed option, a test alert and the history; `/coin/btc/#price-alert` opens it directly), a "Jump to" bar, 24 h chart, dated key facts, performance table and monthly
   closes, spread and ±2% depth, big-order cost, buyers against sellers, hourly pattern, order-book walls, spike check, price at any minute
   (shareable link) and for a list of dates, Time Machine with "$1,000 a year ago" in the HTML, Claim Check, converter, similar projects, a
   sourced background on all 114 coins (how it works, supply, key dates, sources) above the tools, related coins. The seven lower boxes load on scroll (`assets/lazy.js`).
