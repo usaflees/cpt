@@ -8,8 +8,8 @@
 // Coins with no live feed on any exchange are reported so you can replace them.
 //
 // Supply overrides: content/supply-overrides.json holds a circulating supply (in millions) checked on the project's
-// own page or explorer, with sources and the date, for coins where CoinLore is far off. It is applied after CoinLore,
-// so a refresh never undoes it. The report says when CoinLore agrees again (within 5%): then delete the entry.
+// own page or explorer, with sources and the date. It is applied after CoinLore, so a refresh never undoes it, and it is
+// kept when the two agree (reported within 5%), because CoinLore's figures can stand still for weeks.
 // scripts/coin-identity-watch.mjs lists entries older than 90 days for a re-check.
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -101,15 +101,16 @@ async function main() {
   const overridePath = join(ROOT, "content/supply-overrides.json");
   const overrides = existsSync(overridePath) ? JSON.parse(readFileSync(overridePath, "utf8")).coins : {};
   const applied = [], agrees = [], due = [];
-  // An override is due for a re-check 90 days after the date its figure is from (asOf), so unlocks don't go unnoticed.
-  const dueBefore = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  // An override is due for a re-check 90 days after the date its figure is from (asOf), or on its own "recheck" date when
+  // it has one, so unlocks don't go unnoticed.
+  const dueBefore = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10), today = new Date().toISOString().slice(0, 10);
   for (const c of coins) {
     const o = overrides[c.sym];
     if (!(o?.supply > 0)) continue;
     if (loreSupply[c.sym] && Math.abs(loreSupply[c.sym] / o.supply - 1) <= 0.05) agrees.push(c.sym);
     c.supply = o.supply;
     applied.push(c.sym);
-    if (!((o.asOf || o.checked || "") >= dueBefore)) due.push(`${c.sym} (as of ${o.asOf || o.checked || "no date"})`);
+    if (!((o.asOf || o.checked || "") >= dueBefore) || (o.recheck && o.recheck <= today)) due.push(`${c.sym} (as of ${o.asOf || o.checked || "no date"})`);
   }
   const unknown = Object.keys(overrides).filter(s => !coins.some(c => c.sym === s));
 
@@ -117,8 +118,8 @@ async function main() {
   if (loreMissing.length) console.log(`Not in CoinLore top 1000 (supply kept as-is): ${loreMissing.join(", ")}`);
   if (loreRejected.length) console.log(`CoinLore price disagreed with exchanges (supply kept as-is): ${loreRejected.join(", ")}`);
   if (applied.length) console.log(`Supply from content/supply-overrides.json: ${applied.join(", ")}`);
-  if (agrees.length) console.log(`⚠ CoinLore now within 5% of the supply override (delete these entries): ${agrees.join(", ")}`);
-  if (due.length) console.log(`⚠ Supply overrides over 90 days old (re-check on the project's source): ${due.join(", ")}`);
+  if (agrees.length) console.log(`CoinLore within 5% of the checked supply (kept: CoinLore's figures can stand still for weeks): ${agrees.join(", ")}`);
+  if (due.length) console.log(`⚠ Supply overrides due for a re-check on the project's source: ${due.join(", ")}`);
   if (unknown.length) console.log(`⚠ Overrides for coins not in the registry: ${unknown.join(", ")}`);
   if (noFeed.length) console.log(`⚠ NO LIVE FEED on any exchange — consider replacing: ${noFeed.join(", ")}`);
   const noSupply = coins.filter(c => !c.supply).map(c => c.sym);

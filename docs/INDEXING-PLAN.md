@@ -32,7 +32,8 @@ themselves stay out of this public repo; this file records what they mean and wh
   301s to the `/en/` form and on to our coin page, so the URLs Google already wants lead it to current pages.
 - **Template-heavy coin pages fixed:** 34 coin pages were under 35% own wording (seo-audit), now none. The
   converter's 58 currency options (the same on every coin page) moved out of the page text into a template the
-  script fills, and 71 coins got a "How it works" section with dated key facts (`content/coin-profiles.json`).
+  script fills, and 71 coins got a "How it works" section with dated key facts (`content/coin-profiles.json`). On 28 Dec all
+  114 got a sourced background, which took coin pages from 38% to 51% own wording and sector hubs from 63% to 75%.
 - **Owner steps are still the lever:** A3 (sitemap swap), B (Request indexing), A4 (Bing import), C (first links).
 
 ## Update 6 Dec: robots.txt, sitemaps and crawler logs checked

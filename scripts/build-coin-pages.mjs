@@ -48,7 +48,7 @@ const SPRITE = buildSprite(ROOT, coins);
   if (next !== appJs) writeFileSync(ROOT + "assets/app.js", next);
 }
 const about = JSON.parse(readFileSync(ROOT + "content/coin-about.json", "utf8"));
-// Longer background for coins whose pages were mostly template text (content/coin-profiles.json, see its _note).
+// Sourced background for every coin: how it works, supply, key dates, sources (content/coin-profiles.json, see its _note).
 const profiles = JSON.parse(readFileSync(ROOT + "content/coin-profiles.json", "utf8"));
 // Stablecoin hub: who issues each one, since when, and how supply is set (the peg tables above only show prices).
 function issuerTable(x, members) {
@@ -70,17 +70,38 @@ function issuerTable(x, members) {
       <p class="disclaimer">Each coin page explains how its reserves or collateral work. Background checked ${longDate(profiles.checked)}.</p>
     </section>`;
 }
+// The coin's own part of its page: what it is, how it works, where new coins come from, dated events and the sources.
 function profileHtml(c, name) {
   const p = profiles.coins[c.sym];
   if (!p) return "";
-  const facts = [["Launched", p.launched], ["Built by", p.by], ["Network", p.network], ["Supply", p.supply]].filter(f => f[1]);
+  const s = esc(c.sym);
+  const facts = [["Launched", p.launched], ["Built by", p.by], ["Network", p.network], ["Supply rule", p.supply]].filter(f => f[1]);
+  const li = items => items.join("\n        ");
   return `
       <h3>How ${name} works</h3>
       <p>${esc(p.text)}</p>
-      <ul class="key-facts">
-        ${facts.map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`).join("\n        ")}
-      </ul>
-      <p class="disclaimer">Background checked ${longDate(profiles.checked)}; it changes only when the project does.</p>`;
+      <ul class="brand-rules">
+        ${li(facts.map(([k, v]) => `<li><strong>${k}:</strong> ${esc(v)}</li>`))}
+      </ul>${p.supplyText ? `
+      <h3>${s} supply and issuance</h3>
+      <p>${esc(p.supplyText)}</p>` : ""}${p.events?.length ? `
+      <h3>${name} history: key dates</h3>
+      <ul class="brand-rules">
+        ${li(p.events.map(e => `<li><strong>${esc(e.when)}:</strong> ${esc(e.what)}</li>`))}
+      </ul>` : ""}${p.sources?.length ? `
+      <h3>Sources</h3>
+      <ul class="brand-rules">
+        ${li(p.sources.map(x => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a></li>`))}
+      </ul>` : ""}
+      <p class="disclaimer">Checked against these sources on ${longDate(checkedOn(c))}. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>`;
+}
+// Where a coin's circulating supply comes from: the project's own page (content/supply-overrides.json) or CoinLore.
+const supplyChecks = JSON.parse(readFileSync(ROOT + "content/supply-overrides.json", "utf8")).coins;
+function supplySource(c) {
+  const o = supplyChecks[c.sym];
+  if (!o) return `from <a href="https://www.coinlore.com/" rel="noopener">CoinLore</a>, which can lag the project's own count`;
+  const host = new URL(o.sources[0]).hostname.replace(/^www\./, "");
+  return `${esc(o.how || "from")} <a href="${esc(o.sources[0])}" rel="noopener">${esc(host)}</a>, as of ${longDate(o.asOf)}`;
 }
 // Verified entity links (Wikidata + English Wikipedia) for the JSON-LD "about" of coin pages; see the file's _note.
 // "XRP (XRP)" reads as a typo: when a coin is named exactly like its ticker, show the name once.
@@ -92,6 +113,10 @@ const stats = statsFile.coins;
 // On-chain activity per coin from scripts/fetch-onchain.mjs (DefiLlama; optional, numbers and dates only).
 const onchainFile = existsSync(ROOT + "content/onchain.json") ? JSON.parse(readFileSync(ROOT + "content/onchain.json", "utf8")) : { coins: {} };
 const updated = [registryUpdated, statsFile.updated].filter(Boolean).sort().pop();
+// A coin or sector page also changes when its written part does; each has its own check date.
+const later = (...dates) => dates.filter(Boolean).sort().pop();
+const checkedOn = c => profiles.coins[c.sym]?.checked || profiles.checked;
+const coinDate = c => later(updated, checkedOn(c)), sectorDate = x => later(updated, x.checked);
 // Bell Brief editions (scripts/build-bell.mjs), rendered on the home page.
 const bellPath = ROOT + "content/bell.json";
 const bell = existsSync(bellPath) ? JSON.parse(readFileSync(bellPath, "utf8")) : null;
@@ -218,7 +243,7 @@ const ogImage = file => existsSync(ROOT + file)
 // Same header as index.html: brand, link home, live-feed status, currency and menu.
 // Coin pages: a bar of links to the page's tools (sticky on wider screens; CSS highlights the section in view where
 // the browser supports scroll-target-group). Every coin page has all ten sections.
-const TOOL_LINKS = [["ex-h", "Exchanges"], ["spikes-h", "Spike check"], ["flow-h", "Buy vs sell"], ["depth-h", "Slippage"], ["walls-h", "Order book"],
+const TOOL_LINKS = [["ex-h", "Exchanges"], ["about-h", "About"], ["spikes-h", "Spike check"], ["flow-h", "Buy vs sell"], ["depth-h", "Slippage"], ["walls-h", "Order book"],
   ["moves-h", "By hour"], ["moment-h", "Any minute"], ["tm-h", "What if"], ["claim-h", "Fact-check"], ["conv-h", "Convert"]]
   .map(([id, label]) => `<a href="#${id}">${label}</a>`).join("");
 
@@ -512,10 +537,13 @@ function coinPage(c) {
   const { primary, same, similar, nearby, top } = relatedCoins(c);
   const st = stats[c.sym];
   const o = overrides[c.sym] || {};
+  const stable = c.sectors.includes("Stable");
   const hub = sectorOf(c.sectors[0]);
   const n = shortName(c);
   // Titles skip the brand suffix: Google shows the site name separately, and ≤60 chars avoids truncation.
+  const was = c.name.match(/\(formerly ([^)]+)\)/)?.[1]; // a renamed project keeps its old name in the title: people still search for it
   const title = o.title || firstFit([
+    ...(was ? [`${n}, formerly ${was} (${c.sym}) Price Today in USD`, `${n}, formerly ${was} (${c.sym}) Price Today`] : []),
     `${nameSym(n, c.sym)} Price Today in USD: Live Chart`,
     `${nameSym(n, c.sym)} Price Today & Live Chart`,
     `${nameSym(n, c.sym)} Price Today`
@@ -537,7 +565,7 @@ function coinPage(c) {
         url: url(c.sym),
         name: title,
         description,
-        dateModified: updated,
+        dateModified: coinDate(c),
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@type": "Thing", name: c.name, alternateName: c.sym, ...(entities[c.sym] ? { sameAs: [entities[c.sym].wikidata, entities[c.sym].wikipedia] } : {}) }
       },
@@ -661,6 +689,15 @@ function coinPage(c) {
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
 
+    <section class="page-section prose" id="about" aria-labelledby="about-h">
+      <h2 id="about-h">What is ${esc(nameSym(n, c.sym))}?</h2>
+      <p>${esc(about[c.sym] || "")}</p>${profileHtml(c, esc(n))}
+      <h3>Where this ${s} price comes from</h3>
+      <p>The price updates live in your browser from ${list(pairs)}. Market cap is that price × about ${supplyText} ${s} in circulation, ${supplySource(c)}.</p>
+      ${c.formerly ? `<p>${name} previously traded under the ticker <strong>${esc(c.formerly)}</strong>; old ${esc(c.formerly)} links on this site redirect here.</p>` : ""}
+      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
+    </section>
+
     <section class="page-section tm" id="spikes" aria-labelledby="spikes-h" data-lazy-script="/assets/spikes.js">
       <h2 id="spikes-h">Did that ${s} spike happen on every exchange?</h2>
 ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
@@ -709,7 +746,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
     </section>
 
     <section class="page-section tm" aria-labelledby="tm-h" data-lazy-script="/assets/timemachine.js">
-      <h2 id="tm-h">If you had invested in ${esc(n)}: what would it be worth now?</h2>
+      <h2 id="tm-h">${stable ? `What would past ${s} purchases be worth now?` : `If you had invested in ${esc(n)}: what would it be worth now?`}</h2>
       ${yearAgoLine(st, n)}
       <form class="tm-form" id="tmForm">
         <label for="tmAmt">Amount (USD)<input id="tmAmt" type="number" min="1" step="any" value="100" inputmode="decimal" /></label>
@@ -718,16 +755,7 @@ ${c.feeds.length > 1 ? `      <form class="tm-form" id="spikesForm">
       </form>
       <div class="tm-out" id="tmOut" aria-live="polite"><p class="tm-msg">Pick an amount and a past date. The box fetches ${s}'s daily closes and shows what it would be worth at today's live price, and its low and high points along the way.</p></div>${priceList(c)}
     </section>
-${claimBox(`${s} is up 50% this year`, `${s} never fell 30% in the last 90 days`, c.sym)}
-
-    <section class="page-section prose" aria-labelledby="about-h">
-      <h2 id="about-h">About ${name}</h2>
-      <p>${esc(about[c.sym] || "")}</p>${profileHtml(c, name)}
-      <h3>Where this ${s} price comes from</h3>
-      <p>The price above updates live in your browser from ${list(pairs)}, and the badge shows which exchange reported the latest trade. Market cap is the live price × a circulating supply of about ${supplyText} ${s} (supply last updated ${longDate(updated)}). Prices on different exchanges can differ slightly; the table above shows each one and the spread between them.</p>
-      ${c.formerly ? `<p>${name} previously traded under the ticker <strong>${esc(c.formerly)}</strong>; old ${esc(c.formerly)} links on this site redirect here.</p>` : ""}
-      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
-    </section>
+${stable ? claimBox(`${s} is down 1% this year`, `${s} never fell 2% in the last 90 days`, c.sym) : claimBox(`${s} is up 50% this year`, `${s} never fell 30% in the last 90 days`, c.sym)}
 
     <section class="page-section" id="convert" aria-labelledby="conv-h">
       <h2 id="conv-h">Convert ${s} to USD</h2>
@@ -828,9 +856,11 @@ function sectorPage(x) {
     `${esc(shortName(byGap[byGap.length - 1]))} held closest: its daily closes never strayed more than ${(Math.abs(gap(byGap[byGap.length - 1]).v - 1) * 100).toFixed(2)}% from $1.00.`,
     `The <a href="/market/#stablecoin-pegs">stablecoin peg check</a> ranks them all.`
   ].join(" ") : "";
+  const btcSt = stats.BTC;
+  const vsBtc = btcSt && typeof btcSt.change30d === "number" ? ` Bitcoin ${btcSt.change30d >= 0 ? "gained" : "lost"} ${Math.abs(btcSt.change30d).toFixed(1)}% in the same 30 days${m1y !== null && typeof btcSt.change1y === "number" ? ` and ${btcSt.change1y >= 0 ? "gained" : "lost"} ${Math.abs(btcSt.change1y).toFixed(1)}% over the year` : ""}.` : "";
   const summary = pegSummary || [
     `This page tracks ${members.length} ${esc(x.noun)} with a combined market cap of about ${compact(totalCap)}.`,
-    m30 !== null ? `Over the last 30 days the median coin here ${m30 >= 0 ? "gained" : "lost"} ${Math.abs(m30).toFixed(1)}%${m1y !== null ? `, and over one year ${m1y >= 0 ? "gained" : "lost"} ${Math.abs(m1y).toFixed(1)}%` : ""}.` : "",
+    m30 !== null ? `Over the last 30 days the median coin here ${m30 >= 0 ? "gained" : "lost"} ${Math.abs(m30).toFixed(1)}%${m1y !== null ? `, and over one year ${m1y >= 0 ? "gained" : "lost"} ${Math.abs(m1y).toFixed(1)}%` : ""}.${vsBtc}` : "",
     by30.length > 1 ? `The best 30-day performer was ${esc(shortName(by30[0]))} (${pctText(stats[by30[0].sym].change30d)}) and the weakest was ${esc(shortName(by30[by30.length - 1]))} (${pctText(stats[by30[by30.length - 1].sym].change30d)}).` : "",
     risky.length >= 3 && mFall !== null ? `Across these coins, the median largest fall within the year was ${Math.abs(mFall).toFixed(1)}%${mCorr !== null ? ` and the median 90-day correlation with Bitcoin's daily returns was ${mCorr.toFixed(2)}` : ""}.` : ""
   ].filter(Boolean).join(" ");
@@ -847,29 +877,20 @@ function sectorPage(x) {
           </tr>`;
   }).join("\n          ");
   const others = sectors.filter(o => o !== x).map(o => `<a href="/sector/${o.slug}/">${esc(o.name)}</a>`).join("\n        ");
-  // Coin by coin: the same dated figures as each coin page's key facts, in one sentence each.
-  const by1y = risky.filter(c => stats[c.sym].change1y !== null && stats[c.sym].historyDays >= 365).sort((a, b) => stats[b.sym].change1y - stats[a.sym].change1y);
-  const coinLines = withStats.map(c => {
-    const st = stats[c.sym], n = esc(shortName(c));
-    const r = by1y.indexOf(c) + 1;
-    const rankHere = r && by1y.length >= 3 ? ` That ranks it ${ordinal(r)} of the ${by1y.length} ${esc(x.noun)} here with a full year of data.` : "";
-    const link = `<a href="/coin/${slug(c.sym)}/">${esc(nameSym(c.name, c.sym))}</a>`;
-    const span = st.historyDays >= 365 ? "the past year" : `${st.historyDays} days`;
-    if (c.sectors.includes("Stable")) return `<li>${link} closed at ${usd(st.close)} and stayed between ${usd(st.low52w)} and ${usd(st.high52w)} over ${span}.</li>`;
-    // Coins listed in several sectors get the full sentence only on their main sector's hub; elsewhere a short,
-    // hub-specific line, so overlapping hubs (AI and DePIN share many coins) don't repeat the same paragraph.
+  // Coin by coin: what each one does and its supply rule, from the same checked background as its page (the figures are
+  // in the table above). A coin whose main list is another hub gets one line on why it is here too (sectors.json "why").
+  const firstSentence = txt => txt.match(/^.*?[.](?=\s+[A-Z]|$)/)?.[0] || txt;
+  const coinLines = members.map(c => {
+    const link = `<a href="/coin/${slug(c.sym)}/">${esc(nameSym(shortName(c), c.sym))}</a>`;
     const main = sectorOf(c.sectors[0]);
-    if (main && main !== x) return `<li>${link}: ${st.change1y !== null ? `${pctText(st.change1y)} over one year` : `${pctText(st.change30d)} over 30 days`}${r && by1y.length >= 3 ? `, ${ordinal(r)} of ${by1y.length} here` : ""}; mainly listed under <a href="/sector/${main.slug}/">${esc(main.name)}</a>.</li>`;
-    const parts = [`closed at ${usd(st.close)}`];
-    if (st.change30d !== null) parts.push(`${pctText(st.change30d)} over 30 days`);
-    if (st.change1y !== null) parts.push(`${pctText(st.change1y)} over one year`);
-    const fall = typeof st.maxDrawdown1y === "number" && st.maxDrawdown1y <= -1 ? `; its largest fall in that time was ${Math.abs(st.maxDrawdown1y).toFixed(1)}%` : "";
-    return `<li>${link} ${parts.join(", ")}.${rankHere} ${n} traded between ${usd(st.low52w)} and ${usd(st.high52w)} over ${span}${fall}.</li>`;
+    if (main && main !== x) return `<li>${link}: ${esc(x.why?.[c.sym] || about[c.sym])}. Main list: <a href="/sector/${main.slug}/">${esc(main.name)}</a>.</li>`;
+    const rule = profiles.coins[c.sym]?.supply;
+    return `<li>${link}: ${esc(firstSentence(about[c.sym] || "").replace(` (${c.sym})`, ""))}${rule ? ` <span class="muted">Supply: ${esc(rule)}.</span>` : ""}</li>`;
   }).join("\n        ");
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "CollectionPage", "@id": sectorUrl(x), url: sectorUrl(x), name: title, description, dateModified: updated, isPartOf: { "@id": `${SITE}/#website` } },
+      { "@type": "CollectionPage", "@id": sectorUrl(x), url: sectorUrl(x), name: title, description, dateModified: sectorDate(x), isPartOf: { "@id": `${SITE}/#website` } },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Live crypto prices", item: `${SITE}/` },
         { "@type": "ListItem", position: 2, name: x.name, item: sectorUrl(x) }
@@ -935,14 +956,21 @@ function sectorPage(x) {
       </div>
       <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) as of ${asOf ? longDate(asOf) : longDate(updated)}; updated weekly. Tap any coin for its live price.</p>
     </section>
+
+    <section class="page-section prose" aria-labelledby="guide-h">
+      <h2 id="guide-h">${esc(x.guideH)}</h2>
+      ${x.guide.map(p => `<p>${esc(p)}</p>`).join("\n      ")}
+      <h3>How this list is chosen</h3>
+      <p>${esc(x.rule)} The list covers only the ${coins.length} coins this site tracks.</p>
+    </section>
 ${history.sectorMonths(x)}
 
     ${coinLines ? `<section class="page-section prose" aria-labelledby="each-h">
-      <h2 id="each-h">${x.slug === "stablecoins" ? "How each stablecoin's peg held over the year" : `${esc((x.listNoun || x.noun)[0].toUpperCase() + (x.listNoun || x.noun).slice(1))}: 1-year performance and rank`}</h2>
+      <h2 id="each-h">What each ${esc(x.each)} does</h2>
       <ul class="brand-rules">
         ${coinLines}
       </ul>
-      <p class="disclaimer">Daily closes (UTC) as of ${longDate(asOf)}. Each coin page has the full history.</p>
+      <p class="disclaimer">Checked on ${longDate(x.checked)}. Each coin page lists the sources, key dates and how the project works.</p>
     </section>` : ""}
 ${issuerTable(x, members)}
 
@@ -972,7 +1000,7 @@ for (const x of sectors) {
 }
 
 // 1b2. Coin comparison pages (scripts/lib/compare-pages.mjs)
-const compare = comparePages(comparePairs, { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, ogImage, sectorNames: SECTOR_NAMES });
+const compare = comparePages(comparePairs, { SITE, coins, stats, rankOf, updated, esc, usd, compact, pctText, pctClass, longDate, shortName, avatarHtml, topbar, corrWord, firstFit, ogImage, sectorNames: SECTOR_NAMES, profiles, later });
 const compareUrls = compare.write();
 
 // 1c. Converter page
@@ -980,7 +1008,7 @@ function convertPage() {
   const pageUrl = `${SITE}/convert/`;
   const title = "Crypto Converter & Calculator: Live Rates in 20 Currencies";
   const description = `Crypto converter and calculator: convert ${coins.length} coins to each other or to USD, EUR, GBP, INR, NGN and 15 more currencies at live exchange prices. No sign-up.`;
-  const btc = coins.find(c => c.sym === "BTC");
+  const btc = coins.find(c => c.sym === "BTC"), eth = coins.find(c => c.sym === "ETH");
   const pairs = [["BTC", "USD"], ["ETH", "USD"], ["SOL", "USD"], ["XRP", "USD"], ["BTC", "EUR"], ["BTC", "GBP"], ["BTC", "INR"], ["ETH", "BTC"],
     ["SOL", "ETH"], ["USDT", "EUR"], ["DOGE", "USD"], ["USD", "BTC", 100], ["EUR", "ETH", 100]]
     .filter(([a, b]) => [a, b].every(x => FIATS.some(f => f[0] === x) || coins.some(c => c.sym === x)));
@@ -1055,10 +1083,17 @@ function convertPage() {
     </section>
 
     <section class="page-section prose" aria-labelledby="how-h">
-      <h2 id="how-h">How the conversion works</h2>
-      <p>Each coin's price is streamed live from the exchanges' public USD and USDT markets, and the result updates as new trades arrive. Converting one coin to another goes through its US dollar price, so 1 ETH in BTC is the ETH price divided by the BTC price.</p>
-      <p>Currencies other than the US dollar use Coinbase's public reference exchange rates, fetched when the page loads (a copy up to 15 minutes old may be reused). Exchanges, banks and payment apps add their own fees and spreads, so the amount you actually receive will usually be a little lower.</p>
-      <p>The converter remembers nothing: the address bar keeps the pair you picked, so you can bookmark or share it.</p>
+      <h2 id="how-h">How is the conversion rate set?</h2>
+      <p>Each coin is converted at its latest trade on Coinbase, Binance or Kraken. Converting one coin to another goes through the US dollar, so 1 ETH in BTC is the ETH price divided by the BTC price. At the prices stored on <time datetime="${updated}">${longDate(updated)}</time>, 1 ETH (${usd(eth.price)}) was ${coinAmount(eth.price / btc.price, "BTC")} (${usd(btc.price)} each).</p>
+      <p>Currencies other than the US dollar use Coinbase's public reference exchange rates.</p>
+      <h3>How often do the rates update?</h3>
+      <p>Coin prices update with each new trade while the page is open. Currency rates are fetched when the page loads, and a copy up to 15 minutes old may be reused.</p>
+      <h3>How do I convert a coin to USDT?</h3>
+      <p>Pick the coin in the first list and USDT in the second. USDT has a market price of its own, usually a fraction of a cent away from $1.00, so the USDT amount can differ slightly from the dollar amount.</p>
+      <h3>Why do I receive less when I sell or swap?</h3>
+      <p>The result is a market price before costs. Exchanges, banks and payment apps add their own fees and spreads, and a large order can move the price. The slippage box on each coin page shows what a big order would cost on each exchange's order book right now.</p>
+      <h3>Does the converter save anything?</h3>
+      <p>No. The address bar keeps the pair you picked, so you can bookmark or share it.</p>
       <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
     </section>
 
@@ -1222,7 +1257,8 @@ const homeDate = [updated, bell?.editions?.[0] ? new Date(bell.editions[0].cutof
 buildMarketReport({ SITE, esc, longDate, list, pctText, pctClass, usd, avatarHtml, topbar, slug, coins, stats, sectors, week: statsFile.updated });
 
 // 2. Sitemap
-const lastmodOf = u => STATIC_PAGES[u.slice(SITE.length)] ? pageDate(u.slice(SITE.length)) : u === `${SITE}/` ? homeDate : updated;
+const textDates = new Map([...coins.map(c => [url(c.sym), coinDate(c)]), ...sectors.map(x => [sectorUrl(x), sectorDate(x)]), ...compareUrls.map(u => [u, compare.date])]);
+const lastmodOf = u => STATIC_PAGES[u.slice(SITE.length)] ? pageDate(u.slice(SITE.length)) : u === `${SITE}/` ? homeDate : textDates.get(u) || updated;
 const urls = [`${SITE}/`, `${SITE}/heatmap/`, `${SITE}/market/`, `${SITE}/convert/`, `${SITE}/about/`, `${SITE}/widgets/`, `${SITE}/brand/`, `${SITE}/accessibility/`, `${SITE}/trust/`, `${SITE}/race/`, ...sectors.map(sectorUrl), ...compareUrls, ...byCap.map(c => url(c.sym))];
 writeFileSync(ROOT + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1289,10 +1325,11 @@ const redirects = coins.filter(c => c.formerly).flatMap(c => [
 // existing path is skipped so no rule can point at itself.
 const taken = new Set([...coins.map(c => slug(c.sym)), ...coins.filter(c => c.formerly).map(c => slug(c.formerly))]);
 const nameSlug = c => shortName(c).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+// Earlier names of renamed projects, so that addresses built from the old name keep working.
+const OLD_NAMES = { AERO: ["aerodrome-finance", "aerodrome"], CAKE: ["pancakeswap"], GRAM: ["toncoin"], SKY: ["maker"], S: ["fantom"] };
 for (const c of coins) {
   const to = `/coin/${slug(c.sym)}/`;
-  const ns = nameSlug(c);
-  if (ns && !taken.has(ns)) { taken.add(ns); redirects.push(`/coin/${ns} ${to} 301`, `/coin/${ns}/ ${to} 301`); }
+  for (const ns of [nameSlug(c), ...(OLD_NAMES[c.sym] || [])]) if (ns && !taken.has(ns)) { taken.add(ns); redirects.push(`/coin/${ns} ${to} 301`, `/coin/${ns}/ ${to} 301`); }
   if (c.sym !== slug(c.sym)) redirects.push(`/coin/${c.sym} ${to} 301`, `/coin/${c.sym}/ ${to} 301`);
 }
 // The previous site's language prefixes (crawlers still ask for its pages under each of them).
@@ -1301,7 +1338,7 @@ const OLD_LANGS = ["de", "es", "et", "fr", "it", "ja", "ko", "pt", "ru", "tr", "
 // still ask for them: send each one we cover to our page for the same coin (the rest stay 404). Its language home
 // pages go home, and /rss (asked for daily by feed readers) goes to the site's feed.
 const legacy = new Set();
-for (const c of coins) for (const s of [nameSlug(c), slug(c.sym)]) {
+for (const c of coins) for (const s of [nameSlug(c), slug(c.sym), ...(OLD_NAMES[c.sym] || [])]) {
   if (!s || legacy.has(s)) continue;
   legacy.add(s);
   redirects.push(`/en/currencies/${s} /coin/${slug(c.sym)}/ 301`, `/en/currencies/${s}/ /coin/${slug(c.sym)}/ 301`);
