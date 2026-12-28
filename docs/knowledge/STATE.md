@@ -13,6 +13,8 @@ What's live now. Update it in the same pull request as the change (one line is e
 
 ## Features
 - **Figures (since 28 Dec):** what each figure may and may not show is in DECISIONS (design plan, batch 1) and guarded by `tests/numbers.cjs`.
+- **Controls (since 28 Dec):** every button, chip and field takes its look from the Controls block at the end of `assets/app.css`; add a kind there, not a new size
+  (`tests/controls.cjs`).
 - **Layout (since 28 Dec):** the same five places on every page: Prices, Watchlist, Alerts, Tools, Menu; in the header on computers, a bar at the bottom of
   the screen on phones. The build writes the header, menu and tool lists from `scripts/lib/nav.mjs`; icons are in `assets/icons.svg` (`tests/nav.cjs`).
 - **Home:** live table (top 25 plus starred coins, "Show all"), movers over 24 h and 7 days, sector filters, plain-words filter, watchlist with
