@@ -1,9 +1,13 @@
 #!/usr/bin/env node
-// Refreshes assets/coins.js: circulating supply + seed price (CoinLore) and the
-// exchanges that actually list each coin (Coinbase, Binance, Kraken public APIs).
+// Refreshes assets/coins.js: circulating supply + seed price (CoinLore), and checks which exchanges list
+// each coin (Coinbase, Binance, Kraken public APIs).
 //
-//   node scripts/refresh-coins.mjs           update assets/coins.js
+//   node scripts/refresh-coins.mjs           update supply and prices; a changed exchange list is only reported
+//   node scripts/refresh-coins.mjs --feeds   also write the changed exchange lists (then open a pull request)
 //   node scripts/refresh-coins.mjs --dry     print the report only
+//
+// The weekly refresh runs without --feeds: scripts/classify-change.mjs lets only numbers through unattended, so one
+// delisting used to stop the data of all coins.
 //
 // Coins with no live feed on any exchange are reported so you can replace them.
 //
@@ -15,11 +19,11 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, loadRegistry, writeRegistry } from "./lib/registry.mjs";
 
-const DRY = process.argv.includes("--dry");
+const DRY = process.argv.includes("--dry"), FEEDS = process.argv.includes("--feeds");
 // Unknown flags are an error, not ignored: a stray "--help" must not trigger a real refresh.
-const unknownArgs = process.argv.slice(2).filter(a => a !== "--dry");
+const unknownArgs = process.argv.slice(2).filter(a => a !== "--dry" && a !== "--feeds");
 if (unknownArgs.length) {
-  console.error(`Unknown argument(s): ${unknownArgs.join(" ")}\nUsage: node scripts/refresh-coins.mjs [--dry]   (--dry prints the report without writing assets/coins.js)`);
+  console.error(`Unknown argument(s): ${unknownArgs.join(" ")}\nUsage: node scripts/refresh-coins.mjs [--feeds] [--dry]   (--feeds also writes changed exchange lists; --dry prints the report without writing assets/coins.js)`);
   process.exit(1);
 }
 
@@ -77,10 +81,12 @@ async function main() {
     for (const [sym, pair] of kr) if (t.result?.[pair]) krPrice.set(sym, +t.result[pair].c[0]);
   }
 
-  const noFeed = [], loreRejected = [], loreMissing = [], loreSupply = {};
+  const noFeed = [], relisted = [], loreRejected = [], loreMissing = [], loreSupply = {};
   for (const c of coins) {
-    c.feeds = ["CB", "BN", "KR"].filter(ex => (ex === "CB" ? cb : ex === "BN" ? bn : kr).has(tick(c, ex)));
-    if (!c.feeds.length) noFeed.push(c.sym);
+    const listed = ["CB", "BN", "KR"].filter(ex => (ex === "CB" ? cb : ex === "BN" ? bn : kr).has(tick(c, ex)));
+    if (!listed.length) noFeed.push(c.sym);
+    if (listed.join() !== (c.feeds || []).join()) relisted.push(`${c.sym} (${(c.feeds || []).join("+") || "none"} → ${listed.join("+") || "none"})`);
+    if (FEEDS || !c.feeds?.length) c.feeds = listed;
 
     let exchangePrice = bn.get(tick(c, "BN")) ?? krPrice.get(tick(c, "KR"));
     if (exchangePrice === undefined && cb.has(tick(c, "CB"))) {
@@ -121,6 +127,7 @@ async function main() {
   if (agrees.length) console.log(`CoinLore within 5% of the checked supply (kept: CoinLore's figures can stand still for weeks): ${agrees.join(", ")}`);
   if (due.length) console.log(`⚠ Supply overrides due for a re-check on the project's source: ${due.join(", ")}`);
   if (unknown.length) console.log(`⚠ Overrides for coins not in the registry: ${unknown.join(", ")}`);
+  if (relisted.length) console.log(`⚠ Exchanges that list a coin changed (${FEEDS ? "written" : "kept as they were; run with --feeds and open a pull request"}): ${relisted.join(", ")}`);
   if (noFeed.length) console.log(`⚠ NO LIVE FEED on any exchange — consider replacing: ${noFeed.join(", ")}`);
   const noSupply = coins.filter(c => !c.supply).map(c => c.sym);
   if (noSupply.length) console.log(`⚠ Missing supply (set it by hand, in millions): ${noSupply.join(", ")}`);

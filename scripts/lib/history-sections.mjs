@@ -2,13 +2,13 @@
 // Used by scripts/build-coin-pages.mjs for coin pages, sector hubs, the heatmap and the coin race page.
 // Every figure is computed from the stored closes; nothing is estimated or written as prose filler. A section is
 // left out when there isn't enough data for it (fewer than 3 coins or 3 complete months).
+import { median } from "./median.mjs";
+
 export function historySections(h) {
   const { byCap, stats, sectors, sectorOf, esc, usd, pctText, pctClass, longDate, shortName, nameSym, slug } = h;
   const monthName = ym => new Date(ym + "-01T00:00:00Z").toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
   const isStable = c => c.sectors.includes("Stable");
   const isNum = v => typeof v === "number" && Number.isFinite(v);
-  // Same median as the sector hubs' summary (upper middle value), so the two never disagree.
-  const median = arr => { const v = arr.filter(isNum).sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
   const membersOf = x => byCap.filter(c => c.sectors.some(k => x.keys.includes(k)));
   const pill = v => `<span class="chg-pill ${pctClass(v)}">${pctText(v)}</span>`;
   const coinLink = c => `<a href="/coin/${slug(c.sym)}/">${esc(c.sym)}</a>`;
@@ -85,7 +85,7 @@ export function historySections(h) {
   // Sector hubs: month by month, the sector's median change, how many coins rose, and its best and worst coin.
   // A stablecoin hub shows each coin's month-end close instead, because the peg is the story there.
   function sectorMonths(x) {
-    const members = membersOf(x).filter(c => stats[c.sym]);
+    const members = membersOf(x).filter(c => stats[c.sym] && (x.keys.includes("Stable") || !isStable(c)));
     if (members.length >= 2 && members.every(isStable)) return stableMonths(x, members);
     const rows = monthRows(members.filter(c => !isStable(c)));
     if (rows.length < 3) return "";

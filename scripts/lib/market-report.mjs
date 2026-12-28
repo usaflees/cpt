@@ -8,21 +8,18 @@
 // on the same stats rewrites the same entry, so the output stays deterministic.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { ROOT } from "./registry.mjs";
+import { median } from "./median.mjs";
 
 const KEEP = 12;
 // Google's public WebSub hub. The feed names it, and scripts/indexnow.mjs pings it after a deploy that changed the
 // feed, so feed readers that use the hub (Inoreader, Feedly) and Google's feed fetcher hear of a new report at once.
 export const WEBSUB_HUB = "https://pubsubhubbub.appspot.com/";
 const HISTORY = ROOT + "content/market-reports.json";
-const median = xs => {
-  const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
-  return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null;
-};
 const round2 = v => Math.round(v * 100) / 100;
 const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 
 // One week's figures, as stored in the history file.
-function computeWeek({ coins, stats, sectors, week }) {
+export function computeWeek({ coins, stats, sectors, week }) {
   // Only coins whose stats end on the report date, so every figure covers the same seven days.
   const rows = coins.map(c => ({ c, st: stats[c.sym] })).filter(r => r.st && r.st.asOf === week && typeof r.st.change7d === "number");
   const risky = rows.filter(r => !r.c.sectors.includes("Stable"));
@@ -51,12 +48,47 @@ function computeWeek({ coins, stats, sectors, week }) {
   };
 }
 
-// Read the history, put this week's figures first (replacing a same-date entry), write it back.
-function updateHistory(current) {
-  const hist = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, "utf8")) : { weeks: [] };
-  const weeks = hist.weeks.filter(w => w.week !== current.week);
-  if (weeks.length && weeks[0].week > current.week) return hist.weeks; // stats older than the last report: leave it
-  const next = [current, ...weeks].slice(0, KEEP);
+// The figures computeWeek needs for an earlier week, from content/daily-closes.json (the same exchange's completed UTC
+// closes, so the same arithmetic as scripts/fetch-coin-stats.mjs): used only to fill a week that no refresh published.
+function statsAt(coins, week) {
+  const closes = JSON.parse(readFileSync(ROOT + "content/daily-closes.json", "utf8")).coins, stats = {};
+  for (const { sym } of coins) {
+    const v = closes[sym];
+    if (!v) continue;
+    const end = Math.round((Date.parse(week) - Date.parse(v.first)) / 864e5);
+    const at = i => (i >= 0 && i < v.closes.length && v.closes[i] > 0 ? v.closes[i] : null);
+    if (!at(end)) continue;
+    const change = n => (at(end - n) ? +(((at(end) - at(end - n)) / at(end - n)) * 100).toFixed(2) : null);
+    const year = [];
+    for (let i = Math.max(0, end - 364); i <= end; i++) if (at(i)) year.push([at(i), addDays(v.first, i)]);
+    const hi = year.reduce((a, d) => (d[0] > a[0] ? d : a)), lo = year.reduce((a, d) => (d[0] < a[0] ? d : a));
+    stats[sym] = { asOf: week, change7d: change(7), change30d: change(30), high52wDate: hi[1], low52wDate: lo[1], historyDays: year.length };
+  }
+  return stats;
+}
+
+export const weekFromCloses = (coins, sectors, week) => computeWeek({ coins, stats: statsAt(coins, week), sectors, week });
+
+// This week's figures first, then the stored weeks. A stored week that shares days with a newer one is dropped (a
+// refresh run by hand on another weekday), and a week that no refresh published is filled in from the stored closes, so
+// the list always reads one report per seven days.
+export function mergeWeeks(stored, current, fill) {
+  if (stored.length && stored[0].week > current.week) return stored; // stats older than the last report: leave it
+  const all = [current], newest = () => all[all.length - 1].week;
+  for (const old of stored) {
+    if (addDays(old.week, 7) > newest()) continue;
+    while (addDays(old.week, 14) <= newest()) {
+      const missed = fill(addDays(newest(), -7));
+      if (missed.btc === null || missed.coins < 10) break;
+      all.push(missed);
+    }
+    all.push(old);
+  }
+  return all.slice(0, KEEP);
+}
+function updateHistory(current, fill) {
+  const stored = existsSync(HISTORY) ? JSON.parse(readFileSync(HISTORY, "utf8")).weeks : [];
+  const next = mergeWeeks(stored, current, fill);
   writeFileSync(HISTORY, `{"weeks": [\n${next.map(x => JSON.stringify(x)).join(",\n")}\n]}\n`);
   return next;
 }
@@ -130,7 +162,7 @@ function computeYear({ coins, sectors, week }) {
 export function buildMarketReport(h) {
   const { SITE, esc, longDate, list, pctText, pctClass, usd, avatarHtml, topbar, slug, coins, stats, sectors, week } = h;
   if (!week) return null;
-  const weeks = updateHistory(computeWeek({ coins, stats, sectors, week }));
+  const weeks = updateHistory(computeWeek({ coins, stats, sectors, week }), missed => weekFromCloses(coins, sectors, missed));
   const w = weeks[0];
   const bySym = new Map(coins.map(c => [c.sym, c]));
   const name = sym => (bySym.get(sym)?.name || sym).replace(/\s*\(formerly [^)]+\)/, "");

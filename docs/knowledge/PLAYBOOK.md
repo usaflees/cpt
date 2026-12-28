@@ -67,7 +67,7 @@ Techniques that measurably worked here:
   script is inlined (allowed by its CSP hash); speculation rules prerender likely next pages (PRs #2–#3). Validate
   `speculation-rules.json` by loading a page and reading Chrome's console: an invalid rule is silently ignored.
 - ✅ Performance budgets in `seo-lint` on the minified files (list: `BUDGET` in `scripts/seo-lint.mjs`; `app.min.js` 88 KB and `app.min.css`
-  79 KB, with 4 and 2 KB left on 28 Dec) and an allowlist of third-party origins in the CSP. Raise a budget only on purpose, in the
+  79 KB, with 1.5 and 2 KB left on 28 Dec) and an allowlist of third-party origins in the CSP. Raise a budget only on purpose, in the
   same PR, with the reason.
 - 🔜 Field data (CrUX) once the site passes Google's popularity threshold; until then "not found" is expected. [ANA]
 - Lighthouse's simulated LCP can stay high (2.7 s on coin pages) even when real throttled loads paint at ~1.0 s;

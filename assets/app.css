@@ -116,7 +116,8 @@ body { overflow-x: clip; }
 /* Embed Mode Override */
 body.is-embed #appShell { display: none !important; }
 body.is-embed #embedShell { display: block !important; }
-#embedShell { display: none; width: 100%; height: 100vh; overflow: hidden; background: var(--bg-primary); }
+#embedShell { display: none; width: 100%; height: 100vh; overflow: hidden auto; background: var(--bg-primary); }
+.is-embed .is-stale, #wgPreviewStage .is-stale { opacity: 1; color: var(--text-muted); }
 
 /* Live indicator and feed badges */
 .pulse-dot {

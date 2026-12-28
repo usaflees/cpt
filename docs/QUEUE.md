@@ -78,6 +78,9 @@ checks that would have caught our past failures, then features people search for
   nothing. Done when: a fixture with an old date fails, today's data passes.
 - [x] **4. Layout-shift and phone checks in the QA run.** Built 28 Dec. `tests/layout-shift.cjs` loads ten pages at 375 px with a slow phone's processor and network,
   scrolls to the end and fails above 0.05, naming what moved; `tests/axe.cjs` also scans every page type at 375 px.
+- [ ] **6. Confirm the Bell Brief's figures.** The fixes for missing Bitcoin figures and BLS release times (28 Dec) are in `scripts/lib/bell-core.mjs`, which the
+  `cpt-bell` Worker carries a copy of, so it has to be redeployed from `main` once they merge (header of `scripts/bell-worker/wrangler.toml`). Done when: editions
+  from after that deploy show a Bitcoin figure beside each release.
 - [x] **5. Make room in `app.min.js` and `app.min.css`.** Built 28 Dec. The heatmap is in `assets/heatmap.js` and `assets/heatmap.css`, which only `/heatmap/` loads: 6.4 KB off the script and
   2.6 KB off the styles of every other page, budgets lowered to 88 and 79 KB. Market TV's styles (1.7 KB) stay in `app.css`: the home page uses them.
 - [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** Built: PR 67, after PR 59; the owner said to put both live (26 Dec). What: every alert that fires leaves a receipt
