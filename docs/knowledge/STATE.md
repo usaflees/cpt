@@ -66,7 +66,7 @@ Speed hasn't been measured since the redesign (PRs 91 and 93): cloud sessions ca
 | Site checks "Full QA" on the redesign (17 Dec) | `QA PASSED`: axe 0 violations on 19 pages × 3 themes, text at 130% and 200% on 10 pages, crawl of 158 pages with 0 problems |
 | seo-lint (27 Dec) | 154 pages, 0 errors, 6 warnings (files close to their size budget) |
 | Internal links (27 Dec) | 11,821 links in 156 files, 0 problems |
-| Size budgets (28 Dec) | `app.min.js` 90,281 of 92,000 bytes, `app.min.css` 79,499 of 80,000: make room before adding to either |
+| Size budgets (28 Dec) | `app.min.js` 83,925 of 88,000 bytes, `app.min.css` 76,907 of 79,000; the heatmap has its own `heatmap.min.js` and `heatmap.min.css` |
 | Live check (27 Dec) | 58 checks passed on production, 0 problems |
 | Lighthouse mobile, production, home (30 Nov) | 87; largest paint 2.1 s, blocking 470 ms, of which Google's tag is 313 ms |
 | Lighthouse mobile, production, home (24 Nov) | 93–95 performance, 100 for accessibility, best practices and SEO |
