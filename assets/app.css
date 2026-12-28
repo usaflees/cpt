@@ -1388,7 +1388,9 @@ html.tv-on, html.tv-on body { overflow: hidden; }
 /* Time Machine (coin pages) */
 .tm-form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 8px 0 12px; }
 .tm-form label { display: grid; gap: 4px; font-size: .75rem; font-weight: 600; color: var(--text-secondary); }
-.tm-form input { width: 160px; max-width: 100%; }
+.tm-form label { min-width: 0; }
+.tm-form :is(input, select) { max-width: 100%; }
+.tm-form input { width: 160px; }
 .tm-out { min-height: 132px; display: grid; gap: 6px; align-content: start; }
 .tm-out p { margin: 0; }
 .tm-msg, .tm-line { color: var(--text-secondary); font-size: .875rem; line-height: 1.55; max-width: 72ch; }
@@ -1800,6 +1802,7 @@ button.feat { width: 100%; font: inherit; text-align: left; cursor: pointer; }
 }
 /* Chips: 36 px to see, 44 px to tap; the usual 8 px gap keeps neighbours' tap areas apart. */
 .chip, .coin-index a, .asset-dl a, .preset-chip { flex: none; min-height: 36px; padding: 6px 12px; border-radius: 999px; font-size: .8125rem; }
+.coin-index a, .asset-dl a { flex: 0 1 auto; } /* long names wrap instead of leaving a narrow screen */
 .preset-chips { gap: 8px; }
 .chips { padding-block: 5px; }
 .chip::after, .coin-index a::after, .asset-dl a::after, .preset-chip::after { content: ""; position: absolute; inset: -5px; }
