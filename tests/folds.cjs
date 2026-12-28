@@ -7,7 +7,7 @@ const issues = [], seen = [], check = (ok, m) => { if (!ok) issues.push(m); };
 const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'en-US' };
 (async () => {
   const b = await chromium.launch();
-  const page = async (o = PHONE) => { const p = await (await b.newContext(o)).newPage(); p.on('pageerror', e => issues.push(`pageerror: ${e.message}`)); return p; };
+  const page = async (o = PHONE) => { const p = await (await b.newContext(o)).newPage(); await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {}); p.on('pageerror', e => issues.push(`pageerror: ${e.message}`)); return p; };
   const at = (p, id) => p.evaluate(i => { const e = document.getElementById(i), d = e.closest('details'); return { y: Math.round(e.getBoundingClientRect().top), open: !d || d.open }; }, id);
   { // Coin page on a phone: length, and nothing loaded for closed boxes
     const p = await page(), urls = []; p.on('request', r => urls.push(r.url()));
