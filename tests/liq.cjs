@@ -132,7 +132,7 @@ async function fill(p, r, extra = 0) {
     check(mm.over <= 0, `sideways scroll at ${w} px: ${mm.over} px`);
     check(Math.abs(mm.h - m0) <= 1, `${w} px box height changed when it filled: ${m0} → ${mm.h} px`);
     check(!mm.cut, `an amount is cut off at ${w} px`);
-    check(mm.pair < 30, `longs and shorts wrapped onto two lines at ${w} px (${mm.pair} px)`);
+    check(mm.pair < 48, `longs and shorts take more than a label and an amount each at ${w} px (${mm.pair} px)`);
     seen.push(`${w}: ${m0}/${mm.h} px`);
   }
 

@@ -330,7 +330,7 @@
           <div class="bento-metrics embed-metrics">
             <div class="metric-box"><div class="metric-label">Market Cap</div><div class="metric-val" style="font-size:12px" data-wg-cap="${esc(c.sym)}">${fmtCompact(c.mcap, curr)}</div></div>
             <div class="metric-box"><div class="metric-label">24h Volume</div><div class="metric-val" style="font-size:12px" data-wg-vol="${esc(c.sym)}">${fmtCompact(c.vol24h, curr)}</div></div>
-            <div class="metric-box"><div class="metric-label">24h low – high</div><div style="font-size:12px;white-space:nowrap" data-wg-lohi="${esc(c.sym)}">${lohi(c, curr)}</div><div class="range-track" style="margin-top:3px"><div class="range-fill" data-wg-range="${esc(c.sym)}" style="width:${rangePct(c).toFixed(0)}%"></div></div></div>
+            <div class="metric-box"><div class="metric-label">24h low – high</div><div style="font-size:12px" data-wg-lohi="${esc(c.sym)}">${lohi(c, curr)}</div><div class="range-track" style="margin-top:3px"><div class="range-fill" data-wg-range="${esc(c.sym)}" style="width:${rangePct(c).toFixed(0)}%"></div></div></div>
           </div>
           <div class="embed-footer-bar" style="border-radius:4px">
             ${status("Live exchange feed")}
@@ -1540,7 +1540,7 @@
     price.classList.toggle("is-stale", !c.live);
     $("cpChange").innerHTML = chgPill(c) + " in 24 hours";
     // The time belongs to the price shown (the exchange's own time where it sends one), so a quiet coin looks quiet.
-    $("cpSource").textContent = c.live ? `Latest price: ${{ CB: "Coinbase", BN: "Binance", KR: "Kraken" }[c.lastSource]}, ${new Date(c.pxAt[c.lastSource]).toLocaleTimeString()}` : "Connecting to exchanges…";
+    $("cpSource").textContent = c.live ? `Latest price: ${{ CB: "Coinbase", BN: "Binance", KR: "Kraken" }[c.lastSource]}, ${new Date(c.pxAt[c.lastSource]).toLocaleTimeString()}` : "Connecting to exchanges";
     $("cpLow").textContent = fmtPrice(c.low24h);
     $("cpHigh").textContent = fmtPrice(c.high24h);
     $("cpMcap").textContent = fmtCompact(c.mcap);
@@ -1647,13 +1647,14 @@
       const out = convert(conv.amount, conv.from, conv.to);
       if (document.activeElement !== b) b.value = inputValue(out);
     } else {
-      const back = convert(parseFloat(b.value), conv.to, conv.from);
+      const back = convert(Math.max(0, parseFloat(b.value) || 0), conv.to, conv.from);
       if (back !== null) conv.amount = back;
       if (document.activeElement !== a) a.value = inputValue(back);
     }
     const rate = convert(1, conv.from, conv.to);
     $("cvRate").textContent = rate === null ? "Loading live rate…" : `1 ${conv.from} = ${fmtAmount(rate, conv.to)}`;
-    $("cvRate").hidden = conv.amount === 1; // the total says the same
+    if (!$("cvTotal")) return; // a page saved for offline use before this release
+    $("cvRate").hidden = conv.amount === 1 && rate !== null; // the total says the same
     $("cvTotal").textContent = cvTotal();
     $("cvInverse").textContent = rate ? `1 ${conv.to} = ${fmtAmount(1 / rate, conv.from)}` : "";
     const live = [conv.from, conv.to].every(code => FIATS.includes(code) || state.coins.get(code)?.live);
@@ -1719,7 +1720,7 @@
     $("cvFrom").value = conv.from;
     $("cvTo").value = conv.to;
     a.value = inputValue(conv.amount);
-    a.addEventListener("input", () => { conv.edited = "A"; conv.amount = parseFloat(a.value) || 0; updateConverter(); });
+    a.addEventListener("input", () => { conv.edited = "A"; conv.amount = Math.max(0, parseFloat(a.value) || 0); updateConverter(); });
     b.addEventListener("input", () => { conv.edited = "B"; updateConverter(); });
     a.addEventListener("change", syncConverterUrl);
     [a, b].forEach(el => el.addEventListener("change", sayTotal));
@@ -1989,6 +1990,7 @@
       const watch = state.sector === "WATCH";
       document.querySelectorAll('[data-action^="nav-"]').forEach((a, i) => a.setAttribute("aria-current", watch === !!i ? "page" : "false")); // Prices, Watchlist
       if (!watch && location.hash === "#watchlist") history.replaceState(null, "", location.pathname + location.search);
+      $("phoneSort").options[0].text = watch ? "My order" : "Market cap";
       document.querySelectorAll("[data-action=sector]").forEach(p => {
         p.classList.toggle("active", p === el);
         p.setAttribute("aria-pressed", p === el);

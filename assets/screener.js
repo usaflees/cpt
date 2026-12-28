@@ -210,6 +210,9 @@
   document.addEventListener("click", e => {
     if (current && current.f.sortBy && e.target.closest("[data-action=sort]")) { delete current.f.sortBy; apply(current.f, current.how); show(lastLeft); }
   }, true);
+  document.addEventListener("change", e => { // the phones' Sort list does the same
+    if (current && current.f.sortBy && e.target.id === "phoneSort") { delete current.f.sortBy; apply(current.f, current.how); show(lastLeft); }
+  }, true);
   // Enter (Go on phone keyboards) with a filter active: close the keyboard and bring the filtered table into view.
   input.addEventListener("keydown", e => {
     if (e.key !== "Enter" || !current) return;

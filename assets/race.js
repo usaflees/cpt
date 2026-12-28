@@ -22,7 +22,7 @@
 
   const MIN = 2, MAX = 6;
   const DEFAULT = ["BTC", "ETH", "SOL", "XRP", "DOGE"];
-  const FROMS = { "24h": "24 hours ago", "1h": "1 hour ago", now: "the moment you pressed Start" };
+  const FROMS = { "24h": "24 hours ago", "1h": "1 hour ago", now: "you pressed From now" };
   const q = new URLSearchParams(location.search);
   const valid = s => state.coins.has(s);
   let syms = q.getAll("c").join().toUpperCase().split(",").map(s => s.trim()).filter(valid);

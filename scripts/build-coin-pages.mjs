@@ -383,8 +383,8 @@ function statsSection(c, st) {
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">${usd(st.low52w)}</div><div class="metric-label">${longDate(st.low52wDate)}</div></div>
         ${typeof st.corrBtc90d === "number" && !c.sectors.includes("Stable") ? `<div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">${corrText(st.corrBtc90d)}</div><div class="metric-label">90 days, daily moves</div></div>` : ""}
       </div>
-      <p class="prose">${performanceSummary(c, st)}</p>
       <p class="disclaimer">Daily closes (UTC) from ${st.source}, as of ${longDate(st.asOf)}. Updated weekly.${c.sectors.includes("Stable") ? ` Every stablecoin's 52-week range is compared in the <a href="/market/#stablecoin-pegs">stablecoin peg check</a>.` : st.historyDays >= 365 ? ` See how ${s} ranks against every other coin in the <a href="/market/#year">year rankings</a>.` : ""}</p>
+      ${fold({ id: "said-h", icon: "report", title: "These figures in words", body: `      <p class="prose">${performanceSummary(c, st)}</p>` })}
       ${fold({ id: "months-h", icon: "table", title: `${s} monthly returns and closing prices`, body: `      <div class="table-wrap">
         <table class="history-table">
           <caption class="sr-only">${esc(shortName(c))} month-end closing price in USD and monthly change</caption>
@@ -469,8 +469,8 @@ function onchainSection(c, oc) {
       <div class="stat-grid">
         ${cells.join("\n        ")}
       </div>
-      <p class="prose">${said.join(" ")}</p>
-      <p class="disclaimer">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of ${longDate(oc.asOf)}. Updated weekly.${note ? ` ${note}` : ""}</p>
+      <p class="disclaimer">Figures from <a href="https://defillama.com/" rel="noopener">DefiLlama</a>, as of ${longDate(oc.asOf)}. Updated weekly.</p>
+      ${fold({ id: "chain-said-h", icon: "report", title: "What these figures mean", body: `      <p class="prose">${said.join(" ")}</p>${note ? `\n      <p class="disclaimer">${note}</p>` : ""}` })}
     </section>`;
 }
 
@@ -631,7 +631,7 @@ function coinPage(c) {
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#${rankOf.get(c.sym)} by market cap</span>
           ${c.sectors.map(x => `<span class="tag-badge">${esc(SECTOR_NAMES[x] || x)}</span>`).join(" ")}
-          <span id="cpSource">Snapshot from ${longDate(updated)} — connecting to live feeds…</span>
+          <span id="cpSource">Saved price from ${longDate(updated)}, connecting</span>
         </div>
         <dl class="ex-strip${usd(c.price).length > 10 ? " is-rows" : ""}">${["CB", "BN", "KR"].map(f => `<div><dt>${EXCHANGES[f]}</dt><dd id="cpEx-${f}"${c.feeds.includes(f) ? ">—" : ` class="is-unlisted">Not listed`}</dd></div>`).join("")}</dl>
         <details class="alert-box" id="price-alert" data-src="/assets/receipts.js">
@@ -695,7 +695,7 @@ function coinPage(c) {
         <h2 id="conv-h">Convert ${s} to USD</h2>
         ${converterHtml([c, ...RATE_COINS.filter(x => x !== c.sym).map(x => coins.find(o => o.sym === x))], c.sym, "USD", num(c.price), true)}
         ${fold({ id: "table-h", icon: "table", title: `${s} to USD table`, body: `        ${conversionTables(c)}` })}
-        <p class="disclaimer">Uses the live ${s} price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=${slug(c.sym)}">Convert ${s} to any other coin →</a></p>
+        <p class="disclaimer">Currencies other than USD use Coinbase's reference rates. <a href="/convert/?from=${slug(c.sym)}">Convert ${s} to any other coin →</a></p>
       </section>
     </div>
 
@@ -711,7 +711,6 @@ function coinPage(c) {
       <h2 id="about-h">What is ${esc(nameSym(n, c.sym))}?</h2>
       <p>${esc(about[c.sym] || "")}</p>${c.formerly ? `
       <p>${name} previously traded under the ticker <strong>${esc(c.formerly)}</strong>; old ${esc(c.formerly)} links on this site redirect here.</p>` : ""}${profileHtml(c, esc(n), `The price updates live in your browser from ${list(pairs)}. Market cap is that price × about ${supplyText} ${s} in circulation, ${supplySource(c)}.`)}
-      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
     </section>
 ${onchainSection(c, onchainFile.coins[c.sym])}
 
@@ -767,12 +766,11 @@ ${c.feeds.length > 1 ? `      ${how("read", "the same coin can cost a little mor
       <h2 id="rel-h">More ${esc(SECTOR_NAMES[primary] || primary)} prices</h2>
       <div class="related-list">
           ${relatedLinks(same)}
-      </div>${similar.length ? `
-      <h3>Similar projects</h3>
-      <div class="related-list">
+      </div>${compareLinksHtml(comparePairs, c.sym, esc, shortName)}${similar.length ? `
+      ${fold({ id: "similar-h", icon: "compare", title: "Similar projects", body: `      <div class="related-list">
           ${relatedLinks(similar)}
       </div>
-      <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>` : ""}${compareLinksHtml(comparePairs, c.sym, esc, shortName)}
+      <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>` })}` : ""}
       ${fold({ id: "near-h", icon: "rows", title: "Similar market cap", body: `      <div class="related-list">
           ${relatedLinks(nearby)}
       </div>` })}
@@ -1192,7 +1190,7 @@ function heatmapPage() {
     <p class="hm-summary" id="hmSummary">Connecting to the exchanges…</p>
     <div class="hm-box" id="heatmap" role="group" aria-label="Crypto heatmap: coins sized by market cap and colored by 24-hour change"></div>
     <div class="hm-legend" aria-hidden="true"><span>24h change</span><span class="hm-key"><span class="hm-scale"></span><span class="hm-ticks"><span>−8%</span><span>−4%</span><span>0</span><span>+4%</span><span>+8%</span></span></span></div>
-    ${fold({ box: "hmList", icon: "rows", plain: true, title: "See this as a list", body: `      <div class="table-wrap" tabindex="0" role="group" aria-label="Coins by 24-hour change"><table class="history-table"><caption class="sr-only">Every coin on this site, biggest 24-hour move first</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">24h change</th><th scope="col">Price</th></tr></thead><tbody id="hmRows"></tbody></table></div>` })}
+    ${fold({ box: "hmList", icon: "rows", plain: true, title: "See this as a list", body: `      <div class="table-wrap" tabindex="0" role="group" aria-label="Coins by 24-hour change"><table class="history-table"><caption class="sr-only">Every coin on this site (stablecoins only if included), biggest 24-hour move first</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">24h change</th><th scope="col">Price</th></tr></thead><tbody id="hmRows"></tbody></table></div>` })}
 
     ${weeklyMovesHtml("moves-h")}
 ${history.sectorHeat()}
@@ -1200,7 +1198,7 @@ ${history.sectorHeat()}
     <section class="page-section prose" aria-labelledby="read-h">
       <h2 id="read-h">How to read the crypto heat map</h2>
       <p><strong>Size</strong> is market cap: the live price multiplied by the coins in circulation. The map opens in “Readable sizes”, where a box's area follows the square root of market cap and has a minimum size. That keeps the order but leaves small coins big enough to read and tap. “True sizes” shows the real proportions, including how much of the market is Bitcoin.</p>
-      <p><strong>Color</strong> is the price change over the last 24 hours. It runs from deep red at −8% or worse, through gray, to deep green at +8% or better. “Blue and orange” swaps the two for colors that are easier to tell apart if you see red and green alike. A phone shows the 30 largest coins and a computer 80; “See this as a list” has all of them.</p>
+      <p><strong>Color</strong> is the price change over the last 24 hours. It runs from deep red at −8% or worse, through gray, to deep green at +8% or better. “Blue and orange” swaps the two for colors that are easier to tell apart if you see red and green alike. A phone shows the 30 largest coins and a computer 80; “See this as a list” has them all. Stablecoins are left out until you include them.</p>
       <p><strong>“By sector”</strong> groups coins by their main category, so you can see when a whole group, such as AI tokens or meme coins, moves together. Stablecoins are hidden at first because they barely move; switch them on to see their share of the market. Tap any box for that coin's live price page.</p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
     </section>

@@ -27,6 +27,17 @@ const BASE = process.argv[2] || 'http://localhost:8788';
     console.log(name, JSON.stringify(info));
     console.log(name, 'summary:', await page.textContent('#hmSummary'));
     await page.screenshot({ path: `${OUT}/${name}-heatmap.png` });
+    // The list holds every coin of the summary, and keeps filling after it was opened with the mouse
+    await page.click('#hmList > summary'); await page.waitForTimeout(300);
+    const l = await page.evaluate(() => ({ rows: document.querySelectorAll('#hmRows tr').length, live: document.querySelectorAll('#hmRows .chg-pill').length, tiles: document.querySelectorAll('.hm-tile').length }));
+    if (l.rows < 90 || l.live < 20 || l.rows <= l.tiles) issues.push(name + ' list: ' + JSON.stringify(l));
+    await page.click('#hmList > summary');
+    // "Blue and orange" changes the boxes and is remembered
+    const color = () => page.$eval('#hm-BTC', e => e.style.background);
+    const was = await color(); await page.click('[data-action=hm-colors]'); await page.waitForTimeout(400);
+    if (await color() === was) issues.push(name + ': "Blue and orange" did not change the boxes');
+    if (await page.evaluate(() => localStorage.getItem('cpt_hmcolor')) === null) issues.push(name + ': the color choice is not remembered');
+    await page.click('[data-action=hm-colors]');
     await page.click('[data-action=hm-group][data-group=sector]');
     await page.waitForTimeout(800);
     const g = await page.evaluate(() => ({ groups: document.querySelectorAll('.hm-group').length, labels: [...document.querySelectorAll('.hm-group-label')].map(e => e.textContent).join(','), tiles: document.querySelectorAll('.hm-tile').length, url: location.search }));

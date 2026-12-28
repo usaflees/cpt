@@ -16,7 +16,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=c9b23450ab" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3724ac38a8" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -46,12 +46,12 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=c9b23450ab" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=3724ac38a8" />
   <link rel="stylesheet" href="/assets/heatmap.min.css?v=0796a91455" />
   <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=0a42e204fc" defer></script>
-  <script src="/assets/heatmap.min.js?v=bd2ee8203e" defer></script>
+  <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
+  <script src="/assets/heatmap.min.js?v=831eb15722" defer></script>
 </head>
 <body data-page="heatmap">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -130,7 +130,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <details class="fold" id="hmList">
         <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><span>See this as a list</span></summary>
         <div class="fold-in">
-      <div class="table-wrap" tabindex="0" role="group" aria-label="Coins by 24-hour change"><table class="history-table"><caption class="sr-only">Every coin on this site, biggest 24-hour move first</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">24h change</th><th scope="col">Price</th></tr></thead><tbody id="hmRows"></tbody></table></div>
+      <div class="table-wrap" tabindex="0" role="group" aria-label="Coins by 24-hour change"><table class="history-table"><caption class="sr-only">Every coin on this site (stablecoins only if included), biggest 24-hour move first</caption><thead><tr><th scope="col" class="col-left">Coin</th><th scope="col">24h change</th><th scope="col">Price</th></tr></thead><tbody id="hmRows"></tbody></table></div>
         </div>
       </details>
 
@@ -170,7 +170,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     <section class="page-section prose" aria-labelledby="read-h">
       <h2 id="read-h">How to read the crypto heat map</h2>
       <p><strong>Size</strong> is market cap: the live price multiplied by the coins in circulation. The map opens in “Readable sizes”, where a box's area follows the square root of market cap and has a minimum size. That keeps the order but leaves small coins big enough to read and tap. “True sizes” shows the real proportions, including how much of the market is Bitcoin.</p>
-      <p><strong>Color</strong> is the price change over the last 24 hours. It runs from deep red at −8% or worse, through gray, to deep green at +8% or better. “Blue and orange” swaps the two for colors that are easier to tell apart if you see red and green alike. A phone shows the 30 largest coins and a computer 80; “See this as a list” has all of them.</p>
+      <p><strong>Color</strong> is the price change over the last 24 hours. It runs from deep red at −8% or worse, through gray, to deep green at +8% or better. “Blue and orange” swaps the two for colors that are easier to tell apart if you see red and green alike. A phone shows the 30 largest coins and a computer 80; “See this as a list” has them all. Stablecoins are left out until you include them.</p>
       <p><strong>“By sector”</strong> groups coins by their main category, so you can see when a whole group, such as AI tokens or meme coins, moves together. Stablecoins are hidden at first because they barely move; switch them on to see their share of the market. Tap any box for that coin's live price page.</p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>
     </section>

@@ -43,6 +43,8 @@
     try { el = document.querySelector(hash); } catch (e) { /* "#at=…" is no selector */ }
     if (!el) el = boxes.find(b => { const h = b.getAttribute("data-lazy-hash"); return h && hash.startsWith(h); });
     for (let d = el && el.closest("main details"); d; d = d.parentElement.closest("details")) d.open = true;
+    const inner = el && el.matches("section, p") ? el.querySelectorAll("details.fold") : []; // a link to a section that is one closed box
+    if (inner.length === 1) inner[0].open = true;
     return el;
   }
   const byHash = () => { if (location.hash) reveal(location.hash); boxes.forEach(b => { if (wanted(b)) near(b); }); };

@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="cpt-agent" content="/assets/agent.min.js?v=8a62169d8c" />
   <meta name="cpt-push" content="/assets/push.min.js?v=e26874157b" />
-  <meta name="cpt-screener" content="/assets/screener.min.js?v=0c92bdfcef" />
+  <meta name="cpt-screener" content="/assets/screener.min.js?v=770ff17db5" />
   <meta name="color-scheme" content="dark light" />
 
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -23,7 +23,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Cloudflare Pages turns preload/preconnect links into 103 Early Hints automatically -->
-  <link rel="preload" href="/assets/app.min.css?v=c9b23450ab" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3724ac38a8" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -97,15 +97,15 @@ if (!embed && "documentPictureInPicture" in window) document.documentElement.cla
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
   <meta name="cpt-widget" content="/assets/widget.min.js?v=238f1bca97" />
-  <link rel="stylesheet" href="/assets/app.min.css?v=c9b23450ab" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=3724ac38a8" />
   <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=0a42e204fc" defer></script>
-  <script src="/assets/flash.min.js?v=2d3c84587a" defer></script>
+  <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
+  <script src="/assets/flash.min.js?v=80f3d56f50" defer></script>
   <script src="/assets/home-plus.min.js?v=b8f3487e76" defer></script>
   <script src="/assets/liq.min.js?v=6af051a3ce" defer></script>
   <script src="/assets/bell.min.js?v=9381743be8" defer></script>
-  <script src="/assets/lazy.min.js?v=0e63c32691" defer></script>
+  <script src="/assets/lazy.min.js?v=abbc39ddba" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#prices">Skip to prices</a>
@@ -282,7 +282,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <span class="muted">Showing <strong id="showingCount">0</strong> coins</span>
         <span class="table-footer-actions">
           <button type="button" class="action-btn" id="showAllBtn" data-action="show-all" hidden>Show all coins</button>
-          <button type="button" class="action-btn" data-action="expand">Show 100 more coins</button>
+          <button type="button" class="action-btn" data-action="expand">Show more coins from Binance</button>
         </span>
       </div>
 
@@ -366,14 +366,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </details>
       </section>
 
-      <link rel="stylesheet" href="/assets/liq.min.css?v=2e6a76615f" />
+      <link rel="stylesheet" href="/assets/liq.min.css?v=624d535c31" />
       <section class="liq" id="liqBox" aria-labelledby="liq-h">
         <div class="section-head"><h2 id="liq-h">Crypto liquidations <span class="muted">· live</span></h2></div>
-        <p class="liq-note">Futures trades that the exchanges closed by force since you opened this section, in US dollars.</p>
+        <p class="liq-note">Futures trades closed by force, as four exchanges publish them, in US dollars. Counted from when this section came on screen. Exchanges don't publish every one, so the real total is higher.</p>
         <div class="liq-stats">
           <div class="liq-stat"><span class="liq-label">Last minute (Rekt scale)</span><span class="liq-num" id="liqMag">—</span><span class="liq-sub" id="liqMagUsd">Starts when you scroll here</span></div>
           <div class="liq-stat"><span class="liq-label">Biggest minute so far</span><span class="liq-num" id="liqBest">—</span><span class="liq-sub" id="liqBestUsd">None yet</span></div>
-          <div class="liq-stat liq-sides"><span class="liq-label">Closed so far</span><span class="liq-pair"><span class="liq-l-txt">Bets on a rise (longs) <b id="liqLong">—</b></span><span class="liq-s-txt">Bets on a fall (shorts) <b id="liqShort">—</b></span></span><span class="liq-split" id="liqSplit" role="img" aria-label="No forced closes yet"></span></div>
+          <div class="liq-stat liq-sides"><span class="liq-label">Closed so far</span><span class="liq-pair"><span class="liq-l-txt"><span>Longs (bets on a rise)</span> <b id="liqLong">—</b></span><span class="liq-s-txt"><span>Shorts (bets on a fall)</span> <b id="liqShort">—</b></span></span><span class="liq-split" id="liqSplit" role="img" aria-label="No forced closes yet"></span></div>
         </div>
         <p class="liq-feeds muted" id="liqFeeds">Not started.</p>
         <details class="fold">
@@ -527,7 +527,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </details>
         <details>
           <summary>What do you know about me?</summary>
-          <p>No account and no ads. Your watchlist, holdings and alerts are saved only in this browser, unless you turn on alerts with the site closed: then your browser's push address and each alert's coin and price are kept on our server until the alert is sent. A sync link copies your watchlist and quantities to another device, and anyone with that link can see them.</p>
+          <p>No account and no ads. Google Analytics and Cloudflare count page views, and Google's cookies are set only if you accept them. Your watchlist, holdings and alerts are saved only in this browser, unless you turn on alerts with the site closed: then your browser's push address and each alert's coin and price are kept on our server until the alert is sent. A sync link copies your watchlist and quantities to another device, and anyone with that link can see them. A claim you type into Fact-check goes to our server to be checked. More under <a href="/about/#privacy-h">Privacy</a>.</p>
         </details>
         <details id="history">
           <summary>Who runs CryptoPriceTicker.com, and since when?</summary>

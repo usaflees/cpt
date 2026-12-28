@@ -3,6 +3,7 @@
 // Every figure is computed from the stored closes; nothing is estimated or written as prose filler. A section is
 // left out when there isn't enough data for it (fewer than 3 coins or 3 complete months).
 import { median } from "./median.mjs";
+import { fold } from "./fold.mjs";
 
 export function historySections(h) {
   const { byCap, stats, sectors, sectorOf, esc, usd, pctText, pctClass, longDate, shortName, nameSym, slug } = h;
@@ -70,7 +71,6 @@ export function historySections(h) {
     return `
     <section class="page-section" aria-labelledby="peers-h">
       <h2 id="peers-h">${s} vs other ${esc(hub.noun)}</h2>
-      ${lines.length ? `<p class="prose">${lines.join(" ")}</p>` : ""}
       <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">
           <caption class="sr-only">${n} next to the median ${one} and the median of all coins except stablecoins</caption>
@@ -80,7 +80,8 @@ export function historySections(h) {
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">${hn} and All coins show the middle value (the median) of the ${peers.length} coins on the <a href="/sector/${hub.slug}/">${hn} page</a> and of all ${risky.length} coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher${mine && mine.n >= 6 ? ` (${s}: ${mine.up} of ${mine.n})` : ""}. Daily closes (UTC) to ${longDate(st.asOf)}.</p>
+      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) to ${longDate(st.asOf)}.</p>
+      ${fold({ id: "peers-said-h", icon: "report", title: "What this comparison says", body: `${lines.length ? `      <p class="prose">${lines.join(" ")}</p>\n` : ""}      <p class="disclaimer">${hn} and All coins show the middle value (the median) of the ${peers.length} coins on the <a href="/sector/${hub.slug}/">${hn} page</a> and of all ${risky.length} coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher${mine && mine.n >= 6 ? ` (${s}: ${mine.up} of ${mine.n})` : ""}.</p>` })}
     </section>`;
   }
 

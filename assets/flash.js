@@ -58,7 +58,7 @@
   function render() {
     if (api.still() && list.querySelector(".flash-item")) return; // paused: new lines wait for "Resume"
     const shown = PAGE_SYM ? items.filter(i => i.sym === PAGE_SYM || i.kind === "market") : items;
-    if (PAGE_SYM) { $("flashBox").hidden = !shown.length; if (!shown.length) return; } // a coin page shows the box only with news in it
+    if (PAGE_SYM) { if ($("flashBox")) $("flashBox").hidden = !shown.length; if (!shown.length) return; } // a coin page shows the box only with news in it
     if (!shown.length) {
       list.innerHTML = `<li class="flash-empty">Watching every coin for sharp moves against the market and new 24-hour highs or lows. Nothing unusual yet.</li>`;
       return;

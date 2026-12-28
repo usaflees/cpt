@@ -135,16 +135,17 @@
   // Every coin of the map and the ones too small for it, biggest move first. Built when opened, then every 10 s unless
   // someone is reading a row or has paused the prices.
   const listBox = $("hmList");
+  const listed = () => recomputeRanks().filter(c => c.mcap > 0 && c.hasPage && (hm.stables || !c.sectors.includes("Stable")));
   function renderList(force) {
-    if (!listBox.open || !force && (listBox.matches(":hover, :focus-within") || api.still() || Date.now() - hm.listed < 1e4)) return;
+    if (!listBox || !listBox.open || !force && ($("hmRows").matches(":hover, :focus-within") || api.still() || Date.now() - hm.listed < 1e4)) return;
     hm.listed = Date.now();
-    const rows = recomputeRanks().filter(c => c.mcap > 0 && c.hasPage && (hm.stables || !c.sectors.includes("Stable"))).sort((a, b) => (b.live ? Math.abs(b.change24h) : -1) - (a.live ? Math.abs(a.change24h) : -1));
+    const rows = listed().sort((a, b) => (b.live ? Math.abs(b.change24h) : -1) - (a.live ? Math.abs(a.change24h) : -1));
     $("hmRows").innerHTML = rows.map(c => `<tr><td class="col-left"><a ${hrefAttr(coinUrl(c.sym))}>${esc(c.name)}</a> <span class="muted">${esc(c.sym)}</span></td><td>${c.live ? `<span class="chg-pill ${c.change24h > 0 ? "chg-up" : c.change24h < 0 ? "chg-down" : ""}">${fmtChange(c)}</span>` : "—"}</td><td>${fmtPrice(c.price, "USD")}</td></tr>`).join("");
   }
-  listBox.addEventListener("toggle", () => renderList(true));
+  if (listBox) listBox.addEventListener("toggle", () => renderList(true));
 
-  function heatmapSummary(coins) {
-    const live = coins.filter(c => c.live);
+  function heatmapSummary() { // of every coin in the list, not only the boxes that fit this screen
+    const live = listed().filter(c => c.live);
     if (!live.length || Date.now() - hm.summed < 5e3) return; // its links must hold still under a finger
     hm.summed = Date.now();
     const up = live.filter(c => c.change24h >= 0).length;

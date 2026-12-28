@@ -754,13 +754,13 @@ a:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
 <li>Add a custom connector and paste this address: <code>https://cryptopriceticker.com/mcp</code></li>
 <li>Ask something like “What is Bitcoin's price right now?” or “Compare Bitcoin and Ethereum over a year.”</li>
 </ol>
-<p class="soft">Your app needs support for remote MCP connectors. Answers come from this site's own data and name the page they came from.</p>
+<p class="soft">Your app needs support for remote MCP connectors. Answers use this site's daily figures, live Coinbase and Kraken prices or US government futures reports, and each names its source.</p>
 <p><a class="go" href="/">See live prices</a></p>
 </main>
 </body>
 </html>
 `;
-const HELP_HEADERS = { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", vary: "accept", "x-robots-tag": "noindex", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin",
+const HELP_HEADERS = { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600", vary: "accept", "x-robots-tag": "noindex", "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "strict-transport-security": "max-age=31536000",
   "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
 
 export async function onRequest({ request, env }) {

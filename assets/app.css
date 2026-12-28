@@ -933,13 +933,8 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
   /* Touch targets ≥ 38px */
   .pop > summary { min-width: 38px; justify-content: center; }
 }
-@media (max-width: 640px) {
-  /* Converter: amount on its own full-width line so long decimals are never cut off */
-  .conv-field { flex-direction: column; }
-  .conv-field select { max-width: none; width: 100%; border-left: 0; border-top: 1px solid var(--border); }
-}
 /* Coin pages ship each converter select with one option and fill the list from script: a fixed width keeps the
-   amount box from narrowing when the longer names arrive (layout shift). Phones stack the select full width. */
+   amount box from narrowing when the longer names arrive (layout shift). */
 @media (min-width: 641px) { .conv-field select.cv-fixed { flex: 0 0 46%; } }
 /* Comfortable reading measure and size for explanatory text */
 .prose { font-size: .9063rem; line-height: 1.65; }
@@ -1386,9 +1381,9 @@ button.screen-chip{border:1px solid var(--line);cursor:pointer;min-height:32px}
 .depth-table caption{text-align:left;padding:0 0 6px;font-size: .8125rem;color:var(--text-secondary)}
 .depth-best{margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--accent-glow);font: 600 .75rem var(--font-mono);white-space:nowrap}
 /* Buyers vs sellers (assets/flow.js) and when it moves (assets/moves.js) on coin pages; space reserved for the script */
-.flow-out{min-height:300px}.moves-out{min-height:340px}.walls-out{min-height:420px}@media(max-width:560px){.flow-out{min-height:440px}.moves-out{min-height:430px}.walls-out{min-height:500px}.walls-out.is-long{min-height:590px}}
+.flow-out{min-height:300px}.moves-out{min-height:345px}.walls-out{min-height:435px}@media(max-width:560px){.flow-out{min-height:400px}.moves-out{min-height:440px}.walls-out{min-height:625px}.walls-out.is-long{min-height:715px}}
 /* Spike check (coin pages, Dec 3): room for the summary lines before the minute prices arrive. */
-.spikes-out{min-height:200px}@media(max-width:560px){.spikes-out{min-height:290px}}
+.spikes-out{min-height:200px}@media(max-width:560px){.spikes-out{min-height:335px}}
 .flow-table caption{text-align:left;padding:0 0 6px;font-size: .8125rem;color:var(--text-secondary)}
 @media(max-width:560px){.walls-table tr>:nth-child(n+5),.walls-wide{display:none}.walls-table td:nth-child(2){white-space:normal}.walls-table tr>*{padding-inline:3px!important}}
 .flow-bar{display:inline-block;vertical-align:middle;width:72px;height:8px;border-radius:4px;background:var(--down);overflow:hidden}
@@ -1816,7 +1811,7 @@ body:not(.is-embed) :is(.stat, .metric-box, .tag-badge, .ex-strip):not(.widget-p
 /* Home: the first price is on the first screen. Phones get a sort list, because their table has no column headings. */
 .phone-sort { display: none; }
 @media (max-width: 768px) {
-  .phone-sort { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 6px; font-size: .8125rem; }
+  .phone-sort { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 10px 0 6px; font-size: .8125rem; }
   .phone-sort label { display: flex; align-items: center; gap: 8px; color: var(--text-secondary); }
 }
 @media (min-width: 1024px) {
@@ -1889,3 +1884,12 @@ body.is-embed .embed-grid-wrap { flex: 1; grid-auto-rows: 1fr; }
 .feat-lists a { display: inline-flex; align-items: center; min-height: 40px; }
 @media (min-width: 641px) { .foot-cols { grid-template-columns: repeat(3, minmax(0, 220px)); } }
 @media (max-width: 760px) { #prices { scroll-margin-top: 170px; } }
+@media (max-width: 640px) {
+  #cpSource { flex-basis: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* a line of its own: the price's arrival moves nothing */
+  #cpChange .chg-pill { min-width: 62px; text-align: center; }
+  .peers-table :is(th, td) { padding-inline: 4px !important; }
+  .peers-table th[scope="row"] { white-space: normal; min-width: 0; }
+  .foot-cols { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .foot-cols ul { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; }
+  .conv-field select { flex: 0 0 47%; max-width: none; text-overflow: ellipsis; } /* long decimals show whole in the total below */
+}

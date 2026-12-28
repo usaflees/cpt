@@ -59,7 +59,8 @@ const COINS = ['BTC', 'ETH', 'SOL', 'XRP', 'BNB', 'DOGE', 'ADA', 'LINK', 'AVAX',
     COINS.forEach((s, i) => f.BN(s, 100.5, i + 1)); await p.waitForTimeout(1500);
     const read = () => p.evaluate(() => [...document.querySelectorAll('#moversList a')].map(a => a.dataset.sym).join() + ' ' + document.querySelector('#moversList .mc-price').textContent);
     const was = await read(); await p.locator('#moversList a').first().hover();
-    COINS.forEach((s, i) => f.BN(s, 120, 20 - i)); await p.waitForTimeout(4500);
+    // Two rounds of trades: the cards redraw at most every 3 s, and only when a price comes in.
+    for (const x of [119, 120]) { COINS.forEach((s, i) => f.BN(s, x, 20 - i)); await p.waitForTimeout(3300); }
     const now = await read();
     check(was.split(' ')[0] === now.split(' ')[0] && was !== now, `the movers under the mouse: ${was} became ${now}`);
     await p.mouse.move(5, 5); COINS.forEach((s, i) => f.BN(s, 121, 20 - i)); await p.waitForTimeout(4500);

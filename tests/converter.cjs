@@ -26,6 +26,10 @@ const BASE = process.argv[2] || 'http://localhost:8788';
   if (!/^2\.5 BTC = \$\d{2,3},\d{3}\.\d\d$/.test(await txt('cvTotal'))) issues.push('total: ' + await txt('cvTotal'));
   await page.press('#cvA', 'Tab');
   if (!/^2\.5 BTC = \$/.test(await txt('cvSay'))) issues.push('the total is not announced: ' + await txt('cvSay'));
+  for (const [box, v, want] of [['#cvA', '-5', /^0 BTC = \$0\.00$/], ['#cvB', '', /^0 BTC = \$0\.00$/], ['#cvA', '2.5', /^2\.5 BTC = \$/]]) {
+    await page.fill(box, v); await wait(200);
+    if (!want.test(await txt('cvTotal'))) issues.push(`total after typing "${v}" in ${box}: ${await txt('cvTotal')}`);
+  }
   if (await page.$('.converter [aria-live]')) issues.push('a price line is announced on every tick');
   if (await page.$eval('#cvTo', s => s.querySelector('optgroup').label) !== 'Currencies') issues.push('"Convert to" does not start with the currencies');
   if (await page.isVisible('.conv-wait')) issues.push('"Saved price" still shows with live prices');

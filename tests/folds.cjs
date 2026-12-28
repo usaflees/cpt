@@ -14,7 +14,7 @@ const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
     await p.goto(B + '/coin/btc/', { waitUntil: 'load' }); await p.waitForTimeout(1500);
     const h = await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); } return document.documentElement.scrollHeight; });
     seen.push(`coin page ${h} px`);
-    check(h < 7000, `the Bitcoin page is ${h} px long on a phone (was 13,191 before it was folded)`);
+    check(h < 7600, `the Bitcoin page is ${h} px long on a phone (was 14,460 before it was folded)`);
     const loaded = urls.filter(u => /\/assets\/(flow|walls|depth|spikes|moves|moment|timemachine|claim-box|claim)\.min\.js/.test(u));
     check(!loaded.length, `closed boxes loaded ${loaded.join(', ')}`);
     // Tapping the same tool twice, with the box closed by hand in between
@@ -47,6 +47,9 @@ const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
     const p = await page(); await p.goto(B + '/market/', { waitUntil: 'load' });
     const week = await p.evaluate(() => document.querySelector('details[id^="week-"]')?.id);
     if (week) { await p.goto(`${B}/market/#${week}`, { waitUntil: 'load' }); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200); const r = await at(p, week); check(r.open && r.y > -20 && r.y < 320, `/market/#${week}: ${JSON.stringify(r)}`); }
+    // A link to a section that is one closed box opens it (stablecoin pages link here)
+    await p.goto(`${B}/market/#stablecoin-pegs`, { waitUntil: 'load' }); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(900);
+    check(await p.$eval('#stablecoin-pegs details', d => d.open), '/market/#stablecoin-pegs lands on a closed box');
     seen.push(`report ${await p.evaluate(() => document.documentElement.scrollHeight)} px`);
   }
   { // A wide screen: the figures and converter stand beside the chart

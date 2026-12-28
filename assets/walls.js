@@ -69,7 +69,7 @@
   const feeds = c.feeds.filter(ex => SRC[ex]);
   if (!feeds.length) return;
   const PCT = 2, MAXAGE = 300e3, MINREACH = 0.3;
-  let books = {}, read = {}, w = 0, seenSince, prev, events, hist, sampler, gen = 0, running = false, seen = false;
+  let began = Date.now(), books = {}, read = {}, w = 0, seenSince, prev, events, hist, sampler, gen = 0, running = false, seen = false;
   const ctrls = new Set();
 
   async function get(ex) {
@@ -151,7 +151,7 @@
       <div class="depth-scroll"><table class="history-table walls-table" aria-labelledby="wallsCap">
         <thead><tr><th scope="col" class="col-left">Side</th><th scope="col">Price band</th><th scope="col">Distance</th><th scope="col">Order size</th><th scope="col">Exchanges</th><th scope="col">Seen for</th></tr></thead>
         <tbody>${walls.asks.length ? walls.asks.slice().reverse().map(x => row(x, "asks")).join("") : none("Sell")}${walls.bids.length ? walls.bids.map(x => row(x, "bids")).join("") : none("Buy")}</tbody></table></div>
-      <p class="tm-line">${pulled ? `Withdrawn before the price got within 0.25% of it, since you opened this box: ${pulled}.` : "No big order has been withdrawn since you opened this box."}</p>
+      <p class="tm-line">${pulled ? `Withdrawn before the price got within 0.25% of it, since ${esc(clock(began))}: ${pulled}.` : `No big order has been withdrawn since ${esc(clock(began))}.`}</p>
       <p class="tm-line">"Order size" adds up resting orders on ${esc(list(live))}${left}; the number in brackets is how many times the side's typical band it is. <span class="walls-wide">"Seen for" counts from when this tab first saw the wall and restarts when you come back to it. </span>Binance is in USDT, counted as dollars. Orders can be cancelled at any time, so a wall is not a promise; this is not a forecast.</p>`;
   }
 
@@ -159,7 +159,7 @@
     if (running) return;
     running = true;
     const g = ++gen;
-    seenSince = {}; prev = []; events = []; hist = [];
+    seenSince = {}; prev = []; events = []; hist = []; began = Date.now();
     // The price every second from the page's live feed (last 5 minutes), so a wall the price traded through between
     // reads isn't called pulled.
     sampler = setInterval(() => { if (c.price > 0) hist.push([Date.now(), c.price]); while (hist.length && hist[0][0] < Date.now() - MAXAGE) hist.shift(); }, 1000);

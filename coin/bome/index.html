@@ -20,7 +20,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/assets/app.min.css?v=c9b23450ab" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=3724ac38a8" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -52,13 +52,13 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <link rel="stylesheet" href="/assets/app.min.css?v=c9b23450ab" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=3724ac38a8" />
   <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=0a42e204fc" defer></script>
+  <script src="/assets/app.min.js?v=dc79ba67d5" defer></script>
   <script src="/assets/chart.min.js?v=20b881edec" defer></script>
-  <script src="/assets/flash.min.js?v=2d3c84587a" defer></script>
-  <script src="/assets/lazy.min.js?v=0e63c32691" defer></script>
+  <script src="/assets/flash.min.js?v=80f3d56f50" defer></script>
+  <script src="/assets/lazy.min.js?v=abbc39ddba" defer></script>
   <script src="/assets/pricelist.min.js?v=3c5f6c1b5c" defer></script>
 </head>
 <body data-page="coin" data-sym="BOME">
@@ -124,7 +124,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <span id="cpChange"><span class="chg-pill">—</span></span>
           <span class="tag-badge">#101 by market cap</span>
           <span class="tag-badge">Meme coin</span>
-          <span id="cpSource">Snapshot from December 27, 2026 — connecting to live feeds…</span>
+          <span id="cpSource">Saved price from December 27, 2026, connecting</span>
         </div>
         <dl class="ex-strip"><div><dt>Coinbase</dt><dd id="cpEx-CB" class="is-unlisted">Not listed</dd></div><div><dt>Binance</dt><dd id="cpEx-BN">—</dd></div><div><dt>Kraken</dt><dd id="cpEx-KR" class="is-unlisted">Not listed</dd></div></dl>
         <details class="alert-box" id="price-alert" data-src="/assets/receipts.min.js?v=312b164476">
@@ -241,7 +241,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </div>
         </div>
       </details>
-        <p class="disclaimer">Uses the live BOME price above. Currencies other than USD use Coinbase's reference exchange rates. <a href="/convert/?from=bome">Convert BOME to any other coin →</a></p>
+        <p class="disclaimer">Currencies other than USD use Coinbase's reference rates. <a href="/convert/?from=bome">Convert BOME to any other coin →</a></p>
       </section>
     </div>
 
@@ -263,9 +263,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         <div class="metric-box"><div class="metric-label">52-week low</div><div class="metric-val">$0.000366</div><div class="metric-label">March 29, 2026</div></div>
         <div class="metric-box"><div class="metric-label">Correlation with BTC</div><div class="metric-val">0.53</div><div class="metric-label">90 days, daily moves</div></div>
       </div>
+      <p class="disclaimer">Daily closes (UTC) from Binance, as of December 26, 2026. Updated weekly. See how BOME ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg><h3 id="said-h">These figures in words</h3></summary>
+        <div class="fold-in">
       <p class="prose">BOOK OF MEME's 52-week high is $0.001222, set on August 21, 2026, and its 52-week low is $0.000366, set on March 29, 2026 (daily closes). Its change over one year ranks 2nd of the 11 <a href="/sector/memecoins/">meme coins</a> tracked here with a full year of data. Its 30-day volatility, a measure of how widely the price swings, was 116.0% when scaled to a full year.</p>
       <p class="prose">In the last 12 months BOOK OF MEME's best full month was Aug 2026 (+46.93%) and its worst was Oct 2026 (−38.92%). Over the last 90 days its daily moves were loosely tied to Bitcoin's (correlation 0.53, where 1 means moving in step). Its largest fall within the year (drawdown) was 68.4%, from the close on August 21, 2026 to the one on December 4, 2026.</p>
-      <p class="disclaimer">Daily closes (UTC) from Binance, as of December 26, 2026. Updated weekly. See how BOME ranks against every other coin in the <a href="/market/#year">year rankings</a>.</p>
+        </div>
+      </details>
       <details class="fold">
         <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#table"/></svg><h3 id="months-h">BOME monthly returns and closing prices</h3></summary>
         <div class="fold-in">
@@ -301,7 +306,6 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
     </section>
     <section class="page-section" aria-labelledby="peers-h">
       <h2 id="peers-h">BOME vs other meme coins</h2>
-      <p class="prose">Over one year BOOK OF MEME did better than the typical meme coin: −26.74% against a median of −64.13%. It also did better than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of BOOK OF MEME bought at the daily close one year earlier was worth about $733 at the December 26, 2026 close, before fees.</p>
       <div class="table-wrap" tabindex="0" role="group" aria-labelledby="peers-h">
         <table class="history-table peers-table">
           <caption class="sr-only">BOOK OF MEME next to the median meme coin and the median of all coins except stablecoins</caption>
@@ -316,7 +320,14 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           </tbody>
         </table>
       </div>
-      <p class="disclaimer" style="margin-top:8px">Memecoins and All coins show the middle value (the median) of the 11 coins on the <a href="/sector/memecoins/">Memecoins page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (BOME: 5 of 12). Daily closes (UTC) to December 26, 2026.</p>
+      <p class="disclaimer" style="margin-top:8px">Daily closes (UTC) to December 26, 2026.</p>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#report"/></svg><h3 id="peers-said-h">What this comparison says</h3></summary>
+        <div class="fold-in">
+      <p class="prose">Over one year BOOK OF MEME did better than the typical meme coin: −26.74% against a median of −64.13%. It also did better than the median of all 110 coins tracked here except stablecoins (−55.66%). $1,000 of BOOK OF MEME bought at the daily close one year earlier was worth about $733 at the December 26, 2026 close, before fees.</p>
+      <p class="disclaimer">Memecoins and All coins show the middle value (the median) of the 11 coins on the <a href="/sector/memecoins/">Memecoins page</a> and of all 110 coins here except stablecoins. Volatility is scaled to a full year. "Months up" is the share of months that closed higher (BOME: 5 of 12).</p>
+        </div>
+      </details>
     </section>
 
     <section class="page-section prose" id="about" aria-labelledby="about-h">
@@ -366,21 +377,20 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <p class="disclaimer">Background checked against these sources on December 28, 2026. <a href="/about/#coin-backgrounds">How these backgrounds are written</a></p>
         </div>
       </details>
-      <p class="disclaimer">Not financial advice. Data comes from third-party exchanges and may be delayed or inaccurate.</p>
     </section>
 
 
     <section class="page-section" aria-labelledby="ex-h">
       <h2 id="ex-h">BOOK OF MEME price on Binance</h2>
       <div id="coinDetail" style="display:flex;flex-direction:column;gap:12px"></div>
-      <details class="fold" data-lazy-script="/assets/walls.min.js?v=6f0ce55be7">
+      <details class="fold" data-lazy-script="/assets/walls.min.js?v=9a878c2752">
         <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#walls"/></svg><h3 id="walls-h">BOME order book: where big orders wait</h3></summary>
         <div class="fold-in">
       <p class="tool-how"><strong>How to read it:</strong> these are the biggest buy and sell orders near the price now. They can slow a move, or be pulled before the price gets there.</p>
       <div class="tm-out walls-out is-long" id="wallsOut"><p class="tm-msg">Live BOME order books load here.</p></div>
         </div>
       </details>
-      <details class="fold" data-lazy-script="/assets/depth.min.js?v=8557c8a9cf">
+      <details class="fold" data-lazy-script="/assets/depth.min.js?v=34a963799b">
         <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#cost"/></svg><h3 id="depth-h">BOME slippage: what would a big order cost?</h3></summary>
         <div class="fold-in">
       <p class="tool-how"><strong>How to use it:</strong> type an order size, pick buy or sell, and tap <strong>Check order books</strong>. You see the average price a market order that big would get.</p>
@@ -493,12 +503,16 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
           <a href="/coin/turbo/">TURBO <span>Turbo</span></a>
           <a href="/coin/mew/">MEW <span>cat in a dogs world</span></a>
       </div>
-      <h3>Similar projects</h3>
+      <details class="fold">
+        <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#compare"/></svg><h3 id="similar-h">Similar projects</h3></summary>
+        <div class="fold-in">
       <div class="related-list">
           <a href="/coin/popcat/">POPCAT <span>Popcat</span></a>
           <a href="/coin/mog/">MOG <span>Mog Coin</span></a>
       </div>
       <p class="disclaimer">Matched by what each project does, from its description and sectors, not by price. <a href="/about/#similar-projects">How similar projects are picked</a></p>
+        </div>
+      </details>
       <details class="fold">
         <summary><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#rows"/></svg><h3 id="near-h">Similar market cap</h3></summary>
         <div class="fold-in">
