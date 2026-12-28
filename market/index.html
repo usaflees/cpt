@@ -186,6 +186,37 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       </div>
     </section>
 
+    <section class="page-section prose" aria-labelledby="ytd-h" id="year-to-date">
+      <h2 id="ytd-h"><a href="#year-to-date">Crypto in 2026 so far: year-to-date performance</a></h2>
+      <p>From the December 31, 2025 close to the December 26, 2026 close, Bitcoin fell 43.7% and Ethereum fell 46.9%. Of the 108 coins tracked here with a close on both dates (stablecoins excluded), 11 rose and 97 fell; the median coin fell 54.8%. The best performer was <a href="/coin/qnt/">Quant (QNT)</a>, which rose 71.4%, and the worst was <a href="/coin/wlfi/">World Liberty Financial (WLFI)</a>, which fell 95.5%. Bitcoin's highest daily close of 2026 was $96,951.78 on January 14, 2026 and its lowest was $43,078.71 on December 5, 2026. By sector median, Privacy did best (-28.18%) and Layer 2 did worst (-63.00%).</p>
+      <div class="table-wrap">
+        <table class="history-table sector-table" id="ytd-best-table">
+          <caption class="sr-only">The five coins with the largest change in 2026 to December 26, 2026</caption>
+          <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col">2026</th></tr></thead>
+          <tbody>
+          <tr><td class="col-center muted">1</td><td class="col-left"><a href="/coin/qnt/">Quant</a> <span class="muted">QNT</span></td><td><span class="chg-pill chg-up">+71.44%</span></td></tr>
+          <tr><td class="col-center muted">2</td><td class="col-left"><a href="/coin/zec/">Zcash</a> <span class="muted">ZEC</span></td><td><span class="chg-pill chg-up">+57.05%</span></td></tr>
+          <tr><td class="col-center muted">3</td><td class="col-left"><a href="/coin/ray/">Raydium</a> <span class="muted">RAY</span></td><td><span class="chg-pill chg-up">+50.25%</span></td></tr>
+          <tr><td class="col-center muted">4</td><td class="col-left"><a href="/coin/near/">NEAR Protocol</a> <span class="muted">NEAR</span></td><td><span class="chg-pill chg-up">+48.75%</span></td></tr>
+          <tr><td class="col-center muted">5</td><td class="col-left"><a href="/coin/morpho/">Morpho</a> <span class="muted">MORPHO</span></td><td><span class="chg-pill chg-up">+44.56%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table sector-table" id="ytd-worst-table">
+          <caption class="sr-only">The five coins with the lowest change in 2026 to December 26, 2026</caption>
+          <thead><tr><th scope="col" class="col-center">#</th><th scope="col" class="col-left">Coin</th><th scope="col">2026</th></tr></thead>
+          <tbody>
+          <tr><td class="col-center muted">1</td><td class="col-left"><a href="/coin/wlfi/">World Liberty Financial</a> <span class="muted">WLFI</span></td><td><span class="chg-pill chg-down">-95.47%</span></td></tr>
+          <tr><td class="col-center muted">2</td><td class="col-left"><a href="/coin/lrc/">Loopring</a> <span class="muted">LRC</span></td><td><span class="chg-pill chg-down">-89.35%</span></td></tr>
+          <tr><td class="col-center muted">3</td><td class="col-left"><a href="/coin/hnt/">Helium</a> <span class="muted">HNT</span></td><td><span class="chg-pill chg-down">-87.34%</span></td></tr>
+          <tr><td class="col-center muted">4</td><td class="col-left"><a href="/coin/flow/">Flow</a> <span class="muted">FLOW</span></td><td><span class="chg-pill chg-down">-85.65%</span></td></tr>
+          <tr><td class="col-center muted">5</td><td class="col-left"><a href="/coin/gala/">Gala</a> <span class="muted">GALA</span></td><td><span class="chg-pill chg-down">-85.36%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="page-section prose" aria-labelledby="year-h" id="year">
       <h2 id="year-h">Where each coin stands over the year</h2>
       <p>Rankings from daily closes to December 26, 2026. The 52-week tables cover the 108 coins with a full year of data; the correlation and volatility tables cover every coin with those figures; stablecoins are listed separately. Each coin's own page has the full figures and dates. A fall of 50% needs a 100% rise to get back to where it started, so the last column shows the rise each coin would need to regain its 52-week high.</p>
@@ -354,7 +385,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
 
     <section class="page-section prose" aria-labelledby="how-h">
       <h2 id="how-h">How this report is made</h2>
-      <p>Every Monday the site's data refresh downloads a year of daily closing prices (UTC) for each coin from Binance, Kraken or Coinbase and rebuilds this page from them. Changes compare the latest daily close with the close seven days earlier. Each week normally runs to Sunday's daily close, which ends at 00:00 UTC on Monday. Stablecoins are left out of the counts, the medians and the tables because they barely move. The report contains only these measured figures: no headlines, forecasts or opinions. Sources and methods are on the <a href="/about/">About page</a>; the <a href="/heatmap/">heatmap</a> shows the market live.</p>
+      <p>Every Monday the site's data refresh downloads up to two years of daily closing prices (UTC) for each coin from Binance, Kraken or Coinbase and rebuilds this page from them. Weekly changes compare the latest daily close with the close seven days earlier; the year section compares it with the last close of the previous year. Each week normally runs to Sunday's daily close, which ends at 00:00 UTC on Monday. Stablecoins are left out of the counts, the medians and the tables because they barely move. The report contains only these measured figures: no headlines, forecasts or opinions. Sources and methods are on the <a href="/about/">About page</a>; the <a href="/heatmap/">heatmap</a> shows the market live.</p>
       <p>Quoting a figure from this page? Please link to it and give the date; each table above has its own link (click its heading).</p>
       <p style="display:flex;gap:8px;max-width:640px"><input type="text" class="sync-input" style="flex:1;min-width:0;margin:0" id="citeText" readonly aria-label="Citation for this report" value="CryptoPriceTicker.com, &quot;Weekly crypto market report&quot;, daily closes to December 26, 2026, https://cryptopriceticker.com/market/" /><button type="button" class="action-btn" data-action="copy" data-target="citeText" data-msg="📋 Citation copied.">📋 Copy citation</button></p>
       <p class="disclaimer">Not financial advice. Prices come from public exchange data and may be delayed or inaccurate.</p>

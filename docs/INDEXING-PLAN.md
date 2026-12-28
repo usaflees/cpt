@@ -3,6 +3,13 @@
 Written from the owner's first Search Console exports (Page indexing and Crawl stats, to 9 Nov). The figures
 themselves stay out of this public repo; this file records what they mean and what to do.
 
+## Update 28 Dec: A1 and A3 are done; requests started
+- **Sitemaps (A3) are done.** The owner's Search Console screenshot (27 Dec) lists only the four https sitemaps, submitted
+  25 Nov and read 26–27 Dec with status Success; there is no `http://` entry. The Domain property (A1) exists. The notes
+  of 24 Nov, 6 Dec and 14 Dec below that ask for the sitemap swap are out of date.
+- **Request indexing (B) started 27 Dec:** 10 pages a day from a 16-day list, most important first (sector hubs and the
+  converter on day 1).
+
 ## Update 21 Dec: deep pass, same answer
 - **Checked:** Cloudflare zone (Bot Fight Mode, AI-bot blocking, crawler protection, managed robots.txt all off;
   security level low; no custom WAF, managed or rate-limit rules; only the www and old-host redirects), the live
