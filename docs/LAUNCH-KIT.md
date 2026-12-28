@@ -7,7 +7,7 @@ r/webdev both remove AI-written posts, and honest, specific writing performs bet
 ## Already done on the site
 - Sitemap (126 URLs), robots.txt, IndexNow submission (Bing, Yandex, Seznam, Naver…), per-coin share images
 - 9 sector pages (`/sector/ai/` …), About & methodology, free widget page (`/widgets/`), installable app (PWA)
-- Brand-only, optional widget credit link (Google treats keyword-rich or mandatory widget links as spam)
+- Brand-only, optional, `nofollow` widget credit link (Google treats keyword-rich or mandatory widget links as spam)
 
 ## Week 1 — your checklist
 1. **Google Search Console** (day 1): add a *Domain* property via a DNS TXT record in Cloudflare; submit

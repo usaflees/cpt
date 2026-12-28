@@ -58,7 +58,7 @@ Backlinks: none was earned by today's site. Never buy links, answer the spam sit
 - No live prices or dates in titles ("Today" is fine); titles ≤ 60, descriptions ≤ 160 (seo-lint enforces).
 - Keep searchers' words ("price today in USD", "<sector> list by market cap", "slippage", "order book") when editing; targets per page
   type: `docs/knowledge/research/reports/Keyword targets vs competitors.md`.
-- No FAQ/Product/Dataset markup, no AI filler text, no per-currency or price-prediction pages. Widget credit links are brand-only.
+- No FAQ/Product/Dataset markup, no AI filler text, no per-currency or price-prediction pages. Widget credit links are brand-only and `nofollow`.
 - No fake data: show "—" or a placeholder until real data arrives.
 - Look: teal brand, exactly three themes, no purple as a main colour. A new look needs the owner's pick of a mockup first.
 - Never commit telemetry, search queries, analytics or personal data; they belong in the private `usaflees/cpt-telemetry`.
