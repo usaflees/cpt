@@ -4,7 +4,7 @@
  "descriptions": {
   "btc-vs-eth": "Bitcoin vs Ethereum: one records payments, the other runs programs. How BTC and ETH differ in supply and security, and which did better over 1 year.",
   "btc-vs-xrp": "Bitcoin vs XRP: mined coins against 100 billion created at the start. How BTC and XRP confirm payments, and which did better over 1 year.",
-  "btc-vs-ltc": "Bitcoin vs Litecoin: the same code with faster blocks and four times the coins. How BTC and LTC differ, and which did better over 1 year.",
+  "btc-vs-ltc": "Bitcoin vs Litecoin: Litecoin began as Bitcoin's code, with faster blocks and four times the coins. How they differ, and which did better over 1 year.",
   "btc-vs-bch": "Bitcoin vs Bitcoin Cash: one history until August 2017, then a split over block size. How BTC and BCH differ, and which did better over 1 year.",
   "btc-vs-sol": "Bitcoin vs Solana: a payment ledger against a fast chain for apps. How BTC and SOL differ in supply and outages, and which did better over 1 year.",
   "eth-vs-sol": "Ethereum vs Solana: layer-2 networks against one fast chain. How ETH and SOL differ in supply, fees and outages, and which did better over 1 year.",

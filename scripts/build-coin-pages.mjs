@@ -316,7 +316,7 @@ function performanceSummary(c, st) {
       ? `${n}'s 52-week high is ${usd(st.high52w)}, set on ${longDate(st.high52wDate)}, and its 52-week low is ${usd(st.low52w)}, set on ${longDate(st.low52wDate)} (daily closes).`
       : `In the ${st.historyDays} days of data available on ${st.source}, ${n}'s highest daily close was ${usd(st.high52w)} on ${longDate(st.high52wDate)} and its lowest was ${usd(st.low52w)} on ${longDate(st.low52wDate)}.`);
     const sr = sectorRank(c);
-    if (sr) parts.push(`Its change over one year ranks ${ordinal(sr.rank)} of the ${sr.total} <a href="/sector/${sr.hub.slug}/">${esc(sr.hub.name)}</a> coins tracked here with a full year of data.`);
+    if (sr) parts.push(`Its change over one year ranks ${ordinal(sr.rank)} of the ${sr.total} <a href="/sector/${sr.hub.slug}/">${esc(sr.hub.noun)}</a> tracked here with a full year of data.`);
     if (typeof st.volatility30d === "number") parts.push(`Its 30-day volatility, a measure of how widely the price swings, was ${st.volatility30d}% when scaled to a full year.`);
     // Second short paragraph: monthly extremes, ties to Bitcoin and the largest fall.
     const ext = monthExtremes(st);
@@ -382,9 +382,7 @@ function keyFacts(c, st, rank, total) {
   const said = [`${esc(shortName(c))} closed at ${usd(st.close)} on ${when} (${esc(st.source)} daily close).`];
   const span = st.historyDays >= 365 ? "year" : `${st.historyDays} days`;
   if (c.sectors.includes("Stable")) {
-    // Rounded up, so "within" is never tighter than the closes were.
-    const off = Math.ceil(Math.max(Math.abs(st.low52w - 1), Math.abs(st.high52w - 1)) * 1e4) / 100;
-    said.push(`Over the past ${span} its daily closes stayed within ${off.toFixed(2)}% of $1.00.`);
+    said.push(`Over the past ${span} its farthest daily close from $1.00 was ${(Math.max(Math.abs(st.low52w - 1), Math.abs(st.high52w - 1)) * 100).toFixed(2)}% away.`);
   } else {
     const fromHigh = ((st.close - st.high52w) / st.high52w) * 100;
     const high = `${st.historyDays >= 365 ? "52-week" : `${st.historyDays}-day`} high`;
@@ -433,7 +431,7 @@ function statsSection(c, st) {
 }
 
 // Where a coin's network goes by another name than the coin.
-const NETWORK_LABEL = { BNB: "BNB Chain", OKB: "X Layer", WLD: "World Chain", OP: "OP Mainnet" };
+const NETWORK_LABEL = { BNB: "BNB Chain", OKB: "X Layer", WLD: "World Chain", OP: "OP Mainnet", GRAM: "TON" };
 // $48.7 billion, $100.8 million, $512,000: the size of the number, not its last dollar.
 function bigUsd(v) {
   if (v >= 1e9) return `$${(v / 1e9).toFixed(v >= 1e11 ? 0 : 1)} billion`;
@@ -463,12 +461,12 @@ function onchainSection(c, oc) {
   if (oc.kind === "network") {
     const net = esc(NETWORK_LABEL[c.sym] || shortName(c));
     const moves = [isNum(oc.tvlChange30d) && updown(oc.tvlChange30d, "over 30 days"), isNum(oc.tvlChange1y) && updown(oc.tvlChange1y, "over a year")].filter(Boolean);
-    said.push(`As of ${when}, apps on the ${net} network held ${bigUsd(oc.tvl)} of users' deposits. That figure, called total value locked (TVL), is ${moves.length ? moves.join(" and ") : "measured by DefiLlama"}.`);
+    said.push(`As of ${when}, apps on ${/network$/i.test(net) ? net : `the ${net} network`} held ${bigUsd(oc.tvl)} of users' deposits. That figure, called total value locked (TVL), is ${moves.length ? moves.join(" and ") : "measured by DefiLlama"}.`);
     if (isNum(oc.tvlChange30d)) cells.push(box("TVL, 30 days", pill(oc.tvlChange30d)));
     if (isNum(oc.tvlChange1y)) cells.push(box("TVL, 1 year", pill(oc.tvlChange1y)));
     if (isNum(oc.tvlAth) && isDay(oc.tvlAthDate)) {
       const below = ((oc.tvlAth - oc.tvl) / oc.tvlAth) * 100;
-      said.push(below < 0.5 ? "That is the highest DefiLlama has recorded for the network." : `It is ${below.toFixed(0)}% below the highest DefiLlama has recorded, ${bigUsd(oc.tvlAth)} on ${longDate(oc.tvlAthDate)}.`);
+      said.push(below < 0.5 ? `The ${bigUsd(oc.tvl)} is the highest DefiLlama has recorded for the network.` : `It is ${below >= 99.5 ? "more than 99" : below.toFixed(0)}% below the highest DefiLlama has recorded, ${bigUsd(oc.tvlAth)} on ${longDate(oc.tvlAthDate)}.`);
       cells.push(box("Record TVL", bigUsd(oc.tvlAth), longDate(oc.tvlAthDate)));
     }
     if (big(oc.stablecoins)) {

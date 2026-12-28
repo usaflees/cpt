@@ -63,11 +63,11 @@ export function comparePages(pairs, h) {
     const size = `${big[0]}'s market cap of about ${compact(big[1])} is ${times(big[1] / big[3])} times ${big[2]}'s (${compact(big[3])}). ${na} ranks #${rankOf.get(a.sym)} and ${nb} #${rankOf.get(b.sym)} of the ${coins.length} coins tracked here.`;
     if (!sa || !sb) return size;
     if (isStable(a) && isStable(b)) {
-      // Farthest daily close from $1.00, rounded up, so "within" is never tighter than the closes were.
-      const off = s => Math.ceil(Math.max(Math.abs(s.low52w - 1), Math.abs(s.high52w - 1)) * 1e4) / 100;
+      // Farthest daily close from $1.00 in percent, rounded as on the coin, sector and report pages.
+      const off = s => +(Math.max(Math.abs(s.low52w - 1), Math.abs(s.high52w - 1)) * 100).toFixed(2);
       const [near, far] = off(sa) <= off(sb) ? [[na, sa], [nb, sb]] : [[nb, sb], [na, sa]];
-      const held = off(sa) === off(sb) ? `Neither: over the past year the daily closes of both stayed within ${off(sa).toFixed(2)}% of $1.00.`
-        : `${near[0]} held it ${off(far[1]) - off(near[1]) < 0.1 ? "slightly " : ""}more closely. Over the past year its daily closes stayed within ${off(near[1]).toFixed(2)}% of $1.00, and ${far[0]}'s within ${off(far[1]).toFixed(2)}%.`;
+      const held = off(sa) === off(sb) ? `Neither. Over the past year the farthest daily close from $1.00 was ${off(sa).toFixed(2)}% away for both.`
+        : `${near[0]} held it ${off(far[1]) - off(near[1]) < 0.1 ? "slightly " : ""}more closely. Over the past year its farthest daily close from $1.00 was ${off(near[1]).toFixed(2)}% away, and ${far[0]}'s was ${off(far[1]).toFixed(2)}% away.`;
       return `${held} ${na} closed between ${usd(sa.low52w)} and ${usd(sa.high52w)}, and ${nb} between ${usd(sb.low52w)} and ${usd(sb.high52w)}. ${size}`;
     }
     const out = [];
@@ -75,11 +75,13 @@ export function comparePages(pairs, h) {
     if (sa.change1y != null && sb.change1y != null) {
       const gap = sa.change1y - sb.change1y;
       const [w, l] = gap >= 0 ? [[na, sa], [nb, sb]] : [[nb, sb], [na, sa]];
-      out.push(`${w[0]} did better over the past year. It ${rose(w[1].change1y)} ${pts(w[1].change1y)}%, while ${l[0]} ${rose(l[1].change1y)} ${pts(l[1].change1y)}%.`);
+      const even = pts(sa.change1y) === pts(sb.change1y) && rose(sa.change1y) === rose(sb.change1y);
+      if (even) out.push(`They did about the same over the past year: both ${rose(sa.change1y)} ${pts(sa.change1y)}%.`);
+      else out.push(`${w[0]} did better over the past year. It ${rose(w[1].change1y)} ${pts(w[1].change1y)}%, while ${l[0]} ${rose(l[1].change1y)} ${pts(l[1].change1y)}%.`);
       if (months.length >= 3) {
         const won = months.filter(m => (gap >= 0 ? m.ca > m.cb : m.cb > m.ca)).length, lost = months.filter(m => (gap >= 0 ? m.cb > m.ca : m.ca > m.cb)).length;
         const of = `of the last ${months.length} complete months`;
-        out.push(won > lost ? `${w[0]} also did better in ${won} ${of}.` : won === lost ? `Each did better in ${won} ${of}.` : `Month by month it was the other way round: ${l[0]} did better in ${lost} ${of}.`);
+        out.push(won > lost ? `${w[0]} ${even ? "" : "also "}did better in ${won} ${of}.` : won === lost ? `Each did better in ${won} ${of}.` : `${even ? "" : "Month by month it was the other way round: "}${l[0]} did better in ${lost} ${of}.`);
       }
     } else if (months.length >= 3) {
       out.push(`In ${months.filter(m => m.ca > m.cb).length} of the last ${months.length} complete months, ${na} did better than ${nb}.`);
