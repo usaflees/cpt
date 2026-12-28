@@ -1,11 +1,13 @@
 // Part of the QA suite (see tests/README.md). What you can press looks like it: buttons, chips, segments and fields have an
 // outline of 3:1 or more against the ground they stand on in all three themes; prices, stats and tags have none; the chosen
 // option carries a ring; no screen of a coin page shows two filled buttons; fields are 44 px high with 16 px text; the star
-// answers 8 px outside itself, and a tap elsewhere on a home row opens the coin.
+// answers 8 px outside itself, a tap elsewhere on a home row opens the coin (not one that only closes a menu), and the
+// filled button keeps its fill under a mouse.
 // Usage: node tests/controls.cjs [base-url]
 const { chromium } = require('playwright');
 const B = process.argv[2] || 'http://localhost:8788';
 const issues = []; const check = (ok, msg) => { if (!ok) issues.push(msg); };
+const VIEW = { viewport: { width: 375, height: 800 }, locale: 'en-US', reducedMotion: 'reduce' }; // no colour transitions: styles are read right after a theme change
 const PAGES = ['/', '/coin/btc/', '/compare/btc-vs-eth/', '/convert/', '/heatmap/', '/race/', '/widgets/', '/market/', '/sector/ai/'];
 
 // Runs in the page: every rule on one page in one theme.
@@ -40,16 +42,28 @@ const audit = theme => {
 (async () => {
   const b = await chromium.launch();
   for (const path of PAGES) {
-    const p = await b.newPage({ viewport: { width: 375, height: 800 }, locale: 'en-US' });
+    const p = await b.newPage(VIEW);
     p.on('pageerror', e => issues.push(`${path}: pageerror: ${e.message}`));
     await p.goto(B + path); await p.waitForTimeout(1500);
-    for (const theme of ['light', 'kali', 'parrot']) for (const x of await p.evaluate(audit, theme)) issues.push(`${path} ${theme}: ${x}`);
+    const all = async where => { for (const theme of ['light', 'kali', 'parrot']) for (const x of await p.evaluate(audit, theme)) issues.push(`${where} ${theme}: ${x}`); };
+    const dialog = async (sel, what) => { // drawn when it opens
+      await p.waitForSelector(sel, { timeout: 8000 }).catch(() => issues.push(`${what} did not open`)); await p.waitForTimeout(400); await all(what);
+      const wide = await p.evaluate(() => { const c = [...document.querySelectorAll('.modal-card')].find(e => e.offsetWidth); return c.scrollWidth - c.clientWidth; });
+      check(wide <= 1, `${what} is ${wide} px too wide at 375 px`); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+    };
     if (path === '/coin/btc/') {
       const two = await p.evaluate(async () => { const bad = [];
         for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60));
           const on = [...document.querySelectorAll('.btn-accent')].filter(e => { const r = e.getBoundingClientRect(); return e.checkVisibility({ visibilityProperty: true }) && r.width && r.bottom > 0 && r.top < innerHeight; });
           if (on.length > 1) bad.push(`${y} px: ${on.map(e => e.textContent.trim()).join(' + ')}`); } return bad; });
       check(!two.length, `two filled buttons on one screen of ${path}: ${two.join('; ')}`);
+    }
+    await p.evaluate(() => document.querySelectorAll('details:not(.pop)').forEach(d => { d.open = true; })); // forms in closed boxes too
+    await p.waitForTimeout(300); await all(path);
+    if (path === '/') {
+      await p.click('#row-BTC .more-btn'); await dialog('#md-alert', 'the quick view');
+      await p.click('#row-BTC .more-btn'); await p.click('#coinModal [data-action="open-widget"]'); await dialog('#wgLayout', 'the widget builder');
+      check(!(await p.locator('[data-action="toggle-pin"]').first().isVisible().catch(() => false)), 'phones show "Show price in tab title"');
     }
     await p.close();
   }
@@ -63,6 +77,17 @@ const audit = theme => {
     const price = await p.locator('#price-ETH').boundingBox();
     await Promise.all([p.waitForURL('**/coin/eth/', { timeout: 8000 }).catch(() => issues.push('a tap on the price did not open the coin')), p.touchscreen.tap(price.x + price.width / 2, price.y + price.height / 2)]);
     await ctx.close();
+  }
+  { // Under a mouse
+    const p = await b.newPage({ viewport: { width: 1366, height: 900 }, locale: 'en-US', reducedMotion: 'reduce' });
+    await p.goto(B + '/coin/btc/'); await p.locator('.alert-box > summary').hover();
+    const same = await p.evaluate(() => { const e = document.querySelector('.alert-box > summary'), t = document.createElement('i'); t.style.color = 'var(--border-accent)'; document.body.append(t);
+      return e.matches(':hover') && getComputedStyle(e).backgroundColor === getComputedStyle(t).color; });
+    check(same, 'the filled button loses its fill under a mouse');
+    await p.goto(B + '/'); await p.waitForFunction(() => document.querySelectorAll('#tableBody tr[data-sym]').length >= 25);
+    await p.locator('#mcap-ETH').scrollIntoViewIfNeeded(); await p.click('.menu-pop > summary'); await p.click('#vol-TRX'); await p.waitForTimeout(800);
+    check(new URL(p.url()).pathname === '/' && !(await p.locator('.menu-pop[open]').count()), 'a click that closes the menu opened a coin');
+    await p.close();
   }
   await b.close();
   console.log(`controls: ISSUES (${issues.length})`, issues.slice(0, 40).join('\n'));

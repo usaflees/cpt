@@ -97,7 +97,7 @@
       'They are only set if you agree. Your watchlist and portfolio never leave this browser either way. ' +
       '<a href="/about/#privacy-h">Privacy</a></p>' +
       '<div class="consent-actions"><button type="button" class="action-btn" data-consent="denied">Decline</button>' +
-      '<button type="button" class="action-btn btn-accent" data-consent="granted">Accept</button></div>';
+      '<button type="button" class="action-btn" data-consent="granted">Accept</button></div>';
     bar.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-consent]");
       if (b) choose(b.getAttribute("data-consent"));

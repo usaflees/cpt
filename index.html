@@ -23,7 +23,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Cloudflare Pages turns preload/preconnect links into 103 Early Hints automatically -->
-  <link rel="preload" href="/assets/app.min.css?v=83c9e50b10" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=f9032cb4c4" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -96,11 +96,11 @@ document.documentElement.setAttribute("data-theme", t);
 if (!embed && "documentPictureInPicture" in window) document.documentElement.classList.add("has-pip");
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
-  <meta name="cpt-widget" content="/assets/widget.min.js?v=f8c909476f" />
-  <link rel="stylesheet" href="/assets/app.min.css?v=83c9e50b10" />
-  <script src="/assets/consent.min.js?v=d2318132a6" defer></script>
+  <meta name="cpt-widget" content="/assets/widget.min.js?v=238f1bca97" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=f9032cb4c4" />
+  <script src="/assets/consent.min.js?v=c0d34efffc" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
-  <script src="/assets/app.min.js?v=1bee943fa1" defer></script>
+  <script src="/assets/app.min.js?v=f61d43b8c4" defer></script>
   <script src="/assets/flash.min.js?v=ba5d8ff03c" defer></script>
   <script src="/assets/home-plus.min.js?v=a14dd5c782" defer></script>
   <script src="/assets/liq.min.js?v=b404b18f31" defer></script>
@@ -275,7 +275,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
       <div class="table-footer">
         <span class="muted">Showing <strong id="showingCount">0</strong> coins</span>
         <span class="table-footer-actions">
-          <button type="button" class="action-btn btn-accent" id="showAllBtn" data-action="show-all" hidden>Show all coins</button>
+          <button type="button" class="action-btn" id="showAllBtn" data-action="show-all" hidden>Show all coins</button>
           <button type="button" class="action-btn" data-action="expand">+ Show ~100 more Binance pairs</button>
         </span>
       </div>

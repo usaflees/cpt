@@ -1458,6 +1458,7 @@
   async function expandPairs(btn) {
     btn.disabled = btn.ariaBusy = true;
     btn.textContent = "Loading Binance pairs…";
+    state.showAll = true; // the button says "Show": the short list would hide them
     try {
       const pairs = await addPairs();
       btn.textContent = `${state.coins.size} coins shown`;
@@ -1970,7 +1971,7 @@
   // Header popovers (<details>): close when clicking outside or after choosing a menu item.
   document.addEventListener("click", e => {
     document.querySelectorAll("details.pop[open]").forEach(d => {
-      if (!d.contains(e.target) || e.target.closest(".menu-item, .theme-btn")) d.removeAttribute("open");
+      if (!d.contains(e.target) || e.target.closest(".menu-item, .theme-btn")) { d.removeAttribute("open"); e.closedPop = true; }
     });
   });
 
@@ -1980,8 +1981,8 @@
     const el = e.target.closest("[data-action]");
     if (el && actions[el.dataset.action]) return actions[el.dataset.action](el);
     // Home table: a tap anywhere else on a row opens its coin.
-    const cell = e.target.closest("#tableBody td:not(.col-star, .col-more, .col-bag)");
-    if (cell && !e.target.closest("a, button") && !String(getSelection())) cell.parentNode.querySelector(".coin-cell")?.click();
+    const row = e.target.closest("#tableBody tr[data-sym]");
+    if (row && !e.closedPop && !(e.ctrlKey || e.metaKey || e.shiftKey) && !e.target.closest(".col-star, .col-more, .col-bag, a, button") && !String(getSelection())) row.querySelector(".coin-cell").click();
   });
 
   document.addEventListener("change", e => {
