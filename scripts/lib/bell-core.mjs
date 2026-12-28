@@ -75,14 +75,15 @@ const tag = (item, t) => { const m = item.match(new RegExp(`<${t}\\b[^>]*>([\\s\
 // "EST"/"EDT" aren't reliably parsed; replace them with offsets.
 const parseDate = s => { const v = Date.parse(s.replace(/\bEDT\b/, "-0400").replace(/\bEST\b/, "-0500")); return isNaN(v) ? null : new Date(v); };
 
-async function fetchText(url) {
-  for (let attempt = 0; attempt < 2; attempt++) {
+const pause = ms => new Promise(r => setTimeout(r, ms));
+async function fetchText(url, waits = [2000]) {
+  for (let attempt = 0; attempt <= waits.length; attempt++) {
     try {
       const res = await fetch(url, { headers: { "user-agent": UA, accept: "application/rss+xml, application/xml, text/xml" }, signal: AbortSignal.timeout(20000) });
       if (res.ok) return await res.text();
       if (res.status < 500) throw new Error(`HTTP ${res.status}`);
-    } catch (e) { if (attempt) throw e; }
-    await new Promise(r => setTimeout(r, 2000));
+    } catch (e) { if (attempt === waits.length) throw e; }
+    if (attempt < waits.length) await pause(waits[attempt]);
   }
   throw new Error("no response");
 }
@@ -118,12 +119,16 @@ function onAgencySite(link, feedUrl) {
     return u.protocol === "https:" && !u.username && !u.password && (u.hostname === domain || u.hostname.endsWith("." + domain));
   } catch { return false; }
 }
+// The BLS feeds carry the time a file was uploaded (often 7:50 to 8:00 am), while CPI, jobs and PPI come out at 8:30 am
+// New York time. Bitcoin's move is measured from the release, so an earlier stamp counts as 8:30 that day.
+export const releasedAt = (feed, stamp) => { if (!/^bls-/.test(feed)) return stamp; const r = etToUtc(etDate(stamp), 8, 30); return stamp < r ? r : stamp; };
 // Coinbase candle values are written into the page (data-btc): accept only finite positive numbers.
 const price = v => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
 
 // Builds the edition for `job` ({ date, edition }) at time `now`. `log` receives warnings. Throws when too many
-// sources failed or nothing was parsed, so the previous edition stays.
-export async function buildEdition(job, now, log = () => {}) {
+// sources failed or nothing was parsed, so the previous edition stays. `previous` is the last published JSON: a release
+// that an earlier edition listed keeps the starting Bitcoin price found then, so one failed lookup later loses nothing.
+export async function buildEdition(job, now, log = () => {}, previous = null, waits = [3000, 10000, 20000]) {
   const cutoff = cutoffOf(job.date, job.edition);
   const windowStart = job.edition === "open" ? cutoffOf(prevTradingDay(job.date), "close") : cutoffOf(job.date, "open");
   const score = it => {
@@ -145,7 +150,7 @@ export async function buildEdition(job, now, log = () => {}) {
         const link = tag(raw, "link") || decode((raw.match(/<link\b[^>]*\bhref="([^"]+)"/) || [])[1] || "");
         const published = parseDate(tag(raw, "pubDate") || tag(raw, "dc:date") || tag(raw, "published") || tag(raw, "updated"));
         if (!title || !published || !onAgencySite(link, f.url)) continue;
-        items.push({ feed: f.id, source: f.name, topic: f.topic || tag(raw, "category") || "", title, link, published });
+        items.push({ feed: f.id, source: f.name, topic: f.topic || tag(raw, "category") || "", title, link, published: releasedAt(f.id, published) });
         n++;
       }
       if (!n) throw new Error("no items parsed");
@@ -163,11 +168,15 @@ export async function buildEdition(job, now, log = () => {}) {
   // ---------- BTC from each release to the cutoff (Coinbase BTC-USD candles) ----------
   // One-minute candles at both ends: the open of the minute the release came out, and the close of the minute that
   // ends at the cutoff (the price at the bell). Coinbase keys candles by their start time.
-  async function minute(t) {
-    const start = new Date(Math.floor(t / 60e3) * 60e3 - 4 * 60e3), end = new Date(Math.floor(t / 60e3) * 60e3 + 60e3);
-    const rows = JSON.parse(await fetchText(`https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60&start=${start.toISOString()}&end=${end.toISOString()}`));
-    return Array.isArray(rows) ? rows : []; // [time, low, high, open, close, volume], newest first
+  // Each minute is asked for once (two releases often share one), and a refused call waits longer each time.
+  const asked = new Map();
+  function minute(t) {
+    const start = new Date(Math.floor(t / 60e3) * 60e3 - 4 * 60e3), end = new Date(Math.floor(t / 60e3) * 60e3 + 60e3), key = start.toISOString();
+    if (!asked.has(key)) asked.set(key, fetchText(`https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60&start=${key}&end=${end.toISOString()}`, waits)
+      .then(text => { const rows = JSON.parse(text); return Array.isArray(rows) ? rows : []; })); // [time, low, high, open, close, volume], newest first
+    return asked.get(key);
   }
+  const known = new Map((previous?.editions || []).flatMap(e => e.items || []).filter(it => price(it.btcStart)).map(it => [`${it.link} ${it.published}`, it.btcStart]));
   async function priceAtOpenOf(t) { // open of the minute containing t (or the nearest earlier traded minute)
     const m = Math.floor(t / 60e3) * 60, row = (await minute(t)).find(r => r[0] <= m);
     return row ? price(row[0] === m ? row[3] : row[4]) : null;
@@ -180,15 +189,16 @@ export async function buildEdition(job, now, log = () => {}) {
   try { btcAtCutoff = await priceAt(+cutoff); } catch (e) { log(`bell: BTC at the cutoff unavailable (${e.message})`); }
   for (const it of ranked) {
     try {
-      const p0 = btcAtCutoff ? await priceAtOpenOf(+it.published) : null;
-      if (p0) it.btcChange = Math.round(((btcAtCutoff - p0) / p0) * 10000) / 100;
+      const p0 = known.get(`${it.link} ${it.published.toISOString()}`) || await priceAtOpenOf(+it.published);
+      if (p0) it.btcStart = p0;
+      if (p0 && btcAtCutoff) it.btcChange = Math.round(((btcAtCutoff - p0) / p0) * 10000) / 100;
     } catch (e) { log(`bell: BTC at "${it.title.slice(0, 40)}…" unavailable (${e.message})`); }
   }
 
   return {
     id: `${job.date}-${job.edition}`, edition: job.edition, date: job.date, cutoff: cutoff.toISOString(), generated: now.toISOString(),
     windowStart: windowStart.toISOString(), earlyClose: job.edition === "close" && EARLY_CLOSE.has(job.date), btcAtCutoff,
-    items: ranked.map(({ feed, source, topic, title, link, published, score, btcChange }) => ({ feed, source, topic, title, link, published: published.toISOString(), score, btcChange: btcChange ?? null })),
+    items: ranked.map(({ feed, source, topic, title, link, published, score, btcChange, btcStart }) => ({ feed, source, topic, title, link, published: published.toISOString(), score, btcChange: btcChange ?? null, btcStart: btcStart ?? null })),
     sourcesFailed: failures.map(f => f.split(" (")[0]),
   };
 }

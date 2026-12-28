@@ -20,6 +20,8 @@ step lint    node scripts/seo-lint.mjs
 step links   node tests/links.mjs
 # Warnings worth a line in the PR body (coins without feeds, missing supply, CoinLore disagreements, no candles).
 grep -hE "⚠|disagreed|Not in CoinLore" "$LOG"/refresh.log "$LOG"/stats.log "$LOG"/onchain.log 2>/dev/null | sed 's/^/note  /'
+# A coin an exchange dropped or added needs a person: a warning on the run, since the refresh itself goes through.
+[ -z "${GITHUB_ACTIONS:-}" ] || grep -h "Exchanges that list a coin changed" "$LOG/refresh.log" | sed 's/^⚠ /::warning title=Coin listings::/'
 [ "$FAIL" = 0 ] || { echo "RESULT: failed (full logs in $LOG)"; exit 1; }
 CLASS="$(node scripts/classify-change.mjs "$BASE" 2>/dev/null)"; CODE=$?
 echo "diff  $(git diff --shortstat | sed 's/^ //')"

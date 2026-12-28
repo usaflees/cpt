@@ -105,5 +105,24 @@ for (const f of fixtures) {
   // No stored closes: always Can't check.
   check(C.evaluate(p, null, "X").verdict === "cant_check", `"${f.claim}": no closes must be Can't check`);
 }
+// ---- 4. A new year or month before the closes reach it: read from today, never answered with the wrong period ----
+const NY = ["2026-12-27", "2027-01-02"], covered = "this period isn't covered yet", after = "after the newest stored close";
+for (const [spec, [latest, today], want] of [
+  [{ type: "year", rel: -1 }, NY, after], [{ type: "ytd" }, NY, covered], [{ type: "mtd" }, NY, covered],
+  [{ type: "year", year: 2027 }, NY, covered], [{ type: "year", year: 2028 }, NY, "hasn't happened yet"], [{ type: "sinceYear", year: 2027 }, NY, covered],
+  [{ type: "month", rel: -1 }, NY, after], [{ type: "month", month: 1, year: null }, NY, covered], [{ type: "since", date: [null, 12, 29] }, NY, covered],
+  [{ type: "month", rel: -1 }, ["2026-11-29", "2026-12-02"], after],
+  [{ type: "month", rel: -1 }, ["2026-12-06", "2026-12-08"], ["2026-10-31", "2026-11-30"]],
+  [{ type: "year", rel: -1 }, ["2027-01-03", "2027-01-05"], ["2025-12-31", "2026-12-31"]],
+  [{ type: "year", year: 2026 }, ["2027-01-03", "2027-01-05"], ["2025-12-31", "2026-12-31"]],
+  [{ type: "ytd" }, ["2027-01-03", "2027-01-05"], ["2026-12-31", "2027-01-03"]],
+  [{ type: "since", date: [null, 3, 1] }, NY, ["2026-03-01", "2026-12-27"]],
+  [{ type: "days", n: 7 }, NY, ["2026-12-20", "2026-12-27"]],
+  [{ type: "year", rel: -1 }, ["2026-12-27"], ["2024-12-31", "2025-12-31"]]
+]) {
+  const p = C.resolvePeriod(spec, latest, today);
+  check(Array.isArray(want) ? p.start === want[0] && p.end === want[1] : String(p.reason).includes(want), `${JSON.stringify(spec)} on ${today || latest} with closes to ${latest}: ${JSON.stringify(p)}`);
+}
+check(C.checkClaim("BTC fell 44% last year", coins, null, get, "2027-01-02").verdict === "cant_check", "last year, asked in January before the closes reach it, is Can't check");
 check(fixtures.length >= 300 && read >= 250 && refused >= 40 && trues >= 20, `fixture coverage: ${fixtures.length} claims, ${read} read, ${refused} refused, ${trues} true answers audited`);
 console.log(`claims test: ${passed} passed (${fixtures.length} phrasings: ${read} read, ${refused} refused, ${fixtures.filter(x => x.verdict).length} verdicts; ${audited} answers audited, ${trues} True)`);

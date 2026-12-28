@@ -38,8 +38,9 @@ const MODERN = ["2026-07-28"]; // versions without initialize, where every reque
 const PV = "io.modelcontextprotocol/protocolVersion";
 const SERVER_INFO = { name: "cryptopriceticker", title: "CryptoPriceTicker.com", version: "0.4.0", websiteUrl: SITE };
 const INSTRUCTIONS = "Coin data from CryptoPriceTicker.com. get_coin_stats, compare_coins and get_sector_performance use dated weekly stats; check_price_claim checks a claim about a past price change against stored daily closes; explain_move splits a coin's move into the part BTC accounts for and its own; get_period_performance gives exact figures between any two dates; rank_coins ranks coins by change, volatility or largest fall; get_correlation shows which coins move together; get_futures_positioning gives CME Bitcoin and Ether futures positioning from the CFTC's Commitments of Traders report; get_live_price fetches Coinbase and Kraken now. Every answer has a cite field: link its url and give its as_of date when you use a number. How to answer price questions with these figures: the skill skill://answer-like-an-auditor/SKILL.md.";
-// Sector code -> hub page (RWA has no hub yet).
-const SECTOR_PAGE = { L1: "layer-1", L2: "layer-2", DePIN: "depin", AI: "ai", DeFi: "defi", Privacy: "privacy", Gaming: "gaming", Meme: "memecoins", Stable: "stablecoins" };
+// Sector code -> hub page. Real-world assets share the DeFi hub, and count as DeFi here as they do on the site.
+const inSector = (c, code) => c.sectors.includes(code) || (code === "DeFi" && c.sectors.includes("RWA"));
+const SECTOR_PAGE = { L1: "layer-1", L2: "layer-2", DePIN: "depin", AI: "ai", DeFi: "defi", RWA: "defi", Privacy: "privacy", Gaming: "gaming", Meme: "memecoins", Stable: "stablecoins" };
 const SECTORS = ["L1", "L2", "DePIN", "AI", "DeFi", "RWA", "Privacy", "Gaming", "Meme", "Stable"];
 const KRAKEN_REST = { BTC: "XBT", DOGE: "XDG" }; // Kraken's REST names that differ from the ticker
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type, mcp-protocol-version, mcp-method, mcp-name, mcp-session-id, authorization", "access-control-expose-headers": "mcp-protocol-version, retry-after" };
@@ -68,12 +69,12 @@ async function loadData(env, origin) {
     const list = s => (s ? s.split(",").map(x => x.trim().replace(/"/g, "")).filter(Boolean) : []);
     const tickers = {};
     for (const [, ex, t] of (field(/tickers: \{([^}]*)\}/) || "").matchAll(/(CB|BN|KR): "([A-Z0-9]+)"/g)) tickers[ex] = t;
-    coins.push({ sym: sym[1], name: field(/\bname: "([^"]+)"/), sectors: list(field(/sectors: \[([^\]]*)\]/)), feeds: list(field(/feeds: \[([^\]]*)\]/)), tickers });
+    coins.push({ sym: sym[1], name: field(/\bname: "([^"]+)"/), sectors: list(field(/sectors: \[([^\]]*)\]/)), feeds: list(field(/feeds: \[([^\]]*)\]/)), tickers, formerly: field(/\bformerly: "([A-Z0-9]+)"/) });
   }
   // Two-coin compare pages exist for these pairs only (canonical order: /compare/<a>-vs-<b>/).
   let pairs = [];
   try { pairs = (JSON.parse(pairsText).pairs || []).filter(p => Array.isArray(p) && p.length === 2); } catch { pairs = []; }
-  cache = { at: Date.now(), updated: stats.updated, stats: stats.coins || {}, coins, bySym: new Map(coins.map(c => [c.sym, c])), pairs };
+  cache = { at: Date.now(), updated: stats.updated, stats: stats.coins || {}, coins, bySym: new Map([...coins.filter(c => c.formerly).map(c => [c.formerly, c]), ...coins.map(c => [c.sym, c])]), pairs }; // old tickers (MATIC, TON) find the renamed coin
   return cache;
 }
 
@@ -219,7 +220,7 @@ const TOOLS = [
     description: "The coins CryptoPriceTicker.com tracks (about 115), with name, sectors and page, optionally filtered to one sector.",
     inputSchema: { type: "object", properties: { sector: { type: "string", enum: SECTORS } } },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-    run: (d, { sector }) => ({ coins: d.coins.filter(c => !sector || c.sectors.includes(sector)).map(c => ({ symbol: c.sym, name: c.name, sectors: c.sectors, page: page(c.sym) })), cite: cite(SECTOR_PAGE[sector] ? `${SITE}/sector/${SECTOR_PAGE[sector]}/` : `${SITE}/`, null, sector ? `${sector} coins tracked` : "Coins tracked") })
+    run: (d, { sector }) => ({ coins: d.coins.filter(c => !sector || inSector(c, sector)).map(c => ({ symbol: c.sym, name: c.name, sectors: c.sectors, page: page(c.sym) })), cite: cite(SECTOR_PAGE[sector] ? `${SITE}/sector/${SECTOR_PAGE[sector]}/` : `${SITE}/`, null, sector ? `${sector} coins tracked` : "Coins tracked") })
   },
   {
     name: "get_coin_stats",
@@ -253,7 +254,7 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: (d, { sector }) => {
       if (!SECTORS.includes(sector)) return fail(`sector must be one of ${SECTORS.join(", ")}`, SECTORS_LIST, "Crypto lists by sector");
-      const rows = d.coins.filter(c => c.sectors.includes(sector) && d.stats[c.sym]).map(c => ({ c, s: d.stats[c.sym] }));
+      const rows = d.coins.filter(c => inSector(c, sector) && (sector === "Stable" || notStable(c)) && d.stats[c.sym]).map(c => ({ c, s: d.stats[c.sym] }));
       if (!rows.length) return fail("No stats for this sector yet.", SECTORS_LIST, "Crypto lists by sector");
       const by30 = rows.filter(r => num(r.s.change30d) !== null).sort((a, b) => b.s.change30d - a.s.change30d);
       const pick = r => r && { symbol: r.c.sym, name: r.c.name, change_30d_pct: r.s.change30d };
@@ -274,10 +275,10 @@ const TOOLS = [
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: async (d, { claim, symbol }, ctx) => {
       if (typeof claim !== "string" || !claim.trim()) return { error: "Give the claim as text, e.g. \"SOL is up 300% this year\"." };
-      const sym = typeof symbol === "string" && d.bySym.has(symbol.toUpperCase()) ? symbol.toUpperCase() : null;
+      const sym = (typeof symbol === "string" && d.bySym.get(symbol.toUpperCase())?.sym) || null;
       const closes = await ctx.closes();
       const coins = d.coins.map(c => ({ sym: c.sym, name: c.name }));
-      const res = Claim.checkClaim(claim.slice(0, 600), coins, sym, s => closes.coins[s] || null);
+      const res = Claim.checkClaim(claim.slice(0, 600), coins, sym, s => closes.coins[s] || null, new Date(Date.now()).toISOString().slice(0, 10));
       const c = res.understood.coin && d.bySym.get(res.understood.coin);
       const url = c ? page(c.sym) : `${SITE}/`;
       return { ...res, page: c ? url : null, cite: cite(url, res.basis ? res.basis.end.date : closes.updated, c ? `${c.name} (${c.sym}) daily closes` : "Daily closes") };
@@ -329,10 +330,10 @@ const TOOLS = [
       const market = beta === null ? null : Math.exp(beta * Math.log1p(btc)) - 1;
       const own = beta === null ? null : Math.exp(Math.log1p(coin) - beta * Math.log1p(btc)) - 1;
       // The coin's sector over the same window, from the same stored closes.
-      const code = c.sectors.find(x => x !== "Stable") || null;
+      const first = c.sectors.find(x => x !== "Stable") || null, code = first === "RWA" ? "DeFi" : first;
       let sector = null;
       if (code) {
-        const peers = d.coins.filter(x => x.sectors.includes(code) && notStable(x)).map(x => { const ps = seriesOf(closes, x.sym), a = ps && closeOn(ps, start), z = ps && closeOn(ps, end); return a && z ? { sym: x.sym, chg: z / a - 1 } : null; }).filter(Boolean).sort((p, q) => q.chg - p.chg);
+        const peers = d.coins.filter(x => inSector(x, code) && notStable(x)).map(x => { const ps = seriesOf(closes, x.sym), a = ps && closeOn(ps, start), z = ps && closeOn(ps, end); return a && z ? { sym: x.sym, chg: z / a - 1 } : null; }).filter(Boolean).sort((p, q) => q.chg - p.chg);
         if (peers.length) sector = { code, page: SECTOR_PAGE[code] ? `${SITE}/sector/${SECTOR_PAGE[code]}/` : null, median_change_pct: median(peers.map(p => p.chg * 100)), coins: peers.length, rank: peers.findIndex(p => p.sym === c.sym) + 1 || null };
       }
       const word = v => (v >= 0 ? `rose ${pct(v)}%` : `fell ${pct(-v)}%`);
@@ -356,7 +357,7 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { symbols: { ...symbolList, maxItems: 5 }, start: { type: "string", format: "date", description: "First day, YYYY-MM-DD (UTC)" }, end: { type: "string", format: "date", description: "Last day, YYYY-MM-DD (UTC); default the latest close" } }, required: ["symbols", "start"] },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: async (d, { symbols, start, end }, ctx) => {
-      const list = [...new Set((Array.isArray(symbols) ? symbols : []).slice(0, 5).map(x => String(x).toUpperCase()))].map(x => d.bySym.get(x));
+      const list = [...new Set((Array.isArray(symbols) ? symbols : []).slice(0, 5).map(x => d.bySym.get(String(x).toUpperCase())))];
       if (!list.length || list.some(c => !c)) return fail("Give 1 to 5 known symbols; call list_coins.", COINS_LIST, "All coins on CryptoPriceTicker.com");
       if (!isDate(start) || (end !== undefined && !isDate(end))) return fail("start and end are dates written YYYY-MM-DD.", COINS_LIST, "All coins on CryptoPriceTicker.com");
       const closes = await ctx.closes();
@@ -401,13 +402,15 @@ const TOOLS = [
       const get = typeof metric === "string" && Object.hasOwn(RANK_METRICS, metric) ? RANK_METRICS[metric] : null;
       if (!get) return fail(`metric must be one of ${Object.keys(RANK_METRICS).join(", ")}`, COINS_LIST, "All coins on CryptoPriceTicker.com");
       if (sector !== undefined && !SECTORS.includes(sector)) return fail(`sector must be one of ${SECTORS.join(", ")}`, SECTORS_LIST, "Crypto lists by sector");
-      const rows = d.coins.filter(c => (!sector || c.sectors.includes(sector)) && (sector === "Stable" || notStable(c))).map(c => ({ c, s: d.stats[c.sym] })).filter(r => r.s && r.s.source !== "Coinbase").map(r => ({ ...r, v: get(r.s) })).filter(r => r.v !== null);
-      rows.sort((a, b) => (order === "asc" ? a.v - b.v : b.v - a.v));
+      const rows = d.coins.filter(c => (!sector || inSector(c, sector)) && (sector === "Stable" || notStable(c))).map(c => ({ c, s: d.stats[c.sym] })).filter(r => r.s && r.s.source !== "Coinbase").map(r => ({ ...r, v: get(r.s) })).filter(r => r.v !== null);
+      const dir = order === undefined || order === null ? "desc" : String(order).toLowerCase();
+      if (dir !== "asc" && dir !== "desc") return fail("order must be asc or desc.", COINS_LIST, "All coins on CryptoPriceTicker.com");
+      rows.sort((a, b) => (dir === "asc" ? a.v - b.v : b.v - a.v));
       const n = intArg(limit, 1, 25, 10);
       if (isNaN(n)) return fail("limit must be a whole number from 1 to 25.", COINS_LIST, "All coins on CryptoPriceTicker.com");
       const url = sector && SECTOR_PAGE[sector] ? `${SITE}/sector/${SECTOR_PAGE[sector]}/` : COINS_LIST;
       return {
-        metric, order: order === "asc" ? "asc" : "desc", sector: sector || null, as_of: d.updated, coins_ranked: rows.length,
+        metric, order: dir, sector: sector || null, as_of: d.updated, coins_ranked: rows.length,
         rows: rows.slice(0, n).map((r, i) => ({ rank: i + 1, symbol: r.c.sym, name: r.c.name, value: r.v, as_of: r.s.asOf, sectors: r.c.sectors, page: page(r.c.sym) })),
         cite: cite(url, d.updated, `Coins ranked by ${metric.replace(/_/g, " ")}`)
       };
@@ -420,7 +423,7 @@ const TOOLS = [
     inputSchema: { type: "object", properties: { symbols: { ...symbolList, minItems: 2, maxItems: 8 }, days: { type: "integer", minimum: 30, maximum: 365, default: 90 } }, required: ["symbols"] },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     run: async (d, { symbols, days }, ctx) => {
-      const list = [...new Set((Array.isArray(symbols) ? symbols : []).slice(0, 8).map(x => String(x).toUpperCase()))].map(x => d.bySym.get(x));
+      const list = [...new Set((Array.isArray(symbols) ? symbols : []).slice(0, 8).map(x => d.bySym.get(String(x).toUpperCase())))];
       if (list.length < 2 || list.some(c => !c)) return fail("Give 2 to 8 different known symbols; call list_coins.", COINS_LIST, "All coins on CryptoPriceTicker.com");
       const n = intArg(days, 30, 365, 90);
       if (isNaN(n)) return fail("days must be a whole number from 30 to 365.", `${SITE}/compare/`, "Coin comparisons");

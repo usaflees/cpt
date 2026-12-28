@@ -48,7 +48,7 @@ export async function run(env, at) {
   if (!job) return console.log(`bell: nothing due at ${at.toISOString()}`);
   // Cron runs start on time, so never publish before the bell (the GitHub script waits instead).
   if (at < cutoffOf(job.date, job.edition)) return console.log(`bell: ${job.date}-${job.edition} is not due until ${cutoffOf(job.date, job.edition).toISOString()}`);
-  const edition = await buildEdition(job, new Date(), m => console.warn(m));
+  const edition = await buildEdition(job, new Date(), m => console.warn(m), previous);
   const out = withEdition(previous, edition);
   await env.BELL.put(KEY, JSON.stringify({ ...out, html: bellSection(out) }));
   // The archive is written after the live edition, so a failure here never holds back the home page.

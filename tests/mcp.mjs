@@ -93,7 +93,10 @@ r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["
 check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/`, "compare_coins with 3 coins cites /compare/");
 r = await modern("tools/call", { name: "compare_coins", arguments: { symbols: ["BTC", "BTC"] } });
 check(r.json.result?.structuredContent?.cite?.url === `${SITE}/compare/`, "compare_coins with the same coin twice cites /compare/");
-// check_price_claim: the shared Claim Check module (assets/claim.js) on the synthetic closes.
+// check_price_claim: the shared Claim Check module (assets/claim.js) on the synthetic closes, which end 2026-12-06. "This
+// year" is read from today, so the clock stands still at the next day for these checks.
+const now = Date.now;
+Date.now = () => Date.parse("2026-12-07T12:00:00Z");
 const claim = async (args, era = modern) => (await era("tools/call", { name: "check_price_claim", arguments: args })).json.result;
 res = await claim({ claim: "Bitcoin doubled in 2025" });
 sc = res?.structuredContent;
@@ -108,6 +111,12 @@ for (const [c, why] of [["BTC never fell 50% after a halving", "event"], ["XRP i
   sc = (await claim({ claim: c }))?.structuredContent;
   check(sc?.verdict === "cant_check" && sc.reason.includes(why) && sc.basis === null, `check_price_claim "${c}": ${JSON.stringify(sc).slice(0, 200)}`);
 }
+res = await claim({ claim: "MATIC fell 10% this year" });
+check(res?.structuredContent?.understood?.coin === "POL", `check_price_claim reads an old ticker: ${JSON.stringify(res?.structuredContent?.understood)}`);
+Date.now = () => Date.parse("2027-01-02T12:00:00Z");
+sc = (await claim({ claim: "BTC fell 44% last year" }))?.structuredContent;
+check(sc?.verdict === "cant_check" && sc.reason.includes("newest stored close"), `check_price_claim in January, before the closes reach the new year: ${JSON.stringify(sc).slice(0, 200)}`);
+Date.now = now;
 res = await claim({});
 check(res?.isError === true && /claim/.test(res.structuredContent?.error), "check_price_claim without a claim is an error");
 
@@ -145,6 +154,15 @@ check(!res.isError && sc.rows?.length === 5 && sc.rows.every((x, i, a) => !i || 
 sc = (await tool("rank_coins", { metric: "change_30d", sector: "AI", limit: 3 }))?.structuredContent;
 check(sc?.rows?.length === 3 && sc.rows.every(x => x.sectors.includes("AI")) && sc.rows[0].value >= sc.rows[2].value && sc.cite.url === `${SITE}/sector/ai/`, "rank_coins by sector, desc, cites the hub");
 check((await tool("rank_coins", { metric: "price" }))?.isError === true, "rank_coins: unknown metric is an error");
+check((await tool("rank_coins", { metric: "change_7d", order: "best" }))?.isError === true, "rank_coins: unknown order is an error, not a silent desc");
+sc = (await tool("rank_coins", { metric: "change_7d", order: "ASC", limit: 5 }))?.structuredContent;
+check(sc?.order === "asc" && sc.rows[0].value <= sc.rows[4].value, "rank_coins: order in capitals sorts the way it says");
+// Renamed coins answer to their old ticker; real-world assets count as DeFi, like the site's hub.
+for (const [old, sym] of [["MATIC", "POL"], ["ton", "GRAM"]]) check((await tool("get_coin_stats", { symbol: old }))?.structuredContent?.symbol === sym, `get_coin_stats ${old} answers for ${sym}`);
+sc = (await tool("list_coins", { sector: "DeFi" }))?.structuredContent;
+check(sc?.coins.some(c => c.symbol === "QNT"), "list_coins DeFi includes real-world assets");
+sc = (await tool("get_sector_performance", { sector: "DeFi" }))?.structuredContent;
+check(sc?.coins >= 20 && sc.cite.url === `${SITE}/sector/defi/` && Math.abs(sc.median_change_pct["7d"] - JSON.parse(read("content/market-reports.json")).weeks[0].sectors.find(x => x.slug === "defi").med7d) < 0.011, `get_sector_performance agrees with /market/: ${JSON.stringify(sc?.median_change_pct)}`);
 sc = (await tool("get_correlation", { symbols: ["BTC", "ETH", "SOL", "DOGE"] }))?.structuredContent;
 const corrs = (sc?.pairs || []).map(p => p.correlation), known = corrs.filter(x => x !== null);
 check(sc?.window?.end === "2026-12-06" && corrs.length === 3 && sc.skipped?.[0]?.symbol === "DOGE" && sc.to_btc?.find(x => x.symbol === "BTC")?.beta === 1 && known.every((x, i) => Math.abs(x) <= 1 && (!i || known[i - 1] <= x)) && (corrs.indexOf(null) === -1 || corrs.slice(corrs.indexOf(null)).every(x => x === null)),

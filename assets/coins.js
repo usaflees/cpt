@@ -91,7 +91,7 @@ var CPT_COINS = [
   { sym: "FLOW", name: "Flow", supply: 1698.05, price: 0.01227, sectors: ["L1", "Gaming"], feeds: ["CB", "BN", "KR"], logo: true },
   { sym: "QNT", name: "Quant", supply: 12.0727, price: 117.98, sectors: ["RWA"], feeds: ["CB", "BN", "KR"], logo: true, mono: "dark" },
   { sym: "AKT", name: "Akash Network", supply: 295.951, price: 0.3573, sectors: ["DePIN", "AI"], feeds: ["CB", "KR"], logo: true },
-  { sym: "BEAM", name: "Beam", supply: 49466, price: 0.003332, sectors: ["Gaming"], feeds: ["CB", "KR"], logo: true },
+  { sym: "BEAM", name: "Beam", supply: 57485.9, price: 0.003332, sectors: ["Gaming"], feeds: ["CB", "KR"], logo: true },
   { sym: "EGLD", name: "MultiversX", supply: 31.3654, price: 2.415, sectors: ["L1"], feeds: ["CB", "BN", "KR"], logo: true },
   { sym: "SAND", name: "The Sandbox", supply: 2573.29, price: 0.02831, sectors: ["Gaming"], feeds: ["CB", "BN", "KR"], logo: true },
   { sym: "AXS", name: "Axie Infinity", supply: 166.467, price: 0.534, sectors: ["Gaming"], feeds: ["CB", "BN", "KR"], logo: true },

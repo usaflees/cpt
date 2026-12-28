@@ -19,7 +19,7 @@
   const RANGES = {
     "1d": { ms: DAY, bn: ["15m", 96], cb: 900, kr: 15, name: "24h", step: "15-min" },
     "7d": { ms: 7 * DAY, bn: ["1h", 168], cb: 3600, kr: 60, name: "7 days", step: "hourly" },
-    "30d": { ms: 30 * DAY, bn: ["4h", 180], cb: 21600, kr: 240, name: "30 days", step: "4-hour" },
+    "30d": { ms: 30 * DAY, bn: ["4h", 180], cb: 21600, kr: 240, name: "30 days", step: "4-hour", cbStep: "6-hour" },
     "1y": { ms: 365 * DAY, bn: ["1d", 365], cb: 86400, kr: 1440, name: "1 year", step: "daily" }
   };
 
@@ -42,26 +42,29 @@
     }]
   ];
 
-  const cache = new Map();
+  // A range is asked for again after five minutes, so a page left open doesn't keep showing the chart it opened with.
+  const cache = new Map(), KEEP = 3e5;
   async function load(key) {
-    if (cache.has(key)) return cache.get(key);
+    const old = cache.get(key);
+    if (old && Date.now() - old.at < KEEP) return old;
     const r = RANGES[key];
     for (const [ex, label, quote, get] of SOURCES) {
       if (!c.feeds.includes(ex)) continue;
       try {
         const rows = await get(r);
         const end = rows.length ? rows[rows.length - 1][0] : 0;
+        if (Date.now() - end > 2 * DAY) continue; // a delisted pair still answers with its old closes
         const kept = rows.filter(([t, v]) => t > end - r.ms && v > 0);
         if (kept.length < 2) continue;
         const days = (end - kept[0][0]) / DAY;
         // Coinbase returns at most 300 daily candles: say so instead of calling it a year.
         const name = key === "1y" && days < 330 ? `${Math.round(days)} days` : r.name;
-        const out = { times: kept.map(k => k[0]), closes: kept.map(k => k[1]), name, step: r.step, label, quote };
+        const out = { times: kept.map(k => k[0]), closes: kept.map(k => k[1]), name, step: ex === "CB" && r.cbStep || r.step, label, quote, at: Date.now() };
         cache.set(key, out);
         return out;
       } catch (_) { /* next exchange */ }
     }
-    return null;
+    return old || null;
   }
 
   // Axis: whole dollars from $1,000 up; the readout keeps full precision.
@@ -138,4 +141,7 @@
     if (b && RANGES[b.dataset.range]) show(b.dataset.range);
   });
   show("1d");
+  const again = () => { if (!document.hidden) show(want); };
+  setInterval(again, KEEP);
+  document.addEventListener("visibilitychange", again);
 })();

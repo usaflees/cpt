@@ -3,7 +3,8 @@
 Asked by the owner: go through all pull requests, look for errors, broken things and chances we haven't used. Three separate
 readers covered the open and closed ones, the server and scheduled side, and what visitors see; the points marked **seen** were
 then run again by the session that wrote this note, on `main` at `55ab1f4b2`. Process lessons and older defects are in
-[2026-12-27-history-review.md](2026-12-27-history-review.md) and not repeated here. Nothing below was fixed in the change that added this note.
+[2026-12-27-history-review.md](2026-12-27-history-review.md) and not repeated here. The owner then asked for all 20 to be fixed; they went out the same night (DECISIONS 2026-12-28), each with
+a test. Rows 6 and 7 also need the Bell Brief Worker redeployed.
 
 104 pull requests: 92 merged, 7 closed without merging, 5 still open from before today. Nothing useful was lost with the closed ones:
 33, 55, 66, 90, 93 and 99 reached `main` another way, and 16 was replaced by later pages.

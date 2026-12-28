@@ -37,6 +37,11 @@ const BASE = process.argv[2] || 'http://localhost:8788';
   await page.click('[data-action=cv-pair][data-from=ETH][data-to=BTC]');
   await page.waitForFunction(() => /^1 ETH = .* BTC$/.test(document.getElementById('cvRate').textContent), null, { timeout: 15000 });
   console.log('ETH->BTC pair:', await txt('cvRate'));
+  // a rate far below one satoshi keeps its digits (it was cut to 10 decimals: "1 SHIB = 0.0000000001 BTC")
+  await page.goto(BASE + '/convert/?from=SHIB&to=BTC');
+  await page.waitForFunction(() => /^1 SHIB = [\d.]+ BTC$/.test(document.getElementById('cvRate').textContent), null, { timeout: 15000 }).catch(() => {});
+  const tiny = await page.evaluate(() => { const p = s => window.CPT_COINS.find(c => c.sym === s).price; return { text: document.getElementById('cvRate').textContent, about: p('SHIB') / p('BTC') }; });
+  if (!(Math.abs(parseFloat(tiny.text.replace(/^1 SHIB = /, '')) / tiny.about - 1) < 0.4) || !/[1-9]\d{3,} BTC$/.test(tiny.text)) issues.push('tiny rate: ' + JSON.stringify(tiny));
   // deep link
   await page.goto(BASE + '/convert/?from=sol&to=gbp&amount=10');
   await page.waitForFunction(() => /£/.test(document.getElementById('cvB').value + document.getElementById('cvRate').textContent), null, { timeout: 15000 }).catch(()=>{});
