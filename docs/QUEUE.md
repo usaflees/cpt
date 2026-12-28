@@ -73,14 +73,12 @@ checks that would have caught our past failures, then features people search for
   touch alerts and must merge `main` first.
 - [x] **2. Sync link: carry the portfolio after `#`.** Live 28 Dec (PR 102), in `assets/home-plus.js` with `tests/synclink.cjs`. Asks before replacing
   saved holdings; old `?w=&b=` links still work.
-- [ ] **3. Jobs that did nothing end with a warning.** The stale-data half is done (28 Dec, see Done). Left: the mirror and IndexNow jobs end
-  with a warning when they publish or confirm nothing.
-- [ ] **4. Layout-shift and phone checks in the QA run.** What: a test loads home, five coin pages with the longest names, a hub, a compare page and /market/ at 375 px and
-  fails above 0.05 layout shift; `tests/axe.cjs` also runs at 375 px. Shift of 0.12 to 0.18 went unseen for weeks. Done when: both run in
-  "Full QA" and pass on `main`.
-- [ ] **5. Make room in `app.min.js` and `app.min.css`.** What: 1.7 KB and 0.5 KB are left, so most new features can't land. Move the heatmap code (about 5 KB
-  minified) out of `app.js` into a file only `/heatmap/` loads, and page-only styles (heatmap, Market TV) out of `app.css`; no behaviour change. Done when: at least 4 KB of
-  `app.min.js` is free, budgets are lowered to match, QA passes.
+- [x] **3. Checks that notice stale data and jobs that did nothing.** Built 28 Dec. The Live check fails when the first coin page's data date is more than 9 days
+  old (PR 107; the Bell Brief run skips it); the mirror and IndexNow jobs warn when they publish or confirm nothing (PR 108).
+- [x] **4. Layout-shift and phone checks in the QA run.** Built 28 Dec. `tests/layout-shift.cjs` loads ten pages at 375 px with a slow phone's processor and network,
+  scrolls to the end and fails above 0.05, naming what moved; `tests/axe.cjs` also scans every page type at 375 px.
+- [x] **5. Make room in `app.min.js` and `app.min.css`.** Built 28 Dec. The heatmap is in `assets/heatmap.js` and `assets/heatmap.css`, which only `/heatmap/` loads: 6.4 KB off the script and
+  2.6 KB off the styles of every other page, budgets lowered to 88 and 79 KB. Market TV's styles (1.7 KB) stay in `app.css`: the home page uses them.
 - [ ] **Alert receipts and a delivery self-test (owner, Dec 2).** Built: PR 67, after PR 59; the owner said to put both live (26 Dec). What: every alert that fires leaves a receipt
   (when the price crossed, when the alert was shown, which feed, the delay between them) in the alert history, and a
   "Send me a test alert" button checks sound, notification permission and, once PR #59 is live, push delivery, then
