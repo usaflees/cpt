@@ -3,11 +3,13 @@
 // lands on the filtered list, the comparison chart ends where the table says, and the footer lists the coin lists.
 const { chromium } = require('playwright');
 const B = process.argv[2] || 'http://localhost:8788';
+// Chrome reports a page-to-page transition that automated clicks skipped as an error; it is not one of the page's.
+const VT_SKIP = /Transition was (aborted because of invalid state|skipped)/;
 const issues = [], seen = [], check = (ok, m) => { if (!ok) issues.push(m); };
 (async () => {
   const b = await chromium.launch();
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'en-US' })).newPage();
-  await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {}); p.on('pageerror', e => issues.push(`pageerror: ${e.message}`));
+  await p.routeWebSocket(/^wss:\/\/ws\.kraken\.com\//, () => {}); p.on('pageerror', e => { if (!VT_SKIP.test(e.message)) issues.push(`pageerror: ${e.message}`); });
   const wide = () => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   // Any two coins, not only the 20 fixed pairs
   await p.goto(B + '/compare/', { waitUntil: 'load' });
