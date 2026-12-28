@@ -128,7 +128,7 @@
       if (leader) leadChanges++;
       leader = order[0].s;
     }
-    $("raceLeader").textContent = order.length > 1 ? `${order[0].s} leads by ${(order[0].pct - order[1].pct).toFixed(2)} points` : "Waiting for live prices…";
+    $("raceLeader").textContent = order.length > 1 ? `${order[0].s} leads by ${(order[0].pct - order[1].pct).toFixed(2)} percentage points` : "Waiting for live prices…";
     $("raceChanges").textContent = String(leadChanges);
   }
   let queued = false, last = 0;

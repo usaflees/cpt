@@ -23,7 +23,7 @@
   <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Cloudflare Pages turns preload/preconnect links into 103 Early Hints automatically -->
-  <link rel="preload" href="/assets/app.min.css?v=19b8c5f935" as="style" />
+  <link rel="preload" href="/assets/app.min.css?v=808e6cbf02" as="style" />
   <link rel="preconnect" href="https://data-api.binance.vision" crossorigin />
   <link rel="dns-prefetch" href="https://data-stream.binance.vision" />
   <link rel="dns-prefetch" href="https://ws-feed.exchange.coinbase.com" />
@@ -97,7 +97,7 @@ if (!embed && "documentPictureInPicture" in window) document.documentElement.cla
 addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [v.ready, v.finished, v.updateCallbackDone].forEach(function (p) { if (p) p.catch(function () {}); }); });
 })();</script>
   <meta name="cpt-widget" content="/assets/widget.min.js?v=238f1bca97" />
-  <link rel="stylesheet" href="/assets/app.min.css?v=19b8c5f935" />
+  <link rel="stylesheet" href="/assets/app.min.css?v=808e6cbf02" />
   <script src="/assets/consent.min.js?v=93078d4e8f" defer></script>
   <script src="/assets/coins.min.js?v=67624e244b" defer></script>
   <script src="/assets/app.min.js?v=dc7442baf8" defer></script>
@@ -200,7 +200,7 @@ addEventListener("pagereveal", function (e) { var v = e.viewTransition; if (v) [
         </div>
       </section>
 
-      <p class="table-hint">Tap <span aria-hidden="true">☆</span><span class="sr-only">the star</span> to watch a coin, its name for charts and tools, or <span aria-hidden="true">⋯</span><span class="sr-only">the more button</span> to set an alert or type what you hold.</p>
+      <p class="table-hint">Tap <span aria-hidden="true">☆</span><span class="sr-only">the star</span> to watch, a name for tools, <span aria-hidden="true">⋯</span><span class="sr-only">the more button</span> for alerts and holdings.</p>
       <div class="chips" id="watchlist" role="group" aria-label="Filter coins">
         <button type="button" class="chip active" data-action="sector" data-sector="ALL" aria-pressed="true">All <span class="count" id="cnt-ALL">0</span></button>
         <button type="button" class="chip" data-action="sector" data-sector="WATCH" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="/assets/icons.svg?v=88bae77ce6#star"/></svg>Watchlist <span class="count" id="cnt-WATCH">0</span></button>

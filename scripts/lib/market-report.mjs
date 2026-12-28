@@ -350,7 +350,7 @@ ${b.stable.length ? boardSection("stablecoin-pegs", "Stablecoin peg check", "How
         ${[["Bitcoin, 7 days", w.btc], ["Ethereum, 7 days", w.eth], ["Typical coin (median)", w.median]].filter(t => t[1] !== null).map(([label, v]) => `<div class="metric-box"><div class="metric-label">${label}</div><div class="metric-val"><span class="chg-pill ${pctClass(v)}">${pctText(v)}</span></div></div>`).join("\n        ")}
         <div class="metric-box"><div class="metric-label">Coins up / down</div><div class="metric-val">${w.up} / ${w.down}</div></div>
       </div>
-      <p class="hero-actions"><a class="action-btn btn-accent" href="/">${ico("prices")}Live prices</a> <a class="action-btn" href="#year">${ico("report")}Year rankings</a></p>
+      <p class="hero-actions"><a class="action-btn btn-accent" href="/">${ico("prices")}Live prices</a></p>
       <details class="feed-sub">
         <summary class="action-btn">${ico("report")}Follow this report in a feed reader</summary>
         <div style="margin-top:10px;max-width:560px;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-secondary);color:var(--text-secondary);display:grid;gap:10px">

@@ -945,8 +945,6 @@ img.brand-logo { display: block; background: none; border: 0; padding: 0; object
   /* Touch targets ≥ 38px */
   .pop > summary { min-width: 38px; justify-content: center; }
 }
-.section-head h2 { font-size: 1.125rem; }
-@media (max-width: 640px) { .section-head h2 { font-size: 1.0625rem; } }
 @media (max-width: 640px) {
   /* Converter: amount on its own full-width line so long decimals are never cut off */
   .conv-field { flex-direction: column; }
@@ -1737,7 +1735,7 @@ body:has(.menu-pop[open]) .consent-bar { visibility: hidden; } /* it would cover
 .alert-fold { margin-top: 6px; padding: 0 12px; border: 1px solid var(--border); border-radius: 10px; }
 .alert-fold[open] { padding-bottom: 12px; }
 .alert-fold > summary { padding: 11px 0; font-weight: 600; cursor: pointer; }
-.feats h2 { margin: 0; font-size: 1.125rem; }
+.feats h2 { margin: 0; }
 .feats h3 { margin: 16px 0 8px; font-size: .9375rem; }
 button.feat { width: 100%; font: inherit; text-align: left; cursor: pointer; }
 .feat-ico { font-size: 1rem; }
@@ -1831,7 +1829,7 @@ body:not(.is-embed) :is(.stat, .metric-box, .tag-badge, .ex-strip):not(.widget-p
 .fold > summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 2px; cursor: pointer; color: var(--text-primary); }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold > summary > .ico { width: 1.25rem; height: 1.25rem; flex: none; color: var(--accent); }
-.page-section .fold > summary h3 { flex: 1; min-width: 0; margin: 0; font-size: 1rem; line-height: 1.35; }
+.fold > summary > :is(h3, span) { flex: 1; min-width: 0; margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.35; }
 .fold > summary::after { content: "+"; flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font-size: 1.0625rem; font-weight: 600; line-height: 1; }
 .fold[open] > summary::after { content: "−"; }
 .fold-in { padding: 2px 0 18px; }
@@ -1871,13 +1869,12 @@ body:not(.is-embed) :is(.stat, .metric-box, .tag-badge, .ex-strip):not(.widget-p
 .gaps .fold, .liq .fold { max-width: 860px; }
 
 /* Lists: jump links, the price under the market cap on phones, a tick on the better figure, no lines across a wide screen. */
-.fold > summary > span { flex: 1; min-width: 0; font-weight: 600; line-height: 1.35; }
 .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
 .jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-secondary); color: var(--text-primary); font-size: .875rem; font-weight: 600; text-decoration: none; }
 @media (hover: hover) { .jump a:hover { border-color: var(--border-accent); background: var(--bg-hover); } }
 .only-phone { display: none; }
 @media (max-width: 768px) { .only-phone { display: block; margin-top: 2px; font-size: .75rem; font-weight: 500; color: var(--text-muted); } }
-.cmp-key { margin: 0 0 10px; font-size: .875rem; color: var(--text-secondary); }
+.page-section > .cmp-key { margin: 0 0 10px; font-size: .875rem; color: var(--text-secondary); }
 .cmp-lead::before { content: "✓ "; color: var(--accent); }
 @media (max-width: 560px) {
   body:not(.is-embed) .table-wrap:has(> .compare-table) { overflow: visible; }
@@ -1889,9 +1886,8 @@ body:not(.is-embed) :is(.stat, .metric-box, .tag-badge, .ex-strip):not(.widget-p
    Headings 20 and 17 px on phones, answers 16, notes 14, labels 13, nothing under 12. Widgets keep their own sizes. */
 body:not(.is-embed) :is(.chg-pill, .metric-label, .tag-badge) { font-size: .8125rem; }
 :is(h2, h3) > .muted { font-size: .875rem; font-weight: 500; letter-spacing: 0; }
-.fold > summary h3, .fold > summary > span { font-size: 1rem; }
 .gap-note, .bell-lede, .hero-sub, .page-section > p, .page-section.prose p, .fold-in > p, .flash-box > p { max-width: 66ch; }
-.prose p + p, p.prose + p.prose, .prose ul + p, .prose ol + p, .prose p + ul, p.prose + .table-wrap, .page-section > p + .table-wrap { margin-top: 12px; }
+.table-wrap + p.prose, .stat-grid + p, .disclaimer + p.prose, .prose p + p, p.prose + p.prose, .prose ul + p, .prose ol + p, .prose p + ul, p.prose + .table-wrap, .page-section > p + .table-wrap { margin-top: 12px; }
 .prose :is(ul, ol), .page-section > ul { padding-left: 1.2em; }
 .prose ul.brand-rules { margin-left: 0; }
 .page-section :is(h2, h3) > a[href^="#"] { color: inherit; text-decoration: none; }
@@ -1905,7 +1901,8 @@ body:not(.is-embed) :is(.chg-pill, .metric-label, .tag-badge) { font-size: .8125
 
 /* ---------- Graphics (batch 6, Dec 28, 2026) ---------- */
 .coin-avatar:not(.has-logo) { background: var(--bg-tertiary); }
-.range-box { grid-column: 1 / -1; }
+.range-box, .coin-side .stat-grid > :nth-child(3) { grid-column: 1 / -1; }
+.history-table .coin-name { hyphens: auto; }
 .range-line { display: flex; align-items: center; gap: 10px; margin-top: 4px; font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .range-now { position: relative; flex: 1; height: 6px; margin: 0 4px; border-radius: 3px; background: var(--line); opacity: .9; }
 .range-now i { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg-tertiary); }
@@ -1924,3 +1921,5 @@ body:not(.is-embed) :is(.chg-pill, .metric-label, .tag-badge) { font-size: .8125
 body.is-embed #embedWidgetRoot > div:has(> .embed-grid-wrap) { display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
 body.is-embed .embed-grid-wrap { flex: 1; grid-auto-rows: 1fr; }
 @media (max-width: 480px) { body.is-embed .embed-card > div:last-child { display: none !important; } }
+.page-section .fold > summary h3 { margin: 0; font-size: 1rem; }
+@media (max-width: 640px) { .hero:has(> .hero-stats) { padding-top: 2px; } .hero-stats { margin-top: 12px; } .table-hint { margin-top: 6px; } }
