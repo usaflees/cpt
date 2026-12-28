@@ -311,6 +311,7 @@ async function decrypt(body, ua) {
   if (!/BTC crossed \$70000 Receipt: Binance price at \d[^,]*\.\d[^,]* \(Binance's clock\), alert at \d[^,]*, 0\.7 s later\./.test(h)) issues.push('receipts: page alert receipt: ' + h);
   if (!/our server read the Binance price at \d[^,]*, alert at \d[^,]*, 3\.1 s later by this device's clock\. Sent while the site was closed\./.test(h)) issues.push('receipts: pushed alert receipt: ' + h);
   const out = () => page.locator('#alertTestOut').textContent();
+  await page.click('#alerts .alert-fold summary'); // How it works, with the test button
   // Phone alerts off here: sound and notification checks, a local test alert with its receipt, and how to turn them on.
   await page.click('#alertTest');
   await page.waitForFunction(() => /off in this browser/.test(document.getElementById('alertTestOut').textContent), null, { timeout: 8000 }).catch(() => {});
@@ -340,6 +341,7 @@ async function decrypt(body, ua) {
   await p2.goto(B + '/', { waitUntil: 'load' });
   await p2.click('.mainnav a[href="#alerts"]');
   await p2.waitForFunction(() => window.CPT && window.CPT.renderLog, null, { timeout: 8000 }).catch(() => {});
+  await p2.click('#alerts .alert-fold summary');
   await p2.click('#alertTest');
   await p2.waitForTimeout(500);
   const o2 = await p2.locator('#alertTestOut').textContent();

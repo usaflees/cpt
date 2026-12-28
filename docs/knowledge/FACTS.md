@@ -469,8 +469,8 @@ Confidence: **official** (the platform's own docs), **measured** (on this site),
 
 ## performance (20)
 
-- ✅ **seo-lint budgets cover the minified files (list: BUDGET in scripts/seo-lint.mjs). On 28 Dec, after the heatmap moved to its own files and 20 errors were fixed, app.min.js was 86,513 of 88,000 bytes and app.min.css 76,992 of 79,000.**
-  → About 1.5 KB fits in app.js and 2 KB in app.css. Code or styles that one page uses go in their own file (heatmap.js, race.js, liq.css), so other pages don't download them.
+- ✅ **seo-lint budgets cover the minified files (list: BUDGET in scripts/seo-lint.mjs). On 28 Dec, after the heatmap moved to its own files and 20 errors were fixed, app.min.js was 86,513 of 88,000 bytes and app.min.css 76,992 of 79,000; after the one-layout change the same day, 87,900 of 88,000 and 79,322 of 79,500.**
+  → Almost nothing more fits in app.js or app.css: take something out first (the logo glow, `pulseLogo()`, is about 1.7 KB). Code or styles that one page uses go in their own file (heatmap.js, race.js, liq.css), so other pages don't download them.
   _2026-12-28 · measured · `perf-budgets` · [seo-lint.mjs](scripts/seo-lint.mjs), [2026-12-27-history-review.md](research/2026-12-27-history-review.md)_
 - ✅ **Coin pages loaded seven below-the-fold box scripts on every visit (spike check 4.7, Time Machine 2.7, link to a moment 3.3, big-order cost 2.7, walls 4.9, buyers vs sellers 4.9, hourly moves 2.9 KB gzip, about 26 KB together), though their data was already fetched only once in view or on a tap.**
   → assets/lazy.js now loads each box's script within 600 px of the screen, on a tap or focus in the box, or at once when the address starts with the box's data-lazy-hash (#from-alert, #at=). Keep new coin-page boxes below the fold on data-lazy-script rather than a deferred <script> tag.

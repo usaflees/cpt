@@ -54,6 +54,11 @@ const symbols = new Set([...readFileSync(__dirname + '/../assets/icons.svg', 'ut
   // Watchlist shows only starred coins, Prices shows all again; /#watchlist does the same from another page.
   const rows = () => p.evaluate(() => [document.querySelector('.chip.active').dataset.sector, document.querySelectorAll('#tableBody tr[data-sym]').length].join());
   await p.click('.mainnav a[href="#watchlist"]'); await p.waitForTimeout(400);
+  // A first visit has no starred coins: the message says how to add one, across the whole table.
+  const none = await p.evaluate(() => { const e = document.querySelector('.empty-row'); return e ? [e.textContent, Math.round(e.getBoundingClientRect().width)] : []; });
+  if (!/watchlist is empty/.test(none[0]) || none[1] < 280) issues.push('Watchlist on a first visit: ' + none);
+  await p.click('.mainnav a[href="#prices"]'); await p.click('.star-btn[data-sym="BTC"]');
+  await p.click('.mainnav a[href="#watchlist"]'); await p.waitForTimeout(400);
   if (!/^WATCH,[1-9]$/.test(await rows())) issues.push('Watchlist: ' + await rows());
   await p.click('.mainnav a[href="#prices"]'); await p.waitForTimeout(400);
   if (!/^ALL,\d\d/.test(await rows())) issues.push('Prices: ' + await rows());
@@ -63,6 +68,12 @@ const symbols = new Set([...readFileSync(__dirname + '/../assets/icons.svg', 'ut
   if (await p.getAttribute('.mainnav a[href="#watchlist"]', 'aria-current') !== 'page') issues.push('Watchlist is not marked as the current place');
   await p.click('[data-sector="ALL"]'); await p.reload({ waitUntil: 'load' });
   if (!/^ALL/.test(await rows())) issues.push('Prices after a reload: ' + await rows());
+
+  // Typing in the search box far down the page brings the results on screen.
+  await p.evaluate(() => scrollTo(0, 5000)); await p.waitForTimeout(300); await p.focus('#searchInput'); await p.keyboard.type('sol'); await p.waitForTimeout(500);
+  const hit = await p.evaluate(() => { const r = document.querySelector('#row-SOL')?.getBoundingClientRect(); return r ? [Math.round(r.top), innerHeight] : []; });
+  if (!(hit[0] > 40 && hit[0] < hit[1] / 2)) issues.push('search: the first result is off screen: ' + hit);
+  await p.fill('#searchInput', ''); await p.waitForTimeout(300);
 
   // Alerts: pick a coin that isn't the first, save, see it in the list, remove it.
   await p.click('.mainnav a[href="#alerts"]');

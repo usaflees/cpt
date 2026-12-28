@@ -29,7 +29,6 @@
   const COINBASE_WS = "wss://ws-feed.exchange.coinbase.com";
   const KRAKEN_WS = "wss://ws.kraken.com/v2";
   const STALE_MS = 2 * 3600e3; // Binance's 24h snapshot still lists delisted pairs with frozen prices
-  const DEFAULT_WATCHLIST = ["BTC", "ETH", "SOL", "TAO"];
   const DEFAULT_WIDGET_COINS = "BTC,ETH,SOL,TAO,RENDER,XMR,KAS,SUI";
 
   const params = new URLSearchParams(location.search);
@@ -123,7 +122,7 @@
   // What the visitor saved, by storage key: [name in state, how it is read]. Every open tab shares it, so an edit starts
   // from what is stored now: an older tab used to write its whole copy over what a newer one had just saved.
   const SAVED = {
-    cpt_watch: ["watchlist", () => new Set(store.json("cpt_watch", DEFAULT_WATCHLIST).map(renamed))],
+    cpt_watch: ["watchlist", () => new Set(store.json("cpt_watch", []).map(renamed))],
     cpt_bag: ["bag", () => migrateKeys(store.json("cpt_bag", {}))],
     cpt_cost: ["cost", () => migrateKeys(store.json("cpt_cost", {}))], // average buy price in USD per coin (optional)
     cpt_alerts: ["alerts", () => migrateKeys(store.json("cpt_alerts", {}))],
@@ -545,7 +544,7 @@
     $("cryptoTable").classList.toggle("ordering", state.sector === "WATCH" && state.sortBy === "rank" && state.sortAsc);
     $("bagBanner").hidden = !showBag;
     $("tableBody").innerHTML = list.map(rowHtml).join("") ||
-      `<tr><td colspan="11" class="col-center empty-row">${state.sector === "WATCH" ? "Your watchlist is empty — tap ☆ next to any coin to add it." : state.sector === "BAG" ? "No holdings yet — switch to All and tap ⋯ on a coin to add how much you hold." : "No coins match your search."}</td></tr>`;
+      `<tr><td colspan="11" class="col-center empty-row">${state.sector === "WATCH" ? "Your watchlist is empty. Tap All, then ☆ next to a coin." : state.sector === "BAG" ? "No holdings yet. Tap All, then ⋯ next to a coin, and type how much you hold." : "No coins match your search."}</td></tr>`;
     document.querySelectorAll("th[data-sort]").forEach(th => {
       const col = th.getAttribute("data-sort");
       th.setAttribute("aria-sort", col === state.sortBy ? (state.sortAsc ? "ascending" : "descending") : "none");
@@ -2101,9 +2100,15 @@
     renderEmbed();
   } else if (MODE === "home") {
     let searchTimer;
+    const list = $("prices");
     $("searchInput").addEventListener("input", e => {
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => { state.search = e.target.value; renderTable(); }, 120);
+      searchTimer = setTimeout(() => {
+        const first = !state.search && e.target.value, y = list.getBoundingClientRect().top;
+        state.search = e.target.value;
+        renderTable();
+        if (first && (y < 0 || y > innerHeight / 2)) list.scrollIntoView(); // the results would be off the screen
+      }, 120);
     });
     // Phones: the coin-page list starts collapsed (links stay for crawlers; no JS = open).
     if (window.matchMedia("(max-width: 640px)").matches && $("coinIndex")) {
